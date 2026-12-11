@@ -223,21 +223,27 @@ export function conCarta(nome, testo) {
 /**
  * Le righe `🤝 CHIEDO A: @x · cosa · dove` di una risposta. Pura.
  *
- * COME LEGGE. Una richiesta apre una ZONA: la riga «CHIEDO A» e quelle che la seguono, fino a un'altra riga della
- * chiusura (✅ 📈 🧠 ⏳ 🔎 🙋), a un titolo, a un'altra richiesta o alla fine del testo. Una riga vuota NON chiude la
- * zona: l'elenco «largo» del markdown, con una riga di spiegazione sotto una voce, perdeva il collega dopo il vuoto
- * (quarto collaudo dell'11/12). Dentro la zona legge la riga stessa (più colleghi separati da `;` o da un `·`
- * prima di un altro @nome, o da una virgola prima del nome di un senior vero seguito da «·») e, sotto, le righe che
- * cominciano con un collega, ovunque nella zona. Le voci d'elenco senza collega le legge, per dire cosa non va, solo
- * nel blocco stretto sotto un «CHIEDO A:» vuoto: una sotto-voce rientrata o un elenco più in basso è spiegazione.
- * Legge il grassetto, l'elenco numerato o col pallino «•» e il trattino lungo al posto del punto.
+ * SI LEGGE UNA FORMA SOLA (Nicola, 11/12/2026: «vedi tu qual è la scelta migliore, basta che risolvi tutti i
+ * problemi»). Il lettore che provava a capire ogni modo di scrivere è stato bocciato sei volte di fila: ogni
+ * forma nuova letta svegliava qualcuno per sbaglio («Prenotazioni: 12» sotto una voce) o, chiusa, ne perdeva
+ * un altro. Le forme non finiscono. Adesso si legge solo quella del modello dei senior, «@collega · cosa serve ·
+ * dove consegnarlo» (o col trattino lungo al posto del punto), sulla riga «CHIEDO A» e sulle righe sotto che
+ * cominciano con @collega, a ogni rientro, anche in grassetto, in corsivo o in un elenco. Ogni altro modo di
+ * nominare un collega NON sveglia nessuno: è un avviso col motivo, e chi lo legge riscrive la riga.
  *
- * LA RETE (Nicola, 11/12/2026: «vedi tu qual è la scelta migliore, basta che risolvi tutti i problemi»). Il
- * lettore è stato bocciato tre volte, ogni volta per una forma nuova che perdeva un collega in silenzio. Le forme
- * non finiscono, quindi la garanzia non sta nel leggerle tutte: ogni senior vero nominato con @ dentro una zona
- * che non diventa una richiesta valida, e non è già fra le scartate, finisce fra le SCARTATE col suo motivo.
- * Il prezzo è dichiarato: un collega solo citato nel «cosa serve» di un altro dà un avviso in più. Un avviso
- * di troppo si legge e si ignora; un collega perso non si vede più.
+ * LA ZONA. La riga «CHIEDO A» e quelle sotto, fino a un'altra richiesta, o, solo se non è più rientrata della riga
+ * «CHIEDO A», fino a una riga della chiusura (✅ 📈 🧠 ⏳ 🔎 🙋 o la sua etichetta senza segno), un titolo «# »,
+ * una riga «---», un titolo tutto in grassetto, o un paragrafo di prosa dopo una riga vuota quando i colleghi
+ * ci sono già. Rientrate, quelle righe sono dettagli di una voce («#Piacenza», «⏳ entro venerdì»).
+ * Con «nessuno» sulla riga non si legge niente sotto.
+ *
+ * GLI AVVISI. ① Dentro la zona, ogni senior vero nominato con @ e non letto. ② Dopo la zona, fino alla
+ * richiesta seguente, ogni riga che COMINCIA con @collega: la fine della zona può cadere in mezzo all'elenco, e
+ * chi resta sotto non sparisce. ③ Un nome di senior senza @ in testa a una voce al livello dell'elenco, seguito
+ * da «·» o dal trattino lungo; sotto un «CHIEDO A:» vuoto anche dai due punti o dal trattino corto.
+ * Il prezzo, dichiarato: «Già consultati: - @finanza · margine ok» dà un avviso in più, da ignorare. Il buco,
+ * dichiarato: un nome senza @ seguito dai due punti fra i dettagli di una voce non si distingue da un'etichetta,
+ * e non dà avviso.
  * @returns {{valide: {senior:string, cosa:string, consegna:string, prompt:string}[], scartate: {riga:string, motivo:string}[], tetto:number}}
  */
 export function estraiRichieste(testo, { da, parco, tetto }) {
@@ -250,6 +256,7 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
   const senzaSegni = (r) => r.replace(/\*\*|__/g, "").replace(/(^|[\s(|])[_*](?=@)/g, "$1").replace(/(@[a-z0-9][a-z0-9-]*[a-z0-9])[_*](?![\w*])/gi, "$1");
   const margine = (r) => /^[ \t]*/.exec(r)[0].replace(/\t/g, "    ").length;
   const testa = (r) => senzaSegni(r).replace(/^\s*(?:>\s*)?(?:(?:[-*+•]|\d+[.)])\s+)?/, "").trim();
+  const senzaSimbolo = (t) => t.replace(/^(?:✅|📈|🧠|⏳|🔎|🙋|🤝)️?\s*/u, "");
   const nessuno = (t) => /^[(«]?\s*(?:nessun[oa]?|niente)\b/i.test(t) || /^[—–-]+$/.test(t);
   const apre = (r) => {
     const p = senzaSegni(r);
@@ -257,27 +264,22 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
     // La prosa («chiedo a Nicola di firmare») non apre: la apre la riga col segno 🤝, o «CHIEDO A:» / «CHIEDO A @».
     return (/CHIEDO\s+A\b/i.test(p) && (/🤝/.test(p) || /CHIEDO\s+A\s*[:@]/i.test(p))) || /^🤝/u.test(testa(r));
   };
-  // Il collega in testa a un pezzo, e il segno che lo separa da cosa serve: «·», «:», un trattino lungo o « - ».
-  const COLLEGA = /^@?([a-z0-9][a-z0-9-]*[a-z0-9])[.,;!?)\]]*\s*(·|:(?=\s)|[—–](?=\s)|(?<=\s)-(?=\s))\s*(.*)$/i;
-  const nomeVero = (t) => { const m = COLLEGA.exec(t); return m && parco.has(m[1].toLowerCase()) ? m[1].toLowerCase() : null; };
-  const conChiocciola = (t) => t.startsWith("@");
-  // Una riga fatta come una richiesta: comincia con @nome, oppure col nome di un senior vero seguito dal separatore.
-  const portaUnCollega = (t) => conChiocciola(t) || Boolean(nomeVero(t));
+  // LA SOLA FORMA CHE SI LEGGE è quella del modello: «@collega · cosa serve · dove consegnarlo» (o col trattino lungo).
+  const RICHIESTA = /^@([a-z0-9][a-z0-9-]*[a-z0-9])[.,;!?)\]]*\s*(·|[—–](?=\s))\s*(.*)$/i;
+  const SOLO_NOME = /^@([a-z0-9][a-z0-9-]*[a-z0-9])[.,;:!?)\]]*$/i;
   const nomiIn = (t) => [...String(t).matchAll(NOME)].map((m) => m[1].toLowerCase()).filter((n) => parco.has(n));
   const toccati = new Set(); // i senior che il lettore ha visto: in una richiesta valida o in una scartata col suo motivo
   const scarta = (riga, motivo, testoVisto = riga) => { scartate.push({ riga, motivo }); for (const n of nomiIn(senzaSegni(testoVisto))) toccati.add(n); };
   const leggiPezzo = (pezzo, riga) => {
     const pulito = pezzo.replace(/^[(\[]+/, "");
-    const m = COLLEGA.exec(pulito);
-    const soloNome = /^@?([a-z0-9][a-z0-9-]*[a-z0-9])[.,;:!?)\]]*$/i.exec(pulito);
-    if (!m && !soloNome) return scarta(riga, "manca il collega nella forma @nome", pezzo);
-    const senior = (m || soloNome)[1].toLowerCase();
-    let parti = [];
-    if (m) {
-      const resto = m[3];
-      const taglio = resto.includes("·") ? "·" : m[2] === "-" ? /\s-\s/ : /[—–]/.test(m[2]) ? /\s[—–]\s/ : null;
-      parti = (taglio ? resto.split(taglio) : [resto]).map((x) => x.trim());
+    const m = RICHIESTA.exec(pulito);
+    const soloNome = SOLO_NOME.exec(pulito);
+    if (!m && !soloNome) {
+      const chi = /^@([a-z0-9][a-z0-9-]*[a-z0-9])/i.exec(pulito)?.[1];
+      return scarta(riga, chi ? `la riga di @${chi} non è nella forma «@${chi} · cosa serve · dove consegnarlo»: non la leggo; se ti serve, riscrivila così` : "manca il collega nella forma @nome", pezzo);
     }
+    const senior = (m || soloNome)[1].toLowerCase();
+    const parti = m ? (m[3].includes("·") ? m[3].split("·") : /[—–]/.test(m[2]) ? m[3].split(/\s[—–]\s/) : [m[3]]).map((x) => x.trim()) : [];
     const cosa = parti[0] || "";
     const consegna = parti.slice(1).join(" · ");
     if (!parco.has(senior)) return scarta(riga, `«${senior}» non è un senior (manca .claude/agents/${senior}.md)`, pezzo);
@@ -294,109 +296,84 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
     toccati.add(senior);
     valide.push({ senior, cosa, consegna, prompt });
   };
-  // Più colleghi sulla stessa riga: `;` fra due richieste, o un `·` / trattino lungo subito prima di un altro @nome.
-  // Senza @, il taglio vale solo davanti al nome di un senior vero seguito dal separatore («…, finanza · controlla …»).
-  const tagliaSenzaChiocciola = (t) => {
-    const tagli = [0];
-    for (const m of t.matchAll(/\s*[;,]\s*(?=([a-z0-9][a-z0-9-]*[a-z0-9])\s*(?:·|[—–]\s))/gi)) if (parco.has(m[1].toLowerCase())) tagli.push(m.index);
-    return tagli.map((da, k) => t.slice(da, tagli[k + 1] ?? t.length).replace(/^\s*[;,]\s*/, ""));
-  };
-  const leggiTesto = (t, riga) => {
-    for (const pezzo of t.split(/\s*(?:;|,|·|\s[—–])\s*(?=@[a-z0-9])/i).flatMap(tagliaSenzaChiocciola)) if (pezzo.trim()) leggiPezzo(pezzo.trim(), riga);
-  };
+  // Più colleghi sulla stessa riga: `;` o `,` fra due richieste, o un `·` / trattino lungo subito prima di un altro @nome.
+  const leggiTesto = (t, riga) => { for (const pezzo of t.split(/\s*(?:;|,|·|\s[—–])\s*(?=@[a-z0-9])/i)) if (pezzo.trim()) leggiPezzo(pezzo.trim(), riga); };
   const RIGA_CHIEDO = /^\s*(?:(?:[-*+•]|\d+[.)])\s*)?(?:🤝️?\s*)?CHIEDO\s+A\s*(?::|：|\s[—–])\s*(.*)$/iu;
   // La fine della zona: una riga della chiusura, un titolo, una riga di separazione, un'altra richiesta. Ma solo se
   // NON è più rientrata della riga «CHIEDO A»: rientrata, è un dettaglio di una voce («#Piacenza #Natale», «⏳ entro
-  // venerdì», «✅ già approvato»), e le voci dopo restano della richiesta (quinto collaudo dell'11/12). Un hashtag
-  // non è un titolo: il titolo del markdown ha lo spazio dopo il cancelletto.
+  // venerdì»). Un hashtag non è un titolo: il titolo del markdown ha lo spazio dopo il cancelletto.
   const chiudeLaZona = (r, margineChiedo) => {
     if (apre(r)) return true;
     if (margine(r) > margineChiedo) return false;
     const t = testa(r);
     const grezza = r.trim();
     // «1. ✅ @collega · …» non chiude: è una voce dell'elenco segnata, e la rete la trova.
-    return /^(?:✅|📈|🧠|⏳|🔎|🙋)(?![\uFE0F\s]*@)/u.test(t) || /^#{1,6}\s/.test(grezza) || /^(?:-{3,}|\*{3,}|_{3,})$/.test(grezza)
+    return /^(?:✅|📈|🧠|⏳|🔎|🙋)(?![️\s]*@)/u.test(t) || /^#{1,6}\s/.test(grezza) || /^(?:-{3,}|\*{3,}|_{3,})$/.test(grezza)
       || /^\*\*[^*]+\*\*:?$/.test(grezza) || /^(?:COSA HO FATTO|FATTO|KPI|IMPARATO|COSA HO ACCODATO|ACCODATO|TROVATO|COSA SERVE DA NICOLA|SERVE DA NICOLA)\b/.test(t);
   };
-  const leggiZona = (zona) => {
-    const prima = zona[0];
-    const pulita = senzaSegni(prima);
-    if (/^\s*>/.test(pulita)) return scarta(prima.trim(), "è una citazione (riga che inizia con >): se è una richiesta vera, riscrivila senza >");
-    const m = RIGA_CHIEDO.exec(pulita);
-    if (!m) {
-      // Una riga col 🤝 che non è «CHIEDO A:» conta solo se nomina un collega vero (sennò è prosa della chiusura).
-      if (/CHIEDO\s+A\b/i.test(pulita) || nomiIn(pulita).length) scarta(prima.trim(), "nomina «CHIEDO A» o un collega in una forma che non so leggere: scrivila «🤝 CHIEDO A: @collega · cosa serve · dove consegnarlo»");
-      return;
-    }
-    const corpo = m[1].trim();
-    if (corpo && !nessuno(corpo)) leggiTesto(corpo, prima.trim());
-    // Sotto la riga si leggono le righe che portano un collega. Il nome con @ conta a ogni rientro; il nome senza @
-    // solo al livello dell'elenco delle richieste (una sotto-voce «- Tech · il dato è nel foglio» è un dettaglio).
-    // Le voci senza collega si leggono, per dire cosa non va, solo nel blocco stretto sotto un «CHIEDO A:» vuoto:
-    // prima della prima riga vuota, al livello dell'elenco, e non se sono un'intestazione che finisce coi due punti.
-    let voci = 0;
-    let vuoto = false;
-    let rientro = null;
-    for (const r of zona.slice(1)) {
-      if (!r.trim()) { vuoto = true; continue; }
-      const p = senzaSegni(r);
-      const v = VOCE.exec(p);
-      const t = v ? v[1].trim() : p.trim();
-      const marg = margine(r);
-      const chiocciola = conChiocciola(t);
-      const nome = !chiocciola && Boolean(nomeVero(t));
-      if ((chiocciola || nome) && rientro === null) rientro = marg;
-      const nomeAlLivello = nome && marg <= rientro;
-      const intestazione = /:\s*$/.test(t);
-      const nelBloccoStretto = Boolean(v) && !corpo && !vuoto && !intestazione && (rientro === null || marg <= rientro);
-      if (!chiocciola && !nomeAlLivello && !nelBloccoStretto) continue; // prosa dentro la zona: se nomina un collega, la rete qui sotto lo trova
-      voci++;
-      if (!nessuno(t)) leggiTesto(t, r.trim());
-    }
-    if (!corpo && !voci) scarta(prima.trim(), "«CHIEDO A:» senza nessuno dopo e senza elenco sotto: scrivi i colleghi o «nessuno»");
+  // Un nome senza @ in testa a una voce dell'elenco: con «·» o il trattino lungo è una richiesta scritta male; sotto un
+  // «CHIEDO A:» vuoto, dove l'elenco è per forza quello dei colleghi, anche coi due punti o col trattino corto.
+  const senzaChiocciola = (t, elencoDeiColleghi) => {
+    const m = (elencoDeiColleghi ? /^([a-z0-9][a-z0-9-]*[a-z0-9])\s*(?:·|[—–]\s|:\s|\s-\s)/i : /^([a-z0-9][a-z0-9-]*[a-z0-9])\s*(?:·|[—–]\s)/i).exec(t);
+    return m && parco.has(m[1].toLowerCase()) ? m[1].toLowerCase() : null;
   };
   for (let i = 0; i < righe.length; i++) {
     if (!apre(righe[i])) continue;
-    const margineChiedo = margine(righe[i]);
-    const corpoGrezzo = RIGA_CHIEDO.exec(senzaSegni(righe[i]))?.[1]?.trim() ?? "una riga in un'altra forma";
-    let haColleghi = corpoGrezzo !== "";
+    const prima = righe[i];
+    const pulita = senzaSegni(prima);
+    const margineChiedo = margine(prima);
+    const m = RIGA_CHIEDO.exec(pulita);
+    const corpo = m ? m[1].trim() : null;
+    // LA ZONA: la riga «CHIEDO A» e quelle sotto, fino alla fine della zona (sopra) o a un paragrafo di prosa al margine
+    // dopo una riga vuota, quando la richiesta ha già i suoi colleghi («Già consultati:», «Dettagli tecnici»).
+    let haColleghi = corpo !== "";
     let vuoto = false;
     let fine = i + 1;
     while (fine < righe.length) {
       const r = righe[fine];
       if (!r.trim()) { vuoto = true; fine++; continue; }
       if (chiudeLaZona(r, margineChiedo)) break;
-      const p = senzaSegni(r);
-      const v = VOCE.exec(p);
-      const t = v ? v[1].trim() : p.trim();
-      const richiesta = Boolean(v) || portaUnCollega(t);
-      // Dopo una riga vuota, una riga di prosa al margine della richiesta, quando la richiesta ha già i suoi colleghi,
-      // è il testo che segue («Già consultati:», «Dettagli tecnici»): lì la zona finisce, e i nomi citati non si leggono.
+      const t = testa(r);
+      const richiesta = Boolean(VOCE.exec(senzaSegni(r))) || t.startsWith("@");
       if (vuoto && haColleghi && !richiesta && margine(r) <= margineChiedo) break;
       if (richiesta) haColleghi = true;
       vuoto = false;
       fine++;
     }
     const zona = righe.slice(i, fine);
-    leggiZona(zona);
-    // LA RETE: nessun collega vero nominato nella zona resta fuori da entrambe le liste.
-    const visti = new Set();
-    for (const r of zona) {
-      for (const n of nomiIn(senzaSegni(r))) {
-        if (n === da || toccati.has(n) || visti.has(n)) continue;
-        visti.add(n);
-        scartate.push({ riga: r.trim(), motivo: `@${n} è nominato nella richiesta ma non in una forma che so leggere: se ti serve, dagli una riga sua «🤝 CHIEDO A: @${n} · cosa serve · dove consegnarlo»; se è solo citato, questo avviso si ignora` });
+    const contati = valide.length + scartate.length;
+    if (/^\s*>/.test(pulita)) scarta(prima.trim(), "è una citazione (riga che inizia con >): se è una richiesta vera, riscrivila senza >");
+    else if (!m) {
+      // Una riga col 🤝 che non è «CHIEDO A:» conta solo se nomina un collega vero (sennò è prosa della chiusura).
+      if (/CHIEDO\s+A\b/i.test(pulita) || nomiIn(pulita).length) scarta(prima.trim(), "nomina «CHIEDO A» o un collega in una forma che non so leggere: scrivila «🤝 CHIEDO A: @collega · cosa serve · dove consegnarlo»");
+    } else if (!nessuno(corpo)) {
+      if (corpo) leggiTesto(corpo, prima.trim());
+      // Sotto la riga si leggono le righe che cominciano con @collega, a ogni rientro. Nient'altro si legge.
+      let livello = null;
+      for (const r of zona.slice(1)) {
+        if (!r.trim()) continue;
+        const t = testa(r);
+        const v = VOCE.exec(senzaSegni(r));
+        // Il livello dell'elenco è quello della prima voce vera, col @ o senza: le voci più rientrate sono dettagli.
+        if (v && livello === null && !/:\s*$/.test(t)) livello = margine(r);
+        if (t.startsWith("@")) { leggiTesto(t, r.trim()); continue; }
+        if (!v || /:\s*$/.test(t)) continue; // prosa, o un'intestazione d'elenco («- Per il volantino:»)
+        const n = margine(r) <= livello ? senzaChiocciola(t, !corpo) : null;
+        if (n && n !== da && !toccati.has(n)) scarta(r.trim(), `«${n}» senza @ non lo leggo: se ti serve, scrivi «@${n} · cosa serve · dove consegnarlo»`, `@${n}`);
       }
     }
-    // OLTRE LA ZONA, fino alla richiesta dopo o alla fine: una riga fatta come una richiesta («@collega · …») che resta
-    // fuori, perché una riga della chiusura o un paragrafo l'ha staccata dall'elenco, è un avviso, mai un silenzio.
+    // LA RETE, in due giri. ① Dentro la zona: ogni @collega vero, anche a metà riga, è letto o è un avviso.
+    const visti = new Set();
+    const avvisa = (n, riga, motivo) => { if (n === da || toccati.has(n) || visti.has(n)) return; visti.add(n); scartate.push({ riga, motivo }); };
+    for (const r of zona) for (const n of nomiIn(senzaSegni(r))) avvisa(n, r.trim(), `@${n} è nominato nella richiesta ma non in una forma che so leggere: se ti serve, dagli una riga sua «🤝 CHIEDO A: @${n} · cosa serve · dove consegnarlo»; se è solo citato, questo avviso si ignora`);
+    // ② Oltre la zona, fino alla richiesta dopo o alla fine: ogni riga che COMINCIA con @collega è un avviso. La fine
+    // della zona può cadere in mezzo all'elenco (una riga della chiusura, un titolo): chi resta sotto non sparisce.
     for (let k = fine; k < righe.length && !apre(righe[k]); k++) {
-      const t = testa(righe[k]).replace(/^(?:✅|📈|🧠|⏳|🔎|🙋|🤝)\uFE0F?\s*/u, "");
-      const n = conChiocciola(t) ? nomeVero(t) : null;
-      if (!n || n === da || toccati.has(n) || visti.has(n)) continue;
-      visti.add(n);
-      scartate.push({ riga: righe[k].trim(), motivo: `@${n} sembra una richiesta ma sta dopo la fine dell'elenco «CHIEDO A» (una riga della chiusura o un paragrafo l'ha staccata): se ti serve, rimettila sotto la richiesta; se è solo una nota, questo avviso si ignora` });
+      const t = senzaSimbolo(testa(righe[k]));
+      const n = /^@([a-z0-9][a-z0-9-]*[a-z0-9])\b/i.exec(t)?.[1]?.toLowerCase();
+      if (n && parco.has(n)) avvisa(n, righe[k].trim(), `@${n} comincia una riga dopo la fine della richiesta «CHIEDO A» (una riga della chiusura, un titolo o un paragrafo l'ha staccata): se ti serve, rimettila sotto la richiesta nella forma «@${n} · cosa serve · dove consegnarlo»; se è una nota, questo avviso si ignora`);
     }
+    if (corpo === "" && valide.length + scartate.length === contati) scarta(prima.trim(), "«CHIEDO A:» senza nessuno dopo e senza elenco sotto: scrivi i colleghi o «nessuno»");
     i = fine - 1;
   }
   return { valide, scartate, tetto };
@@ -691,10 +668,12 @@ export function partiEseguite(comando) {
  * una variabile («$CMD»), e i programmi della macchina che aprono Claude da sé (`cervello/motore-ai.sh`,
  * `cervello/prova-trigger.mjs`): il freno vede il comando, non cosa fa il programma che lancia.
  */
-const POSIZIONE = String.raw`(?:^|[;&|(\n\x60]|\$\()\s*(?:(?:[A-Za-z_]\w*=\S*|if|elif|while|until|do|then|else|!|\{|case\s[^;&|\n]*\)|[^\s;&|()]+\)|(?:\S*\/)?env(?:\s+(?:-[uSC]\s*\S+|-\S+|[A-Za-z_]\w*=\S*))*|exec|nohup|setsid|sudo(?:\s+(?:-[ugpCDhrt]\s*\S+|-\S+))*|watch(?:\s+-\S+)*|command|time|nice(?:\s+-n\s*\S+|\s+-\d+)?|ionice(?:\s+-\S+)*|chrt(?:\s+-\S+)*(?:\s+\d+)?|stdbuf(?:\s+-\S+)*|xargs(?:\s+-\S+)*|parallel(?:\s+-\S+)*|timeout(?:\s+(?:-[ks]\s*\S+|-\S+))*\s+\S+|npx(?:\s+-\S+)*)\s+)*`;
+const POSIZIONE = String.raw`(?:^|[;&|(\n\x60]|\$\()\s*(?:(?:[A-Za-z_]\w*=\S*|if|elif|while|until|do|then|else|!|\{|case\s[^;&|\n]*\)|[^\s;&|()]+\)|(?:\S*\/)?env(?:\s+(?:-[uSC]\s*\S+|-\S+|[A-Za-z_]\w*=\S*))*|exec(?:\s+(?:-a\s*\S+|-\S+))*|nohup|setsid|sudo(?:\s+(?:-[ugpCDhrt]\s*\S+|-\S+))*|watch(?:\s+(?:-n\s*\S+|-\S+))*|command|time|nice(?:\s+-n\s*\S+|\s+-\d+)?|ionice(?:\s+-\S+)*|chrt(?:\s+-\S+)*(?:\s+\d+)?|stdbuf(?:\s+-\S+)*|xargs(?:\s+-\S+)*|parallel(?:\s+-\S+)*|timeout(?:\s+(?:-[ks]\s*\S+|-\S+))*\s+\S+|npx(?:\s+-\S+)*)\s+)*`;
 export const LANCIA_UN_CAPO = new RegExp(
   `${POSIZIONE}(?:(?:node|bun|deno)\\s+(?:run\\s+)?(?:--?\\S+\\s+)*)?(?:\\S*\\/)?colleghi\\.mjs\\s+capo\\b` +
-  `|${POSIZIONE}(?:\\S*\\/)?claude(?:-code)?(?:@\\S*)?\\s+(?:[^\\n;&|]*\\s)?(?:--agent|--print|-[A-Za-z]*p[A-Za-z]*)\\b`,
+  // Il nome del comando può essere anche «$(which claude)» o «`command -v claude`»: la shell lo sostituisce col percorso.
+  `|${POSIZIONE}(?:(?:\\S*\\/)?claude(?:-code)?(?:@\\S*)?|\\$\\((?:which|command\\s+-v|type\\s+-[pP])\\s+claude(?:-code)?\\)|\\x60(?:which|command\\s+-v|type\\s+-[pP])\\s+claude(?:-code)?\\x60)` +
+  `\\s+(?:[^\\n;&|]*\\s)?(?:--agent|--print|-[A-Za-z]*p[A-Za-z]*)\\b`,
 );
 /** Il comando lancerebbe un altro capo? Guarda le sole parti eseguite. Pura. */
 export function lanciaUnCapo(comando) {

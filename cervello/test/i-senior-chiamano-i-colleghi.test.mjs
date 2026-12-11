@@ -421,50 +421,74 @@ await prova("la rete: ogni collega vero nominato nella richiesta è letto o scar
   assert.ok(nominatiNelloScarto(t).has("lettore"), "una riga col 🤝 che nomina un collega in un'altra forma");
   const tab = leggi("| 🤝 CHIEDO A | @lettore · grafica · x.md |");
   assert.ok(nominatiNelloScarto(tab).has("lettore"), "una riga di tabella");
-  // fuori dalle richieste la rete non guarda: prosa, la chiusura dopo, la riga-modello
-  assert.deepEqual(leggi("Ho lavorato con @lettore ieri.\n🤝 CHIEDO A: nessuno\n🙋 SERVE DA NICOLA: niente\n- @scrittore ha fatto la grafica").scartate, []);
+  // prima della richiesta la rete non guarda; dopo la chiusura guarda solo le righe che COMINCIANO con @collega
+  assert.deepEqual(leggi("Ho lavorato con @lettore ieri.\n🤝 CHIEDO A: nessuno\n🙋 SERVE DA NICOLA: niente\nNota: la grafica l'ha fatta @scrittore").scartate, [], "una citazione a metà riga dopo la chiusura non è un avviso");
+  assert.deepEqual(leggi("🤝 CHIEDO A: nessuno\n🙋 SERVE DA NICOLA: niente\n- @scrittore ha fatto la grafica").scartate.map((x) => x.riga), ["- @scrittore ha fatto la grafica"], "una riga che comincia con @collega, sì: potrebbe essere una richiesta staccata");
   assert.deepEqual(leggi("  🤝 CHIEDO A: @<collega> · <cosa serve> · <dove consegnarlo>").scartate, []);
   assert.deepEqual(leggi("🤝 Collaborazione: lavoro fatto da solo").scartate, []);
 });
 
-await prova("il lettore legge l'elenco largo, il nome senza @ sotto la riga, il punto dopo il nome e il trattino dopo «CHIEDO A»", () => {
+await prova("il lettore legge l'elenco largo, il punto dopo il nome e il trattino dopo «CHIEDO A»; il nome senza @ è un avviso", () => {
   const largo = leggi("🤝 CHIEDO A:\n\n- @lettore · grafica · x.md\n\n- @scrittore · testo · y.md\n\n🙋 SERVE DA NICOLA: niente");
   assert.deepEqual(largo.valide.map((v) => v.senior), ["lettore", "scrittore"], JSON.stringify(largo));
-  assert.deepEqual(leggi("🤝 CHIEDO A: @lettore · grafica · x.md\n- scrittore · testo · y.md").valide.map((v) => v.senior), ["lettore", "scrittore"]);
+  const senzaAt = leggi("🤝 CHIEDO A: @lettore · grafica · x.md\n- scrittore · testo · y.md");
+  assert.deepEqual(senzaAt.valide.map((v) => v.senior), ["lettore"], "si legge solo la forma del modello, col @");
+  assert.match(senzaAt.scartate.map((x) => x.motivo).join(" "), /«scrittore» senza @/, "il nome senza @ non si perde: è un avviso");
   assert.deepEqual(leggi("🤝 CHIEDO A: @lettore. · grafica · x.md").valide.map((v) => v.senior), ["lettore"]);
   assert.deepEqual(leggi("🤝 CHIEDO A — @lettore — grafica — x.md").valide.map((v) => v.senior), ["lettore"]);
   assert.deepEqual(leggi("🤝\uFE0F CHIEDO A: @lettore · grafica · x.md").valide.map((v) => v.senior), ["lettore"]);
 });
 
-await prova("la rete regge su 3000 richieste scritte a caso: una riga fatta come una richiesta non sparisce mai, nemmeno staccata dall'elenco", () => {
+await prova("la rete regge su 3000 richieste scritte a caso: nessun collega perso in silenzio, nessuna sveglia senza la forma del modello, niente sveglie dopo la fine della richiesta", () => {
   let seme = 7;
   const caso = () => { seme = (seme * 1103515245 + 12345) % 2147483648; return seme / 2147483648; };
   const pick = (a) => a[Math.floor(caso() * a.length)];
   const nomi = ["lettore", "scrittore", "libero", "capo", "inventato"];
-  const pezzo = () => pick(["@" + pick(nomi), pick(nomi), "·", " · ", " — ", " - ", ":", ";", ",", "grafica", "testo e logo", "x.md", "nessuno", "(nessuno)", "—", "**", ".", ")", "(", "#Piacenza"]);
-  const riga = () => Array.from({ length: 1 + Math.floor(caso() * 6) }, pezzo).join(" ");
+  const pezzo = () => pick(["@" + pick(nomi), pick(nomi), "_@" + pick(nomi) + "_", "**@" + pick(nomi) + "**", "·", " · ", " — ", " - ", ":", ";", ",", "grafica", "testo e logo", "x.md", "nessuno", "(nessuno)", "—", "**", ".", ")", "(", "#Piacenza", "⏳", "✅"]);
+  const quasi = () => { const n = pick(nomi), c = pick(["grafica", "il claim", "testo e logo"]); return pick([`@${n} · ${c} · x.md`, `@${n} · ${c}`, `${n} · ${c}`, `@${n}: ${c}`, `@${n} — ${c}`, `@${n} - ${c}`, `**@${n}** · ${c}`, `_@${n}_ · ${c}`, `@${n}, ${c}`, `${n}: ${c}`, `@${n}. · ${c}`, `@${n}) — ${c}`, `@${n}`, `@${n} ${c}`, `${n} — ${c}`]); };
+  const riga = () => caso() < 0.45 ? quasi() + (caso() < 0.3 ? pick([" ; ", ", ", " · "]) + quasi() : "") : Array.from({ length: 1 + Math.floor(caso() * 6) }, pezzo).join(" ");
   const teste = ["🤝 CHIEDO A:", "  🤝 CHIEDO A:", "🤝 **CHIEDO A:**", "- 🤝 CHIEDO A:", "1. 🤝 CHIEDO A:", "🤝 CHIEDO A —", "CHIEDO A:", "🤝 chiedo a:", "> 🤝 CHIEDO A:", "🤝 Collaborazione:", "| 🤝 CHIEDO A |"];
-  // le righe che i senior mettono davvero in mezzo: dettagli rientrati, chiusure, titoli, paragrafi
-  const inMezzo = ["   #Piacenza #NataleAPiacenza", "  ⏳ entro venerdì", "⏳ entro venerdì", "  ✅ già approvato da Nicola", "✅ FATTO: bozza", "**Dettagli tecnici**", "## Note", "Già consultati:", "---", "   Serve prima di stampare.", "🙋 SERVE DA NICOLA: niente"];
+  const inMezzo = ["   #Piacenza #NataleAPiacenza", "  ⏳ entro venerdì", "⏳ entro venerdì", "  ✅ già approvato da Nicola", "✅ FATTO: bozza", "**Dettagli tecnici**", "## Note", "Già consultati:", "Se avanza tempo:", "---", "   Serve prima di stampare.", "🙋 SERVE DA NICOLA: niente", "SERVE DA NICOLA: niente", "  - Prenotazioni: 12", "   Lettore: le ho già"];
   const NOME = /(?<![\w@.\/-])@([a-z0-9][a-z0-9-]*[a-z0-9])\b/gi;
-  const fattaComeRichiesta = (l) => /^\s*(?:>\s*)?(?:(?:[-*+•]|\d+[.)])\s+)?(?:[✅📈🧠⏳🔎🙋🤝]️?\s*)?(?:\*\*)?@([a-z0-9][a-z0-9-]*[a-z0-9])(?:\*\*)?[.,;!?)\]]*\s*(?:·|:\s|[—–]\s|\s-\s)/u.exec(l);
+  const comincia = (l) => /^\s*(?:>\s*)?(?:(?:[-*+•]|\d+[.)])\s+)?(?:[✅📈🧠⏳🔎🙋🤝]️?\s*)?(?:\*\*|_)?@([a-z0-9][a-z0-9-]*[a-z0-9])(?![a-z0-9-])/iu.exec(l);
+  let sveglie = 0, tagli = 0;
   for (let n = 0; n < 3000; n++) {
     const righe = [`${pick(teste)} ${caso() < 0.3 ? "" : riga()}`];
     for (let j = Math.floor(caso() * 9); j > 0; j--) {
       const x = caso();
       righe.push(x < 0.2 ? "" : x < 0.35 ? pick(inMezzo) : `${pick(["- ", "* ", "• ", "1. ", "2) ", "   ", "", "  - "])}${riga()}`);
     }
-    const r = leggi(righe.join("\n"));
+    const testo = righe.join("\n");
+    const r = leggi(testo);
+    sveglie += r.valide.length;
     const coperti = new Set([...r.valide.map((v) => v.senior), ...r.scartate.flatMap((x) => [...`${x.riga} ${x.motivo}`.matchAll(/@?([a-z0-9][a-z0-9-]*[a-z0-9])/gi)].map((m) => m[1].toLowerCase()))]);
-    const deve = (x, l) => { if (parcoFinto.has(x) && x !== "capo") assert.ok(coperti.has(x), `@${x} perso in silenzio in: ${JSON.stringify(righe.join("\n"))} (riga ${JSON.stringify(l)})`); };
-    // ① ogni riga fatta come una richiesta, ovunque dopo la riga «CHIEDO A»
-    for (const l of righe.slice(1)) { const m = fattaComeRichiesta(l); if (m) deve(m[1].toLowerCase(), l); }
-    // ② ogni nome nel blocco stretto: la riga «CHIEDO A» e le righe attaccate sotto, prima di un vuoto o di una riga in mezzo
+    const deve = (x, l) => { if (parcoFinto.has(x) && x !== "capo") assert.ok(coperti.has(x), `① @${x} perso in silenzio in: ${JSON.stringify(testo)} (riga ${JSON.stringify(l)})`); };
+    for (const l of righe.slice(1)) { const m = comincia(l); if (m) deve(m[1].toLowerCase(), l); }
+    // il blocco stretto finisce dove la richiesta dichiara di finire: riga vuota, riga in mezzo, o una riga al margine
+    // che apre con un segno della chiusura, un titolo «# », «---», un titolo tutto in grassetto, un'etichetta maiuscola
+    const marg = (l) => /^[ \t]*/.exec(l)[0].length;
+    const testaDi = (l) => l.replace(/\*\*|__/g, "").replace(/^\s*(?:>\s*)?(?:(?:[-*+•]|\d+[.)])\s+)?/, "").trim();
+    const chiude = (l) => marg(l) <= marg(righe[0]) && (/^(?:✅|📈|🧠|⏳|🔎|🙋)(?![\uFE0F\s]*@)/u.test(testaDi(l)) || /^#{1,6}\s/.test(l.trim()) || /^(?:-{3,}|\*{3,}|_{3,})$/.test(l.trim()) || /^\*\*[^*]+\*\*:?$/.test(l.trim()) || /^(?:FATTO|KPI|IMPARATO|ACCODATO|TROVATO|SERVE DA NICOLA)\b/.test(testaDi(l)));
     for (const l of righe) {
-      if (!l.trim() || (l !== righe[0] && inMezzo.includes(l))) break;
-      for (const m of l.matchAll(NOME)) deve(m[1].toLowerCase(), l);
+      if (!l.trim() || (l !== righe[0] && (inMezzo.includes(l) || chiude(l)))) break;
+      for (const m of l.replace(/\*\*|_/g, "").matchAll(NOME)) deve(m[1].toLowerCase(), l);
     }
+    // ⑤ quello che sta dopo la fine dichiarata della richiesta non sveglia nessuno: tagliato, le sveglie sono le stesse
+    const fineDichiarata = righe.findIndex((l, k) => k > 0 && (chiude(l) || ["✅ FATTO: bozza", "**Dettagli tecnici**", "## Note", "---", "🙋 SERVE DA NICOLA: niente", "SERVE DA NICOLA: niente", "⏳ entro venerdì"].includes(l)));
+    if (fineDichiarata > 0) {
+      const tagliato = leggi(righe.slice(0, fineDichiarata).join("\n"));
+      assert.deepEqual(r.valide.map((v) => v.senior), tagliato.valide.map((v) => v.senior), `⑤ una riga dopo la fine ha svegliato qualcuno in: ${JSON.stringify(testo)}`);
+      tagli++;
+    }
+    // ③ chi si sveglia ha la forma del modello scritta nel testo, col @
+    const pulito = testo.replace(/\*\*|__/g, "").replace(/_/g, "");
+    for (const v of r.valide) assert.ok(new RegExp(`@${v.senior}(?![a-z0-9-])[.,;!?)\\]]*\\s*(?:·|[—–](?=\\s))`, "i").test(pulito), `③ @${v.senior} svegliato senza la forma del modello in: ${JSON.stringify(testo)}`);
+    // ④ «nessuno» sulla riga della richiesta non sveglia nessuno
+    const capo = /CHIEDO\s+A\s*(?::|\s[—–])\s*(.*)$/i.exec(righe[0].replace(/\*\*/g, ""));
+    if (capo && /^[(«]?\s*nessun/i.test(capo[1].trim())) assert.deepEqual(r.valide, [], `④ «nessuno» ha svegliato qualcuno in: ${JSON.stringify(testo)}`);
   }
+  // il verde deve aver guardato qualcosa: le sveglie e i tagli controllati non sono zero
+  assert.ok(sveglie > 300 && tagli > 300, `il fuzz ha guardato troppo poco: ${sveglie} sveglie, ${tagli} tagli`);
 });
 
 await prova("quinto collaudo: un dettaglio rientrato sotto una voce (#hashtag, ⏳ scadenza, ✅) non chiude la richiesta", () => {
@@ -475,15 +499,47 @@ await prova("quinto collaudo: un dettaglio rientrato sotto una voce (#hashtag, �
     approvato: "🤝 CHIEDO A:\n- @lettore · il claim · a.md\n  ✅ il testo è già approvato da Nicola\n- @scrittore · il margine · b.md",
     pienaSopra: "🤝 CHIEDO A: @lettore · la didascalia · d.md\n   #Piacenza #Natale da mettere in fondo\n   @scrittore · copertina · c.png",
     hashtagAlMargine: "🤝 CHIEDO A:\n1. @lettore · la didascalia · d.md\n#Piacenza #Natale\n2. @scrittore · copertina · c.png",
-    dueVirgole: "🤝 CHIEDO A:\n- lettore: il claim (a.md)\n\n- scrittore: il margine (b.md)",
-    trattinoCorto: "🤝 CHIEDO A:\n\n1. lettore - il claim - a.md\n\n2. scrittore - il margine - b.md",
-    sottoVoci: "🤝 CHIEDO A:\n- Per il volantino:\n  - lettore: il claim\n  - scrittore: il margine",
   };
   for (const [nome, t] of Object.entries(forme)) {
     const r = leggi(t);
     assert.deepEqual(r.valide.map((v) => v.senior), ["lettore", "scrittore"], `${nome}: ${JSON.stringify(r)}`);
     assert.deepEqual(r.scartate, [], `${nome}: nessuno scarto finto`);
   }
+  // sesto collaudo: un nome senza @ non sveglia mai nessuno. Sotto un «CHIEDO A:» vuoto è un avviso in ogni forma;
+  // un'etichetta di dettaglio uguale al nome di un senior («Prenotazioni: 12») non sveglia e non avvisa
+  const senzaAt = {
+    dueVirgole: "🤝 CHIEDO A:\n- lettore: il claim (a.md)\n\n- scrittore: il margine (b.md)",
+    trattinoCorto: "🤝 CHIEDO A:\n\n1. lettore - il claim - a.md\n\n2. scrittore - il margine - b.md",
+    sottoVoci: "🤝 CHIEDO A:\n- Per il volantino:\n  - lettore: il claim\n  - scrittore: il margine",
+  };
+  for (const [nome, t] of Object.entries(senzaAt)) {
+    const r = leggi(t);
+    assert.deepEqual(r.valide, [], `${nome}: senza @ non si sveglia nessuno`);
+    for (const n of ["lettore", "scrittore"]) assert.ok(r.scartate.some((x) => x.motivo.includes(`«${n}» senza @`)), `${nome}: «${n}» è un avviso: ${JSON.stringify(r.scartate)}`);
+  }
+  const etichette = leggi("🤝 CHIEDO A: @lettore · prepara il giro di sabato · g.md\n  - Scrittore: 12 per sabato, elenco in pren.csv\n  - Libero: due rider disponibili\n🙋 SERVE DA NICOLA: niente");
+  assert.deepEqual([etichette.valide.map((v) => v.senior), etichette.scartate], [["lettore"], []], JSON.stringify(etichette));
+  const nessunoSotto = leggi("🤝 CHIEDO A: nessuno\n   Scrittore: le parole chiave le ho già prese dal kit\n   @libero: per conoscenza, lo sconto è del 10%");
+  assert.deepEqual(nessunoSotto.valide, [], "«nessuno» non sveglia nessuno, qualunque cosa ci sia sotto");
+  assert.ok(nominatiNelloScarto(nessunoSotto).has("libero"), "il @collega sotto «nessuno» è un avviso");
+  const dueVirgoleConAt = leggi("🤝 CHIEDO A: @lettore · il claim · a.md\n   @scrittore: per conoscenza, lo sconto è del 10%");
+  assert.deepEqual(dueVirgoleConAt.valide.map((v) => v.senior), ["lettore"], "«@collega:» non è la forma del modello: avviso, non sveglia");
+  assert.ok(nominatiNelloScarto(dueVirgoleConAt).has("scrittore"));
+  // dopo un paragrafo, un titolo o una riga ---, la riga che comincia con @collega in qualunque forma è un avviso
+  for (const stacco of ["\nSe avanza tempo:", "\n## Note", "\n---", "\n**Dettagli tecnici**", "\nSERVE DA NICOLA: niente", "\n🙋 SERVE DA NICOLA: niente"]) {
+    for (const voce of ["- @scrittore · il margine · m.md", "@scrittore · il margine · m.md", "- @scrittore controlla il margine del volantino", "- @scrittore, per favore, il margine", "- @scrittore (entro venerdì) · il margine", "⏳ @scrittore · il margine · m.md"]) {
+      const r = leggi(`🤝 CHIEDO A: @lettore · il claim · a.md\n${stacco}\n${voce}`);
+      assert.deepEqual(r.valide.map((v) => v.senior), ["lettore"], `${JSON.stringify(stacco)} + ${voce}: ${JSON.stringify(r)}`);
+      assert.ok(nominatiNelloScarto(r).has("scrittore"), `${JSON.stringify(stacco)} + ${voce}: @scrittore perso in silenzio`);
+    }
+  }
+  assert.deepEqual(leggi("🤝 CHIEDO A: _@lettore_ · il claim · a.md").valide.map((v) => v.senior), ["lettore"], "il corsivo intorno al nome non cambia chi è");
+  const dettagli = leggi("🤝 CHIEDO A:\n1. @lettore · il claim · a.md\n   - Scrittore · il dato è nel foglio vendite\n   - Libero · ha le lamentele di ottobre\n2. scrittore · il margine · b.md");
+  assert.deepEqual(dettagli.valide.map((v) => v.senior), ["lettore"], JSON.stringify(dettagli));
+  assert.deepEqual(dettagli.scartate.map((x) => x.riga), ["2. scrittore · il margine · b.md"], "le sotto-voci sotto una voce col @ sono dettagli; la voce al livello dell'elenco senza @ è un avviso");
+  const urgenti = leggi("🤝 CHIEDO A:\n**Urgenti:**\n- @lettore (entro venerdì) · il claim · a.md\n- @scrittore, il margine · b.md");
+  assert.ok(!urgenti.scartate.some((x) => /senza nessuno dopo/.test(x.motivo)), `nessuno scarto falso «senza elenco»: ${JSON.stringify(urgenti.scartate)}`);
+  for (const n of ["lettore", "scrittore"]) assert.ok(nominatiNelloScarto(urgenti).has(n) || urgenti.valide.some((v) => v.senior === n), `${n} perso`);
   // un ⏳ al margine in mezzo all'elenco stacca il resto: chi resta fuori è un avviso col motivo, mai un silenzio
   const staccato = leggi("🤝 CHIEDO A:\n- @lettore · il claim · a.md\n⏳ entro venerdì\n- @scrittore · il margine · b.md");
   assert.deepEqual(staccato.valide.map((v) => v.senior), ["lettore"]);
@@ -509,10 +565,12 @@ await prova("quarto collaudo: l'elenco largo con una riga di spiegazione sotto u
     F: "🤝 CHIEDO A:\n1. @lettore · il claim · a.md\n   Serve prima di stampare i volantini.\n\n2. @scrittore · il margine · b.md\n\n🙋 SERVE DA NICOLA: niente",
     G: "🤝 CHIEDO A:\n\n- @lettore · il claim · a.md\n\n  Il claim «il pane più fresco» va provato.\n\n- @scrittore · il margine · b.md",
     H: "🤝 CHIEDO A:\n\n• @lettore · il claim · a.md\n\n• @scrittore · il margine · b.md",
-    I: "🤝 CHIEDO A: lettore · il claim · a.md, scrittore · il margine · b.md",
     J: "🤝 CHIEDO A:\n\nDue colleghi, in quest'ordine:\n- @lettore · il claim · a.md\n- @scrittore · il margine · b.md",
   };
   for (const [nome, t] of Object.entries(forme)) assert.deepEqual(leggi(t).valide.map((v) => v.senior), ["lettore", "scrittore"], `${nome}: ${JSON.stringify(leggi(t))}`);
+  const I = leggi("🤝 CHIEDO A: lettore · il claim · a.md, scrittore · il margine · b.md");
+  assert.deepEqual(I.valide, [], "I: senza @ non si sveglia nessuno");
+  assert.ok(I.scartate.length === 1 && /lettore/.test(I.scartate[0].riga) && /scrittore/.test(I.scartate[0].riga), `I: la riga è uno scarto col motivo: ${JSON.stringify(I)}`);
   // e la zona più lunga non porta rumore: la sotto-voce e l'elenco più in basso sono spiegazione, il nome citato è un avviso
   const note = leggi("🤝 CHIEDO A:\n1. @lettore · il claim · a.md\n   - serve prima di stampare\n2. @scrittore · il margine · b.md\n\nNote del lavoro:\n- il forno chiude alle 13\n- il cliente vuole @libero per la locandina");
   assert.deepEqual(note.valide.map((v) => v.senior), ["lettore", "scrittore"]);
@@ -535,6 +593,8 @@ await prova("il freno ferma i lanci veri in ogni forma e lascia passare la parol
     "npx -y @anthropic-ai/claude-code@latest -p x", "env -u MYCITY_CAPO claude -p x", "/usr/bin/env claude -p x", "case $x in a) claude -p x;; esac",
     "timeout -k 5 600 claude -p x", "nice -10 claude -p x", "sudo -u nicola claude -p x", "watch claude -p x", "if claude -p x; then :; fi",
     "cat <<EOF\n`claude -p x`\nEOF", "cat <<EOF > f\n$(claude -p x)\nEOF",
+    // sesto collaudo: l'opzione con valore di watch e di exec, e il nome del comando sostituito dalla shell
+    "watch -n 60 claude -p x", "exec -a foo claude -p x", "$(which claude) -p x", "`which claude` -p x", "$(command -v claude) --agent tech",
   ];
   const passa = [
     'grep -n "colleghi.mjs capo" cervello/*.mjs', "echo claude && mkdir -p x", "git log --author claude -p",
@@ -542,6 +602,7 @@ await prova("il freno ferma i lanci veri in ogni forma e lascia passare la parol
     'rg "claude --agent" .claude', 'echo "claude -p" | wc -c', "cat <<EOF > x.md\nclaude -p\nEOF\necho fatto", "claude --version", String.raw`echo \; claude -p`,
     "node cervello/colleghi.mjs squadre", "ls ~/.claude -p", "for f in *.md; do echo $f; done", "if grep -q claude f; then echo si; fi", "do_thing claude -p",
     "cat <<'EOF' > f\n`claude -p x`\nEOF", "claude mcp list", "case $x in a) echo ok;; esac", "sudo -u x ls", 'grep -n "a)" f',
+    "echo $(which claude)", "ls -l $(which claude)", "watch -n 60 ls", "exec -a foo bash", "$(which node) -p 1",
   ];
   for (const c of ferma) assert.equal(C.lanciaUnCapo(c), true, `deve fermare: ${JSON.stringify(c)} → ${JSON.stringify(C.partiEseguite(c))}`);
   for (const c of passa) assert.equal(C.lanciaUnCapo(c), false, `deve passare: ${JSON.stringify(c)} → ${JSON.stringify(C.partiEseguite(c))}`);
