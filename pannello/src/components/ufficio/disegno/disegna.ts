@@ -99,7 +99,7 @@ export function disegnaFermo(cv?: any, L?: any, o?: any, cam?: any, dpr?: any): 
     var cw = cnt ? g.measureText(cnt).width + 8 : 0; if (g.measureText(lab).width + cw + 23 > maxW) { var cand = nomiCorti(L, lab); for (var ci = 0; ci < cand.length; ci++) { lab = cand[ci]; if (g.measureText(lab).width + cw + 23 <= maxW) break; } } while (g.measureText(lab).width + cw + 23 > maxW && lab.length > 4) lab = lab.slice(0, -2) + '…';
     var bw = g.measureText(lab).width + cw + 23, bh = fs + 9;
     if (o.compatto) { if (tocca(X, Y, bw, bh)) return; targhe.push([X, Y, bw, bh]); }
-    L._targhe.push([X, Y, bw, bh]); // il segnalino di chi lavora le scansa (strato vivo)
+    L._targhe.push([X, Y, bw, bh, lab]); // il segnalino, i fumetti e la busta le scansano (strato vivo); il nome serve alle prove
     g.fillStyle = 'rgba(28,22,18,0.88)'; rr(g, X, Y, bw, bh, 6); g.fill();
     g.fillStyle = lum; g.beginPath(); g.arc(X + 10, Y + bh / 2, 3.2, 0, 7); g.fill();
     g.fillStyle = '#fff6ea'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(lab, X + 17, Y + bh / 2 + 0.5);
@@ -260,8 +260,10 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
   if (o.hover && o.hover !== o.sel && L.p[o.hover] && !(o.via && o.via[o.hover]) && !pillola[o.hover]) { var hv: any = doveSta(L, o.hover, o), hc = statoDi(o.hover, o); tags.push([o.hover + ' · ' + (alPosto(L, o, o.hover) ? DOVE_POSTO[o.posto[o.hover]] : DOVE_ST[hc]), hv[0], hv[1] - 1.75, 0]); }
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   var cw = g.canvas.width / dpr, presi: any[] = [];
-  // Con una voce scelta, in alto a destra c'è il tasto «Vedi solo: … ✕» (Ufficio.tsx): nomi e cartellini non ci finiscono sotto.
-  if (o.filtro) presi.push([cw - 293, 8, 285, 48]);
+  // Con una voce scelta, in alto a destra c'è il tasto «Vedi solo: … ✕» (Ufficio.tsx): nomi, cartellini e fumetti non ci
+  // finiscono sotto. Il suo spazio è quello vero, misurato da Pianta.tsx; il riquadro fisso resta solo se la misura manca.
+  var tf: any = o.filtro ? (o.tastoFiltro ? [o.tastoFiltro[0] - 4, o.tastoFiltro[1] - 4, o.tastoFiltro[2] + 8, o.tastoFiltro[3] + 8] : [cw - 293, 8, 285, 48]) : null;
+  if (tf) presi.push(tf);
   L._cartellini = []; L._scelto = null;
   // La persona scelta tiene il suo nome al suo posto, colorato e sopra l'anello e i fili: si legge pulito.
   (L._nomi || []).forEach(function (n?: any) {
@@ -273,6 +275,127 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
   });
   // I segnalini, sotto ai cartellini: un cartellino (passaggio, colleghi, chi cammina) li scansa.
   L._segnalini = segnalini(g, L, o, cam, t, lav, pillola, presi, dpr, segno);
+  // I compiti in viaggio (Nicola, 9/12/2026): sopra chi ha un tuo compito, un fumetto coi puntini e i minuti da quando
+  // l'hai dato; un «!» rosso se l'ultimo è andato in errore. Solo dati veri: arrivano dalla coda dei compiti.
+  L._fumetti = [];
+  Object.keys(o.lavori || {}).forEach(function (nm?: any) {
+    var lv = o.lavori[nm]; if (!L.p[nm] || (o.via && o.via[nm])) return;
+    var d: any = doveSta(L, nm, o); if (!d) return;
+    var X = cam.ox + d[0] * cam.k, Y = cam.oy + (d[1] - 1.7) * cam.k - 26, err = lv.s === 'errore';
+    var min = Math.max(0, Math.round(((o.adesso || Date.now()) - lv.da) / 60000)), testo = err ? '!' : min < 1 ? 'ora' : min < 60 ? min + '′' : Math.floor(min / 60) + 'h';
+    g.font = '700 11px Inter, sans-serif'; var tw = err ? 21 : Math.max(34, g.measureText(testo).width + 34);
+    // Il posto del fumetto: accanto al segnalino di chi lavora, se la persona lo porta (nella stessa riga del suo
+    // nome); se no sopra la testa; se lì copre il nome di un ufficio o della persona scelta, di fianco alla persona
+    // (destra, poi sinistra), poi sotto. Se non c'è posto libero da nessuna parte, resta accanto alla persona nel primo
+    // posto che non copre il nome di una stanza né il tasto «Vedi solo»: prima saliva sopra quello che toccava, e sul
+    // telefono, con una voce scelta, finiva in cima alla pianta sopra i nomi (terzo collaudo del 10/12).
+    var Yc = cam.oy + (d[1] - 0.35) * cam.k, rA = Math.max(13, cam.k * 1.3), chv = g.canvas.height / dpr;
+    var ost = presi.concat(L._targhe || []);
+    var urta = function (x?: any, y?: any) {
+      if (x < 2 || x + tw > cw - 2 || y < 2 || y + 21 > chv - 2) return true;
+      for (var j = 0; j < ost.length; j++) { var q = ost[j]; if (x < q[0] + q[2] + 2 && x + tw + 2 > q[0] && y < q[1] + (q[3] || 22) + 2 && y + 23 > q[1]) return true; }
+      return false;
+    };
+    var posti: any[] = [], sg = (L._segnalini || []).find(function (e?: any) { return e[4] === nm; });
+    if (sg) posti.push([Math.round(sg[0] + sg[2] + 5), Math.round(sg[1] + (sg[3] - 21) / 2)], [Math.round(sg[0] - 5 - tw), Math.round(sg[1] + (sg[3] - 21) / 2)]);
+    posti.push([Math.round(X - tw / 2), Math.round(Y)], [Math.round(X + rA + 7), Math.round(Yc - 10)], [Math.round(X - rA - 7 - tw), Math.round(Yc - 10)]);
+    // Sotto la persona: nella prima fila, sul telefono, sopra c'è l'etichetta della stanza e ai lati il bordo o i
+    // vicini; prima il fumetto si fermava in cima, sopra l'etichetta (collaudo del 10/12).
+    posti.push([Math.round(X - tw / 2), Math.round(Yc + rA * 0.6 + 6)], [Math.round(X + rA + 7), Math.round(Yc + rA * 0.6 + 6)], [Math.round(X - rA - 7 - tw), Math.round(Yc + rA * 0.6 + 6)]);
+    var bx = posti[0][0], by = posti[0][1], trovato = false;
+    var accanto = false;
+    // Chi sta fuori dallo schermo tiene il fumetto con sé, fuori anche lui, tutto oltre il bordo che ha passato: dentro
+    // la pianta non ne resta niente, né sopra un'altra persona né sopra il nome di una stanza. Conta il corpo intero alla
+    // scala di adesso: seduta, la persona va da 1,1 caselle sopra il suo centro a 1,03 sotto, e 0,53 per lato. Sul
+    // telefono senza ingrandire è larga pochi punti, e chi sta 4 punti oltre il bordo non si vede già più; ingrandita col
+    // pizzico è larga 35 punti, e chi ha il centro oltre il bordo ne mostra ancora metà, che tiene il suo fumetto.
+    // Sul telefono è fuori un senior su tre (70 su 202 a 375 punti) e, con un ufficio aperto, chiunque sia nelle altre
+    // stanze. Prima il fumetto veniva tirato dentro e si posava sul bordo, in un'altra stanza (quinto collaudo del 10/12);
+    // poi restava dentro per chi era appena oltre il bordo, perché contava il cerchio attorno (sesto collaudo del 10/12);
+    // poi, contando il centro, spariva a chi col pizzico restava tagliato a metà dal bordo (settimo collaudo dell'11/12).
+    var mezzo = 0.55 * cam.k;
+    var fx = X + mezzo < 0 ? -1 : X - mezzo > cw ? 1 : 0, fy = Yc + 1.05 * cam.k < 0 ? -1 : Yc - 1.1 * cam.k > chv ? 1 : 0;
+    if (fx || fy) {
+      var nat = posti[posti.length - (fy > 0 ? 3 : 6)];
+      bx = fx < 0 ? Math.min(nat[0], -tw - 2) : fx > 0 ? Math.max(nat[0], cw + 2) : nat[0];
+      by = fy < 0 ? Math.min(nat[1], -23) : fy > 0 ? Math.max(nat[1], chv + 2) : nat[1];
+      trovato = true;
+    }
+    for (var pi = 0; pi < posti.length && !trovato; pi++) if (!urta(posti[pi][0], posti[pi][1])) { bx = posti[pi][0]; by = posti[pi][1]; trovato = true; accanto = !!sg && pi < 2; }
+    if (!trovato) {
+      // Nessuno dei posti vicini è libero. In ordine:
+      // 1) il posto più vicino libero da TUTTO (nomi, segnalini, fumetti dei vicini, nomi di stanze, tasto «Vedi solo»),
+      //    cercato a passi di 4 px sotto la persona e sopra la testa, e a ogni passo anche un po' di lato;
+      // 2) uno dei posti vicini che non copre il nome di una stanza, il tasto né un altro fumetto (un nome di persona sì);
+      // 3) la stessa ricerca a passi del punto 1, con la regola del punto 2.
+      // Mai sopra il fumetto di un vicino: due fumetti uno sull'altro nascondono il «!» rosso e il tocco apre la persona
+      // sbagliata. Col punto 2 messo prima del punto 1, le coppie di vicini coi fumetti sovrapposti erano passate da 0 a
+      // 17 su 70 (quarto collaudo del 10/12). Nella prima fila del telefono, con una voce scelta, il punto 1 porta il
+      // fumetto sotto la persona, fuori dal tasto (terzo collaudo del 10/12).
+      var duri = (L._targhe || []).concat(tf ? [tf] : [], L._fumetti);
+      var copreDuro = function (x?: any, y?: any) {
+        if (x < 2 || x + tw > cw - 2 || y < 2 || y + 21 > chv - 2) return true;
+        for (var j = 0; j < duri.length; j++) { var q = duri[j]; if (x < q[0] + q[2] + 2 && x + tw + 2 > q[0] && y < q[1] + (q[3] || 22) + 2 && y + 23 > q[1]) return true; }
+        return false;
+      };
+      var su = posti[posti.length - 6], giu = posti[posti.length - 3], lati = [0, 24, -24, 48, -48];
+      var cerca = function (va?: any) {
+        for (var d = 4; d <= 160; d += 4) for (var k = 0; k < 2; k++) {
+          var base = k ? su : giu, yy = k ? base[1] - d : base[1] + d;
+          if (yy < 2 || yy > chv - 23) continue;
+          for (var li = 0; li < lati.length; li++) { var xx = Math.max(2, Math.min(cw - 2 - tw, base[0] + lati[li])); if (va(xx, yy)) return [xx, yy]; }
+        }
+        return null;
+      };
+      var posto: any = cerca(function (x?: any, y?: any) { return !urta(x, y); });
+      if (!posto) for (var pj = 0; pj < posti.length && !posto; pj++) if (!copreDuro(posti[pj][0], posti[pj][1])) { posto = posti[pj]; accanto = !!sg && pj < 2; }
+      if (!posto) posto = cerca(function (x?: any, y?: any) { return !copreDuro(x, y); });
+      if (posto) { bx = posto[0]; by = posto[1]; } else { bx = Math.max(2, Math.min(cw - 2 - tw, giu[0])); by = Math.max(2, Math.min(chv - 23, giu[1])); }
+    }
+    g.fillStyle = 'rgba(0,0,0,0.28)'; rr(g, bx + 1, by + 2, tw, 21, 11); g.fill();
+    g.fillStyle = err ? '#ef6b7d' : lv.s === 'attesa' ? '#fff3dc' : '#e6fbf7'; rr(g, bx, by, tw, 21, 11); g.fill();
+    // La coda del fumetto: due puntini dal bordo più vicino verso la testa, sopra o di fianco. Accanto al segnalino
+    // non serve: è già attaccato al nome della persona.
+    var hx = X, hy = Yc - rA * 0.4, di = hy > by && hy < by + 21, ax = di ? (hx > bx + tw ? bx + tw : bx) : Math.max(bx + 9, Math.min(bx + tw - 9, hx)), ay = di ? by + 10.5 : hy < by ? by : by + 21;
+    if (!accanto) { g.beginPath(); g.arc(ax + (hx - ax) * 0.25, ay + (hy - ay) * 0.25, 2.6, 0, 7); g.fill(); g.beginPath(); g.arc(ax + (hx - ax) * 0.5, ay + (hy - ay) * 0.5, 1.6, 0, 7); g.fill(); }
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    if (err) { g.fillStyle = '#fff'; g.fillText('!', bx + tw / 2, by + 11); }
+    else {
+      for (var i = 0; i < 3; i++) { var a = o.fermo ? 0.75 : 0.3 + 0.7 * ((Math.sin(t * 6 - i * 0.9) + 1) / 2); g.fillStyle = lv.s === 'attesa' ? 'rgba(176,118,32,' + a + ')' : 'rgba(31,138,124,' + a + ')'; g.beginPath(); g.arc(bx + 9 + i * 6, by + 10.5, 2.1, 0, 7); g.fill(); }
+      g.fillStyle = '#3a2f26'; g.textAlign = 'left'; g.fillText(testo, bx + 27, by + 11.5);
+    }
+    // Dopo il nome, dove sta la persona sullo schermo: le prove guardano che il fumetto resti con lei.
+    L._fumetti.push([bx, by, tw, 21, nm, Math.round(X), Math.round(Yc)]);
+    presi.push([bx, by, tw]);
+  });
+  // La posta sulla scrivania di Nicola: le risposte arrivate e non ancora aperte. Si tocca per leggerle.
+  L._posta = null;
+  if (o.posta && L.n) {
+    var PX = cam.ox + (L.n[0] + L.n[2] / 2) * cam.k, PY = cam.oy + (L.n[1] - 0.6) * cam.k - 40, sal = o.fermo ? 0 : Math.sin(t * 3) * 1.5;
+    var ex = Math.round(PX - 14), ey = Math.round(PY + sal);
+    // Non copre il nome dell'ufficio («Nicola») né un fumetto, e non esce dalla pianta. Prima scivolava a destra di
+    // etichetta in etichetta e finiva fuori dalla tela su quasi ogni schermo (collaudo del 10/12): adesso prova pochi
+    // posti vicini — dov'è, sopra e sotto il nome che tocca, ai suoi lati — e prende il primo libero. Se la scrivania di
+    // Nicola è fuori dalla vista (pianta trascinata), la busta resta con lei, fuori dalla vista.
+    var chP = g.canvas.height / dpr, ostP = presi.concat(L._targhe || []);
+    var dentroP = function (x?: any, y?: any) { return x - 4 >= 2 && x + 37 <= cw - 2 && y - 9 >= 2 && y + 23 <= chP - 2; };
+    var tocca = function (x?: any, y?: any) { for (var k = 0; k < ostP.length; k++) { var q = ostP[k]; if (x - 4 < q[0] + q[2] + 2 && x + 37 > q[0] && y - 9 < q[1] + (q[3] || 22) + 2 && y + 23 > q[1]) return q; } return null; };
+    if (dentroP(ex, ey)) {
+      var q0: any = tocca(ex, ey);
+      if (q0) {
+        var qh = q0[3] || 22, provePosta = [[ex, Math.round(q0[1] - 25)], [ex, Math.round(q0[1] + qh + 11)], [Math.round(q0[0] - 39), ey], [Math.round(q0[0] + q0[2] + 6), ey], [Math.round(q0[0] - 39), Math.round(q0[1] - 25)], [Math.round(q0[0] + q0[2] + 6), Math.round(q0[1] - 25)]];
+        for (var pp = 0; pp < provePosta.length; pp++) if (dentroP(provePosta[pp][0], provePosta[pp][1]) && !tocca(provePosta[pp][0], provePosta[pp][1])) { ex = provePosta[pp][0]; ey = provePosta[pp][1]; break; }
+      }
+    }
+    g.fillStyle = 'rgba(0,0,0,0.3)'; rr(g, ex + 1, ey + 3, 28, 19, 3); g.fill();
+    g.fillStyle = '#fbf3e4'; rr(g, ex, ey, 28, 19, 3); g.fill();
+    g.strokeStyle = '#b35e44'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(ex + 2, ey + 2); g.lineTo(ex + 14, ey + 11); g.lineTo(ex + 26, ey + 2); g.stroke();
+    var conto = o.posta > 9 ? '9+' : String(o.posta);
+    g.fillStyle = '#ef6b7d'; g.beginPath(); g.arc(ex + 27, ey + 1, 8, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.font = '800 10px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(conto, ex + 27, ey + 1.5);
+    L._posta = [ex - 4, ey - 9, 41, 32];
+    presi.push([ex - 4, ey - 9, 41]);
+  }
   tags.forEach(function (tg?: any) {
     g.font = '600 12px Inter, sans-serif'; var tw = g.measureText(tg[0]).width + 16, X = cam.ox + tg[1] * cam.k - tw / 2, Y = cam.oy + tg[2] * cam.k - 22;
     X = Math.max(4, Math.min(cw - tw - 4, X)); if (Y < 4) Y = cam.oy + (tg[2] + 2.6) * cam.k;

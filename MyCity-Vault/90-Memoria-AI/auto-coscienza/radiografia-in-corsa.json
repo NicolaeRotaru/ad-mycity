@@ -1,35 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 10:28",
+  "aggiornato": "2026-12-11 10:53",
   "scansioni": [
-    {
-      "quando": "2026-11-13 03:32",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/cancello-lotto.mjs": "232bca7adcb2"
-      }
-    },
-    {
-      "quando": "2026-11-13 06:07",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "126b5d148bb5"
-      }
-    },
     {
       "quando": "2026-11-13 07:09",
       "casa": "macchina",
@@ -7473,6 +7445,92 @@
         "lib/agenzia/sito-pagespeed.ts": "e86505d87fc8",
         "lib/database.types.ts": "775e845b8a2c",
         "lib/digitalizzazione/dodici-voci.ts": "3b88ab3d4e4f"
+      }
+    },
+    {
+      "quando": "2026-12-11 10:21",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/battito-giorni.mjs": "3af09a9f5513",
+        "cervello/chiusura-loop.mjs": "867a57e884d9"
+      }
+    },
+    {
+      "quando": "2026-12-11 10:21",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/compito/risposta/route.ts": "05ba3481384b",
+        "pannello/src/app/api/ufficio/compito/route.ts": "2ef4ded018cf",
+        "pannello/src/app/api/ufficio/meteo/route.ts": "053e83de15e0",
+        "pannello/src/app/api/ufficio/route.ts": "e1e9bd83f524"
+      }
+    },
+    {
+      "quando": "2026-12-11 10:21",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Lettore.tsx": "2ac45a0dad76",
+        "pannello/src/components/ufficio/Meteo.tsx": "bf416e683c04",
+        "pannello/src/components/ufficio/Microfono.tsx": "42ed25aa8924",
+        "pannello/src/components/ufficio/Pianta.tsx": "6ae9b002b84a",
+        "pannello/src/components/ufficio/Scheda.tsx": "4de54f862853",
+        "pannello/src/components/ufficio/Ufficio.tsx": "05b9b698eaa4",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "6600ce0dfb52",
+        "pannello/src/lib/store.ts": "3ada029f9f0f",
+        "pannello/src/lib/ufficio/battito.ts": "9f53d0aa0330",
+        "pannello/src/lib/ufficio/chat.ts": "e1c5ab8f513b",
+        "pannello/src/lib/ufficio/compito.ts": "c21b5c241c1b",
+        "pannello/src/lib/ufficio/leggi-compiti.ts": "d49bf1c696ec",
+        "pannello/src/lib/ufficio/meteo.ts": "797a5a5d7a8e",
+        "pannello/src/lib/ufficio/risposta.ts": "43d0a0bef4db"
+      }
+    },
+    {
+      "quando": "2026-12-11 10:53",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Lettore.tsx": "2ac45a0dad76",
+        "pannello/src/components/ufficio/Meteo.tsx": "bf416e683c04",
+        "pannello/src/components/ufficio/Microfono.tsx": "42ed25aa8924",
+        "pannello/src/components/ufficio/Pianta.tsx": "6ae9b002b84a",
+        "pannello/src/components/ufficio/Scheda.tsx": "4de54f862853",
+        "pannello/src/components/ufficio/Ufficio.tsx": "f937fe1aa97a",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "6600ce0dfb52",
+        "pannello/src/lib/store.ts": "3ada029f9f0f",
+        "pannello/src/lib/ufficio/battito.ts": "9f53d0aa0330",
+        "pannello/src/lib/ufficio/chat.ts": "e1c5ab8f513b",
+        "pannello/src/lib/ufficio/compito.ts": "c21b5c241c1b",
+        "pannello/src/lib/ufficio/leggi-compiti.ts": "d49bf1c696ec",
+        "pannello/src/lib/ufficio/meteo.ts": "797a5a5d7a8e",
+        "pannello/src/lib/ufficio/risposta.ts": "43d0a0bef4db"
       }
     },
     {
