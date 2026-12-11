@@ -21,7 +21,7 @@ Quasi tutto regge: ho rotto il codice apposta 47 volte, e in 32 casi su 47 le pr
 Due difetti però capitano da soli, senza che nessuno sbagli apposta, e per questo il lavoro è bocciato.
 
 Primo difetto: un flusso n8n rotto sveglia di nuovo operatore-automazioni ogni due ore.
-Un flusso con la chiave scaduta fallisce a ogni giro, e ogni errore nuovo sembra un problema nuovo.
+Per esempio, un flusso con la chiave scaduta fallisce a ogni giro, e ogni errore nuovo sembra un problema nuovo.
 Misurato su 24 ore: due sveglie su tre della giornata vanno allo stesso flusso rotto.
 Un segnale vicino alla cassa, una recensione bassa arrivata alle 14, resta senza sveglia per tutte le 24 ore.
 

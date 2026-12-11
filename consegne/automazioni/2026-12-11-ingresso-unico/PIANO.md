@@ -5,10 +5,23 @@ chi: AD
 perche: Nicola, 11/12/2026, chat con l'AD: «sì, prepara l'ingresso unico, così come hai detto… così è sicuro che ogni cosa che cambia viene subito notata». Strategia del tetto approvata: «sì, va bene la strategia che tu hai capito».
 ---
 
-# L'ingresso unico — quaderno di bordo (solo lo stato di adesso)
+# L'ingresso unico: il quaderno di bordo
 
 In breve: tutti i pezzi sono fatti, e tre collaudi hanno trovato difetti che sono stati riparati.
 Manca solo la scelta di Nicola su un quarto controllo stretto, poi l'unione.
+
+## In parole semplici
+Questo quaderno tiene lo stato di adesso dell'ingresso unico, pezzo per pezzo.
+Ogni cambiamento passa dal giro della notizia. Per esempio, un flusso n8n in errore sveglia operatore-automazioni e chi ha una card su quel flusso.
+
+## Cosa cambia per te
+Niente finché non unisci. Anche dopo l'unione nulla parte da solo, finché non firmi.
+
+## Cosa devi fare
+Scegliere sul quarto controllo, poi unire, poi incollare il testo della routine.
+
+## Cosa non ho verificato
+Niente è provato sulla routine vera o su n8n vero.
 
 ## La regola di Nicola
 Qualunque cosa cambi (registro dei fatti, dati del marketplace, n8n, il sito), l'AD la vede e mette al lavoro
@@ -37,7 +50,7 @@ Solo una parola nel kit, nel quaderno o nel mansionario, o un contributo scelto 
   scartato dal tetto non si perde: torna al giro dopo (il segnale si ripete, il lavoro resta nella casella).
 - Il metro del verbale: un giro si misura con la regola del tetto che valeva quando è stato chiuso
   (scorciatoia 50). La regola si legge dal testo del fatto («senza limite» = legame vero).
-- Pilota della sveglia: + operatore-automazioni (P4) e release-manager (P5).
+- Pilota della sveglia: si aggiungono operatore-automazioni, per i flussi n8n, e release-manager, per il sito.
 - Tutto nasce spento: niente si carica su n8n senza la firma sulla card 338.
 - Le sveglie aprono il giro con la regola approvata (legame vero + fino a 8 facoltativi). Il costo sale da 1 a
   circa 2-10 senior per sveglia: si dice a Nicola prima del «vero», con l'opzione di svegliare solo i legami veri
