@@ -246,6 +246,17 @@ Se va bene: lunedì 28/12 il primo cruscotto, e sapremo se Google conosce la pag
 Dettagli: passi completi in `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md` §«I passi di Search Console». Proprietà di tipo Dominio (copre www e senza www). Nessuna chiave API: quella resta una decisione separata. Origine: piano del 9/12 punto 4.8, `consegne/seo/2026-12-09-prima-pagina-google-dieci-senior.md`.
 
 Nota dell'AD, 2026-12-11 12:05. Dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca in generale, non Maps), questa card resta la prima mossa e vale per Google e per Bing insieme. Il senior seo aggiunge un passo: dopo l'importazione su Bing Webmaster, apri il riquadro «AI Performance». Dice quando Copilot e le risposte AI di Bing citano le nostre pagine. Piano: `consegne/seo/2026-12-11-seo-motori-di-ricerca-non-maps.md`, punto 2.d.
+### 🔴 #353 — Metti su Vercel la chiave che fa avvisare Bing delle pagine nuove · ⏳ accodata 2026-12-11 12:24 · @seo
+
+Oggi Bing scopre un prodotto nuovo di MyCity solo quando ripassa la mappa del sito, e la mappa non dice quando una pagina è cambiata. Il codice che avvisa Bing appena nasce una pagina è pronto nella richiesta mycity#442, in bozza. Per accenderlo servono due cose, in quest'ordine.
+- Primo: guarda che i controlli di GitHub sulla mycity#442 siano verdi. Le prove non hanno potuto girare nella sessione che l'ha scritta. Se sono verdi, togli la bozza e unisci: finché manca la chiave non cambia niente.
+- Secondo: su Vercel, progetto mycity, Settings → Environment Variables, aggiungi `INDEXNOW_KEY`, solo Production. Il valore lo inventi tu: da 8 a 128 caratteri, solo lettere, cifre e trattino. Per esempio un codice lungo generato da un generatore di password, senza simboli. Poi rifai il deploy.
+- La chiave non è segreta come una password: la pagina `/indexnow-key.txt` la mostra a tutti apposta. Non va comunque scritta in chat.
+
+Cosa cambia: quando approvi una scheda dalle foto di Pane Quotidiano, l'indirizzo del prodotto parte verso Bing nello stesso minuto, invece di aspettare il suo prossimo passaggio sulla mappa.
+Se va bene: apri mycity-marketplace.com/indexnow-key.txt e vedi la chiave. Dopo la prima scheda approvata, in Bing Webmaster Tools alla voce IndexNow trovi l'indirizzo arrivato.
+
+Dettagli: https://github.com/NicolaeRotaru/mycity/pull/442 (ramo `claude/vibrant-planck-u1udnz`). Consegna `consegne/seo/2026-12-11-indexnow-avviso-automatico.md`. Lavoro t-6e2544. Agganci messi: POST `app/api/admin/products`, `app/api/admin/schede-dalle-foto`, `app/api/admin/users/[id]/moderate`. Mancano: il prodotto creato dal negozio nel suo pannello (scrive dal browser, nessuna rotta server), l'import a lotti, il PATCH verso `available`. Numero 348: su main la più alta è 339, e le richieste aperte usano già 340, 346 e 347.
 
 ---
 

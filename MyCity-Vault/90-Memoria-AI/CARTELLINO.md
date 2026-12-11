@@ -47,3 +47,5 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-11 12:20 · @seo · FATTO · bozza mycity#441: prodotti della pagina negozio precaricati dal server, prova scritta ma non eseguita
 - 2026-12-11 12:13 · @seo · FACCIO · Togliere il negozio di prova di Piazza Duomo 23 dalla vetrina e dalla mappa del sito
 - 2026-12-11 12:18 · @seo · FATTO · Negozio di prova fuori da vetrina e mappa del sito: PR mycity#440, da unire
+- 2026-12-11 12:12 · @seo · FACCIO · Avviso automatico a Bing con IndexNow quando nasce una pagina del sito (t-6e2544)
+- 2026-12-11 12:24 · @seo · FATTO · IndexNow scritto: mycity#442 in bozza, 3 agganci, 10 prove da far girare; card #353 per la chiave su Vercel
