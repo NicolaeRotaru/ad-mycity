@@ -1,10 +1,11 @@
 {
   "collaudatore": "K04",
   "riparatori": [
-    "R06"
+    "R06",
+    "R10"
   ],
-  "aggiornato": "2026-12-11 12:40",
-  "finita": false,
+  "aggiornato": "2026-12-11 13:25",
+  "finita": true,
   "voci": [
     {
       "id": "R06-001",
@@ -74,10 +75,12 @@
       "rimessa": {
         "uscita": 0,
         "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r1 --base d1bf64400e5a9434bccaab05838c2711a5b58e7c^ --file lib/agenzia/analisi-dell-ordine-ad.ts --prove tests/unit/riparazione-r06-nome-del-locale-analisi.test.ts --json",
-        "dopo_il_collaudo_interno": {
-          "uscita": 0,
-          "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r2 --base b07a91a2cf8bd7b53be7e5c1b00200c08c379ff6^ --file lib/agenzia/analisi-dell-ordine-ad.ts --prove tests/unit/riparazione-r06-nome-del-locale-analisi.test.ts --json"
-        }
+        "solo_le_correzioni_dopo_il_collaudo_interno": [
+          {
+            "uscita": 0,
+            "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r2 --base b07a91a2cf8bd7b53be7e5c1b00200c08c379ff6^ --file lib/agenzia/analisi-dell-ordine-ad.ts --prove tests/unit/riparazione-r06-nome-del-locale-analisi.test.ts --json"
+          }
+        ]
       },
       "nota": "Revisore qa B, casi rifatti da me su analisiDallaRisposta alla testa e alla base. Il buco della voce è chiuso: col locale «Mario», «Bar», «Rosa», maiuscole o minuscole, nome ripetuto o fra «», il nome di persona fa cadere l'analisi. Ma rompe accanto con lo stesso meccanismo che il «da non ripetere» della voce vietava: col locale di una parola che è un nome dell'elenco, qualunque parola maiuscola dopo il nome fuori dai 24 TIPI_DI_LOCALE lo fa leggere come nome e cognome, e l'analisi cade intera. Sulla base passavano, ora cadono: «Gino Srl è in centro dal 1998.» e «Benvenuti da Gino Piacenza, in centro.» col locale «Gino», «Aurora Café è in centro, vicino alla piazza.» col locale «Aurora» (analisi-dell-ordine-ad.ts:15 e 38). R06 l'ha dichiarato solo per un tipo di locale fuori elenco («Gino Sushi»): è più largo. La riscrittura senza lookbehind (c5bbe10) dà le stesse uscite della precedente su 340 mila testi, salvo un nome di più parole ripetuto in sé, dove toglie meno. Prova rimessa uscita 0, anche togliendo solo b07a91a."
     },
@@ -108,10 +111,12 @@
       "rimessa": {
         "uscita": 0,
         "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r1 --base c07484a1ba786ab68c7c47142ebef9ce635791c4^ --file lib/agenzia/piano-completo-ad.ts --prove tests/unit/riparazione-r06-canali-e-tono-listino.test.ts --json",
-        "dopo_il_collaudo_interno": {
-          "uscita": 0,
-          "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r1 --base c55f6cc17bd7329738da1008754a288095145a1e^ --file lib/agenzia/piano-completo-ad.ts --prove tests/unit/riparazione-r06-canali-e-tono-listino.test.ts --json"
-        }
+        "solo_le_correzioni_dopo_il_collaudo_interno": [
+          {
+            "uscita": 0,
+            "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r1 --base c55f6cc17bd7329738da1008754a288095145a1e^ --file lib/agenzia/piano-completo-ad.ts --prove tests/unit/riparazione-r06-canali-e-tono-listino.test.ts --json"
+          }
+        ]
       },
       "nota": "Revisore qa A, casi principali rifatti da me sulla testa e sulla base. Oltre al residuo dichiarato («Ogni settimana, sulla scheda Google, offerte nuove.» nel Base) passano altre varianti dello stesso tipo: «Aggiorniamo ogni settimana la scheda Google.» e «Tutti i giorni, un post su Instagram.» nel Base, «Profilo Google aggiornato con foto e offerte ogni settimana.», «Un post ogni mattina su Instagram.», «3 foto a settimana su Instagram.», «Ventiquattro post al mese.» nel Premium, «Filmati brevi su TikTok ogni settimana.» (piano-completo-ad.ts:294-318, 371-409). Rompe accanto: c55f6cc (mai ricollaudata) toglie frasi lecite che sulla base restavano, verificato da me: «Su Instagram raccontiamo la colazione di tutti i giorni.», «Su Instagram raccontiamo storie vere di Piacenza.» nel Base, «Sulla scheda Google, orari giusti: aperti ogni giorno.» nel Business (righe 300, 360, 387-409). Sparisce solo la frase, il piano non cade. La divisione in frasi senza lookbehind (7dc8c59) differisce dalla precedente solo su «sett» seguito da due o più segni («3 post a sett... Tono caldo.» perde anche «Tono caldo.»). Prova rimessa uscita 0, anche togliendo solo c55f6cc."
     },
@@ -127,10 +132,12 @@
       "rimessa": {
         "uscita": 0,
         "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r1 --base 16db78764af5c4c49afbd96de58e14d3a650454f^ --file lib/agenzia/piano-completo-ad.ts --prove tests/unit/riparazione-r06-nome-del-locale-piano.test.ts --json",
-        "dopo_il_collaudo_interno": {
-          "uscita": 0,
-          "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r1 --base d1f159042dfa292e87588b0a258334ea45962b45^ --file lib/agenzia/piano-completo-ad.ts --prove tests/unit/riparazione-r06-nome-del-locale-piano.test.ts --json"
-        }
+        "solo_le_correzioni_dopo_il_collaudo_interno": [
+          {
+            "uscita": 0,
+            "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r1 --base d1f159042dfa292e87588b0a258334ea45962b45^ --file lib/agenzia/piano-completo-ad.ts --prove tests/unit/riparazione-r06-nome-del-locale-piano.test.ts --json"
+          }
+        ]
       },
       "nota": "Revisore qa B: stessi esiti di R06-005 nel piano dell'AD. Chiuso il caso della voce (Bar/Barbara Rossi, Mario/Mario Bianchi) e il controllo gioco e tabacco regge (col locale «Tab» o «Bar Tab» cadono «In vetrina i tabacchi di una volta.» e «TABACCHI in vetrina.»). Rompe accanto: col locale «Gino» o «Aurora», frasi lecite come «Gino Srl è in centro dal 1998.» e «Aurora Café è in centro» ora fanno cadere il piano, sulla base passavano (piano-completo-ad.ts:18 e 43). La riscrittura senza lookbehind (15ff777) dà le stesse uscite della precedente. Prova rimessa uscita 0, anche togliendo solo d1f1590."
     },
@@ -146,10 +153,12 @@
       "rimessa": {
         "uscita": 0,
         "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r1 --base e2b8a9f262cfbf7821662f9ef2c1e2557f17e38a^ --file lib/agenzia/piano-completo-ad.ts --prove tests/unit/riparazione-r06-canali-e-tono-risposte.test.ts --json",
-        "dopo_il_collaudo_interno": {
-          "uscita": 0,
-          "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r1 --base ba995bbd385211ba15cb73b3eb99b7f10631f5e7^ --file lib/agenzia/piano-completo-ad.ts --prove tests/unit/riparazione-r06-canali-e-tono-risposte.test.ts --json"
-        }
+        "solo_le_correzioni_dopo_il_collaudo_interno": [
+          {
+            "uscita": 0,
+            "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r1 --base ba995bbd385211ba15cb73b3eb99b7f10631f5e7^ --file lib/agenzia/piano-completo-ad.ts --prove tests/unit/riparazione-r06-canali-e-tono-risposte.test.ts --json"
+          }
+        ]
       },
       "nota": "Revisore qa A, casi principali rifatti da me sulla testa e sulla base. Frasi lecite su risposte e messaggi spariscono ancora come sulla base: «Rispondiamo ai commenti dei post ogni giorno.» in tutte le fasce, «Rispondiamo ai messaggi ogni giorno e pubblichiamo 3 post a settimana.» nel Business (3 a settimana è il suo listino), «Rispondiamo ai commenti ogni giorno e pubblichiamo 8 post al mese.» nel Base: il giro in avanti di ba995bb trova «pubblichiamo» e conta «ogni giorno» come 28 post (piano-completo-ad.ts:282-284, 387-391). Promesse travestite che passano: «Ogni giorno rispondiamo ai messaggi e mostriamo un piatto nuovo su Instagram.» (verbo fuori da PUBBLICAZIONE, riga 250), «Ogni giorno commenti, foto e post su Instagram.» nel Base, «Tutti i giorni: messaggi, post e reel su Instagram.» nel Business; ba995bb ha riaperto «Due volte al giorno rispondiamo ai commenti e lanciamo un'offerta su Instagram.», che e2b8a9f toglieva. Prova rimessa uscita 0, anche togliendo solo ba995bb: la prova copre solo i casi del collaudo interno."
     },
@@ -180,10 +189,12 @@
       "rimessa": {
         "uscita": 0,
         "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r2 --base 3b31d6ee7fdf8774d8b53a425cb68747ec4831cd^ --file lib/agenzia/rapporto.ts --prove tests/unit/riparazione-r06-frasi-obiettivo-recensioni.test.ts --json",
-        "dopo_il_collaudo_interno": {
-          "uscita": 0,
-          "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r2 --base 5b94ca590d3e8c94cea7c59da6271bc2bca0631c^ --file lib/agenzia/rapporto.ts --prove tests/unit/riparazione-r06-frasi-obiettivo-recensioni.test.ts --json"
-        }
+        "solo_le_correzioni_dopo_il_collaudo_interno": [
+          {
+            "uscita": 0,
+            "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r2 --base 5b94ca590d3e8c94cea7c59da6271bc2bca0631c^ --file lib/agenzia/rapporto.ts --prove tests/unit/riparazione-r06-frasi-obiettivo-recensioni.test.ts --json"
+          }
+        ]
       },
       "nota": "Revisore qa C, casi rifatti da me sulla testa e sulla base. Conteggi di Google che sulla base erano scartati ora passano, perché il pezzo «verbo + numero + recensioni» si toglie prima del controllo (rapporto.ts:145-153): «Raccogliamo 87 recensioni su Google.», «Raccogliere 30 recensioni: siamo a 120 su Maps.», «Arriviamo a 120 recensioni su Google.», «Raccogliere 30 recensioni, ne abbiamo 120.». E obiettivi leciti restano scartati: «Obiettivo del mese: 30 recensioni nuove.», «Arrivare alle 50 recensioni entro marzo.», «Scheda Google: raccogliere 30 recensioni entro marzo.». La correzione 5b94ca5 chiude solo i 4 casi del collaudo interno. Prova rimessa uscita 0, anche togliendo solo 5b94ca5."
     },
@@ -214,10 +225,12 @@
       "rimessa": {
         "uscita": 0,
         "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r1 --base 1735a29f11806fb4724c3bd1884875244881360a^ --file lib/agenzia/sito-dell-ordine-ad.ts --prove tests/unit/riparazione-r06-nome-del-locale-sito.test.ts --json",
-        "dopo_il_collaudo_interno": {
-          "uscita": 0,
-          "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r2 --base 56e889eec01eeddbb8ef4c392f09afd2f74c2d26^ --file lib/agenzia/sito-dell-ordine-ad.ts --prove tests/unit/riparazione-r06-nome-del-locale-sito.test.ts --json"
-        }
+        "solo_le_correzioni_dopo_il_collaudo_interno": [
+          {
+            "uscita": 0,
+            "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r2 --base 56e889eec01eeddbb8ef4c392f09afd2f74c2d26^ --file lib/agenzia/sito-dell-ordine-ad.ts --prove tests/unit/riparazione-r06-nome-del-locale-sito.test.ts --json"
+          }
+        ]
       },
       "nota": "Revisore qa B: stessi esiti di R06-005 nella bozza del sito. Chiuso il caso della voce («Mario Bianchi» col locale «Mario»); rompe accanto: col locale «Gino» o «Aurora», «Gino Srl è in centro dal 1998.», «Benvenuti da Gino Piacenza, in centro.», «Aurora Café è in centro» ora fanno cadere tutta la bozza, sulla base passavano (sito-dell-ordine-ad.ts:14 e 37). La riscrittura senza lookbehind (45bb0a9) dà le stesse uscite della precedente. Prova rimessa uscita 0, anche togliendo solo 56e889e."
     },
@@ -248,16 +261,178 @@
       "rimessa": {
         "uscita": 0,
         "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r2 --base 721fb96de712b9fcd5ba7d2e09f8a20a5499d841^ --file lib/agenzia/solo-mycity.ts,lib/db/migrazione-148.ts --prove tests/unit/riparazione-r06-scelta-su-mycity.test.ts --json",
-        "dopo_il_collaudo_interno": {
-          "uscita": 0,
-          "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r2 --base 7a2375014baef538156253a9d3ce83144e3b4f52^ --file lib/db/migrazione-148.ts --prove tests/unit/riparazione-r06-scelta-su-mycity.test.ts --json"
-        }
+        "solo_le_correzioni_dopo_il_collaudo_interno": [
+          {
+            "uscita": 0,
+            "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r2 --base 7a2375014baef538156253a9d3ce83144e3b4f52^ --file lib/db/migrazione-148.ts --prove tests/unit/riparazione-r06-scelta-su-mycity.test.ts --json"
+          }
+        ]
       },
       "nota": "Revisore qa C: elencati gli 11 chiamanti di colonnaNonTrovata, 7 passano un elenco (solo-mycity, accogli due volte, admin/products, segnalazioni, reviews-summary, pagina prodotto, contestazione, servizio) più i due carrelli della 148. Con i messaggi veri di Postgres e PostgREST («column \"x\" does not exist», «column t.x», «column alias.x», «column \"x\" of relation \"y\"», maiuscolo, PGRST204 in message e in details, «record \"new\" has no field») il ripiego scatta sempre con la colonna giusta; con visibile_senza_abbonamento non scatta. Sfugge solo in forme che Postgres non produce (nome a tre parti, testo solo in hint). Prove dei chiamanti: 122 file, 1043 prove verdi. Prova rimessa uscita 0 togliendo ognuno dei due file, e togliendo solo 7a23750."
+    },
+    {
+      "id": "R10-001",
+      "chiave": "deploy-sre|il freno che limita gli aiutanti delle sessioni di riparazione si spegne in silenzio se la sessione non sta proprio accanto alla cartella dell'ad",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r10a --base e1cd84e7c74b2eab908ba55980d226b6b7756937^ --file .claude/settings.json --prove tests/unit/riparazione-r10-freno-dalla-cartella-giusta.test.ts --json"
+      },
+      "nota": "Revisore qa A: la voce è chiusa, il freno si trova dalla cartella del progetto anche partendo da /tmp o da una sottocartella, e se manca il comando esce 2 come la voce chiedeva; il blocco permissions è identico alla base (il diff tocca solo .claude/settings.json:24); con ad-mycity accanto e il freno vero esce 0. Conseguenza voluta dalla ricetta della voce, ma da decidere: il matcher (riga 22) vale per tutte le sessioni, e senza ad-mycity accanto anche le sessioni senza ruolo (che il freno non limita) hanno Agent, Task e Workflow bloccati: sulla base usciva 1 (passa), ora 2. Nessun workflow in .github lancia Claude sul sito. Messo fra i nuovi difetti. Prova rimessa uscita 0."
+    },
+    {
+      "id": "R10-003",
+      "chiave": "deploy-sre|lo script del rilascio registra la migrazione per ultima: un intoppo la lascia fatta ma non segnata, e due lanci insieme la applicano due volte",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r10a --base 723633db^ --file scripts/applica-migrazioni-mancanti.sh --prove tests/unit/riparazione-r10-migrazioni-insieme.test.ts --json",
+        "solo_le_correzioni_dopo_il_collaudo_interno": [
+          {
+            "uscita": 0,
+            "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r10a --base 103814e2^ --file scripts/applica-migrazioni-mancanti.sh --prove tests/unit/riparazione-r10-migrazioni-insieme.test.ts --json"
+          },
+          {
+            "uscita": 1,
+            "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r10b --base 665cd4bc^ --file scripts/applica-migrazioni-mancanti.sh --prove tests/unit/riparazione-r10-migrazioni-insieme.test.ts --json"
+          }
+        ]
+      },
+      "nota": "Revisore qa A, con lo script vero su un Postgres 16 locale; righe ricontrollate da me. Regge per i file normali: rotto a metà non lascia né tabella né riga, due lanci insieme danno saldo 100 e il secondo esce 1 su duplicate key; un file con lavoro dopo il COMMIT rotto dopo il COMMIT resta rosso. Rompe accanto: il controllo del COMMIT alla riga 346 distingue le maiuscole (le righe 349 e 385 no), così un file con «commit;» minuscolo, con «COMMIT WORK;», o con un CREATE INDEX CONCURRENTLY dopo il suo COMMIT, va sulla strada normale dove ora l'INSERT del registro apre la transazione: il primo COMMIT del file lo conferma, e se il resto si rompe la migrazione resta registrata a metà e il giro dopo è verde con «applicate 0». Input: «begin; create table public.e1 (x int); commit; begin; select 1/0; commit;»: sulla base rosso e non registrato, ora registrato. E un «COMMIT;» su una riga sua dentro il corpo $$ di una procedura fa mettere l'INSERT dentro la procedura: la migrazione non si registra mai. Inoltre due lanci insieme di un file con lavoro dopo il COMMIT danno ancora saldo 2000 (il lucchetto della riga 378 si scioglie al primo COMMIT), che la voce nomina. Oggi i 302 file veri usano COMMIT maiuscolo e solo 115 e 117 hanno lavoro dopo: il danno aspetta il prossimo file. La prova r04-migrazioni-cadute-incertezza resta verde e significativa. Prova rimessa uscita 0 (anche togliendo 103814e e 665cd4b); togliendo solo 665cd4b la prova della voce non morde, perché quel commit serve alla prova r04."
+    },
+    {
+      "id": "R10-005",
+      "chiave": "layout-responsive|il cerchio «tu» del venditore tiene il posto per la cuffietta dell assistenza, che non c è più",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r10b --base f88d4e8a^ --file components/MobileTabBar.tsx --prove tests/unit/riparazione-r09-pulsante-tu-sopra-la-cassa.test.ts --json"
+      },
+      "nota": "Revisore qa D: la prova comune r09 adattata non è più debole: nel test del venditore restano 2 expect come prima, nessuno .skip, il controllo «non copre la barra che fa comprare» è rimasto e quello sul posto dell'assistenza è diventato toBe(bottomAdmin), più stretto. SupportChatButton non è importato da nessun file fuori da se stesso (app/layout.tsx:309-313 ha solo il commento); MobileTabBar.tsx:233-239 usa tutteLeCorsie() per tutti. Prova rimessa uscita 0."
+    },
+    {
+      "id": "R10-006",
+      "chiave": "microcopy|col ritiro in negozio il riepilogo mostra ancora «consegna mycity · gratis»",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r10b --base 95a200b7^ --file components/checkout/OrderSummary.tsx --prove tests/unit/riparazione-r10-riepilogo-ritiro.test.tsx --json"
+      },
+      "nota": "Revisore qa D: OrderSummary.tsx:118 mostra «Ritiro in negozio» col ritiro e «Consegna MyCity» senza; consegnaDaPagare vale 0 col ritiro; riepilogo-ordine.ts:105 e la pagina d'ordine admin (orders/[id]/page.tsx:252) usano già la voce del ritiro, il riquadro del checkout (page.tsx:1603) pure; nessun riepilogo mobile separato. Prova rimessa uscita 0."
+    },
+    {
+      "id": "R10-007",
+      "chiave": "microcopy|il modulo «diventa venditore» invita anche i negozi di abbigliamento, che al lancio non sono previsti",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r10b --base c98103dd^ --file lib/agenzia/tipi-attivita.ts,components/SellerApplicationForm.tsx --prove tests/unit/riparazione-r10-modulo-venditore-senza-abbigliamento.test.tsx --json"
+      },
+      "nota": "Revisore qa D: tipi-attivita.ts:32 non cita più l'abbigliamento, SellerApplicationForm.tsx:215 dice «tranne l'abbigliamento, per ora»; descriviAttivita, tipoDelProfilo e TIPI_ATTIVITA non leggono esempi; nessun invito all'abbigliamento in app/sell, app/faq e nelle email cercate. Resta «sartoria» fra gli esempi degli artigiani: messo fra i nuovi difetti. Prova rimessa uscita 0."
+    },
+    {
+      "id": "R10-008",
+      "chiave": "qa-flussi|lo stesso negozio scritto con «interno 3» o «1° piano» dopo il civico viene rifiutato come se fosse un altro negozio con lo stesso nome",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r10a --base 163db0ee^ --file lib/agenzia/indirizzo-certo.ts --prove tests/unit/riparazione-r10-indirizzo-aggiunte.test.ts --json",
+        "solo_le_correzioni_dopo_il_collaudo_interno": [
+          {
+            "uscita": 0,
+            "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r10a --base e7ff21cc^ --file lib/agenzia/indirizzo-certo.ts --prove tests/unit/riparazione-r10-indirizzo-aggiunte.test.ts --json"
+          }
+        ]
+      },
+      "nota": "Revisore qa C: le forme della voce tornano uguali a «Via Roma 10» («interno 3», «int. 3», «int.3», «interno 3B», «scala B», «sc. A», «1° piano», «piano 2», «piano terra», «(interno 3)», «- Int. 3», «10/A interno 3»), il km resta civico, nuova-attivita.ts usa davvero stessoIndirizzo (righe 7, 364, 394), nessuna coppia di indirizzi diversi diventata uguale, e la versione senza lookbehind (7c17498) dà gli stessi esiti di e7ff21c su un milione di coppie. Ma la promessa che la voce cita («quello che viene dopo il civico non conta») è mantenuta solo in parte: danno ancora «un altro negozio» e quindi il 409 «Via Roma 10 p.t.» e «Via Roma 10 c/o Studio Rossi» (la lettera singola entra nel civico: «10p», «10c», indirizzo-certo.ts:63), «Via Roma 10 2° p.», «Via Roma 10 p. 1», «Via Roma 10, Piacenza, interno 3» e «Via Roma 10, 29121 Piacenza, 1° piano» (la coda si toglie solo subito dopo un numero, riga 46). Prova rimessa uscita 0, anche togliendo solo e7ff21c."
+    },
+    {
+      "id": "R10-010",
+      "chiave": "qa-flussi|due prove diventano rosse quando il computer è carico, perché sforano il tempo massimo, e da sole passano",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r10b --base 5cf5de86^ --file vitest.config.ts,tests/unit/il-rilascio-non-riallinea-da-solo-un-database-rimasto-indietro.test.ts --prove tests/unit/riparazione-r10-tempo-massimo.test.ts --json"
+      },
+      "nota": "Revisore qa A: i tetti nuovi reggono il carico misurato (da sola la prova delle chiavi 2,8 s, il caso più lento del rilascio 5,6 s) e nessuna prova dipende dal vecchio 15000. Ma la voce prescrive «togliere il lavoro, non alzare il tetto» e la sua causa è che le prove crescono con le migrazioni e i file: il lavoro resta, e il tetto raddoppia per tutte le prove quando bastava un tempo per file come LENTA. In più la prova r30 vuole al massimo 30000 e quella nuova almeno 30000: il valore resta inchiodato senza margine. Prova rimessa uscita 0."
+    },
+    {
+      "id": "R10-011",
+      "chiave": "stati-ui|il cruscotto del negozio legge gli ordini di trenta giorni senza tetto: oltre mille ordini i totali si fermano in silenzio",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r10b --base 4aa63d9d^ --file app/seller/dashboard/page.tsx --prove tests/unit/riparazione-r10-cruscotto-oltre-mille-ordini.test.ts --json",
+        "solo_le_correzioni_dopo_il_collaudo_interno": [
+          {
+            "uscita": 0,
+            "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r10b --base 8346e247^ --file app/seller/dashboard/page.tsx --prove tests/unit/riparazione-r10-cruscotto-oltre-mille-ordini.test.ts --json"
+          }
+        ]
+      },
+      "nota": "Revisore qa C, codice riletto da me: con 1000 ordini 1000 contati in 2 letture, con 5000 ordini 5000 in 6; filtri uguali alla base (con 1200 ordini del negozio, 300 di un altro e 50 fuori finestra conta 1200); totali in centesimi interi, indipendenti dall'ordine di lettura; un ordine nuovo fra due pagine non fa contare un doppione. La voce (oltre mille ordini i totali si fermano in silenzio) è chiusa. Resta una corsa diversa, messa fra i nuovi difetti: le pagine si leggono per posizione, e un ordine nuovissimo cancellato fra una pagina e l'altra (rollback del contante o di Stripe, cod/route.ts:1556, stripe/webhook/ordini.ts:322) fa saltare un ordine vecchio in quel caricamento. Prova rimessa uscita 0, anche togliendo solo 8346e24."
+    },
+    {
+      "id": "R10-012",
+      "chiave": "tipografia|la prova della scala del testo non vede le misure con la virgola, e sei restano a mano nei file appena ripuliti",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r10a --base 61f87ae9^ --file app/rider/page.tsx,components/ui/AuthShell.tsx --prove tests/unit/riparazione-r16-scala-testo.test.ts --json"
+      },
+      "nota": "Revisore qa D: la regex diventa text-\\[\\d+(?:\\.\\d+)?px\\], diff di una riga, nessun controllo tolto, eccezioni invariate; nei 76 file letti dalla prova non restano misure con la virgola (text-[x.y], fontSize, font-size). A vista: 12.5→12 px nei 4 paragrafi del rider solo una riga in meno; 13.5→14 px in AuthShell con min-w-0 e block, al più va a capo. Prova rimessa uscita 0."
     }
   ],
   "campione": {
     "R06": {
+      "accettato": false
+    },
+    "R10": {
       "accettato": false
     }
   },
@@ -289,6 +464,55 @@
       "severita": "minore",
       "file": "lib/agenzia/ordine-sdg.ts:345",
       "descrizione": "Visto collaudando R06 (revisore qa A): canaliNelListino si applica quando il piano dell'AD viene accettato; quando il piano si legge (components/sdg/OrdiniSdg.tsx:246, lib/agenzia/social-standard.ts:243) non si rifà. Restano quindi le frasi dei piani salvati prima della riparazione, e una frase ammessa in una fascia alta se il cliente passa a una più bassa. Non verificato che esistano piani salvati né che la fascia possa cambiare: il database non si guarda."
+    },
+    {
+      "titolo": "Senza la cartella dell'AD accanto, anche le sessioni senza ruolo perdono gli aiutanti sul sito",
+      "dimensione": "deploy-sre",
+      "severita": "minore",
+      "file": ".claude/settings.json:22",
+      "descrizione": "Visto collaudando R10 (revisore qa A): dopo la riparazione il freno mancante fa uscire 2 il gancio, e il matcher vale per tutte le sessioni. Una sessione aperta sul solo deposito del sito, senza ruolo (l'AD, il giro), che il freno non limiterebbe, ora ha Agent, Task e Workflow bloccati: sulla base usciva 1 e passava. Serve una scelta: bloccare solo le sessioni di riparazione, o dire come impostare AD_MYCITY_DIR."
+    },
+    {
+      "titolo": "Il tempo massimo delle prove non ferma una prova piantata dentro un processo lanciato in modo sincrono",
+      "dimensione": "qa-flussi",
+      "severita": "minore",
+      "file": "vitest.config.ts:61",
+      "descrizione": "Visto collaudando R10 (revisore qa A): il commento nuovo dice che un caso davvero bloccato si ferma comunque, ma con spawnSync('sleep', ['8']) e tempo massimo 1000 il caso cade dopo 8013 ms. La prova del rilascio lancia lo script con spawnSync senza timeout (tests/unit/il-rilascio-non-riallinea-da-solo-un-database-rimasto-indietro.test.ts:127): se si pianta, resta ferma fino al tetto del lavoro della CI."
+    },
+    {
+      "titolo": "Il cruscotto del negozio può saltare un ordine se uno nuovissimo viene cancellato fra due pagine",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "app/seller/dashboard/page.tsx:165",
+      "descrizione": "Visto collaudando R10 (revisore qa C): gli ordini si leggono a pagine per posizione (.range) dal più nuovo. Se fra una pagina e l'altra si cancella un ordine appena creato (rollback del contante, app/api/orders/cod/route.ts:1556, o di Stripe, lib/stripe/webhook/ordini.ts:322), tutti risalgono di un posto e un ordine vecchio non si legge: con 1500 ordini il ricavo a 30 giorni esce 13500 invece di 13991, senza avviso. Rimedio: pagina dopo «a partire dall'ultimo ordine letto» (data e id)."
+    },
+    {
+      "titolo": "Un civico con «bis» vale come lo stesso civico senza",
+      "dimensione": "qa-flussi",
+      "severita": "minore",
+      "file": "lib/agenzia/indirizzo-certo.ts:63",
+      "descrizione": "Visto collaudando R10 (revisore qa C): come lettera del civico vale solo una lettera singola, quindi «Via Roma 10 bis» e «Via Roma 10/bis» sembrano «Via Roma 10»: due negozi diversi possono essere presi per lo stesso. C'era già sulla base."
+    },
+    {
+      "titolo": "Fra gli esempi degli artigiani del modulo venditore c'è ancora la sartoria",
+      "dimensione": "microcopy",
+      "severita": "minore",
+      "file": "lib/agenzia/tipi-attivita.ts:35",
+      "descrizione": "Visto collaudando R10 (revisore qa D): esempi «Pasta fresca, ceramica, sartoria…». Dal 29/10 l'abbigliamento non è previsto al lancio, e una sartoria può leggerlo come invito."
+    },
+    {
+      "titolo": "La prova della scala del testo non vede le misure in rem",
+      "dimensione": "tipografia",
+      "severita": "minore",
+      "file": "tests/unit/riparazione-r16-scala-testo.test.ts:110",
+      "descrizione": "Visto collaudando R10 (revisore qa D): la regex ammette solo px, quindi una text-[0.8rem] sfuggirebbe; oggi nei file letti non ce n'è, ma c'è text-[0.95rem] in components/agenti/VociAgente.tsx:26, fuori dai file che la prova legge."
+    },
+    {
+      "titolo": "Un commento dell'editor del sito parla ancora della cuffietta dell'assistenza",
+      "dimensione": "layout-responsive",
+      "severita": "minore",
+      "file": "components/seller/site/SiteEditor.tsx:178",
+      "descrizione": "Visto collaudando R10 (revisore qa D): il commento cita SupportChatButton fixed bottom-24 right-4, che non è più montato da nessuna parte. Non verificato se lo spazio lasciato libero sotto serve ancora."
     }
   ]
 }
