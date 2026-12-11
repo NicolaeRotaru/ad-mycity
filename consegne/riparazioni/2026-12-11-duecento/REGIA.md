@@ -69,7 +69,7 @@ Valgono sopra la skill, dove la stringono.
 - mycity: integrazione `claude/gallant-babbage-b7k53y-duecento`, riparatori `…-mNN`. Titoli N.. normali, D.. delicati, G.. gravi; tag `riparazione-2026-12-11-duecento` e `onda-N-<ruolo>`.
 
 ## Il prossimo passo (della regista nuova)
-Leggi `normali/passaggio-regia-9.md`: onda 2 unita nel sito (de1deecb), verify verde, R13-010 (seconda parte) e R13-007 annullate. Aspettano K07 (R13-001, 004, 005) e il controllore C02; poi `applica`, archivi e fermata 3. Circa 140 $ sui 190 dell'onda 2, più K07 e C02.
+Leggi `normali/passaggio-regia-9.md`. L'onda 2 è unita nel sito, al commit de1deecb, e la verifica completa è verde. Due voci di R13 sono annullate col revert: la seconda parte di R13-010 e R13-007. Mancano due verdetti: K07 giudica R13-001, 004 e 005, il controllore C02 guarda i 54 file dell'onda. Dopo vengono `applica`, gli archivi e la fermata 3. L'onda 2 è a circa 140 $ sui 190 del tetto, senza contare K07 e C02.
 Fuori fino alle risposte di Nicola: tre firme (prove comuni con un finto, rimessa a mano, contratto n8n), domande 5, 9, 11, 12, 20, 21, migrazioni (mycity#446, ad-mycity#1364).
 Passaggi di mano: regia 1 a 626 mila token, secondo a 272 mila, terzo a 377 mila, quarto a 412 mila, quinto a 324 mila, sesto a 268 mila, settimo a 265 mila, ottavo a 278 mila, nono a 283 mila.
 
