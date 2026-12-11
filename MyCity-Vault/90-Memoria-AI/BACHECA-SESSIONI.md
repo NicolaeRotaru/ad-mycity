@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-11 23:20
+aggiornato: 2026-12-12 00:06
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-12 00:03 | AD (`session_015BmpnUrZdc8y6gYFW9ACsd`) | **Tutti i collaudi in sospeso.** «fai il quarto collaudo delle migrazioni», poi «fai tutti i collaudi che puoi fare». Sei sessioni nuove, tag `collaudi-2026-12-11`: ad-mycity#1364, ad-mycity#1384, ad-mycity#1315 (già unita), mycity#448, mycity#443-444-447, N8N#64. Verdetti all'AD e un commento su ogni richiesta. |
 | 2026-12-11 23:18 | AD (`session_015BmpnUrZdc8y6gYFW9ACsd`) | **La terza onda dei difetti del sito.** «vai con i 165 difetti delicati leggeri». La regia undicesimo parte da lì: prima unisce main nel ramo della campagna e conta i difetti già tentati, e se il costo per chiuso supera 12 $ torna da Nicola. Il difetto di Snai e Lottomatica sale a grave e va per primo. |
 | 2026-12-11 entro 17:50 | AD (`session_015BmpnYcRBqEXYTDGaUg749`) | **«Fai ciò che hai detto».** Nicola aveva chiesto se servono i fili arancioni che, scegliendo un senior, lo collegano sulla pianta ai colleghi a cui passa il lavoro. L'AD aveva risposto «poco»: sembrano lavoro in corso e sono solo la rubrica del mansionario. Fatto: i fili tolti dalla pianta, la scheda mostra tutti i colleghi col motivo intero. Aspetta la sua unione: NicolaeRotaru/ad-mycity#1379. |
 | 2026-12-11 16:54 | AD (`session_015BmpnUrZdc8y6gYFW9ACsd`) | **Il tetto della campagna dei duecento.** «confermo 2.400, fai partire la seconda onda». Tetto di campagna 2.400 $, spesi finora circa 374 $. L'onda 2 dei normali parte con 45 voci e un tetto di 190 $, guidata dalla regia quinto (`session_015BmpnWaYmKPJbPndb8rtRq`). |
