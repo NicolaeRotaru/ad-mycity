@@ -14,3 +14,4 @@ ferma R04 a1398e7
 finita R07
 ramo K01 claude/gallant-babbage-b7k53y-duecento-k01
 finita K01
+finita R09
