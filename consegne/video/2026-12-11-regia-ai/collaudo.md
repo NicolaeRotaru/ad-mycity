@@ -2,7 +2,7 @@
 data: 2026-12-11 16:54
 pezzo: creativi/generatore/lib/regia.mjs · regia.mjs · suono/colonna-regia.py · test/regia.test.mjs
 collaudatore: qa (chi ha costruito non collauda)
-verdetto: NON REGGE (un difetto grave: il controllo dei gruppi di persone) · ricollaudo G1 2026-12-11 17:00: NON REGGE ancora
+verdetto: NON REGGE (un difetto grave: il controllo dei gruppi di persone) · ricollaudo G1 17:00: NON REGGE · terzo collaudo G1 17:07: NON REGGE, si ferma e decide Nicola
 ---
 
 # Collaudo della regia dei video AI (11/12/2026)
@@ -221,3 +221,65 @@ In più si chiudono le classi di falso rosso che costano poco:
 - i possessivi plurali (ladies', girls').
 Le 30 frasi entrano nella tabella della prova, nelle due direzioni.
 Alternativa scartata: allungare ancora la lista. Ogni giro aggiunge le parole provate e lascia fuori le prossime, e questo ricollaudo lo dimostra.
+
+---
+
+## Terzo collaudo G1 (2026-12-11 17:07)
+
+**In parole semplici.** Il criterio adesso è doppio.
+(a) Una scena con più persone deve dare rosso o almeno un avviso, mai verde muto.
+(b) Una scena innocua, con soli oggetti o una persona sola, non deve mai essere rossa.
+Con questo criterio il filtro sbaglia in tutte e due le direzioni.
+- Scene con più persone che passano verdi e mute: 11 su 12, quasi tutte.
+- Scene innocue che diventano rosse: 5 su 14.
+- Avvisi in più sulle scene innocue: 8 su 14. Solo 1 innocua su 14 resta verde pulita.
+L'avviso è al contrario di quello che serve: scatta su 8 innocue su 14 e su 1 sola scena con più persone su 12.
+Un avviso che scatta più spesso sulle scene giuste che su quelle sbagliate non informa: chi lo legge impara a ignorarlo.
+
+**Cosa non ho verificato.** La suite chiude 20 su 20. Non ho rifatto le tre mutazioni del costruttore e non ho ricollaudato m1-m8.
+Le frasi le ho scelte io: sono frasi da bottega e da regista, ma il campione è di 26 frasi, non una statistica.
+
+### Il comando
+`node /tmp/claude-0/s/062581800461/scratchpad/c/gruppi3.mjs` (27 frasi nuove, nessuna nelle tabelle ROSSE_CERTE, ALMENO_AVVISO e MAI_ROSSE).
+
+**Più persone (criterio a)**
+La frase di controllo «old men playing cards at the bar table» esce ROSSA su «men», come deve.
+Restano 12 frasi vere: **11 su 12 passano verdi e mute**.
+- anziani che giocano a carte al tavolino del bar
+- the hairdresser cuts a woman's hair in front of the mirror. Il possessivo «woman's» non conta, ma la donna è in scena.
+- il parrucchiere taglia i capelli a una signora
+- la sarta prende le misure a una sposa
+- the regulars sipping espresso at the bar
+- a queue forming outside the bakery before dawn
+- i due fratelli impastano il pane all'alba
+- a little girl holding her grandfather's hand in front of the shop window. Anche qui il possessivo nasconde il nonno.
+- twin sisters arranging flowers behind the counter
+- the shopkeeper helps her choose a scarf. «her» è un pronome: la cliente c'è, ma non ha nome.
+- a pair of elderly sisters sharing a slice of cake
+
+Giusta (1): «the butcher wraps a steak for an old lady» → avviso su «butcher e lady».
+
+**Innocue (criterio b): 5 rosse su 14, 8 avvisi in più su 14**
+ROSSE per sbaglio: sono parole di persona usate per descrivere un oggetto.
+- «a tray of gingerbread men cooling on the counter» → «men». Gli omini di pan di zenzero, a dicembre.
+- «una torta per otto persone su un'alzata di vetro» → «otto persone». La porzione di una torta in pasticceria.
+- «due sposi di zucchero in cima alla torta nuziale» → «due sposi». Il cake topper.
+- «il cartello «parcheggio riservato ai clienti» davanti alla bottega» → «clienti»
+- «la vecchia insegna «Bar degli Amici» sopra la porta» → «Amici». Il nome di un negozio.
+
+Con l'avviso in più (8): «the family recipe book» (family) · «a "staff only" door» (staff) · «the barista serving espresso, seen from behind» (serving) · «the baker mixes flour and water together» (together) · «scarpe da uomo e da donna in vetrina» (uomo e donna) · «regali per la mamma e il papà» (mamma e papà) · «a crowded shelf of jars» (crowded) · «uno scaffale affollato di barattoli» (affollato).
+Verde pulita (1): «a single cyclist passing the shop window, far away».
+
+### Verdetto su G1: NON REGGE. È il terzo rosso: per la regola d'arresto non parte un quarto giro
+Il perché, in una riga: le parole non contano le persone.
+Ogni giro aggiunge le parole della batteria precedente. La batteria successiva ne trova altre, da tutte e due le parti.
+Il conto dei tre giri: 27 su 28, poi 23 su 30, ora 16 su 26. Di queste 16, 11 sono gruppi verdi e muti e 5 sono innocue rosse.
+
+**Da decidere per Nicola: semplifica, restringi o continua. Raccomando la prima voce, «restringi».**
+1. **Restringi (raccomandato).** La regola delle persone non dà più rosso: resta solo un avviso, dichiarato come rete bucata.
+   Il controllo vero è l'occhio sull'immagine chiave nella prova corta, che è già un passo obbligato prima del lancio lungo.
+   Costo: quasi niente. Sparisce il falso rosso sulla torta per otto persone. Il gruppo passa come oggi, ma nessuno crede più che il programma lo fermi.
+2. **Semplifica.** Si tiene il rosso e si aggiungono eccezioni (gingerbread, «per N persone», «di zucchero», le insegne fra virgolette).
+   È il quarto giro della stessa rincorsa: lo sconsiglio.
+3. **Continua, ma misurando l'immagine.** Un rilevatore di persone e di volti sull'immagine chiave, prima di animarla.
+   È l'unica cura che misura invece di leggere parole. È un pezzo nuovo da costruire e collaudare. Non ho verificato se il generatore si ferma fra immagine e clip.

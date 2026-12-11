@@ -23,7 +23,7 @@ Un esempio vero: l'11/12/2026 Nicola ha chiesto all'AD un video «che mi spiazzi
 Detto in un altro modo: i senior sapevano già girare le clip; adesso sanno anche decidere che film girare.
 
 ## Cosa cambia per te
-Puoi chiedere «un filmato AI su…» a qualunque senior del video, non solo all'AD. Prima di spendere, il programma `regia.mjs` ferma il piano senza un'idea, con lo stile diverso da una scena all'altra, con la svolta troppo presto o con un plurale di persone («bakers», «due donne»). Le altre scene con più persone le segnala con un avviso. Il programma è una rete, non una garanzia: il controllo vero resta l'occhio sui fotogrammi. La musica non costa niente e non ha diritti da pagare.
+Puoi chiedere «un filmato AI su…» a qualunque senior del video, non solo all'AD. Prima di spendere, il programma `regia.mjs` ferma il piano senza un'idea, con lo stile diverso da una scena all'altra, con la svolta troppo presto o con un plurale di persone («bakers», «due donne»). Sulle persone il programma è una rete bucata: lascia passare molti gruppi e a volte ferma una scena innocua. Il controllo vero resta l'occhio sull'immagine chiave nella prova corta e sui fotogrammi. La musica non costa niente e non ha diritti da pagare.
 
 ## Cosa devi fare
 Niente per avviarla. Restano tue due cose: la firma sulla spesa della scheda su vast.ai e il via alla pubblicazione.
@@ -136,7 +136,7 @@ Al massimo tre subagenti per lavoro (lavoro snello): servono sempre il regista e
 - **7/12.** Il giudice automatico non guarda i volti. Quattro fotogrammi a 720p dicevano «nessuna faccia»; a piena risoluzione c'era un profilo.
 - **11/12, «prima».** Il modellino chiesto a una foto è uscito come stanza vera. Con lo stesso seme, il lancio lungo rifà la stessa immagine. Quindi si cambia il significato con la scritta, o si cambia il prompt prima della prova corta.
 - **11/12.** Il servizio di musica AI non era raggiungibile dalla rete della sessione. Per questo la colonna si scrive col programma, ed è anche la strada senza diritti.
-- **11/12, collaudo di `regia.mjs`.** Il filtro delle persone cercava parole in un elenco: due collaudi rossi, 27 frasi sbagliate su 28 e poi 23 su 30. Ogni elenco più lungo ripara le frasi provate e lascia fuori le prossime: «alle 4 il fornaio» diventava quattro persone, «the bread cooks» diventava dei cuochi. Ora il rosso c'è solo dove il filtro è preciso, e il resto è un avviso da guardare a occhio.
+- **11/12, collaudo di `regia.mjs`.** Il filtro delle persone cercava parole in un elenco: due collaudi rossi, 27 frasi sbagliate su 28 e poi 23 su 30. Ogni elenco più lungo ripara le frasi provate e lascia fuori le prossime: «alle 4 il fornaio» diventava quattro persone, «the bread cooks» diventava dei cuochi. Il terzo collaudo l'ha bocciato ancora, 16 frasi sbagliate su 26: un elenco di parole non conta le persone. La strada la sceglie Nicola; intanto vale l'occhio sull'immagine chiave nella prova corta.
 - **6/12, reel del Tropico.** Una scena scelta a occhio si ricontrolla sul montato fino all'ultimo fotogramma: le cannucce passavano da due a quattro.
 
 ### 6. Quando fermarsi e chiedere
