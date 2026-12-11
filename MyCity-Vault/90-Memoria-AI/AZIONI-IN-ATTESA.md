@@ -31,6 +31,21 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #340 — Decidi se contare le visite del sito senza cookie · ⏳ accodata 2026-12-11 12:10 · @cro
+
+Oggi MyCity non sa quante persone aprono il sito. Il registro delle visite conta solo chi dice sì alle statistiche, e dal 3 dicembre nessuno l'ha detto: 6 no, 0 sì.
+La proposta è un contatore che fa +1 per ogni pagina aperta, per giorno. Niente cookie, niente IP, niente codice del visitatore.
+Il legale dice che si può fare senza chiedere il consenso, con cinque condizioni, ed è sicuro all'80%. Serve una frase nuova nella cookie policy, da far validare a un legale abilitato.
+- «ok 340» vuol dire: cro e tech costruiscono il contatore in una richiesta sul sito, con la sua prova, più la frase per la cookie policy. Niente va online finché non unisci tu.
+- «no 340» vuol dire: si resta così, e il numero delle visite resta sconosciuto.
+
+Cosa cambia: dopo una settimana sai quante volte si apre la vetrina di Pane Quotidiano o la pagina di un prodotto, anche da chi rifiuta le statistiche.
+Se va bene: con il totale delle visite e gli ordini veri si calcola il tasso di conversione, cioè quanti visitatori su cento comprano. È il numero di cro, oggi impossibile da misurare.
+
+Dettagli: consegna `consegne/cro/2026-12-11-registro-visite.md` (prove, parere del legale con le condizioni). Il codice del filtro consenso: `app/api/track/route.ts:154`, `components/ActivityTracker.tsx:65`. Nessuna modifica al sito in questa corsa.
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.

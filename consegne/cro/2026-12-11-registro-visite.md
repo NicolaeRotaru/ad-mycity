@@ -32,11 +32,11 @@ Ogni numero qui è letto dal database del marketplace l'11/12 fra le 11:05 e le 
 
 **Le pagine viste si fermano, gli accessi no.**
 L'ultima pagina vista registrata è del 3/12 alle 07:04 UTC. Dopo: zero righe.
-Gli accessi continuano: 11 il 5/12, 2 il 9/12, 1 il 10/12, 1 l'11/12 alle 09:20 UTC.
+Gli accessi continuano: 11 accessi il 5/12, 2 il 9/12, 1 il 10/12, 1 l'11/12 alle 09:20 UTC.
 Quindi la scrittura nel database funziona: il registro non è «spento» per una chiave mancante.
 
 **Il registro ha sempre visto un solo browser.**
-Pagine viste per giorno: 51 il 25/11, 56 il 26/11, 38 il 27/11, 35 il 28/11, poi zero fino all'1/12, 2 il 2/12 (entrambe di robot), 1 il 3/12.
+Pagine viste per giorno: 51 pagine il 25/11, 56 pagine il 26/11, 38 pagine il 27/11, 35 pagine il 28/11, poi zero fino all'1/12, 2 il 2/12 (entrambe di robot), 1 il 3/12.
 In ognuno di quei giorni c'è un solo id visitatore. Quasi certamente è un browser di casa MyCity, non un cliente.
 
 **Il consenso alle statistiche: 4 sì e 35 no da novembre.**
@@ -63,7 +63,19 @@ Come funziona: per ogni pagina aperta il server aggiunge +1 a una riga «pagina 
 Esempio: «/store/… · 12 dicembre · 37».
 Non salva cookie, IP, browser o id del visitatore. Scarta i robot noti. Nessun dato va a terzi.
 Il registro di oggi resta com'è, per chi dice sì: dà il dettaglio, il contatore dà il totale.
-Il parere del legale è in fondo, nella sezione «Parere del legale».
+
+### Parere del legale (legale-privacy, 11/12 alle 12:08)
+Sì, si può accendere senza chiedere il consenso. Colore giallo, sicuro all'80% circa.
+Il perché: la legge chiede il consenso per scrivere o leggere nel telefono del visitatore. Il contatore non lo fa: conta le richieste che il server riceve comunque.
+La riga «pagina · giorno · numero» è un dato anonimo, quindi fuori dal GDPR.
+Le condizioni, tutte necessarie:
+- conta il server quando consegna la pagina, non uno script nel browser;
+- i percorsi senza parametri né codici: «/ordine/123» diventa «/ordine/[id]»;
+- il browser del visitatore si guarda solo per scartare i robot e non si salva; l'IP non si salva mai;
+- nell'informativa e nella cookie policy una frase semplice: «contiamo quante volte si apre ogni pagina, senza cookie né codici che ti riconoscano; vale anche se rifiuti le statistiche»;
+- conservazione prudente: 24 mesi; una riga nel registro dei trattamenti.
+Torna «da consenso» se si aggiunge un identificativo (anche un'impronta per contare i visitatori unici), se si salvano IP, browser o pagina di provenienza, se lo si incrocia con gli account, se va a terzi o al marketing.
+Cosa il legale non ha verificato: non ha potuto rileggere il testo ufficiale del Garante (il sito garanteprivacy.it è bloccato dalla rete di questa sessione) né quello del comitato europeo. I rimandi sono a memoria. La nuova cookie policy va fatta validare da un legale abilitato prima di pubblicarla.
 
 ## Un falso allarme da sistemare
 Il lavoro t-eaac27 è nato da un controllo che legge «zero pagine viste» come «registro fermo».
