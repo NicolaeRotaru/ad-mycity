@@ -60,7 +60,11 @@
    "ramo": "claude/gallant-babbage-b7k53y-duecento-m06",
    "onda": 1,
    "titolo": "N06",
-   "partenza": "2026-12-11 10:12"
+   "partenza": "2026-12-11 10:12",
+   "punta": "6a2821e325755ffd137eb8363afb5c67c1ba736b",
+   "testa": "dfdc072fbd60bfc57574a85e518f34eb1ad8ecb3",
+   "finita": true,
+   "costo_usd": 25.25
   },
   "R07": {
    "id": "session_015BmpnZA8v3NZDsixMnSsCZ",
@@ -151,6 +155,16 @@
    ],
    "titolo": "K02 secondo",
    "nota": "ricollaudo dei giri di correzione, riparte da collaudi/K02.json"
+  },
+  "K04": {
+   "id": "session_015BmpnXUqFXD3peSBQarFZY",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-k04",
+   "partenza": "35efb780351f850002b0f20ef32017cbad3fc15e",
+   "riparatori": [
+    "R06",
+    "R10"
+   ],
+   "titolo": "K04"
   }
  },
  "regista_prima": "session_015BmpnWcFiA5P1NKPp9d4Ft",

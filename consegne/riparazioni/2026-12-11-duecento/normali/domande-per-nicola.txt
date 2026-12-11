@@ -12,3 +12,4 @@
 - R02-002: nel Premium il filtro delle promesse oggi non scarta niente. Vuoi che scarti le promesse oltre il listino (20 post, 4 video)? Sarebbe una regola nuova. Nota: anche R02-009 (20 prove comuni con solo il finto dell'interruttore) dipende dalla domanda sulle prove comuni.
 - R04: una falla riservata (permessi) vista strada facendo: i dettagli sono passati all'AD solo in chat.
 - R04-001: alzare la versione dei termini (lib/legal/versione.ts, oggi terms-3.0) dopo il cambio del testo del recesso?
+- R06-006: quando il filtro delle promesse scarta una frase, si toglie solo quella frase o tutto il documento? E dopo quante frasi tolte si scarta tutto il documento?

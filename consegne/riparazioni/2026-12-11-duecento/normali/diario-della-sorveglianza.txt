@@ -160,3 +160,4 @@
 2026-12-11 11:57 · K03 · domanda prove comuni (R04-009, R03-012, R03-006 non mordono: allargano solo il finto) · risposto: cadono con la nota, stessa firma in sospeso di R05-004 e R02-009
 2026-12-11 11:58 · R05 · giro di correzione chiuso (17,24 $) · guardia ✅ · referto ✅ · ricollaudo di 012 e 009 a K02 secondo (aperto, session_015BmpnY6x9oG1BBuff8yEjY)
 2026-12-11 11:59 · AD · mandati: falla riservata di R03 (solo chat), firma prove comuni ora su 5 voci, costi
+2026-12-11 12:05 · R06 · finita (25,25 $) · guardia ✅ · referto ✅ 16 voci (13 riparati, 1 parziale, 1 già riparato, 1 scelta di Nicola) · aperto K04 (session_015BmpnXUqFXD3peSBQarFZY) con R06, poi R10 · R06-006 nelle domande per Nicola
