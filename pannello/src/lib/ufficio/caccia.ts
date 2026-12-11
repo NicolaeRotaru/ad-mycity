@@ -1355,3 +1355,114 @@ export function spiegaLavoro(
     aspettaTe: aspettaNicola({ titolo, perche: String(l.perche ?? "") }),
   };
 }
+
+// ─── IL QUADRO DELLA CASELLA (Nicola, 11/12/2026: «migliora ulteriormente le schede dei lavori trovati dai senior e
+// rendile più da leggere per me e poter capire velocemente il quadro della situazione») ─────────────────────────────
+// Con 98 lavori aperti la casella mostrava una scheda e mezza per schermata: per capire dove stava il lavoro bisognava
+// leggerle tutte. Il quadro le conta prima di mostrarle — per colore, quante aspettano una parola di Nicola, quante
+// promesse sono scadute, in quale stanza dell'ufficio stanno — e ogni numero diventa un filtro.
+
+/** La stanza dell'ufficio di chi deve fare il lavoro: l'AD sta in Direzione, chi non ha una stanza va all'AD. */
+export const STANZA_AD = "Direzione";
+
+/** Cosa si guarda nella casella: tutti, un colore, quelli che aspettano Nicola, una stanza. */
+export type FiltroTrovati = { colore?: Colore | null; aspettaTe?: boolean; stanza?: string | null };
+
+export type QuadroTrovati = {
+  totale: number;
+  perColore: Record<Colore, number>;
+  /** Aspettano una parola di Nicola prima di partire (vedi aspettaNicola). */
+  aspettanoTe: number;
+  /** Nessuno li ha ancora presi: si affidano. */
+  daAffidare: number;
+  /** Presi da un senior o affidati con un compito. */
+  inCorso: number;
+  /** La data promessa è passata. */
+  scaduti: number;
+  /** Le stanze, dalla più carica; a parità prima quella con più rossi, poi per nome. */
+  stanze: { stanza: string; n: number; rossi: number }[];
+};
+
+/** La stanza di un lavoro: quella di chi lo deve fare, oppure la Direzione se il lavoro va all'AD. */
+export function stanzaDelLavoro(l: Pick<LavoroTrovato, "senior">, stanzaDi: (senior: string) => string | undefined): string {
+  return (l.senior !== "AD" && stanzaDi(l.senior)) || STANZA_AD;
+}
+
+/** Il quadro dei lavori che riceve (la casella gli passa quelli della scheda «Da fare»). Puro: niente data, niente rete. */
+export function quadroTrovati(
+  lavori: readonly Pick<LavoroTrovato, "senior" | "colore" | "stato" | "titolo" | "perche" | "promessa">[],
+  stanzaDi: (senior: string) => string | undefined,
+): QuadroTrovati {
+  const perColore: Record<Colore, number> = { rosso: 0, giallo: 0, verde: 0 };
+  const stanze = new Map<string, { stanza: string; n: number; rossi: number }>();
+  let aspettanoTe = 0;
+  let daAffidare = 0;
+  let inCorso = 0;
+  let scaduti = 0;
+  for (const l of lavori) {
+    // Un colore che non è dei tre (una riga scritta male, un dato vecchio) non diventa «NaN» nei conti: conta nel totale.
+    if (l.colore in perColore) perColore[l.colore]++;
+    if (aspettaNicola(l)) aspettanoTe++;
+    if (l.stato === "nuovo") daAffidare++;
+    else if (l.stato === "preso" || l.stato === "affidato") inCorso++;
+    if ((l.promessa?.ritardo ?? 0) > 0) scaduti++;
+    const s = stanzaDelLavoro(l, stanzaDi);
+    const x = stanze.get(s) ?? { stanza: s, n: 0, rossi: 0 };
+    x.n++;
+    if (l.colore === "rosso") x.rossi++;
+    stanze.set(s, x);
+  }
+  return {
+    totale: lavori.length,
+    perColore,
+    aspettanoTe,
+    daAffidare,
+    inCorso,
+    scaduti,
+    stanze: [...stanze.values()].sort((a, b) => b.n - a.n || b.rossi - a.rossi || a.stanza.localeCompare(b.stanza, "it")),
+  };
+}
+
+/** I lavori che passano il filtro, nello stesso ordine. Un filtro vuoto li lascia tutti. */
+export function filtraTrovati<T extends Pick<LavoroTrovato, "senior" | "colore" | "titolo" | "perche">>(
+  lavori: readonly T[],
+  filtro: FiltroTrovati,
+  stanzaDi: (senior: string) => string | undefined,
+): T[] {
+  return lavori.filter(
+    (l) =>
+      (!filtro.colore || l.colore === filtro.colore) &&
+      (!filtro.aspettaTe || aspettaNicola(l)) &&
+      (!filtro.stanza || stanzaDelLavoro(l, stanzaDi) === filtro.stanza),
+  );
+}
+
+const PAROLE_COLORE: Record<Colore, [string, string]> = { rosso: ["rosso", "rossi"], giallo: ["giallo", "gialli"], verde: ["verde", "verdi"] };
+/** «1 rosso», «14 rossi». */
+export const quantiDiColore = (n: number, c: Colore) => `${n} ${PAROLE_COLORE[c][n === 1 ? 0 : 1]}`;
+
+/**
+ * Il quadro in due frasi, da leggere in tre secondi: «98 lavori da fare: 14 rossi, 40 gialli, 44 verdi. 9 aspettano
+ * una tua parola, 3 promesse sono scadute.» Un colore a zero non si dice; la seconda frase solo se c'è qualcosa.
+ */
+export function fraseQuadro(q: QuadroTrovati): string {
+  if (!q.totale) return "Nessun lavoro da fare.";
+  const colori = COLORI.filter((c) => q.perColore[c] > 0).map((c) => quantiDiColore(q.perColore[c], c));
+  const prima = `${q.totale === 1 ? "1 lavoro da fare" : `${q.totale} lavori da fare`}: ${colori.join(", ")}.`;
+  const seconda = [
+    q.aspettanoTe ? (q.aspettanoTe === 1 ? "1 aspetta una tua parola" : `${q.aspettanoTe} aspettano una tua parola`) : "",
+    q.scaduti ? (q.scaduti === 1 ? "1 promessa è scaduta" : `${q.scaduti} promesse sono scadute`) : "",
+  ].filter(Boolean);
+  return seconda.length ? `${prima} ${seconda.join(", ")}.` : prima;
+}
+
+/**
+ * Cosa succede se lo affidi, in una riga, per la riga chiusa della casella e per la legenda dei colori. La frase intera
+ * (seLoAffidi) resta nella scheda aperta. Stesse promesse: il verde e il giallo che toccano negozi, clienti veri o
+ * soldi aspettano comunque la firma (collaudo del 10/12).
+ */
+export function seLoAffidiBreve(colore: Colore): string {
+  if (colore === "rosso") return "Prepara tutto; parte solo con la tua firma.";
+  if (colore === "giallo") return "Lo fa e te lo dice; quello che tocca negozi, clienti veri o soldi aspetta la tua firma.";
+  return "Controlli, analisi e bozze li fa da solo; quello che tocca negozi, clienti veri o soldi aspetta la tua firma.";
+}

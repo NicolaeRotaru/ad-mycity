@@ -1623,6 +1623,7 @@ export default function Ufficio({ cieloIniziale = "notte" }: { cieloIniziale?: "
           nomeDi={nomeDi}
           esiste={(nome) => info.has(nome)}
           chiE={(nome) => info.get(nome)?.descrizione}
+          stanzaDi={(nome) => info.get(nome)?.stanza}
           vaiA={vaiA}
           affida={affidaTrovato}
           rispondi={rispondiTrovato}

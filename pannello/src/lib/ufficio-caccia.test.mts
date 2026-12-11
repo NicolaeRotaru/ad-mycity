@@ -36,6 +36,11 @@ import {
   separaCambia,
   seLoAffidi,
   spiegaLavoro,
+  filtraTrovati,
+  fraseQuadro,
+  quadroTrovati,
+  seLoAffidiBreve,
+  STANZA_AD,
   rispostaPer,
   rispostaVuota,
   MAX_RISPOSTA,
@@ -1166,4 +1171,94 @@ test("la casella dei lavori trovati va per data e ora, il più recente in cima; 
   assert.equal(ordinePerData(lista, null)[0].id, "dati");
   // L'elenco di partenza non si tocca: la caccia tiene il suo ordine per la scrivania.
   assert.equal(lista[0].id, "rosso-vecchio");
+});
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL QUADRO DELLA CASELLA (Nicola, 11/12/2026: «rendile più da leggere per me e poter capire velocemente il quadro della
+// situazione»). Le righe sono vere, lette dai compiti dell'ufficio l'11/12 (tabella lavori, solo lettura). I conti attesi
+// sono fatti a mano, riga per riga: mai calcolati con le funzioni sotto esame.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const VERA_DPO = "@dpo · verde · Scrivere una scadenza per coda email, notifiche e schede SDG — 12 email, 47 notifiche, 12 schede senza un tempo di cancellazione trovato nel codice di cancellazione notturna.";
+const VERA_FIRMA =
+  "@operatore-automazioni · giallo · Sollecitare a Nicola la firma della card 267, ferma dal 27/11 alle 15:21 — un solo tocco su Approva può far uscire due volte un post già pubblicato sulle pagine vere di un cliente (fonte: AZIONI-IN-ATTESA.md, card 267, e LAVORO-APERTO.md, voce del 27/11 alle 15:21)";
+const STANZE_PROVA: Record<string, string> = {
+  "supporto-negozi": "Squadra cura dei negozianti",
+  seo: "Marketing & Growth",
+  tech: "Engineering",
+  dpo: "Sicurezza, trust & rischio",
+};
+const stanzaProva = (s: string) => STANZE_PROVA[s];
+const nelQuadro = () => {
+  const roster = new Set([...ROSTER, "supporto-negozi", "dpo", "operatore-automazioni"]);
+  const una = (riga: string, chi: string) => {
+    const t = trovatiNellaRisposta(compito({ chi, risposta: `TROVATO: ${riga}` }), roster);
+    assert.equal(t.length, 1, `la riga vera non si legge: «${riga.slice(0, 60)}…»`);
+    return { ...t[0], stato: "nuovo" as const, promessa: null as null | { ritardo: number } };
+  };
+  return [
+    { ...una(VERA_SUPPORTO, "supporto-negozi"), k: "supporto" }, // rosso · aspetta Nicola («appena Nicola dice»)
+    { ...una(VERA_SEO, "seo"), k: "seo" }, // rosso
+    { ...una(VERA_TECH, "tech"), k: "tech" }, // giallo
+    { ...una(VERA_DPO, "dpo"), k: "dpo" }, // verde
+    { ...una(VERA_FIRMA, "seo"), k: "firma" }, // giallo · aspetta Nicola («Sollecitare a Nicola») · senza stanza → Direzione
+    // Preso da tech con la data già passata da 2 giorni.
+    { ...una("@tech · verde · Riparare la prova dell'alt vuoto — passa anche con alt=\"\"", "tech"), k: "preso", stato: "preso" as const, promessa: { ritardo: 2 } },
+    // Un lavoro che va all'AD.
+    { ...una("@seo · giallo · Riscrivere il titolo della home — dice ancora «marketplace» (app/page.tsx)", "seo"), senior: "AD", k: "ad" },
+  ];
+};
+
+test("il quadro conta per colore, per chi aspetta Nicola, per promesse scadute e per stanza", () => {
+  const lista = nelQuadro();
+  assert.equal(lista.find((x) => x.k === "dpo")?.senior, "dpo", "la riga vera del dpo va al dpo");
+  assert.equal(lista.find((x) => x.k === "firma")?.senior, "operatore-automazioni");
+  const q = quadroTrovati(lista as never, stanzaProva);
+  assert.equal(q.totale, 7);
+  assert.deepEqual(q.perColore, { rosso: 2, giallo: 3, verde: 2 });
+  assert.equal(q.aspettanoTe, 2, "supporto («appena Nicola dice») e firma («Sollecitare a Nicola»)");
+  assert.equal(q.daAffidare, 6);
+  assert.equal(q.inCorso, 1);
+  assert.equal(q.scaduti, 1);
+  // Engineering 2 (tech, preso) · Direzione 2 (firma senza stanza, AD) · tre stanze da 1: prima quelle col rosso, poi per nome.
+  assert.deepEqual(q.stanze, [
+    { stanza: "Direzione", n: 2, rossi: 0 },
+    { stanza: "Engineering", n: 2, rossi: 0 },
+    { stanza: "Marketing & Growth", n: 1, rossi: 1 },
+    { stanza: "Squadra cura dei negozianti", n: 1, rossi: 1 },
+    { stanza: "Sicurezza, trust & rischio", n: 1, rossi: 0 },
+  ]);
+  assert.equal(STANZA_AD, "Direzione");
+  // Un colore fuori dai tre resta nel totale e non sporca i conti dei colori.
+  const storto = quadroTrovati([{ ...lista[3], colore: "GIALLO" }] as never, stanzaProva);
+  assert.deepEqual(storto.perColore, { rosso: 0, giallo: 0, verde: 0 });
+  assert.equal(storto.totale, 1);
+});
+
+test("ogni numero del quadro è un filtro: colore, aspetta te, stanza, anche insieme; l'ordine non cambia", () => {
+  const lista = nelQuadro();
+  const k = (xs: { k: string }[]) => xs.map((x) => x.k);
+  assert.deepEqual(k(filtraTrovati(lista, {}, stanzaProva)), ["supporto", "seo", "tech", "dpo", "firma", "preso", "ad"]);
+  assert.deepEqual(k(filtraTrovati(lista, { colore: "rosso" }, stanzaProva)), ["supporto", "seo"]);
+  assert.deepEqual(k(filtraTrovati(lista, { aspettaTe: true }, stanzaProva)), ["supporto", "firma"]);
+  assert.deepEqual(k(filtraTrovati(lista, { stanza: "Direzione" }, stanzaProva)), ["firma", "ad"]);
+  assert.deepEqual(k(filtraTrovati(lista, { stanza: "Direzione", colore: "giallo", aspettaTe: true }, stanzaProva)), ["firma"]);
+  assert.deepEqual(k(filtraTrovati(lista, { colore: null, stanza: null, aspettaTe: false }, stanzaProva)).length, 7, "null vale «tutti»");
+});
+
+test("il quadro si dice in due frasi; i singolari tornano e un colore a zero non si nomina", () => {
+  const q = quadroTrovati(nelQuadro() as never, stanzaProva);
+  assert.equal(fraseQuadro(q), "7 lavori da fare: 2 rossi, 3 gialli, 2 verdi. 2 aspettano una tua parola, 1 promessa è scaduta.");
+  const uno = quadroTrovati([nelQuadro()[1]] as never, stanzaProva);
+  assert.equal(fraseQuadro(uno), "1 lavoro da fare: 1 rosso.");
+  const zero = quadroTrovati([], stanzaProva);
+  assert.equal(fraseQuadro(zero), "Nessun lavoro da fare.");
+  assert.deepEqual(zero.stanze, []);
+});
+
+test("la riga corta di «Se lo affidi» non promette più della frase intera", () => {
+  // Il collaudo del 10/12: «lo fa da solo» sopra un lavoro che toccava un negozio. Il verde e il giallo lo dicono.
+  for (const c of ["verde", "giallo"] as const) assert.match(seLoAffidiBreve(c), /negozi, clienti veri o soldi aspetta la tua firma/);
+  assert.match(seLoAffidiBreve("rosso"), /parte solo con la tua firma/);
 });
