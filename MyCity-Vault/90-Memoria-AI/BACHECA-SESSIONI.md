@@ -29,7 +29,9 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
 | 2026-12-11 11:50 | AD (`session_015BmpnUrZdc8y6gYFW9ACsd`) | **Le prime 20 domande sui difetti del sito.** Risposte: 1 A (la pagina «Vendi su MyCity» aperta a tutti); 2 no, ma «Storie» in basso nel menu hamburger, «Sponsorizza» più in alto, «Analisi» e Copilot fra i servizi; 3 A; 4 A; 6 togliere consegna e prezzo del cliente dall'email al negozio; 7 A; 8 B; 9 no; 10 30 giorni; 11 B; 12 no; 13 sì; 15 A; 16 A; 18 B; 19 A; 20 B; 23 delegata all'AD («chiedi all'AD»), che sceglie B. La 5 e la 21 aspettano una spiegazione. La 9, la 11, la 12 e la 20 aspettano conferma dopo l'avviso legale. Elenco: `consegne/riparazioni/2026-12-11-duecento/risposte-domande.tsv` |
+| 2026-12-11 fra le 10:08 e le 10:31 | AD (`session_01R8112P4XY2K5o8s9pBn5An`) | **«se hai fatto tutto ed è tutto giusto, apri la pr e margia».** La pagina dell'Ufficio nuova è unita alle 12:14 (NicolaeRotaru/ad-mycity#1333). Dentro c'è la cura del settimo collaudo dei fumetti. |
 | 2026-12-11 09:57 | AD (`session_01R8112MSzpvGPJSXcVvYVoo`) | **«se hai fatto tutto ed è tutto giusto, margia».** La richiesta del sito del pulsante è unita alle 09:57. Il pulsante resta spento finché qualcuno non preme «Migrazioni a mano». |
+| 2026-12-11 09:56 | la sessione del menu delle chat (`session_01R8112M3r41uf78s2rA4yMp`) | **«se hai fatto tutto ed è tutto giusto, margia».** Unito il menu delle chat dell'Ufficio (ad-mycity#1325): 14 controlli verdi, 30 prove su 30, due collaudi del senior qa. L'ordine concordato era prima la pagina Ufficio rifatta dalla sessione E (`session_01R8112P4XY2K5o8s9pBn5An`): la parola di Nicola lo cambia. Adesso è E che rimette il suo `Ufficio.tsx` sopra main, con l'elenco di cosa tenere del menu. Subito dopo l'unione ho avvisato tre sessioni. La prima è E. La seconda è la coordinatrice, `session_01R8112L5J5Chpf7sAHpqzYK`. La terza è la sessione delle PR, `session_01R8112Nu3X3ExZo3ntwYSLt` |
 | 2026-12-11 00:10 | AD (`session_01R8112MPrpG3vMDkGZAQ7W3`) | **«Strada B partita IVA».** Finché Nicola non apre la partita IVA, MyCity non incassa niente: niente canoni dell'abbonamento, niente 10% sugli ordini, la merce pagata intera al negozio. I prezzi del listino restano scritti, ma non si incassano. Nel registro: `fiscale.partita-iva`, e sospese `pricing.commissione`, `sdg.pagamento`, `pricing.abbonamento`, `pricing.mycity_gratuita`. Da chiedere ancora a un commercialista abilitato. |
 | 2026-12-10 23:37 | la sessione delle PR (`session_01R8112Nu3X3ExZo3ntwYSLt`) | **«controlla le pr, risolvile, chiedi alle sessioni se si posso margiare e fai il marge».** Le sessioni hanno confermato, e ho unito le richieste verdi. Alle 23:40 i mansionari dei senior (ad-mycity#1317). Alle 23:47 il giro della notizia (ad-mycity#1315). Alle 00:03 dell'11/12 la sveglia dei senior, spenta e in prova (ad-mycity#1323 e N8N#62). La pagina dell'Ufficio resta fuori: il sesto collaudo l'ha bocciata su pochi casi al bordo dello schermo, e la scelta è di Nicola. |
 | 2026-12-10 23:10 | AD (`session_01R8112MSzpvGPJSXcVvYVoo`) | **Pulsante del sito, tetto del mese: 10 siti per il negozio gratis, nessun tetto con l'abbonamento.** Prende il posto della scelta delle 22:10. Per tutti restano 3 pressioni al giorno per negozio. In tutto il marketplace restano 10 siti al giorno. |
@@ -405,9 +407,12 @@ tocca. Aspetta il quarto collaudo del sito, scelto da Nicola alle 22:23. Con lei
 ### Le sessioni attive, aggiornata il 2026-12-10 alle 02:05
 Scritta dalla coordinatrice, su richiesta di Nicola delle 23:40. Chi apre una sessione legge qui chi lavora vicino a lui,
 poi scrive direttamente a quella sessione. Le unioni restano a «Review PR e migration».
-- La pagina Ufficio. Il ramo `claude/adoring-turing-2wx40q` di «Analisi e miglioramento pagina ufficio» e il tasto
-  «ferma» della #1301 si toccano su `Ufficio.tsx`. Per un compito fermato si usa una parola sola: «Fermato». Il riuso
-  di `leggiPunto` in `risposta-chat.ts` è libero: la sessione della chat è archiviata.
+- La pagina Ufficio. Il ramo `claude/adoring-turing-2wx40q` è unito in main l'11/12 alle 12:14 (#1333). Per un
+  compito fermato si usa una parola sola: «Fermato». Le prove sullo schermo dell'Ufficio ora stanno in quattro file:
+  `schermo-comune.mjs` con gli aiuti, poi `c2-schermo`, `c2-schermo-fumetti`, `c2-schermo-vicini` e `c2-schermo-bordo`.
+  Il motivo: un file solo superava i 280 secondi che il banco concede. Una prova nuova va nel file più corto, col
+  browser lanciato nel suo `before()`. La chat con gli allegati (`…NGQ8cvi72mVciwwpi`, che alle 12:14 risultava ferma) si riallinea
+  sopra main quando riparte.
 - I senior che cercano lavoro da soli (#1303 e N8N#59). La frase degli orfani vive in `lib/ufficio/turno.ts`. Chi entra
   per secondo la importa, senza riscriverla. Il flusso 25 è in «prova»: per passarlo a «vero» serve il sì di Nicola.
 - Le caselle dei lavori trovati («Spiegazione caselle lavori senior», ramo `claude/gracious-maxwell-42fppw`). Cambia la
