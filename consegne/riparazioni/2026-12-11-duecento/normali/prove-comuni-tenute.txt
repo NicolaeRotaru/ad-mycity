@@ -20,3 +20,4 @@ R02 · 20 prove comuni per R02-009 (interruttore dell'AI acceso nel mock), 10:45
 tests/unit/onda3-r16-001-nessuno-conta-gli-errori.test.ts · R04 · comune (health di R03, logger di R04) · 10:50
 tests/unit/onda3-r19-001-le-frasi-pubbliche-tenute-ferme.test.tsx · R08 · legge near (R08) e due pagine di nessuno · 10:51
 tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts · R05 · comune · 10:52
+tests/unit/riparazione-r14-riserva-scaduta-pagamento-in-arrivo.test.ts · R08 · comune (webhook/ordini di nessuno) · titolo esatto per caso · 11:00
