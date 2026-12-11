@@ -2703,6 +2703,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 ---
 
 ## Firma 1 dollaro per rifare due scene del video Memento (aggiunta 2026-12-11 19:00)
+- **Stato:** firmata da Nicola l'11/12 alle 19:58 con «ok rifai 1 $». Alle 21:05 ha alzato la firma a 1,50 $. Il motivo è che il freno conta anche i 0,41 $ della prova corta di oggi. Il giro è partito alle 21:12, con 4 scene: telefono, bicchiere, tenda e stanza.
 - **Reparto:** @ai-video.
 - **Colore:** 🔴. Si paga la scheda noleggiata su vast.ai. L'ultimo giro si è fermato a metà, quindi il freno chiede una firma nuova.
 - **Contenuto:** il video corretto è consegne/video/2026-12-11-video-10-minuti/prima-memento-v2.mp4. Il collaudo è COLLAUDO.md accanto. Due scene su dieci sono bocciate. Nella prima la cornetta del telefono vola da sola. Nell'ultima telefono, cappotto e disco hanno colori diversi dalle scene prima. Si rifanno con le foto di partenza descritte meglio, insieme al bicchiere senza i cerchi d'acqua: circa 0,92 $ e circa 70 minuti di scheda. Della firma restano 1,47 $.

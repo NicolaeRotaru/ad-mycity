@@ -1,0 +1,46 @@
+{
+  "id": "prima-rifai",
+  "nota": "Rifacimento di 3 scene del video «prima» (stile Memento), chiesto da Nicola l'11/12/2026 alle 19:58 in chat: «ok rifai 1 $». Il collaudo delle 18:30 aveva bocciato telefono (la cornetta vola da sola) e stanza (oggetti di colori diversi dalle scene prima), più i cerchi d'acqua sul tavolo nel bicchiere. Il generatore vuole almeno 9 s per lavoro e la prova corta copre clip fino a 3,2 s: per questo c'è anche la tenda (il collaudo segnalava l'anta che si richiude da sola). Al montaggio finale le scene si tagliano a 2,2 · 2,8 · 2,8 · 3,2 s e si rimettono al loro posto nel video «prima». Solo oggetti: nessuna persona, nessun volto. NON si pubblica.",
+  "obiettivo": "rifare le scene bocciate del video «prima»: prova creativa per Nicola, non si pubblica",
+  "chiusura": "Guardalo di nuovo.",
+  "varianti": 2,
+  "musica": "musica.mp3",
+  "scene": [
+    {
+      "id": "telefono",
+      "tipo": "genera",
+      "secondi": 2.5,
+      "immagine_prompt": "an old black rotary telephone on a small wooden side table, the black receiver off its cradle lying still on the wooden floor below the table, the black coiled cord stretched from the table down to the receiver on the floor, cinematic film still, dim apartment at night, dark green wallpaper, worn wooden floor, a single warm tungsten lamp, muted teal and amber colours, deep soft shadows, soft film grain",
+      "prompt": "the warm lamp light flickers faintly, the black coiled cord trembles very slightly",
+      "camera": "ferma",
+      "scritta": "03:17"
+    },
+    {
+      "id": "bicchiere",
+      "tipo": "genera",
+      "secondi": 3.2,
+      "immagine_prompt": "a full glass of water standing on a dark polished wooden table, a lamp glowing behind it, cinematic film still, dim apartment at night, dark green wallpaper, worn wooden floor, a single warm tungsten lamp, muted teal and amber colours, deep soft shadows, soft film grain",
+      "prompt": "the warm lamp light flickers faintly and glints on the glass of water",
+      "camera": "ferma",
+      "scritta": "03:05"
+    },
+    {
+      "id": "tenda",
+      "tipo": "genera",
+      "secondi": 2.8,
+      "immagine_prompt": "a half-open window with thin white curtains, pale moonlight entering the dark room, cinematic film still, dim apartment at night, dark green wallpaper, worn wooden floor, a single warm tungsten lamp, muted teal and amber colours, deep soft shadows, soft film grain",
+      "prompt": "the thin white curtains sway gently in the night breeze, the window stays still",
+      "camera": "ferma",
+      "scritta": "00:47"
+    },
+    {
+      "id": "stanza",
+      "tipo": "genera",
+      "secondi": 3.2,
+      "immagine_prompt": "the whole small room seen from the doorway, everything intact and tidy: an old black rotary telephone with its receiver on the cradle on a small wooden side table, an unlit white candle on a wooden table, a long dark wool coat hanging dry on a wall hook, a vintage turntable with a black vinyl record with a cream centre, a tall window with rain on the glass, thin white curtains, cinematic film still, dim apartment at night, dark green wallpaper, worn wooden floor, a single warm tungsten lamp, muted teal and amber colours, deep soft shadows, soft film grain",
+      "prompt": "the camera slowly pulls back through the doorway, the room stays perfectly still",
+      "camera": "indietro-lento",
+      "scritta": "00:00"
+    }
+  ]
+}
