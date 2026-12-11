@@ -1,0 +1,219 @@
+{
+  "collaudatore": "K02",
+  "riparatori": [
+    "R05"
+  ],
+  "aggiornato": "2026-12-11 11:33",
+  "finita": true,
+  "voci": [
+    {
+      "id": "R05-001",
+      "chiave": "api-backend|nella vetrina dei negozi una lettura caduta diventa «nessuna recensione»",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base 9d1bd84497d40eeaeb1c66a3e457549ed0bb5102^ --file lib/queries/vetrina-negozi.ts --prove tests/unit/riparazione-r05-vetrina-lettura-caduta.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): la lettura lancia sia l'errore di store_review_stats sia quello del ripiego dei prodotti (lib/queries/vetrina-negozi.ts:72-105); l'unico chiamante è components/StoreShowcase.tsx (useQuery con isError, ErrorState e «riprova»), nessuna pagina server, sitemap o script la usa: un lancio non fa cadere una pagina. Prove esistenti sugli stessi file verdi."
+    },
+    {
+      "id": "R05-003",
+      "chiave": "frontend-ux|senza la 999zm il link di un'iscrizione senza venditore (modulo 12) offre ancora il «no» a mycity, che il server rifiuta con 409",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base 5f727389a2394e7e2d203513492db902cd7cf941^ --file app/preventivo/[codice]/ConfermaAbbonamento.tsx,app/preventivo/[codice]/page.tsx --prove tests/unit/riparazione-r05-mycity-fermo.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): provati senza colonna mycity null/true/false con fascia vuota e piena: mycityScelto = puo.mycity && !senzaColonnaMyCity (ConfermaAbbonamento.tsx:106) porta al riquadro fermo, la prop arriva da page.tsx:109 col dato vero; con la colonna la casella resta. Lo stato finale del file (con R05-006 e R05-007) non disfa la correzione."
+    },
+    {
+      "id": "R05-005",
+      "chiave": "frontend-ux|con «chiuso fino al…» la scheda orari elenca un giorno alla volta",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-b --base c0b2fdce322e129d00fe5aa5c46a7be1e8ed72c7^ --file components/store-sections/HoursSection.tsx --prove tests/unit/riparazione-r05-orari-chiuso-dal-al.test.tsx,tests/unit/onda3-cucitura-r12-009-i-giorni-chiusi-si-scrivono-e-si-vedono.test.tsx --json"
+      },
+      "nota": "Rimessa uscita 0 (prova nuova + prova comune adattata insieme, e prova comune da sola: anche lei rossa senza correzione). Prova comune adattata non più debole: expect 31=31, test 8=8, nessuno skip; un toContain sul singolo giorno diventa toContain sulla serie più un not.toContain, più stretta di prima. La vetrina raggruppa bene (doppioni, ordine, UTC, a cavallo d'anno, date passate). Parziale perché la voce dice anche «lo stesso per i bollini dell'editor» e components/seller/StoreHoursEditor.tsx non è toccato (non è un file di R05; la domanda per Nicola è nel referto)."
+    },
+    {
+      "id": "R05-006",
+      "chiave": "layout-responsive|sul computer i riquadri di mycity e dell'abbonamento fermo sono larghi quasi il doppio di quelli sotto, e la casella di mycity finisce a 673 px dal suo titolo",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base 5d8cfa884fa2cc459e756aa34fa61768aa2c7615^ --file app/preventivo/[codice]/ConfermaAbbonamento.tsx --prove tests/unit/riparazione-r05-larghezza-riquadri.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): mx-auto max-w-xl sul fieldset «Su MyCity» e sull'abbonamento a scheda singola, md:grid-cols-3 solo con le tre fasce; i passi p-f3 e gap-f2 esistono nella config Tailwind (spacing f1..f6), quindi la classe lavora. R05-003 e R05-007 non lo disfano."
+    },
+    {
+      "id": "R05-007",
+      "chiave": "microcopy|nelle pagine degli abbonamenti di sdg si dice ancora «il tuo negozio» invece di «la tua attività»",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base a6ba45b99273a6547a84e1e2129ca71b9ff5e82b^ --file app/preventivo/[codice]/ConfermaAbbonamento.tsx,lib/agenzia/prodotti-sdg.ts --prove tests/unit/riparazione-r05-sdg-la-tua-attivita.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Le due frasi che la voce nomina (fix: «nelle due frasi») dicono «la tua attività»: ConfermaAbbonamento.tsx:327 e lib/agenzia/prodotti-sdg.ts:26. Il qa la voleva «parziale» per la stessa frase rimasta in lib/products/sdgSeller.ts:48 (ramo col pagamento online spento, file non di R05): la tengo «regge» perché la voce si limita alle due frasi, e quella frase è già nei difetti nuovi del referto. Le descrizioni nel database le riscrive già la 999e con «della tua attività»: lì niente da fare."
+    },
+    {
+      "id": "R05-008",
+      "chiave": "performance|il testo ricco della vetrina non c'è nell'html che leggono google e chi non ha javascript",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-c --base 6b4c6f00d18c21543bdc1df66cbb476f3c039fc4^ --file components/store-sections/SectionRenderer.tsx --prove tests/unit/riparazione-r05-testo-ricco-nell-html-iniziale.test.tsx --json"
+      },
+      "nota": "Rimessa uscita 0 (--file solo SectionRenderer.tsx: in RichTextSection.tsx il diff è solo il passo di armonia p-6→p-f3, mb-3→mb-f2, e i passi esistono nella config). In Node isomorphic-dompurify toglie script, onerror, onclick e javascript:, e sanitizeRichText gira nel render, quindi l'html parte già pulito; il chunk resta separato. Controllato da me: la domanda del negozio è nel precarico del server (lib/queries/precarico.ts:164, stessa chiave di useStorePageData), quindi le sezioni si disegnano sul server e il testo è nell'html iniziale. Non provato in un browser vero."
+    },
+    {
+      "id": "R05-011",
+      "chiave": "stati-ui|la pagina del resoconto per un negozio entrato gratis si apre col titolo «adesso tocca a sdg», poi cambia in «iscrizione su mycity»",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-c --base 76d077e0004330c1cca5dee77c35126995a75367^ --file app/agente/tocca-a-sdg/page.tsx --prove tests/unit/riparazione-r05-titolo-tocca-a-sdg.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): titolo neutro in lettura ed errore (app/agente/tocca-a-sdg/page.tsx:77-78); la fase 'attendo' mostra «Adesso tocca a SDG» ma nasce solo senza gratis, quindi è giusta. Nessun percorso con il titolo sbagliato."
+    },
+    {
+      "id": "R05-012",
+      "chiave": "stati-ui|storie: se il salvataggio della storia fallisce, la foto già caricata resta nel magazzino senza storia",
+      "verdetto": "non_regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-c --base c7a737027952aa93cf99fae13adfd7b48851e182^ --file app/seller/stories/page.tsx --prove tests/unit/riparazione-r05-storie-foto-orfana.test.tsx --json"
+      },
+      "nota": "Rimessa uscita 0, ma la voce non è chiusa come è scritta. Il fix del registro dà due strade e dice «(archiviare, non cancellare)»; la regola della casa è che le foto dei negozi non si cancellano mai, si archiviano. Il riparatore ha scelto di cancellare dal magazzino la foto appena caricata (app/seller/stories/page.tsx:227-241), senza provare la strada «prima la riga con l'immagine in attesa». Resta anche la foto orfana quando l'insert lancia invece di restituire {error} (dichiarato dal riparatore). Se nel magazzino «stories» archiviare non si può, la scelta tocca a Nicola."
+    },
+    {
+      "id": "R05-004",
+      "chiave": "frontend-ux|anche la pagina di un servizio manda all'aiuto chiuso il negozio in verifica",
+      "verdetto": "non_regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-b --base 8b1387a1db08dd263349f1505e9716450fb65466^ --file app/seller/servizi/[servizio]/page.tsx --prove tests/unit/riparazione-r05-servizio-in-verifica.test.ts --json"
+      },
+      "nota": "Cade per la regola 2 della regista sulle prove comuni, non per il merito. Rimessa della prova nuova: uscita 0. Le due prove comuni adattate (la-pagina-del-servizio-regge-se-la-rotta-sbaglia, pagina-servizio-con-lavoro-consegnato) non sono più deboli: hanno solo un finto useProfile «negozio approvato», expect 30=30 e 11=11, test 14=14 e 4=4, nessuno skip. Però la prova rimessa lanciata su ciascuna da sola esce 1 (non_morde): non guardano la correzione, e alla base la pagina non chiama useProfile. La regola dice che una prova comune adattata deve tornare rossa togliendo la correzione, e se manca la voce cade. Nel merito il qa la dà buona: profilo null o in caricamento → /contact, approvato → /seller/help, in verifica → /contact (lib/auth/decisione-portiere.ts:294-315), e la forma vera di Profile coincide col finto. Se la regista legge la regola come «basta che la rimessa della voce morda», la voce regge: ho chiesto alla regista l'11/12.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R05-004-comune1",
+          "uscita": 1,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-b --base 8b1387a1db08dd263349f1505e9716450fb65466^ --file app/seller/servizi/[servizio]/page.tsx --prove tests/unit/la-pagina-del-servizio-regge-se-la-rotta-sbaglia.test.tsx --json"
+        },
+        {
+          "etichetta": "R05-004-comune2",
+          "uscita": 1,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-b --base 8b1387a1db08dd263349f1505e9716450fb65466^ --file app/seller/servizi/[servizio]/page.tsx --prove tests/unit/pagina-servizio-con-lavoro-consegnato.test.tsx --json"
+        }
+      ]
+    },
+    {
+      "id": "R05-009",
+      "chiave": "qa-flussi|la fascia persa con l'ordine già nato non avvisa gli amministratori, il carrello scaduto sì",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-c --base f4f110af33b288881ad3fa9b9c7b328ac6308bfb^ --file lib/stripe/webhook/fascia-al-pagamento.ts --prove tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts,tests/unit/riparazione-r05-fascia-persa-avvisa-admin.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0, e anche ciascuna prova da sola torna rossa senza correzione (la nuova e la comune r12 adattata). Prova comune r12:107 non più debole: da toEqual([]) a toEqual con un solo titolo esatto, expect 17=17, test 4=4, gli altri 3 test invariati. Due lenti (qa sul modello grande, più la mia lettura del diff): l'avviso non può far fallire il webhook. notifyAdmins è async ed è atteso dentro try/catch con logger.error, che non lancia (lib/logger.ts:470-490). Il valore resta false come prima e il chiamante prosegue come prima (ordini.ts:184-185): nessun rimborso, carrello, merce o risposta a Stripe cambiati. La riconsegna dà 23505 e notifyAdmins risponde «già mandato» (comune.ts:171-173). Sonde col notifyAdmins vero: rifiutato, che lancia, admin non letti → false più log. Lo può solo ritardare, se il database si appende: il client Supabase non ha tempo limite (lib/supabase/server.ts:45-50), con tetto a 60 s (vercel.json:22), poi Stripe ritenta senza danno. Non è un rischio nuovo: vale per ogni chiamata al database dello stesso gestore e per il carrello scaduto. Prove del webhook: 255 file, 1660 prove, tutte verdi. Il testo dell'avviso dice una cosa imprecisa sul momento del pagamento: è nei difetti nuovi.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R05-009-comune",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-c --base f4f110af33b288881ad3fa9b9c7b328ac6308bfb^ --file lib/stripe/webhook/fascia-al-pagamento.ts --prove tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts --json"
+        },
+        {
+          "etichetta": "R05-009-nuova",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-c --base f4f110af33b288881ad3fa9b9c7b328ac6308bfb^ --file lib/stripe/webhook/fascia-al-pagamento.ts --prove tests/unit/riparazione-r05-fascia-persa-avvisa-admin.test.ts --json"
+        }
+      ]
+    }
+  ],
+  "campione": {},
+  "nuovi_difetti_visti": [
+    {
+      "titolo": "Nel pannello di prova del preventivo il menu sopra «Abbonamento» si intitola ancora «Il tuo negozio»",
+      "dimensione": "microcopy",
+      "severita": "minore",
+      "file": "components/preventivo/DemoShell.tsx:103",
+      "descrizione": "{ titolo: 'Il tuo negozio', voci: [{ … label: 'Abbonamento' }] }: sul lato SDG il registro dice «la tua attività» (sdg.lessico). Visto leggendo lo stato del codice alla punta di R05 (d130543); da decidere se il pannello di prova va letto come lato SDG o come pannello del negozio MyCity."
+    },
+    {
+      "titolo": "L'avviso nuovo della fascia persa dice che il carrello è stato pagato quando la fascia non si poteva più servire, e di solito è il contrario",
+      "dimensione": "qa-flussi",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/fascia-al-pagamento.ts:76",
+      "descrizione": "Nato con la correzione di R05-009. Il ramo «ordini già nati» si raggiunge quasi sempre su una riconsegna: il primo passaggio ha creato l'ordine perché la fascia era ancora buona, e solo la riconsegna arriva dopo che la fascia è persa (è il caso della prova stessa). Il testo «è stato pagato quando la fascia scelta non si poteva più servire» porta l'amministratore a credere il contrario, e non dice che gli ordini dei negozi mancanti stanno per nascere adesso."
+    },
+    {
+      "titolo": "Se dopo un rimborso per fascia persa la merce non torna in vendita, gli amministratori non lo sanno",
+      "dimensione": "qa-flussi",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/fascia-al-pagamento.ts:127-128",
+      "descrizione": "Lì c'è solo logger.error, mentre quadratura.ts:106-114 e carrello-scaduto.ts:60-67 mandano l'avviso «Merce non rimessa in vendita». Alla riconsegna il carrello già CANCELED va in pagatoSuCarrelloChiuso, che non riprova a rimettere la merce. Letto nel codice dal qa, non riprodotto."
+    },
+    {
+      "titolo": "Su una riconsegna tardiva gli ordini mancanti possono nascere con l'etichetta grezza della fascia, per esempio «Oggi», anche il giorno dopo",
+      "dimensione": "qa-flussi",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/ordini.ts:185",
+      "descrizione": "Con riportata null resta fasciaDellOrdine = fasciaScelta («Oggi · …») su un ordine creato anche il giorno dopo; chi legge l'ordine conta «Oggi» dalla data dell'ordine e legge il giorno sbagliato. Solo letto nel codice dal qa, non riprodotto (il finto non modella più negozi già nati): confidenza 60%, da verificare prima di ripararlo."
+    }
+  ],
+  "fuori_collaudo": {
+    "R05-002": "non_fatto: la rimessa a mano aspetta la firma rimessa_a_mano di Nicola, che non c'è (regola 3 della regista): non giudicata e non collaudata.",
+    "R05-010": "serve_file_altrui: fuori collaudo (regola 3 della regista)."
+  }
+}
