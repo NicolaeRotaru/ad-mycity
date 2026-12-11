@@ -217,5 +217,16 @@
  "regista_secondo": "session_015BmpnWhEMyvKqnzMuUKM6y",
  "regista_secondo_costo_usd": 8.43,
  "regista_terzo": "session_015BmpnZcYfABA6mDDCMAE8c",
- "regista_terzo_costo_usd": 13.15
+ "regista_terzo_costo_usd": 13.15,
+ "controllori": {
+  "C01": {
+   "id": "session_015BmpnXSV88vjayYjjN1vC2",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-c01",
+   "onda": 1,
+   "partenza": "c49b0273df955e12c353b8e05727de0342af0a27",
+   "integrazione": "da72c34805e73a52564f633d2bf60900a3223767",
+   "aperto": "2026-12-11 13:16"
+  }
+ },
+ "integrazione_onda_1": "da72c34805e73a52564f633d2bf60900a3223767"
 }

@@ -202,3 +202,4 @@
 2026-12-11 13:15 · regia · prove SQL sull'unione: 302 migrazioni applicate, 170 file, 169 verdi · rossa onda3-r10-salva-prodotto-colonne-nuove anche da sola, identica alla base (migrazioni e prova non toccate): è la voce aperta R09-009, che diceva «verde sulla base» · la prova nuova di R05 (lucchetto) era rossa solo per l'accesso del Postgres locale: con «trust» è verde, e girano anche le due prove sorelle prima saltate
 2026-12-11 13:08 · regia terzo · girato l'unico messaggio arrivato (R02, già lavorato) · 13,15 $ finali · archiviata · R03 R07 R09 confermano: ferme fino all'unione
 2026-12-11 13:17 · regia · npm run verify sull'unione ✅ (3030 file di prova, 19108 prove, 2 saltate) · integrazione spinta: da72c34 · apro il controllore C01
+2026-12-11 13:17 · C01 · aperto (session_015BmpnXSV88vjayYjjN1vC2) su ad-mycity c49b027, integrazione da72c34, base 4234c20 · tetto 20 $, senza ultracode · da guardare apposta la prova di R02-004 cambiata dopo il collaudo
