@@ -1,9 +1,10 @@
 {
   "collaudatore": "K01",
   "riparatori": [
-    "R01"
+    "R01",
+    "R07"
   ],
-  "aggiornato": "2026-12-11 11:15",
+  "aggiornato": "2026-12-11 11:20",
   "finita": true,
   "voci": [
     {
@@ -125,12 +126,177 @@
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R01-012 --base b21d90a^ --file app/seller/products/import/page.tsx --prove tests/unit/riparazione-r01-caricamento-da-file-letture-cadute.test.tsx --json"
       },
       "nota": "Rimessa sul giro b932b1d con base b21d90a^ uscita 0, e sul primo commit b21d90a con base b21d90a^ uscita 0. La lettura delle categorie che torna con { error } e quella rifiutata accendono l'avviso e fermano il file: niente più righe «categoria inesistente». La lettura dell'utente rifiutata esce dal caricamento con avviso e «Accedi»; con user null senza errore resta il rinvio a /sign-in che c'era già, quindi la pagina non resta in caricamento. Mutanti uccisi: blocco del file spento, catch di getUser, catch delle categorie. Il file scelto prima che le categorie arrivino è un'altra condizione (lettura in corso, non caduta): R01 l'ha già scritto come difetto nuovo."
+    },
+    {
+      "id": "R07-001",
+      "chiave": "architettura|le librerie di produzione hanno una falla critica e due alte che si chiudono senza salti maggiori",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R07-lib --base d233537^ --file package-lock.json --prove tests/unit/riparazione-r07-librerie.test.ts --json"
+      },
+      "nota": "npm ci col lock nuovo, in una copia pulita alla testa c9930d9: uscita 0, quindi lock e package.json sono coerenti. npm audit --omit=dev dopo: 0 critiche, 1 alta (zod, chiede un salto maggiore: già annotata da R07), 9 moderate. Ogni copia nel lock è sicura: cross-spawn 7.1.2, dompurify 3.5.1, ws 8.23.2 (ws 7.5.15 è solo di sviluppo e l'avviso riguarda la 8.x). Il diff del lock tocca 5 voci, tutte salti minori dentro i range di package.json. Mutante: dompurify del lock riportato a 3.4.9, la prova diventa rossa."
+    },
+    {
+      "id": "R07-002",
+      "chiave": "architettura|npm audit trova tre avvisi nuovi nelle librerie del sito (cross-spawn critico, dompurify alto, ws alto) che si chiudono senza aggiornamenti che rompono",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R07-lib --base d233537^ --file package-lock.json --prove tests/unit/riparazione-r07-librerie.test.ts --json"
+      },
+      "nota": "Stesso commit, stessa prova e stesse misure della voce delle librerie di produzione: npm audit --omit=dev non elenca più cross-spawn, dompurify né ws; npm ci passa col lock nuovo. Nessuna rottura accanto."
+    },
+    {
+      "id": "R07-003",
+      "chiave": "architettura|il readme dice di applicare le migrazioni dal sql editor di supabase e che sono idempotenti",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R07-readme --base ef2b581^ --file README.md --prove tests/unit/riparazione-r07-readme.test.ts --json"
+      },
+      "nota": "Rimessa sulla testa c9930d9 con base ef2b581^ uscita 0, con base c9930d9^ uscita 0, e sul primo commit ef2b581 uscita 0. Lo script scripts/applica-migrazioni-mancanti.sh esiste, vuole davvero SUPABASE_DB_URL e ordina con LC_ALL=C sort come apply.sh. Il README dice il vero anche su 001 e 002 non idempotenti, e il SQL Editor resta solo un'eccezione con l'avviso. Mutante «sort -V» nel README: la prova diventa rossa."
+    },
+    {
+      "id": "R07-004",
+      "chiave": "deploy-sre|il readme insegna a chi arriva cose false: migrazioni «tutte ripetibili senza paura», solo fino alla 037, next 14, node 20 e lavori a orario da fuori",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R07-readme --base ef2b581^ --file README.md --prove tests/unit/riparazione-r07-readme.test.ts --json"
+      },
+      "nota": "Le sei righe citate dal registro ora dicono il vero: Next 15 (^15.5.18), Node 24 (engines 24.x, .nvmrc, CI), nessun nome fisso dell'ultima migrazione (il comando dà 999zt), cron su Vercel Cron come in vercel.json con orari giusti. Mutante «ogni 10 min» diventato «ogni 5 min»: la prova resta verde, perché non confronta la tabella con vercel.json. È un buco della prova, non della voce. La tabella scrive POST dove Vercel chiama in GET, ma c'era già alla base e le rotte accettano tutti e due."
+    },
+    {
+      "id": "R07-005",
+      "chiave": "frontend-ux|una posizione salvata fuori da piacenza si riapre come «confermata» e senza avviso: il negozio lo scopre solo al momento dell'invio",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R07-005 --base 9475d30^ --file components/StoreLocationPicker.tsx --prove tests/unit/riparazione-r07-posizione-salvata-fuori-zona.test.tsx --json"
+      },
+      "nota": "Il riquadro chiama la stessa funzione dentroLAreaServita della route (StoreLocationPicker.tsx:56, app/api/seller/apply/route.ts:289), senza arrotondare. Mutanti uccisi: primo onChange con la posizione vera al posto di quella confermabile, avviso con un'altra frase. Usi: SellerApplicationForm e VendorForm bloccano l'invio se la posizione non è confermata. Così un negozio già salvato fuori zona deve rimettere il segnaposto prima di salvare altro: è coerente con la route, che lo rifiuterebbe comunque."
+    },
+    {
+      "id": "R07-006",
+      "chiave": "microcopy|la campanella della posta spenta dice ancora «avvisa tu il negozio», ma ora l'email arriva fino a 3 giorni dopo",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Controllato da K01 sulla base 4234c206 con git show 4234c206:app/api/orders/cod/route.ts righe 206-226 e 4234c206:lib/stripe/webhook/posta-non-partita.ts righe 55-135. La campanella del contanti dice già che il «Nuovo ordine» e la conferma sono in coda e partono da sole «entro 3 giorni», anche se l'ordine viene annullato. La campanella della posta spenta dice IN_CODA_FINCHE_LA_POSTA_TORNA quando l'email è in coda. «Avvisa tu» resta solo dove l'email non può andare in coda, ed è giusto. Il difetto non c'era più alla base."
+    },
+    {
+      "id": "R07-007",
+      "chiave": "microcopy|nello stesso riquadro la posizione si chiama «pin» in cinque frasi e «segnaposto» nella frase nuova",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R07-007 --base 57ca0f3^ --file components/StoreLocationPicker.tsx --prove tests/unit/riparazione-r07-posizione-un-solo-nome.test.tsx --json"
+      },
+      "nota": "La prova monta il componente con la mappa finta e legge i testi a video. Nel riquadro non resta nessun «pin», nemmeno in aria-label, title o placeholder. Mutanti uccisi: «trascina il pin» nel suggerimento fisso, «sposta il pin» in «indirizzo non trovato». Il «pin» di components/VendorForm.tsx:285 sta nel modulo, fuori dal riquadro: R07 l'ha già annotato come difetto nuovo."
+    },
+    {
+      "id": "R07-008",
+      "chiave": "qa-flussi|la prova che i dati demo si caricano ancora esiste, ma la ci non la lancia: si erano già rotti una volta senza allarme",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R07-008 --base 9f374e5^ --file .github/workflows/ci.yml --prove tests/unit/riparazione-r07-ci.test.ts --json"
+      },
+      "nota": "Script lanciato come in CI su un Postgres 16 locale con migrazioni e semine vere: uscita 0 in 28 secondi. Con una semina rotta (SELECT 1/0) esce 1. Il passo sta nel lavoro rls-locale, dopo il servizio postgres, con le variabili PG* del lavoro, senza continue-on-error né «|| true». YAML valido. Rendere muto il passo lascia verde la prova della CI: lo scrivo come difetto nuovo. Non provato su Postgres 17 del servizio CI."
+    },
+    {
+      "id": "R07-009",
+      "chiave": "qa-flussi|la prova del contratto fra mycity e il flusso n8n degli inviti si salta sempre in ci, senza che nessuno lo dichiari",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R07-009 --base 2a8197a^ --file .github/workflows/ci.yml --prove tests/unit/riparazione-r07-ci.test.ts --json"
+      },
+      "nota": "Chiude solo metà della voce. Il pezzo «senza che nessuno lo dichiari» è chiuso: il passo controlla lo stesso percorso della prova comune (tests/unit/agenti/fasce-inviti-contratto.test.ts:46) ed emette un ::warning:: esattamente quando la prova si salta. Il pezzo «si salta sempre in CI» resta: il deposito N8N non c'è nella CI, quindi la prova non gira mai e il warning esce a ogni corsa. Per farla girare serve un checkout del deposito N8N nella CI, con un token se è privato: è la domanda che R07 ha già messo per Nicola. Mutante sul percorso del passo: la prova diventa rossa."
+    },
+    {
+      "id": "R07-011",
+      "chiave": "stati-ui|in una chat con più di 500 messaggi, riaprendola si vedono i primi 500 e i più recenti non compaiono",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R07-011 --base 8faa890^ --file app/messages/[id]/page.tsx --prove tests/unit/riparazione-r07-chat-lunga-ultimi-messaggi.test.tsx --json"
+      },
+      "nota": "Riaprendo una chat lunga si vedono gli ultimi 500 messaggi, in ordine dal più vecchio al più nuovo. reverse() lavora su un array nuovo, non sulla cache. I messaggi in tempo reale vanno in fondo; lo scroll iniziale va all'ultimo e segna-come-letti passa solo l'id della chat (letti nel codice). Mutante .limit(499) ucciso. Effetto accanto: ora sono i messaggi più vecchi dei 500 a non vedersi più, perché non c'è «carica precedenti». Lo scrivo come difetto nuovo minore."
+    },
+    {
+      "id": "R07-012",
+      "chiave": "stati-ui|«negozio del mese»: se la lettura del proprio voto cade, la pagina mostra come se non avessi votato",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R07-012 --base 6ab19c9^ --file app/shop-of-month/page.tsx --prove tests/unit/riparazione-r07-negozio-del-mese-voto-non-letto.test.tsx --json"
+      },
+      "nota": "Rimessa sul commit 6ab19c9 uscita 0, e su 088315d con base 6ab19c9^ uscita 0. Se la lettura del proprio voto cade compare l'avviso con «Riprova» e i pulsanti «Vota» restano fermi. Il non connesso esce prima e non vede né errore né pulsanti fermi; un errore della classifica ha il suo avviso. Mutanti uccisi: tolto votoNonLetto dal disabled, tolto il throw dell'errore. Sopravvive un «Riprova» che sblocca senza rileggere, ma il codice rilegge davvero (contatore rilettura nell'effetto). Il caso della lettura lenta, non caduta, è un'altra condizione: lo scrivo come difetto nuovo."
     }
   ],
   "campione": {
     "R01": {
       "accettato": false,
       "nota": "lotto sotto 40 voci: il campione non esiste, tutte le 8 voci riparate hanno il giudizio pieno"
+    },
+    "R07": {
+      "accettato": false,
+      "nota": "lotto sotto 40 voci: il campione non esiste, tutte le 10 voci riparate e la voce già riparata prima hanno il giudizio pieno"
     }
   },
   "nuovi_difetti_visti": [
@@ -147,6 +313,27 @@
       "severita": "minore",
       "file": "app/product/[id]/page.tsx:422-426",
       "descrizione": "Finché la lettura della propria recensione è in corso, miaRecensione è undefined e la scheda cade sul modulo con le stelline (1664-1688); quando la lettura torna, il modulo sparisce e compare la frase. Non c'è uno stato «sto controllando». Nasce dalla correzione di R01-004, che prima mostrava sempre il modulo. Letto nel codice, non visto in un browser."
+    },
+    {
+      "titolo": "Nel negozio del mese, mentre il proprio voto si sta ancora leggendo, «Vota» è libero e può sovrascrivere il voto già dato",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "app/shop-of-month/page.tsx:269",
+      "descrizione": "Il pulsante è fermo solo con vote.isPending, isVoted o votoNonLetto. Finché la lettura del proprio voto non è tornata (lenta, non caduta), isVoted è falso e votoNonLetto pure: un clic su «Vota» manda un upsert (riga 113) che sostituisce il voto di prima nello stesso mese. C'era già alla base. Letto nel codice, non visto girare."
+    },
+    {
+      "titolo": "In una chat con più di 500 messaggi i messaggi più vecchi non si possono più vedere",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "app/messages/[id]/page.tsx:195-200",
+      "descrizione": "La lettura ora prende gli ultimi 500 messaggi, come voleva la riparazione, ma non c'è un «carica i precedenti»: in una chat lunga tutto quello che viene prima dei 500 non compare più in nessun modo. Prima mancavano i più recenti, ora i più vecchi. Letto nel codice."
+    },
+    {
+      "titolo": "La prova della CI sulle semine dei dati demo resta verde anche se il passo viene reso muto",
+      "dimensione": "qa-flussi",
+      "severita": "minore",
+      "file": "tests/unit/riparazione-r07-ci.test.ts",
+      "descrizione": "La prova controlla che il passo esista e stia nel lavoro rls-locale, ma non guarda continue-on-error né «|| true». Con l'uno o l'altro aggiunto in .github/workflows/ci.yml la prova resta verde (provato con due mutanti nella copia di collaudo), e una semina rotta tornerebbe a non dare allarme."
     }
   ]
 }

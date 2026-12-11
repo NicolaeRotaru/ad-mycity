@@ -60,3 +60,4 @@
 2026-12-11 11:19 · K01 · collaudo · guardia ✅ · collaudo ✅ · nessuna
 2026-12-11 11:19 · onda 1 · prova-unione ✅
 2026-12-11 11:20 · R09 · finita · guardia ✅ · referto 15 di 15 ✅ · dato a K01 (terzo); R01 referto 🔴 atteso: giro di correzione in corso
+2026-12-11 11:21 · K01 · verdetto su R07: 10 reggono, 009 parziale → scelta di Nicola (deposito n8n nella CI)

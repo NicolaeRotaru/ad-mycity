@@ -5,3 +5,4 @@
 - R04-001: testo legale dei termini del recesso cambiato per dire quello che il calcolo fa già: da guardare all'unione.
 - R07: vuoi che la prova del contratto n8n giri davvero nella CI? Serve una copia del deposito di n8n, con un token se è privato.
 - Prove che cadono solo con la macchina carica (non dei riparatori): la campanella del contante (R05), il pulsante del sito dopo la pressione (R07).
+- Il cancello dello stop delle sessioni segnala che SendMessage non ha una guardia in .claude/settings.json (lo ha visto K01): solo Nicola può toccare quel file.
