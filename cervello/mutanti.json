@@ -14744,7 +14744,7 @@
   "difetto": "Ufficio-cielo-del-server",
   "nome": "il cielo torna a calcolarsi durante il disegno, anche sul server: con l'ora del browser su un'altra luce lo sfondo resta quello del server",
   "file": "pannello/src/components/ufficio/Ufficio.tsx",
-  "cerca": "  const cielo = cieloScelto ?? cieloVero ?? \"notte\";",
+  "cerca": "  const cielo = cieloScelto ?? cieloVero;",
   "sostituisci": "  const cielo = cieloScelto ?? (luce(oraPiacenza()) as \"giorno\" | \"tramonto\" | \"notte\");",
   "test": "cervello/test/c2-schermo-sera.test.mjs",
   "perche_conta": "Verificato l'11/12/2026 verso le 17:30: col difetto messo apposta la prova è rossa (a mezzogiorno nel browser lo sfondo restava quello del tramonto del server), col codice vero è verde."

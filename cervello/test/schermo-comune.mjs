@@ -121,7 +121,8 @@ export async function spegni() {
 // arrivato il brutto tempo vero: con nebbia, pioggia o neve l'Ufficio stende un velo, cioè una seconda tela sopra la
 // pianta, e `locator("canvas")` ne trovava due e si fermava. Le prove dipendevano dal tempo che fa a Piacenza.
 // Adesso il tempo lo decide la prova: `/api/ufficio/meteo` risponde quello che dice `tempo` (di base «nessun tempo»,
-// come quando il servizio non risponde), e `ora` ferma l'orologio del browser all'ora di Piacenza scelta, oggi.
+// come quando il servizio non risponde), e `ora` porta l'orologio del browser all'ora di Piacenza scelta, oggi: da lì
+// il tempo scorre (`setSystemTime`), perché con l'orologio fermo le pause dei tocchi non finirebbero mai.
 // La pianta si cerca per quello che è, mai come «la prima tela»: dopo una scheda c'è anche la tela della faccia.
 export const PIANTA = '.uf-stage canvas[role="img"]';
 /** Quante volte la pagina ha chiesto il meteo e ha avuto la risposta della prova, per pagina aperta. */
@@ -138,7 +139,7 @@ export function istanteDiPiacenza(ora, oggi = Date.now()) {
 /** Apre una pagina e restituisce {p, errori} — un errore in console È un risultato. */
 export async function apri(percorso, formato = TELEFONO, { tempo = null, ora = null } = {}) {
   const p = await browser.newPage(formato);
-  if (ora) await p.clock.setFixedTime(new Date(istanteDiPiacenza(ora)));
+  if (ora) await p.clock.setSystemTime(new Date(istanteDiPiacenza(ora)));
   meteoRisposto.set(p, 0);
   await p.route("**/api/ufficio/meteo", (r) => {
     meteoRisposto.set(p, meteoRisposto.get(p) + 1);
@@ -213,7 +214,7 @@ export async function apriEFai(p, nome, dopo) {
 // spostandosi a destra di etichetta in etichetta, usciva dalla pianta su quasi ogni schermo; e sul telefono il fumetto
 // di un compito in coda, per un senior della prima fila senza segnalino, copriva il nome della stanza.
 export const adesso = () => Date.now();
-// `base`: l'adesso del browser, quando la prova gli ferma l'orologio a un'altra ora (vedi `apri`, opzione `ora`).
+// `base`: l'adesso del browser, quando la prova gli porta l'orologio a un'altra ora (vedi `apri`, opzione `ora`).
 export const isoFa = (min, base = adesso()) => new Date(base - min * 60000).toISOString();
 export const compitoFinto = (id, chi, stato, minFa, base = adesso()) => ({ id, chi, squadra: false, stato, testo: "Un compito di prova", creato: isoFa(minFa + 5, base), aggiornato: isoFa(minFa, base), esito: stato === "fatto" ? "Fatto: provato." : stato === "errore" ? "Invalid bearer token" : null, risposta: null, chat: null });
 export const sovrapposti = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + (b[3] ?? 22) && b[1] < a[1] + (a[3] ?? 22);
