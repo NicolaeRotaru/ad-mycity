@@ -3,36 +3,6 @@
   "aggiornato": "2026-12-11 12:54",
   "scansioni": [
     {
-      "quando": "2026-11-15 06:59",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "71ddb607ef81"
-      }
-    },
-    {
-      "quando": "2026-11-15 07:42",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-1180"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/riparazione/sorveglia.sh": "ffc7f8900cac"
-      }
-    },
-    {
       "quando": "2026-11-15 07:42",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
@@ -7386,6 +7356,34 @@
         "pannello/src/lib/ufficio/leggi-compiti.ts": "d49bf1c696ec",
         "pannello/src/lib/ufficio/meteo.ts": "797a5a5d7a8e",
         "pannello/src/lib/ufficio/risposta.ts": "43d0a0bef4db"
+      }
+    },
+    {
+      "quando": "2026-12-11 10:28",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/seller/apply/route.ts": "7bb98ddbc898"
+      }
+    },
+    {
+      "quando": "2026-12-11 10:28",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "components/SellerApplicationForm.tsx": "a61907ba0d0e"
       }
     },
     {

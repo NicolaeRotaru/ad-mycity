@@ -1,7 +1,7 @@
 ---
 tipo: archivio-lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-11 12:55
+aggiornato: 2026-12-11 13:05
 ---
 
 # 🗄️ Archivio — le voci chiuse del lavoro aperto
@@ -27,6 +27,10 @@ Alle 12:55 lo stesso giro ha portato qui altre tre voci della SEO dell'11/12, un
 - **Avviso automatico a Bing quando nasce una pagina (IndexNow), aperto il 2026-12-11 12:12.** Codice nella mycity#442, in bozza: le prove non hanno girato in sessione. Tocca a Nicola la card #353 (controlli verdi, unione, chiave `INDEXNOW_KEY` su Vercel). Manca l'aggancio sul prodotto creato dal negozio nel suo pannello, che oggi scrive dal browser. Senior: seo, lavoro t-6e2544, promesso entro il 2026-12-12.
 - **Il nome del sito per Google, aperto il 2026-12-11 12:30.** La home dice a Google che il sito si chiama «MyCity», con «MyCity Piacenza» come nome alternativo. PR del sito 443, da unire. Dopo il rilascio: Rich Results Test e reindicizzazione della home in Search Console. Consegna `consegne/seo/2026-12-11-nome-del-sito-per-google.md`.
 - **Consegna e reso veri nell'etichetta del prodotto per Google (aperto 2026-12-11 12:21).** Compito di Nicola dall'Ufficio, lavoro t-dae794 del seo. Codice pronto nella PR https://github.com/NicolaeRotaru/mycity/pull/444, prova 7 su 7 (girata con Node: npm è bloccato dalla rete della sessione). Resta: unirla (Nicola), provarla col Rich Results Test, e la card #354 per pudding, hummus e pesto, che oggi direbbero «reso 14 giorni».
+
+Alle 13:05 è passata qui anche una voce di novembre ormai chiusa: le sue tre carte (#243, #244, #245) sono tutte in archivio.
+
+**Il piano per chiudere più difetti dentro il limite è firmato** (15/11 alle 06:16). Hai firmato 6 decisioni su 7. Manca la percentuale vera del limite settimanale, da leggere nell'app: è la carta #243. L'onda 1 è costata circa 5 $ per difetto chiuso, l'onda 2 circa 27 $, soprattutto per registe e riletture. Fino a giovedì 19/11 alle 10:00 il piano spende al massimo circa 350 $ per circa 35-45 difetti. La settimana dopo ne chiude circa 90-110, fino a circa 170 con le tue firme. La fase 0 è fatta (2026-11-15 06:55): il registro del sito segna i 78 difetti chiusi dall'onda 2, nella richiesta ad-mycity#959. Sono al lavoro due sessioni. L'officina costruisce sei programmi per i costi. Il collaudatore K10 giudica le 11 voci riparate senza giudizio. Le regole nuove sono scritte nella skill `riparazione`, sezione «Le regole del 15/11». Le tre regole generali sono nel manuale dell'AD, numeri 25, 26 e 27. Piano: `consegne/audit/2026-11-15-lezioni-onde/piano.md`. Richiesta: ad-mycity#958, carta #245. La scelta sul sorvegliante bocciato due volte è la carta #244.
 
 ## Spostate il 2026-12-07 alle 13:45
 

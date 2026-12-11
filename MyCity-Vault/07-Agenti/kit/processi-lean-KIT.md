@@ -63,7 +63,7 @@ Un cambio piccolo e misurato vale più di una riorganizzazione grande e non misu
 ## F. I processi di MyCity che si ripetono
 | Processo | Fatti da leggere | Dove guardare per primo |
 |---|---|---|
-| ingresso di un negozio | `negozi.modalita-demo`, `negozi.ingresso` | i passaggi dopo l'iscrizione, che è già solo email e password |
+| ingresso di un negozio | `negozi.modalita-demo`, `negozi.ingresso` | i passaggi dopo l'iscrizione; quali campi servono per iscriversi e quali si compilano dopo dal pannello si leggono ogni volta in `negozi.modalita-demo`, mai copiati qui, perché cambiano |
 | contenuti di un cliente dei servizi | `agenzia.lavoro-all-accettazione`, `social.ritmo` | approvazioni e passaggi di mano fra bozza e pubblicazione |
 | consegna | `logistica.bici-consegna`, `consegna.fasce-orarie`, `consegna.cliente-assente` | il tempo di Nicola fra ritiro e porta del cliente |
 | rimborso dei contanti | `pagamenti.rimborso-contanti` | i passaggi a mano rimasti dentro il percorso mezzo automatico |
