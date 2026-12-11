@@ -301,15 +301,40 @@ await prova("ogni mansionario sa chiamare un collega e chiude con la riga 🤝 C
   assert.deepEqual(mancano, [], "node cervello/colleghi.mjs carta --applica");
 });
 
-await prova("ogni senior con la lista fissa ha la squadra scritta, uguale a quella calcolata", () => {
+// Le squadre scritte si controllano col guardiano (colleghi veri, dentro i limiti), NON contro quella ricalcolata
+// dal corpo: una riga «chiedi a @seo» aggiunta da un'altra sessione la renderebbe rossa per tutti (collaudo lente B,
+// 11/12). Il riallineamento è un avviso di `colleghi.mjs squadre`, non un rosso della suite.
+await prova("sul parco vero ogni squadra scritta passa il guardiano: colleghi veri e dentro i limiti", () => {
+  const colleghi = new Map([...parco]);
   const storti = [];
-  for (const n of parco.keys()) {
-    const s = C.squadraDi(n, parco);
-    if (s.tutti) continue;
-    const scritta = C.squadraScritta(parco.get(n)) || [];
-    if (!scritta.length || scritta.join(",") !== s.squadra.join(",")) storti.push(n);
+  let conSquadra = 0;
+  for (const [n, testo] of parco) {
+    if (!C.squadraScritta(testo)) continue;
+    conSquadra++;
+    const v = S.verdettoAgente(`${n}.md`, testo, colleghi);
+    if (!v.ok) storti.push(`${n}: ${v.guai[0]}`);
   }
-  assert.deepEqual(storti, [], "node cervello/colleghi.mjs squadre --applica");
+  assert.ok(conSquadra > 0, "nessuna squadra scritta: il guardiano non avrebbe guardato niente");
+  assert.deepEqual(storti, []);
+});
+
+await prova("una riga nuova nel corpo di un mansionario non rende rossa la suite: è un avviso da riallineare", () => {
+  const vm = parco.get("visual-merchandiser") + "\n- chiedi a @seo\n";
+  const finto = new Map([...parco, ["visual-merchandiser", vm]]);
+  const v = S.verdettoAgente("visual-merchandiser.md", vm, finto);
+  assert.equal(v.ok, true, v.guai.join(" | "));
+  const r = spawnSync("node", [SCRIPT, "squadre"], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /da riallineare/);
+});
+
+await prova("--applica del guardiano ripara col kit ma tiene la squadra dentro i limiti", () => {
+  const rotto = senior("capo", `${KIT}, mcp__Supabase__execute_sql, Agent(lettore, libero, capo)`);
+  const t = S.strumentiRiparati("capo.md", rotto, parcoFinto);
+  assert.equal(t[t.length - 1], "Agent(lettore)", t.join(", "));
+  assert.ok(!t.includes("mcp__Supabase__execute_sql"));
+  const riscritto = S.conStrumenti(`---\nname: x\ntools:\n  - Read\n  - Agent\nmodel: sonnet\n---\n`, t);
+  assert.match(riscritto, /\ntools: [^\n]*Agent\(lettore\)\nmodel: sonnet\n/, riscritto);
 });
 
 await prova("il capo dei video nomina chi serve per un reel: regista, parole, grafiche, didascalia, montaggio", () => {

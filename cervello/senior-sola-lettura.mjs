@@ -235,13 +235,29 @@ export function verdettoAgente(nome, testo, colleghi = null) {
   return { nome, promette, tools, ok: guai.length === 0, guai };
 }
 
-/** Il testo del mansionario con il campo `tools:` scritto (o riscritto) nel frontmatter. */
+/** Il testo del mansionario con il campo `tools:` scritto (o riscritto, tutte le sue righe) nel frontmatter. */
 export function conStrumenti(testo, tools = KIT_SOLA_LETTURA) {
   const { fm, corpo } = separaFrontmatter(testo);
   const riga = `tools: ${tools.join(", ")}`;
   if (fm == null) return `---\n${riga}\n---\n${testo}`;
-  const nuovoFm = /^tools:\s*.*$/m.test(fm) ? fm.replace(/^tools:\s*.*$/m, riga) : `${fm}\n${riga}`;
-  return `---\n${nuovoFm}\n---\n${corpo}`;
+  const campo = campoTools(fm);
+  if (!campo) return `---\n${fm}\n${riga}\n---\n${corpo}`;
+  const righe = fm.split("\n");
+  righe.splice(campo.da, campo.a - campo.da + 1, riga);
+  return `---\n${righe.join("\n")}\n---\n${corpo}`;
+}
+
+/**
+ * Gli strumenti con cui `--applica` ripara un senior bocciato: il kit della sola lettura, PIÙ la sua squadra
+ * `Agent(…)` ristretta ai colleghi che restano dentro i limiti. Prima dell'11/12 il kit la cancellava, e il
+ * senior riparato non poteva più chiamare nessuno da capo (collaudo lente B). Pura quando riceve `colleghi`.
+ */
+export function strumentiRiparati(nome, testo, colleghi = null) {
+  const io = String(nome).replace(/\.md$/, "");
+  const mappa = colleghi ?? colleghiDalDisco();
+  const vecchia = (strumentiDichiarati(separaFrontmatter(testo).fm) || []).map(squadraDichiarata).find((x) => x) || [];
+  const tenuta = vecchia.filter((c) => c !== io && mappa.has(c) && dentroILimiti(mappa.get(c)).ok);
+  return tenuta.length ? [...KIT_SOLA_LETTURA, `Agent(${tenuta.join(", ")})`] : [...KIT_SOLA_LETTURA];
 }
 
 function leggiAgenti(dir = CARTELLA_AGENTI) {
@@ -262,7 +278,7 @@ function main() {
     for (const a of agenti) {
       const v = verdettoAgente(a.nome, a.testo);
       if (v.ok) continue;
-      writeFileSync(a.percorso, conStrumenti(a.testo));
+      writeFileSync(a.percorso, conStrumenti(a.testo, strumentiRiparati(a.nome, a.testo)));
       scritti++;
     }
     console.log(`✍️  scritto il campo tools: in ${scritti} mansionari.`);

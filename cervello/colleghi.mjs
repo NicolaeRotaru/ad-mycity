@@ -44,6 +44,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { PERCORSO_REGISTRO_FATTI } from "./coerenza-fatti.mjs";
+import { testoDelCapo } from "./colleghi-testo-capo.mjs";
 import { CARTELLA_AGENTI, campoTools, dentroILimiti, parcoSenior, separaFrontmatter, squadraDichiarata, strumentiDichiarati } from "./senior-sola-lettura.mjs";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
@@ -51,7 +53,8 @@ export const RADICE = resolve(QUI, "..");
 export const TETTO_ID = "squadra.tetto-colleghi";
 /** Oltre questo numero il registro non si crede: un refuso («50») non diventa un permesso. */
 export const TETTO_MASSIMO = 12;
-const REGISTRO = () => (process.env.COERENZA_FATTI_REGISTRO ? resolve(process.env.COERENZA_FATTI_REGISTRO) : join(RADICE, "MyCity-Vault/90-Memoria-AI/registro-fatti.json"));
+// Il registro dei fatti lo SCRIVE solo coerenza-fatti.mjs: da lì si prende anche il percorso, qui si legge e basta.
+const REGISTRO = () => PERCORSO_REGISTRO_FATTI;
 
 class ErroreUso extends Error {}
 
@@ -262,24 +265,8 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
 // A. IL CAPO IN CIMA
 // ─────────────────────────────────────────────────────────────────────────────────────────────────
 
-export function testoDelCapo({ senior, lavoro, tetto, squadra }) {
-  const chi = squadra.tutti
-    ? `Puoi chiamare qualunque senior; quelli del tuo mestiere, secondo il tuo mansionario: ${squadra.squadra.join(", ") || "nessuno nominato"}.`
-    : `Lo strumento ti lascia chiamare solo la tua squadra: ${squadra.squadra.join(", ")}.`;
-  return [
-    `Sei @${senior} e per questo lavoro sei il CAPO REPARTO. Sei la sessione in cima: hai lo strumento Agent e chiami tu i colleghi.`,
-    "",
-    `IL LAVORO: ${lavoro}`,
-    "",
-    `LA SQUADRA: ${chi}`,
-    "COME CHIAMI UN COLLEGA: gli dai l'obiettivo, i dati di partenza e il file dove consegnare. Più colleghi insieme quando i pezzi sono indipendenti; quando ti serve il suo pezzo per andare avanti lo chiami con run_in_background: false.",
-    "IL COSTO: ogni collega è una sessione in più. Per un pezzo meccanico (contare, copiare, impaginare, correggere refusi) passa model: \"sonnet\" nella chiamata; il modello grande solo dove serve giudizio.",
-    `IL TETTO: al massimo ${tetto} colleghi per questo lavoro. Oltre, lo strumento risponde no: chiudi con quello che hai e scrivi in «SERVE DA NICOLA» chi altro serviva e perché.`,
-    "I COLORI NON CAMBIANO: spese, pubblicazioni e messaggi a persone vere restano gialli o rossi. Li prepari completi e li accodi in MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md: non li esegui.",
-    "Il pezzo di un altro mestiere lo fa il collega di quel mestiere, non tu: tu decidi, coordini, metti insieme e rispondi della consegna.",
-    "Chiudi col formato del tuo mansionario. Nella riga FATTO scrivi quali colleghi hai chiamato e cosa ha consegnato ognuno.",
-  ].join("\n");
-}
+// Il testo del capo sta in un file suo, che non scrive niente: qui restano le mani (processi e file).
+export { testoDelCapo };
 
 /** Il comando che fa partire il capo. Puro: niente processi. */
 export function comandoDelCapo({ senior, prompt, modello, impostazioni }) {
@@ -513,6 +500,10 @@ async function main(argv) {
     console.log(`   ${liberi.length} con tutti gli strumenti, possono chiamare chiunque: ${liberi.map((s) => s.nome).join(", ")}`);
     console.log(`   ${senza.length} senza colleghi nominati nel mansionario${senza.length ? `: ${senza.map((s) => s.nome).join(", ")}` : ""}`);
     console.log(`   ${fuori} legami tolti perché il collega ha poteri più larghi (lo chiedono all'AD con 🤝 CHIEDO A)`);
+    // Avviso, non rosso: un mansionario ritoccato da un'altra sessione (una riga «chiedi a @seo») non deve
+    // fermare la suite di tutti. La squadra scritta resta sicura comunque: la controlla il guardiano.
+    const storte = tutte.filter((s) => !s.tutti && (squadraScritta(parco.get(s.nome)) || []).join(",") !== s.squadra.join(","));
+    console.log(`   ${storte.length} da riallineare (la squadra scritta non è quella che il mansionario nomina oggi)${storte.length ? `: ${storte.slice(0, 8).map((s) => s.nome).join(", ")}${storte.length > 8 ? " …" : ""} → node cervello/colleghi.mjs squadre --applica` : ""}`);
     return 0;
   }
 

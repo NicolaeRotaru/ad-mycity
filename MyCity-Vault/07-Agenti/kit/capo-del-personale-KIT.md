@@ -110,9 +110,9 @@ Un piano ha cinque righe, non di più:
   un giro vero). Due notizie in una settimana bastano a superare la soglia di 0,65 milioni che fa saltare la prova a
   campione. Il tetto di 8 della notizia è più basso dei 12 della regola ⑱: valgono tutti e due, ognuno per il suo giro.
 - **I tetti adesso sono tre, ognuno per il suo giro**: 5 colleghi per un lavoro da capo (`squadra.tetto-colleghi`, 11/12),
-  8 senior per una notizia (`squadra.tetto-notizia`, 10/12), 12 senior o 2 milioni di token per un'ondata dell'AD
+  8 colleghi per una notizia (`squadra.tetto-notizia`, 10/12), 12 aiutanti o 2 milioni di token per un'ondata dell'AD
   (regola ⑱). Lettura mia, da confermare con l'AD: se l'AD fa partire più capi insieme, i senior si sommano per la
-  regola ⑱. Due capi al tetto pieno fanno 12 senior, cioè già il limite.
+  regola ⑱. Due capi al tetto pieno fanno 12 aiutanti, cioè già il limite.
 - **Un lavoro da capo al tetto pieno costa quanto un turno intero.** Il capo più 5 colleghi fanno fra 0,95 e 1,11
   milioni di token. Il conto: il capo 263 mila (il capo del personale alla prima pagella, 9/12), ogni collega fra 138 e
   169 mila (le due prove del 9/12). È una stima: nessun lavoro vero da capo è ancora misurato. Il turno da 4 senior

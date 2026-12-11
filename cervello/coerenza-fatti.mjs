@@ -68,6 +68,8 @@ const SOLA_LETTURA = process.argv.includes("--sola-lettura");
 const REGISTRO = process.env.COERENZA_FATTI_REGISTRO
   ? resolve(process.env.COERENZA_FATTI_REGISTRO)
   : join(ROOT, "MyCity-Vault", "90-Memoria-AI", "registro-fatti.json");
+/** La casa del registro dei fatti, per chi lo deve solo LEGGERE (es. il tetto dei colleghi): un percorso solo. */
+export const PERCORSO_REGISTRO_FATTI = REGISTRO;
 const REPORT = process.env.COERENZA_FATTI_REPORT
   ? resolve(process.env.COERENZA_FATTI_REPORT)
   : join(ROOT, "MyCity-Vault", "90-Memoria-AI", "auto-coscienza", "coerenza-fatti.json");
