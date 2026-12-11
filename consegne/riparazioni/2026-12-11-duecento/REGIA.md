@@ -1,7 +1,7 @@
 ---
 tipo: quaderno-di-bordo
 campagna: 2026-12-11-duecento
-aggiornato: 2026-12-11 11:05
+aggiornato: 2026-12-11 10:25
 ad: session_015BmpnUrZdc8y6gYFW9ACsd (Nicola parla lì: fermate ed esiti con send_message, nei quattro blocchi)
 ---
 
@@ -69,18 +69,14 @@ Valgono sopra la skill, dove la stringono.
 - I due costi in ogni messaggio: la tua sessione e il lavoro dell'onda.
 
 ## Rami
-- ad-mycity: questo ramo, `claude/gallant-babbage-b7k53y-duecento` (tuo). Apri subito la PR in bozza.
-- mycity: integrazione `claude/gallant-babbage-b7k53y-duecento`. I riparatori lavorano su `…-duecento-mNN`.
-- Collaudatori e controllori stanno su ad-mycity: `…-duecento-kNN` e `…-duecento-cNN`.
-- Titoli delle sessioni: N01-N10 per i normali, D.. per i delicati, G.. per i gravi.
-- In `sessioni.json` scrivi il nome del programma (R01…) accanto al titolo. Tag `riparazione-2026-12-11-duecento` e `onda-N-<ruolo>`.
+- ad-mycity: `claude/gallant-babbage-b7k53y-duecento` (della regia), PR in bozza ad-mycity#1331. Collaudatori e controllori: `…-kNN`, `…-cNN`.
+- mycity: integrazione `claude/gallant-babbage-b7k53y-duecento`, riparatori `…-mNN`. Titoli N.. normali, D.. delicati, G.. gravi; tag `riparazione-2026-12-11-duecento` e `onda-N-<ruolo>`.
 
 ## Il prossimo passo (tuo)
-1. `get_session` su di te; `add_repo` mycity con accesso `push`.
-2. `schede --cartella consegne/riparazioni/2026-12-11-duecento/normali --ramo claude/gallant-babbage-b7k53y-duecento --regista <tuo id>`,
-   poi `copertura-prima` e `segnaposti` verdi. Commit, push, PR in bozza.
-3. Apri N01-N10 (F1 della skill), sorveglianza muta, collaudo a catena, unione, controllore C01.
-4. Intanto `perimetro`/`dividi` di `delicati/` (dopo la rilettura del testo) sulla base dell'integrazione unita.
+1. Piani di N01-N10, sorveglianza muta (`sorveglia.sh --attendi`), collaudo a catena, unione, controllore C01.
+2. `delicati/`: rilettura in corso (`delicati/rilettura.json`), poi `dividi` sull'integrazione unita. Firma «rimessa a mano»: chiesta dall'AD.
 
 ## Fatto finora
 - 2026-12-11 10:30 analisi (`analisi-prima.md`), ad-mycity#1328. 11:05 sotto-campagne e onda 1 dei normali divise.
+- 2026-12-11 10:15 schede dell'onda 1 dei normali, controlli verdi; regole in più dei riparatori in `normali/regole-della-campagna.md`.
+- 10:20 aperte N01-N10. Gli id stanno in `normali/sessioni.json`. Piani approvati: R01, R02, R03, R04. stima_usd onda 1: 500.
