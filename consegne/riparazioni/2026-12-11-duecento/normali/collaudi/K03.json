@@ -5,7 +5,7 @@
     "R09",
     "R03"
   ],
-  "aggiornato": "2026-12-11 12:08",
+  "aggiornato": "2026-12-11 12:40",
   "finita": true,
   "parziale": true,
   "voci": [
@@ -91,7 +91,7 @@
     {
       "id": "R04-007",
       "chiave": "api-backend|il preventivo dice che manca il sito a chi un sito ce l'ha già",
-      "verdetto": "rompe_altro",
+      "verdetto": "regge",
       "giudizio": "pieno",
       "lenti": [
         "chiude_tutta",
@@ -99,13 +99,13 @@
       ],
       "rimessa": {
         "uscita": 0,
-        "comando": "git -C ../wt-b checkout --quiet --detach e427af6 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-b --base e427af6^ --file lib/agenzia/preventivo.ts --prove tests/unit/riparazione-r04-preventivo-sito-che-c-e-gia.test.ts --json"
+        "comando": "git -C ../wt-r04 checkout --quiet --detach 83f5e578108ab4e85de1d288c95739b70496c853 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r04 --base e427af6^ --file lib/agenzia/preventivo.ts --prove tests/unit/riparazione-r04-preventivo-sito-che-c-e-gia.test.ts --json"
       },
       "rimessa_correzione": {
         "uscita": 0,
-        "comando": "git -C ../wt-b checkout --quiet --detach 3503a7b && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-b --base 3503a7b^ --file lib/agenzia/preventivo.ts --prove tests/unit/riparazione-r04-preventivo-sito-che-c-e-gia.test.ts --json"
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r04 --base 83f5e57^ --file lib/agenzia/preventivo.ts --prove tests/unit/riparazione-r04-preventivo-sito-che-c-e-gia.test.ts --json"
       },
-      "nota": "Il prezzo non cambia: fascia e importo proposti uguali per tutti. Ma la voce non è chiusa tutta: testoAvvisoPreventivo (lib/agenzia/preventivo.ts:710), l'avviso agli amministratori quando un negozio accetta il preventivo (app/api/seller/preventivo/route.ts:98-101), scrive ancora «Alla vetrina mancano: … Sito web professionale» a chi il sito ce l'ha. E il testo nuovo rompe la coerenza accanto: preventivo.ts:509 e :514 dicono che col Business «colleghiamo alla vetrina il sito che hai già», mentre l'offerta mostrata sulla stessa pagina, nel caso normale (giudizio del sito assente, cioè medio, o semplice), dà al Business «Rifacciamo il tuo sito completo, di più pagine» (lib/agenzia/offerta-su-misura.ts:412); col sito di pregio anche il Base lo collega (offerta-su-misura.ts:398-399), quindi «col Business lo colleghiamo» fa credere che il Base non lo faccia. Il terzo punto (cosaCiGuadagni, preventivo.ts:633 e :639) non lo chiama nessuna pagina: la correzione lì vive solo nella prova."
+      "nota": "Ricollaudo del giro 83f5e57 (punta 8310b14), con la lente severa perché il giro l'ha scritto R04 da sé. I due rompe_altro del primo collaudo sono chiusi. Il perché della fascia non promette più di collegare né di rifare il sito: dice «il Business ci lavora più del Base» (preventivo.ts:510 e :516). Ho controllato che questa frase sia vera in ogni ramo dell'offerta (offerta-su-misura.ts:398-428): tenuto, rifatto da Base, da Business, da Premium e pregio; in tutti il Business fa più del Base. L'avviso agli amministratori (preventivo.ts:711-713, chiamato da app/api/seller/preventivo/route.ts:101) toglie il sito che c'è dalle cose che mancano e scrive «Il sito c’è già». Il caso dell'indirizzo nostro nella casella resta un sito mancante: la riga parte con FRASE_SENZA_SITO (preventivo.ts:361). La prova non si è indebolita: nei casi vecchi cambiano solo i messaggi, e si aggiungono 3 casi con la controprova senza sito. Prova rimessa sulla voce intera (base e427af6^) e sul solo giro (base 83f5e57^): uscita 0 tutte e due, rossa sul comportamento. 46 file di prove vicine (agenzia, preventivo, offerta, analisi): 759 verdi. Resta come nota, non difetto del giro: cosaCiGuadagni non la chiama nessuna pagina (preventivo.ts:641). Il giudizio l'ho dato io, senza subagente: una sola voce minore."
     },
     {
       "id": "R04-008",
