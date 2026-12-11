@@ -31,6 +31,21 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #340 — Chiedi al fornaio se pudding, hummus e pesto vanno in frigo, e segnali come freschi · ⏳ accodata 2026-12-11 12:40 · @seo
+
+Da oggi la scheda di ogni prodotto dice a Google se si può restituire. Lo decide la stessa regola della pagina: spunta «non si restituisce», categoria di freschi o conservazione «Frigorifero». I due kefir di Pane Quotidiano sono già esclusi, perché hanno «Frigorifero». Pudding alla vaniglia, hummus e pesto no: stanno nella categoria generica «Alimentari», senza conservazione. Quindi direbbero a Google «reso entro 14 giorni». Se vanno in frigo, è falso: il sito scrive che i freschi sono esclusi.
+- Che vadano in frigo è un'ipotesi: lo sa solo il fornaio. Il pesto in vasetto potrebbe anche essere da dispensa.
+- Va chiesto insieme alle correzioni della #337: stesso messaggio, stessa visita. Non è una seconda richiesta.
+- Testo da mandare (WhatsApp, dopo il tuo sì): «Ciao! Il pudding alla vaniglia, l'hummus e il pesto vanno tenuti in frigo? Se sì, nella pagina di modifica del prodotto scegli "Frigorifero" alla voce Conservazione (o la sottocategoria giusta): così il sito sa che non hanno i 14 giorni di recesso, come dice la legge per i freschi.»
+- Nessuna scrittura nel database da parte nostra: la modifica la fa il negozio, o tu con lui.
+
+Cosa cambia: la scheda dell'hummus da 2,95 € smette di promettere a Google un reso che il negozio per legge non deve dare.
+Se va bene: le cinque schede alimentari dicono a Google la stessa cosa della pagina Resi.
+
+Dettagli: letto dal database alle 12:3x dell'11/12: 8 prodotti in vendita, 3 servizi e 5 alimenti. Kefir 418b20af… e 90386a8f… hanno `conservazione: Frigorifero`; pudding e6ba0473…, hummus faa5f3ac…, pesto 034d599d… stanno sulla radice `alimentari`, senza conservazione e con `non_recedibile = false`. Regola: `lib/ordini/recesso-per-categoria.ts`. Lavoro t-dae794, consegna `consegne/seo/2026-12-11-spedizione-e-resi-etichetta-prodotto.md`.
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.
