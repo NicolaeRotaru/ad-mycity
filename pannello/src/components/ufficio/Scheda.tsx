@@ -4,7 +4,8 @@
  * LA SCHEDA DEL SENIOR — la colonna accanto alla pianta quando scegli qualcuno (anteprima del 9/12/2026).
  *
  * Avatar, stato, stanza, descrizione, la striscia dei 30 giorni, l'ultima mossa, «Cosa sa fare»,
- * «Passa il lavoro a» (i fili sulla pianta) e «Dai un compito a», che riceve dal guscio la casella vera
+ * «Se non è lavoro suo, lo passa a» (la rubrica del mansionario, per intero: l'11/12/2026 Nicola ha tolto i fili
+ * animati dalla pianta, che sembravano lavoro in corso) e «Dai un compito a», che riceve dal guscio la casella vera
  * della coda (/api/ufficio/compito): qui c'è solo il disegno, la logica dell'invio resta una sola.
  * Niente numeri inventati: se la striscia dei 30 giorni non arriva dai dati, lo dice.
  */
@@ -135,19 +136,20 @@ export default function Scheda({ nome, profilo, lettera, serie, giorni, dove, on
 
       {!!P?.ri.length && (
         <div className="flex flex-col gap-[8px]">
-          <h3 className="m-0 text-[13px] font-bold">
-            Passa il lavoro a <span className="font-medium text-[#9d9282]">· i fili sulla pianta</span>
-          </h3>
-          <div className="flex flex-wrap gap-[5px]">
-            {P.ri.slice(0, 3).map(([per, a]) => (
+          <h3 className="m-0 text-[13px] font-bold">Se non è lavoro suo, lo passa a</h3>
+          {/* Il motivo intero, mai tagliato: prima 462 motivi su 799 finivano coi tre puntini (Nicola, 11/12/2026). */}
+          <div className="flex flex-col gap-[5px]">
+            {P.ri.map(([per, a]) => (
               <button
                 key={a + per}
                 type="button"
                 onClick={() => onCollega(a)}
-                className="uf-g min-h-[32px] rounded-[8px] border bg-transparent px-[10px] py-[5px] text-left text-[12px] text-[#f3ebe0]"
+                title={`Apri la scheda di ${a}`}
+                className="uf-g flex min-h-[32px] w-full flex-col items-start gap-[1px] rounded-[8px] border bg-transparent px-[10px] py-[6px] text-left text-[12px] leading-[1.35] text-[#f3ebe0]"
                 style={{ borderColor: "rgba(233,160,132,0.4)" }}
               >
-                <span className="text-[#b5a998]">{per.length > 26 ? `${per.slice(0, 25)}…` : per} →</span> <strong>{a}</strong>
+                <strong>{a}</strong>
+                {per && <span className="text-[#b5a998] [overflow-wrap:anywhere]">{per}</span>}
               </button>
             ))}
           </div>

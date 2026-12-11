@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-11 00:16
+aggiornato: 2026-12-11 17:10
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,7 +28,12 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-11 entro 17:50 | AD (`session_015BmpnYcRBqEXYTDGaUg749`) | **«Fai ciò che hai detto».** Nicola aveva chiesto se servono i fili arancioni che, scegliendo un senior, lo collegano sulla pianta ai colleghi a cui passa il lavoro. L'AD aveva risposto «poco»: sembrano lavoro in corso e sono solo la rubrica del mansionario. Fatto: i fili tolti dalla pianta, la scheda mostra tutti i colleghi col motivo intero. Aspetta la sua unione: NicolaeRotaru/ad-mycity#1379. |
+| 2026-12-11 16:54 | AD (`session_015BmpnUrZdc8y6gYFW9ACsd`) | **Il tetto della campagna dei duecento.** «confermo 2.400, fai partire la seconda onda». Tetto di campagna 2.400 $, spesi finora circa 374 $. L'onda 2 dei normali parte con 45 voci e un tetto di 190 $, guidata dalla regia quinto (`session_015BmpnWaYmKPJbPndb8rtRq`). |
+| 2026-12-11 16:32 | AD (`session_015BmpnWkMsrojYedPDMJwk2`) | **«insegna al reparto video AI a generare questi generi di video».** Vale per tutti i senior coinvolti. Il genere è il filmato AI pensato come un regista, come «prima». Fatto: la skill `regia-ai`, il programma `regia.mjs` che controlla il piano, la colonna sonora scritta sui tagli, e il passo di ognuno nei 16 mansionari della catena video. Nessuna spesa e nessuna pubblicazione: il filmato di prova del reparto aspetta la firma. |
+| 2026-12-11 11:50 | AD (`session_015BmpnUrZdc8y6gYFW9ACsd`) | **Le prime 20 domande sui difetti del sito.** Risposte: 1 A (la pagina «Vendi su MyCity» aperta a tutti); 2 no, ma «Storie» in basso nel menu hamburger, «Sponsorizza» più in alto, «Analisi» e Copilot fra i servizi; 3 A; 4 A; 6 togliere consegna e prezzo del cliente dall'email al negozio; 7 A; 8 B; 9 no; 10 30 giorni; 11 B; 12 no; 13 sì; 15 A; 16 A; 18 B; 19 A; 20 B; 23 delegata all'AD («chiedi all'AD»), che sceglie B. La 5 e la 21 aspettano una spiegazione. La 9, la 11, la 12 e la 20 aspettano conferma dopo l'avviso legale. Elenco: `consegne/riparazioni/2026-12-11-duecento/risposte-domande.tsv` |
 | 2026-12-11 fra le 10:08 e le 10:31 | AD (`session_01R8112P4XY2K5o8s9pBn5An`) | **«se hai fatto tutto ed è tutto giusto, apri la pr e margia».** La pagina dell'Ufficio nuova è unita alle 12:14 (NicolaeRotaru/ad-mycity#1333). Dentro c'è la cura del settimo collaudo dei fumetti. |
+| 2026-12-11 10:10 | AD (`session_015BmpnW37unbaFufQFR3zLX`) | **«il nome del negozio è obbligatorio».** Da oggi il venditore si iscrive con email, password e il nome del negozio. Tutto il resto è facoltativo. Le spunte di legge restano. Resta una domanda per Nicola: cosa deve partire al suo «Approva». Oggi, quando approva, la vetrina non si riempie. |
 | 2026-12-11 09:57 | AD (`session_01R8112MSzpvGPJSXcVvYVoo`) | **«se hai fatto tutto ed è tutto giusto, margia».** La richiesta del sito del pulsante è unita alle 09:57. Il pulsante resta spento finché qualcuno non preme «Migrazioni a mano». |
 | 2026-12-11 09:56 | la sessione del menu delle chat (`session_01R8112M3r41uf78s2rA4yMp`) | **«se hai fatto tutto ed è tutto giusto, margia».** Unito il menu delle chat dell'Ufficio (ad-mycity#1325): 14 controlli verdi, 30 prove su 30, due collaudi del senior qa. L'ordine concordato era prima la pagina Ufficio rifatta dalla sessione E (`session_01R8112P4XY2K5o8s9pBn5An`): la parola di Nicola lo cambia. Adesso è E che rimette il suo `Ufficio.tsx` sopra main, con l'elenco di cosa tenere del menu. Subito dopo l'unione ho avvisato tre sessioni. La prima è E. La seconda è la coordinatrice, `session_01R8112L5J5Chpf7sAHpqzYK`. La terza è la sessione delle PR, `session_01R8112Nu3X3ExZo3ntwYSLt` |
 | 2026-12-11 00:10 | AD (`session_01R8112MPrpG3vMDkGZAQ7W3`) | **«Strada B partita IVA».** Finché Nicola non apre la partita IVA, MyCity non incassa niente: niente canoni dell'abbonamento, niente 10% sugli ordini, la merce pagata intera al negozio. I prezzi del listino restano scritti, ma non si incassano. Nel registro: `fiscale.partita-iva`, e sospese `pricing.commissione`, `sdg.pagamento`, `pricing.abbonamento`, `pricing.mycity_gratuita`. Da chiedere ancora a un commercialista abilitato. |
@@ -382,6 +387,17 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 Aggiornata il 2026-11-26 15:15 da Goku (`…PHDGR6`). Prima di cominciare un lavoro, guarda qui se un'altra sessione fa
 già la stessa cosa: se sì, scrivile invece di rifarlo (regola 3). Oggi tre gruppi lavorano vicini: il cliente nuovo
 (scheda, analisi, preventivo), i contenuti del Tropico, i difetti del sito.
+
+### La SEO del marketplace, dal 2026-12-11 11:05
+
+Scritta il 2026-12-11 11:45 dalla sessione del compito «metti a lavoro tutti i senior sulla SEO» (`session_01R8112KrTAiS53sfYs6m9mm`), in risposta alla sessione di coordinamento (messaggio delle 11:40).
+
+| # | Sessione | Lavoro | File suoi |
+|---|---|---|---|
+| 1 | SEO di ieri sera e stamattina (`session_01R8112LmJspLpmfjM2Tcs5F`), ad-mycity#1332 | Piano SEO, card 340, 341, 342, patch delle correzioni piccole | `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md`, `consegne/seo/2026-12-11-correzioni-seo-piccole.*` |
+| 2 | Compito dell'Ufficio delle 11:05 (`session_01R8112KrTAiS53sfYs6m9mm`), ad-mycity#1336 e mycity#437 | Dieci senior: pulsanti playbook nella coda vera, lettore di Search Console, card 343, 344, 345; la patch della riga 1 applicata nel sito | `pannello/src/lib/playbook-catalogo.*`, `cervello/sensore-search-console.mjs`, `consegne/*/2026-12-11-*` |
+
+La #1336 parte dal ramo della #1332 di proposito: sono gli stessi commit, quindi le card 340, 341 e 342 arrivano una volta sola. Si può unire prima la #1332, e la #1336 resta coi soli file suoi; oppure la #1336 da sola, che chiude anche la #1332. Le card nuove della #1336 sono 343, 344 e 345: chi accoda dopo parte da 346 (la #1337 è già stata avvisata). Le cinque prove rosse della #1336 (uscite, guardia, freni, perimetro, esenzioni) sono curate nel commit `c5dfc0c`: il lettore è dichiarato in `cervello/uscite-reali.json` e in `cervello/guardiani-motivi.json`, e non ingoia più un errore.
 
 ### La pagina Ufficio, dal 2026-12-09 alle 03:00
 Scritta dalla sessione «Coordinamento sessioni pagina ufficio» (`session_01R8112L5J5Chpf7sAHpqzYK`), su richiesta di

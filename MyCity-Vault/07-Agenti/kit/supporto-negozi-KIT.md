@@ -23,8 +23,16 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · supporto · onboardin
 | «Non vedo l'ordine» | avviso nella posta indesiderata; ordine annullato o di un altro giorno; app degli ordini non installata; difetto | stato e ora dell'ordine; `avvisi.negozio` (al lancio l'avviso va per email e Nicola telefona) |
 | «Non mi è arrivato il pagamento» | non è ancora lunedì; ritiro pagato al banco, col 10% trattenuto; carta ancora spenta; conto del negozio non pronto | il conto della sera; `pagamenti.bonifico-contanti-al-negozio`, `pagamenti.al-lancio` |
 | «Non riesco a caricare i prodotti» | non sa del caricamento da foto o da codice a barre; prova a caricare da file; manca prezzo o allergeni | `negozi.prima-ondata`, `prodotto.spente-al-lancio` |
-| «Il mio negozio non si vede» | è in modalità demo; manca l'approvazione; manca l'abbonamento o il segno «solo MyCity» | `negozi.modalita-demo`, `pricing.mycity_gratuita` |
+| «Il mio negozio non si vede» | è in modalità demo: manca un abbonamento ai servizi attivo oppure il segno «Solo MyCity»; manca l'approvazione di Nicola; mancano dati da completare nel pannello; difetto | `negozi.modalita-demo` (dentro c'è anche l'eccezione «Solo MyCity»), `pricing.mycity_gratuita` |
 | «Voglio fare…» (sconto, punti, file) | funzione spenta al lancio; funzione che non esiste | `prodotto.spente-al-lancio` |
+
+Su «il mio negozio non si vede» due punti sono aperti e non si dicono come regola (`negozi.modalita-demo`, letto il
+2026-12-11 10:56): ① la partita IVA necessaria per farsi vedere è una proposta dell'AD non ancora confermata da
+Nicola; ② la versione gratis basta per uscire dalla demo per decisione di Nicola, ma il codice segue il lavoro sul
+listino: prima di dirlo a un negozio con la versione gratis, chiedi a @tech se il codice nuovo è online.
+Iscrizione: cosa è obbligatorio e cosa si compila dopo dal pannello si legge nello stesso fatto, mai a memoria. I
+negozi iscritti nei giorni in cui anche il nome era facoltativo possono non averlo: se uno «non si trova», guarda
+prima nel database se il nome c'è (è un'ipotesi da verificare, non una causa certa).
 
 Sul negozio faro il registro dice che, al 10/8/2026, non poteva ancora incassare con la carta (`negozio.faro`): è un
 dato vecchio, si riverifica prima di citarlo.

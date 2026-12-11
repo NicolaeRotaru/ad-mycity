@@ -1,0 +1,100 @@
+{
+ "id": "prima",
+ "nota": "Prova creativa chiesta da Nicola l'11/12/2026 alle 15:30: «qualcosa che a livello psicologico mi spiazza come Memento film, ragionando come un direttore regista in set cinematografico, deve essere molto professionale», strada A ridotta a 10 scene, tetto vast.ai 3,50 $, «impiegaci il meno tempo possibile». Racconto originale, al contrario: ogni scena è il momento PRIMA della precedente (orari che scendono da 03:17 a 00:00). L'ultima rivela che la stanza era un modellino, nella stessa stanza: il finale riporta all'inizio. Solo oggetti: nessuna persona, nessun volto. Nessun negozio, nessun prezzo. NON si pubblica: è una prova del generatore.",
+ "obiettivo": "far rivedere il video da capo a chi lo guarda: prova creativa per Nicola, non si pubblica",
+ "chiusura": "Guardalo di nuovo.",
+ "varianti": 3,
+ "musica": "musica.mp3",
+ "scene": [
+  {
+   "id": "telefono",
+   "tipo": "genera",
+   "secondi": 2.2,
+   "immagine_prompt": "an old black rotary telephone on a small wooden side table, its receiver hanging down on the coiled cord just above the floor, cinematic film still, dim apartment at night, dark green wallpaper, worn wooden floor, a single warm tungsten lamp, muted teal and amber colours, deep soft shadows, soft film grain",
+   "prompt": "the hanging telephone receiver sways slowly back and forth on its coiled cord",
+   "camera": "ferma",
+   "scritta": "03:17"
+  },
+  {
+   "id": "candela",
+   "tipo": "genera",
+   "secondi": 2.8,
+   "immagine_prompt": "a white candle on a wooden table by a rainy window, its flame just blown out, a thin ribbon of grey smoke above the wick, cinematic film still, dim apartment at night, dark green wallpaper, worn wooden floor, a single warm tungsten lamp, muted teal and amber colours, deep soft shadows, soft film grain",
+   "prompt": "a thin ribbon of grey smoke rises slowly from the wick and curls in the still air",
+   "camera": "avanti-lento",
+   "scritta": "03:12"
+  },
+  {
+   "id": "bicchiere",
+   "tipo": "genera",
+   "secondi": 2.8,
+   "immagine_prompt": "a top-down view of a full glass of water standing on a dark wooden table, cinematic film still, dim apartment at night, dark green wallpaper, worn wooden floor, a single warm tungsten lamp, muted teal and amber colours, deep soft shadows, soft film grain",
+   "prompt": "small concentric ripples tremble across the surface of the water",
+   "camera": "dall-alto",
+   "scritta": "03:05"
+  },
+  {
+   "id": "clessidra",
+   "tipo": "genera",
+   "secondi": 2.8,
+   "immagine_prompt": "an antique brass hourglass on a wooden shelf, pale sand inside, cinematic film still, dim apartment at night, dark green wallpaper, worn wooden floor, a single warm tungsten lamp, muted teal and amber colours, deep soft shadows, soft film grain",
+   "prompt": "the pale sand flows steadily down through the narrow neck of the hourglass",
+   "camera": "ferma",
+   "scritta": "02:58"
+  },
+  {
+   "id": "porta",
+   "tipo": "genera",
+   "secondi": 2.8,
+   "immagine_prompt": "a closed wooden door in a dark hallway, a thin line of warm light glowing underneath, cinematic film still, dim apartment at night, dark green wallpaper, worn wooden floor, a single warm tungsten lamp, muted teal and amber colours, deep soft shadows, soft film grain",
+   "prompt": "a soft dark shadow slowly passes across the thin line of light under the door",
+   "camera": "ferma",
+   "scritta": "02:41"
+  },
+  {
+   "id": "cappotto",
+   "tipo": "genera",
+   "secondi": 2.8,
+   "immagine_prompt": "a soaked dark wool coat hanging on a wall hook above a worn wooden floor, a small puddle below, cinematic film still, dim apartment at night, dark green wallpaper, worn wooden floor, a single warm tungsten lamp, muted teal and amber colours, deep soft shadows, soft film grain",
+   "prompt": "drops of rain water fall slowly from the hem of the coat into the small puddle",
+   "camera": "ferma",
+   "scritta": "02:20"
+  },
+  {
+   "id": "finestra",
+   "tipo": "genera",
+   "secondi": 2.8,
+   "immagine_prompt": "a tall old window at night, raindrops running down the glass, blurred amber street lights outside, cinematic film still, dim apartment at night, dark green wallpaper, worn wooden floor, a single warm tungsten lamp, muted teal and amber colours, deep soft shadows, soft film grain",
+   "prompt": "raindrops slide slowly down the window glass, the blurred street lights glow softly",
+   "camera": "avanti-lento",
+   "scritta": "01:55"
+  },
+  {
+   "id": "vinile",
+   "tipo": "genera",
+   "secondi": 2.8,
+   "immagine_prompt": "a top-down view of a vintage turntable with a black vinyl record, the needle resting in the groove, cinematic film still, dim apartment at night, dark green wallpaper, worn wooden floor, a single warm tungsten lamp, muted teal and amber colours, deep soft shadows, soft film grain",
+   "prompt": "the black vinyl record turns slowly under the resting needle",
+   "camera": "dall-alto",
+   "scritta": "01:30"
+  },
+  {
+   "id": "tenda",
+   "tipo": "genera",
+   "secondi": 2.8,
+   "immagine_prompt": "a half-open window with thin white curtains, pale moonlight entering the dark room, cinematic film still, dim apartment at night, dark green wallpaper, worn wooden floor, a single warm tungsten lamp, muted teal and amber colours, deep soft shadows, soft film grain",
+   "prompt": "the thin white curtains billow gently in the night breeze",
+   "camera": "ferma",
+   "scritta": "00:47"
+  },
+  {
+   "id": "stanza",
+   "tipo": "genera",
+   "secondi": 3.2,
+   "immagine_prompt": "a highly detailed miniature dollhouse model of the same dim green-wallpapered room, with a tiny telephone, a tiny candle, a tiny coat on a hook and a tiny turntable, standing on a wooden table in a real dark room, rain on the real window behind it, cinematic film still, dim apartment at night, dark green wallpaper, worn wooden floor, a single warm tungsten lamp, muted teal and amber colours, deep soft shadows, soft film grain",
+   "prompt": "the camera slowly pulls back from the miniature room standing on the wooden table",
+   "camera": "indietro-lento",
+   "scritta": "00:00"
+  }
+ ]
+}

@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-11 10:23** — Automatico: **103 aperte · 184 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-11 20:47** — Automatico: **135 aperte · 185 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -22,6 +22,346 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ---
 
+### 🟡 #370 — Fai bloccare il ritiro degli ordini di cibo fresco rimasti pronti da settimane · ⏳ accodata 2026-12-11 17:27 · @food-safety
+
+L'audit del 9/12 ha contato 2 ordini di Pane Quotidiano segnati «pronti» e mai ritirati: uno dal 13/11 e uno dal 23/11. Il sito non ha nessun limite di tempo fra «pronto» e ritiro: il giorno in cui un fattorino viene approvato, potrebbe consegnare pane di un mese.
+- La regola: prodotti da frigo al massimo 2 ore. Pane, verdura e dolci entro la chiusura dello stesso giorno. Dispensa senza limite nuovo. Oltre la soglia l'ordine sparisce dalla bacheca dei fattorini e arriva a te.
+- Per i 2 ordini vecchi decidi tu se annullarli: sono in contanti, quindi nessun rimborso. È la stessa domanda della card #259.
+- Dettagli: `app/api/cron/expire-stale-orders/route.ts:207` (guarda solo NEW), `app/api/cron/operational-alerts/route.ts:365-386`, `lib/ordini/recesso-per-categoria.ts:18-25`. File `consegne/food-safety/2026-12-11-primo-lavoro-trovato.md`.
+- **Cosa cambia:** nessun cliente riceve pane o fresco preparato settimane prima.
+- **Se va bene:** il reparto tecnico scrive la regola in un ramo, il collaudo la prova, tu unisci.
+
+---
+
+### 🔴 #369 — Decidi che nessun fattorino esterno si approva prima di sapere come pagarlo e assicurarlo · ⏳ accodata 2026-12-11 17:27 · @consulente-lavoro · @avvocato-lavoro · @medico-competente · @capacity-planning
+
+Sei senior, ognuno dal suo campo, sono arrivati allo stesso punto. Oggi i fattorini approvati sono 0 su 1 iscritto (dato del 16/11). Il sito però paga il fattorino 3 euro a consegna, lo segue col GPS ogni 30 secondi e lo fa votare dai clienti. Per un fattorino autonomo esterno la paga a consegna è vietata, e GPS più voti lo fanno sembrare un dipendente. Il 28/11 hai scelto: niente dipendenti, consegne a un'azienda partner. La pagina d'aiuto promette anche «senza INAIL non si consegna», ma l'approvazione non lo controlla.
+- La decisione: il primo fattorino esterno arriva solo tramite un'azienda partner; prima di approvare chiunque servono documento dei rischi, INAIL e il parere di un consulente del lavoro abilitato.
+- A Natale le consegne restano tue (con INAIL) o il ritiro in negozio, che è già acceso. Le card #210 e #259 restano quelle per sbloccare te come fattorino e l'ordine fermo dal 13/11.
+- Dettagli: `lib/constants.ts:110`, `lib/stripe/payout.ts:243`, `app/rider/orders/[id]/page.tsx:316-328`, `app/rider/help/page.tsx:86`, `lib/admin/regole-approvazione.ts:37-70`; art. 47-quater e 47-septies D.Lgs. 81/2015; i file di oggi in `consegne/consulente-lavoro/`, `consegne/avvocato-lavoro/`, `consegne/medico-competente/`, `consegne/capacity-planning/`.
+- **Cosa cambia:** nessuno viene approvato come fattorino con un contratto che la legge vieta, e MyCity non rischia una causa di lavoro alla prima consegna esterna.
+- **Se va bene:** il reparto tecnico aggiorna in un ramo le pagine «fattorini» e «lavora con noi». Il consulente-lavoro prepara la scheda per il contratto col partner entro il 18/12.
+
+---
+
+### 🟡 #368 — Fai togliere il limite di un pezzo al pane, così non risulta esaurito dopo il primo ordine · ⏳ accodata 2026-12-11 17:27 · @demand-forecasting
+
+Ogni prodotto nuovo nasce con 1 pezzo disponibile, se il negoziante non spunta «illimitata». Ogni ordine scala il conto e, arrivato a 0, il sito rifiuta l'ordine e mostra «esaurito». Nessuno rimette il pezzo il giorno dopo. Per un forno vuol dire: il primo pane venduto chiude la vetrina di quel pane. Che oggi i prodotti di Pane Quotidiano risultino esauriti è un'ipotesi da controllare con una lettura del database.
+- Due passi. Primo: il reparto tecnico fa nascere «illimitati» i prodotti freschi, in un ramo con collaudo. Secondo, rosso, solo col tuo via: chiedere al fornaio se mettere «disponibilità illimitata» sul suo pane.
+- Dettagli: `components/seller/ProductForm.tsx:330`, `lib/products/draftFromVision.ts:205`, `migrations/062_atomic_stock_reservation.sql:38-42`, `components/ProductCard.tsx:142`. SELECT in `consegne/demand-forecasting/2026-12-11-primo-lavoro-trovato.md`.
+- **Cosa cambia:** il pane di Pane Quotidiano resta ordinabile anche dopo il primo ordine del giorno.
+- **Se va bene:** dopo l'unione, i negozi nuovi di cibo fresco non incontrano più il problema; per il fornaio serve solo il suo sì.
+
+---
+
+### 🟡 #367 — Fai riparare il bollino DOP che il sito accende anche sui prodotti che non lo sono · ⏳ accodata 2026-12-11 17:27 · @authentication-prodotti · @brand-protection
+
+Il sito mette da solo il bollino «DOP», «DOC» o «IGP» se trova la sigla nel nome o nella descrizione, senza leggere la frase. Due senior hanno rifatto la regola e l'hanno provata su 4 frasi: 3 bollini sbagliati su 4. «Coppa stagionata (non DOP)» riceve il bollino DOP. Così è MyCity a dichiarare un marchio protetto che il negozio non ha dichiarato.
+- La riparazione: il bollino si accende solo dal nome e dalle parole chiave, mai dalla descrizione, e salta la sigla se prima c'è «non», «senza», «tipo», «come». Con 4 prove nuove.
+- Dettagli: `lib/products/qualityMarks.ts` righe 82-90, uso in `app/product/[id]/page.tsx:1100`; testo della riparazione in `consegne/authentication-prodotti/2026-12-11-primo-lavoro-trovato.md` e `consegne/brand-protection/2026-12-11-primo-lavoro-trovato.md`.
+- **Cosa cambia:** nessuna scheda mostra più un DOP falso; prima della prima salumeria su MyCity il rischio di una contestazione di un Consorzio sparisce.
+- **Se va bene:** il reparto tecnico apre il ramo, il collaudo lo prova, tu unisci; poi si conta quante schede vere avevano il bollino sbagliato.
+
+---
+
+<!-- prima-caccia-senior-mai-usati-2026-12-11 -->
+
+### 🔴 #366 — Controlla a mano il bonifico di lunedì 14/12 al fornaio: il sito toglie ancora il 10% · ⏳ accodata 2026-12-11 17:27 · @consulente-bancario
+
+Da stanotte alle 00:10 vale la strada B: la merce va intera al negozio, la commissione è sospesa. La pagina dell'admin che dice quanto versare al negozio toglie però ancora il 10% sui ritiri. Esempio, da verificare nel database: un ordine da 18 euro di merce darebbe 16,20 euro al fornaio invece di 18.
+- Prima del bonifico di lunedì 14/12: confronta la cifra della pagina con il totale della merce. Se è più bassa, versa il totale della merce.
+- Poi il reparto tecnico mette a zero il 10% nel sito, in un ramo, senza aspettare l'accensione della carta. È legata alla card «Scegli come arrivano al negozio i soldi dei contanti quando accendiamo la carta».
+- Dettagli: `app/admin/payouts/page.tsx` righe 156 e 196-213 (`application_fee_cents`), fatto `pricing.commissione`. La SELECT di verifica è in `consegne/consulente-bancario/2026-12-11-primo-lavoro-trovato.md`.
+- **Cosa cambia:** il fornaio riceve lunedì il 100% della merce venduta, come promesso con la strada B, e non il 90%.
+- **Se va bene:** il reparto tecnico toglie il 10% dal calcolo in un ramo, il collaudo lo prova, e dal bonifico dopo non serve più il controllo a mano.
+
+---
+
+### 🔴 #365 — Decidi come trattiamo i dati delle attività che gli agenti vanno a trovare · ⏳ accodata 2026-12-11 17:18 · @dpo
+
+La pagina privacy del sito ha una parte nuova. Dice alle attività mai iscritte da dove prendiamo i loro dati: la mappa libera OpenStreetMap. E dice chi li vede: gli agenti sul telefono, l'amministratore, tre fornitori tecnici. Per essere vera fino in fondo servono tre tue decisioni e un controllo prima delle telefonate.
+- **Avvisarle una per una: il dpo raccomanda di no.** Sono 671, e 582 non hanno nemmeno un telefono. Basta la pagina pubblica più una frase detta a voce dall'agente al primo contatto (testo pronto nella consegna).
+- **Per quanto teniamo le attività uscite dalla lista: il dpo propone 12 mesi, poi si cancellano.** Oggi non si cancella niente e la pagina lo dice. Dopo il tuo sì serve una piccola modifica tecnica.
+- **Una lettera di riservatezza firmata dai 4 agenti attivi.** La pagina dice che sono «tenuti alla riservatezza»: senza lettera è vero a metà. Si manda solo col tuo via.
+- **Il controllo del Registro pubblico delle opposizioni prima di chiamare gli 89 numeri presi dalla mappa.** Telefonare per proporre il servizio è pubblicità con operatore. Il dpo chiede il parere di legale-privacy prima di partire.
+
+**Collegata alla #346, alla #359 e alla #360.** Una risposta sola le chiude tutte: i dettagli sono nella card #346.
+
+Cosa cambia: una ditta individuale che riceve la telefonata di un agente trova online chi l'ha cercata e come dire di no. Così evitiamo che quella telefonata diventi un reclamo al Garante.
+Se va bene: il dpo scrive la frase finale per gli agenti e la lettera da firmare, e tech mette la cancellazione dopo 12 mesi nella pulizia notturna del sito.
+
+Dettagli: consegna `consegne/dpo/2026-12-11-informativa-fila-attivita.md`. Sezione 10 di `app/privacy/page.tsx` nella richiesta di unione NicolaeRotaru/mycity#447. Tabella `clienti_da_visitare` letta l'11/12 alle 17:12 (671 righe, 89 telefoni). Lavoro t-acb868: chiuso. Lavoro t-fbf8f2: registro dei trattamenti, preso dal dpo entro il 15/1/2027. Da verificare anche chi ospita n8n (il server di n8n risponde da sliplane.app) e se la lista che arriva su Telegram contiene telefoni: oggi la pagina non nomina né l'uno né l'altro.
+
+---
+
+### 🟡 #364 — Fai scrivere il contratto per i dati che trattiamo per conto dei negozi · ⏳ accodata 2026-12-11 17:20 · @dpo
+
+Su due cose MyCity lavora per conto dei negozi: le note del negozio sui suoi clienti, e i siti e le schede delle attività clienti dei servizi. La legge chiede un contratto scritto fra i due (art. 28 del GDPR). Oggi non c'è.
+
+Cosa cambia: è scritto chi risponde dei dati dei clienti di un negozio, e cosa MyCity può farne.
+Se va bene: il legale aggiunge un capitolo ai Termini dei negozi e al contratto dei servizi. Ogni cambio dei Termini va nella lista della prossima versione, così gli iscritti riaccettano una volta sola.
+
+Dettagli: registro, parte B, in `consegne/legale/2026-12-11-registro-trattamenti.md`. Oggi 0 note sui clienti e 12 schede di attività (database, 11/12 17:15).
+
+---
+
+### 🟡 #363 — Raccogli i contratti privacy degli altri 10 fornitori del sito · ⏳ accodata 2026-12-11 17:20 · @dpo
+
+Il sito passa dati a 10 fornitori: Supabase, Stripe, Resend, Cloudflare, Anthropic, Vercel, Upstash, PostHog, Sentry e Google. Per nessuno sappiamo se il contratto privacy è accettato. In un controllo del Garante è il secondo documento che chiedono, dopo il registro.
+
+Cosa cambia: il registro passa da «da confermare» a «firmato sì o no» per ogni fornitore.
+Se va bene: il dpo scarica i contratti pubblici e ti segna solo quelli che chiedono un tuo clic nel pannello del fornitore.
+
+Dettagli: registro, parte C buco 4, in `consegne/legale/2026-12-11-registro-trattamenti.md`.
+
+---
+
+### 🟡 #362 — Leggi la regione del server n8n e accetta il contratto privacy di Sliplane · ⏳ accodata 2026-12-11 17:20 · @dpo
+
+Sliplane può tenere il server in Germania, in Finlandia, negli Stati Uniti o a Singapore: lo sceglie chi lo crea. Il nostro non è scritto da nessuna parte. Il contratto privacy di Sliplane (DPA, cioè l'impegno del fornitore a proteggere i dati) non parte da solo: si accetta con un clic nel loro pannello. Lo puoi fare solo tu.
+
+Cosa cambia: sappiamo se i dati delle attività restano in Europa, e il fornitore è vincolato per contratto.
+Se va bene: mi scrivi la regione; il dpo aggiorna il registro e passa la riga al legale per la card #361.
+
+Dettagli: parere di @builder-automazioni dell'11/12 17:20, da ricerca web in sintesi (sliplane.io bloccato dalla rete della sessione): Sliplane GmbH, Berlino; regioni UE su Hetzner, backup a Francoforte. Da confermare sulla pagina vera.
+
+---
+
+### 🔴 #361 — Aggiungi n8n e Sliplane tra i fornitori scritti nell'informativa privacy · ⏳ accodata 2026-12-11 17:20 · @dpo
+
+Il servizio di automazioni n8n, ospitato da Sliplane, riceve i dati delle attività clienti dei servizi per la loro pagella. La pagina privacy del sito elenca i fornitori, ma n8n e Sliplane non ci sono: 0 volte su 511 righe.
+
+Cosa cambia: chi legge l'informativa sa che i dati delle attività passano anche da n8n, e in quale paese.
+Se va bene: dopo la card #362 si sa il paese del server; il legale scrive la riga e il reparto tecnico la mette in un ramo del sito, che pubblichi tu.
+
+Dettagli: `app/privacy/page.tsx` righe 306-345 (fornitori) e `lib/agenzia/abbonamento-attivo-n8n.ts:18-36`. Registro, scheda 8, in `consegne/legale/2026-12-11-registro-trattamenti.md`.
+
+---
+
+### 🔴 #360 — Decidi con l'avvocato come avvisare le 671 attività da visitare entro il 1° gennaio · ⏳ accodata 2026-12-11 17:20 · @dpo
+
+Dal 1/12 il sito tiene 671 attività di Piacenza prese da OpenStreetMap: nome, indirizzo, sito e, per 89 su 671, il telefono. Per una ditta individuale il nome è quello del titolare, quindi è un dato personale. La legge chiede di avvisarle al primo contatto, e comunque entro un mese: circa il 1/1/2027. Con 5 agenti non si visitano tutte in tempo. Il parere della squadra: lettera per posta con la sola informativa, oppure togliere il nome della persona finché non c'è la visita. Fino ad allora niente email, SMS, WhatsApp o telefonate a freddo, nemmeno per prenotare la visita.
+
+**Va decisa con la #346, la #359 e la #365.** Nella card #346 trovi su cosa non sono d'accordo.
+
+Cosa cambia: le 671 attività vengono avvisate in regola prima del 1° gennaio, e chi non diventa cliente viene cancellato dopo un tempo scritto (proposta: 6 mesi se mai visitata, 12 mesi dalla visita, subito per chi dice no).
+Se va bene: l'avvocato sceglie fra lettera e nome tolto e valida test, testo e tempi; il reparto tecnico scrive la cancellazione automatica in un ramo del sito.
+
+Dettagli: registro dei trattamenti, scheda 7, in `consegne/legale/2026-12-11-registro-trattamenti.md`. Tabella `clienti_da_visitare` (migrazione 999i), nessuna colonna di scadenza. Lavori aperti collegati del dpo: t-95d18b e t-acb868. Pareri: @legale-privacy (WP260, art. 14.3, art. 130 Codice privacy) dell'11/12 17:20. Il parere è una bozza della squadra: lo valida un avvocato abilitato.
+
+---
+
+### 🔴 #359 — Firma le regole per chiamare e visitare le attività prese dalla mappa · ⏳ accodata 2026-12-11 17:20 · @dpo
+
+Gli agenti hanno in mano 671 attività prese da OpenStreetMap, con un pulsante «Chiama» su 89 numeri. Molte sono ditte individuali, cioè persone: per la legge sulla privacy servono un motivo scritto per tenerle e un avviso che dica da dove le prendiamo. Oggi non ci sono né l'uno né l'altro. Il dpo li ha scritti; tu firmi cosa adottare.
+- Il motivo legale (il bilanciamento del legittimo interesse) diventa un documento di MyCity.
+- I campi si stringono: i 14 cellulari restano nascosti finché non sono controllati, e il dossier scritto dall'AI parla solo del negozio, mai della persona.
+- I dati si tengono per un tempo diverso a seconda dello stato. «Archiviare» qui vuol dire tenere solo il codice della mappa e lo stato: la regola «non si cancella niente» cede alla legge sulla privacy.
+- Le telefonate: si chiama solo un numero che è anche negli elenchi pubblici e non è iscritto al Registro delle opposizioni, controllato quel mese. Oggi nessuno degli 89 numeri è controllato: fino ad allora solo visite di persona.
+- Decidi tu se pagare la consultazione del Registro delle opposizioni o restare solo sulle visite. Il dpo consiglia le sole visite finché un legale non scioglie il dubbio sui numeri presi dalla mappa.
+- L'avviso pubblico va sulla pagina privacy entro il 28/12/2026, un mese dall'accensione della fila (28/11 alle 02:00). Prima vanno completati i dati veri del titolare: è la card #165.
+- I 4 agenti attivi ricevono lo script di 6 righe, il biglietto con il diritto di opporsi e 11 istruzioni scritte da firmare.
+- Un avvocato o un DPO abilitato rilegge tutto prima della pubblicazione: il testo è un parere tecnico in bozza.
+
+**Da decidere insieme alla #346, alla #360 e alla #365.** Il perché è scritto nella card #346.
+
+Cosa cambia: le 671 attività della fila degli agenti hanno una base legale scritta e, entro il 28/12, un avviso pubblico. Una telefonata a freddo parte solo verso un numero controllato; chi dice «non chiamatemi più» non viene più cercato.
+Se va bene: il tecnico aggiunge alla fila lo stato «opposta», che non torna mai in fila, e spegne «Chiama» sui numeri non controllati. Poi si pubblica la sezione privacy e gli agenti ricevono script e istruzioni.
+
+Dettagli: tutti i testi in `consegne/dpo/2026-12-11-attivita-openstreetmap-base-giuridica-informativa.md` (bilanciamento sezione 3, telefonate sezione 4, informativa breve 5a e completa 5b, scheda del registro dei trattamenti sezione 6, istruzioni agenti sezione 7). Tabella `public.clienti_da_visitare` (migrazione `999i`), pagina `app/privacy/page.tsx`, pagina agenti `app/agente/clienti/page.tsx`. Le due modifiche al sito sono da fare in un ramo di mycity e unire con la tua firma. Lavori trovati: t-95d18b chiuso, t-acb868 chiuso (manca la pubblicazione), t-fbf8f2 preso entro 2027-01-15.
+
+---
+
+### 🔴 #358 — Firma una volta le due mail che chiedono un gesto a tre alimentari iscritti · ⏳ accodata 2026-12-11 17:12 · @negoziatore
+
+Hai chiesto di conquistare i negozi «senza che io e nessuno debba fare niente». Questa è la firma che toglie il lavoro a te e agli agenti: dopo, i negozi li chiama il sito con una mail. Il titolare fa un gesto dal telefono, nessuno va in negozio.
+- **Mail A, solo a Frolla Couture:** fotografare i 5 dolci che vende di più e caricarli in «Manda le foto». La pagina per lei si apre già: è in verifica e ha mandato la richiesta il 3/12.
+- **Mail B, a Torrefazione Pelizzeni e a La forneria:** aprire il link del proprio preventivo e toccare «Confermo». Poi il sito chiede partita IVA e dati di chi firma.
+- **Canale:** solo email dal sito, all'indirizzo con cui il negozio si è iscritto. Una mail, più un solo promemoria dopo 7 giorni a chi non ha fatto il gesto.
+- **Scadenza della firma:** 31/12/2026 alle 23:59.
+- **Testi:** quelli della consegna, sezione 2, parola per parola.
+
+Cosa NON autorizza: scrivere ad altri negozi. Restano fuori Te La Do Io La Merenda, il profilo doppione e Pane Quotidiano. Non autorizza nemmeno a cambiare i testi, a usare WhatsApp o telefono, a fare sconti o promesse fuori listino. Non autorizza ad approvare un negozio: Frolla resta sulla #320. E non autorizza a mettere online una scheda senza il sì del titolare su prezzo e allergeni e il tuo in Admin.
+
+Cosa cambia: entro un giorno dalla firma 3 alimentari che oggi hanno 0 prodotti ricevono una mail con un solo gesto da fare. Frolla Couture manda le foto, torrefazione e forneria confermano il preventivo. Tu e gli agenti non fate niente; la visita degli agenti della #340 diventa il piano di riserva.
+Se va bene: arrivano le foto e la macchina scrive le schede da sola. Il titolare conferma prezzo e allergeni, tu approvi la #320 e le schede in Admin. Venerdì 18/12 la macchina conta chi ha risposto e chi ha prodotti in vetrina.
+
+Dettagli: consegne/vendite/2026-12-11-conquista-da-sola/02-una-firma-sola.md (sezione 2 i testi, sezione 3 la carta, sezione 4 la decisione su bdc183ed). Negozi della mail A: f84ba26a. Negozi della mail B: 88469da0 e 3fbd9e3c. Esclusi tre negozi. bdc183ed ha una decisione a parte. 31bb7d25 è il probabile doppione della torrefazione, da archiviare e mai eliminare. c0b240c0 è in attesa concordata fino all'1/1/2027. Controllato nel database alle 17:06 (sola lettura): solo f84ba26a ha approval_requested_at; gli altri hanno il preventivo «aperto». Codice: app/seller/layout.tsx:294 e lib/auth/decisione-portiere.ts:263 (le foto si aprono a chi è in verifica con la richiesta mandata). Il preventivo: app/api/preventivo/[codice]/accetta/route.ts:175. Prima dell'invio: legale-privacy rilegge i testi. Builder-automazioni prepara l'invio e il promemoria dal canale email del sito. Non ho verificato che oggi esista un comando pronto per mandarla. Chi esegue al via: l'AD, dal canale email del marketplace.
+
+---
+
+### 🔴 #357 — Decidi due frasi sulla partita IVA che gli agenti dicono al banco · ⏳ accodata 2026-12-11 14:52 · @gestione-obiezioni
+
+**In parole semplici.** Gli agenti diranno che oggi la percentuale è sospesa finché MyCity non apre la partita IVA. Al banco nasceranno due domande. Serve una risposta tua, uguale per tutti.
+Esempio: la titolare di La forneria chiede «ma siete in regola senza partita IVA?». Oggi l'agente improvviserebbe.
+
+**Cosa cambia per te.** Le due frasi entrano nella pagina tascabile degli agenti come obiezione numero 8. La prima domanda tocca la carta #330, quella del commercialista.
+
+**Cosa devi fare tu.** Rispondere in chat alle due domande qui sotto. La frase sulla regola la rilegge il legale prima delle visite.
+
+**Cosa non ho verificato.** Come si muove la legge su un servizio gratuito senza partita IVA: è la domanda della #330, ancora aperta.
+
+Cosa cambia: dal 15 dicembre ogni agente dà la stessa risposta vera alle due domande, invece di improvvisarla.
+Se va bene: scrivo le due frasi nella pagina delle obiezioni e, se cambia un fatto, lo registro nel registro dei fatti.
+
+Contenuto (le due domande per Nicola):
+1. «Siete in regola senza partita IVA?» Proposta da far rileggere al legale: «Oggi MyCity non le chiede soldi e non trattiene niente sui suoi ordini. Quando cominceremo a incassare, apriremo la partita IVA e glielo diremo per scritto prima.» Va bene, e promettiamo l'avviso scritto prima che il 10% riparta?
+2. Il registro dice che chi prende l'abbonamento oggi lo usa senza pagare, finché non c'è la partita IVA. Il primo mese gratis conta da oggi o dal giorno della partita IVA?
+
+Dettagli: fogli `03-conto-della-bottega.md` e `04-obiezioni-di-dicembre.md` in `consegne/vendite/2026-12-11-conquista-negozi/`. Registro: `pricing.commissione`, `sdg.pagamento`, `fiscale.partita-iva`. Carta collegata: #330.
+
+---
+
+### 🔴 #356 — Manda agli agenti il ripasso dei quattro alimentari prima di Natale · ⏳ accodata 2026-12-11 14:52 · @negoziatore
+
+**In parole semplici.** Quattro negozi di alimentari hanno già sentito un agente e sono fermi da 8 giorni con 0 prodotti. Uno ha già detto sì. Il messaggio dà a ogni agente un giorno, un negozio e un passo piccolo da chiedere.
+Esempio: martedì 15 dicembre l'agente ripassa da Frolla Couture e mette online i 5 dolci che vende di più, con la foto. Prezzo e allergeni li conferma la titolare.
+
+**Cosa cambia per te.** Prende il posto della scadenza del 12/12 della carta #321, che resta valida per gli altri preventivi. Prima va approvata Frolla Couture (carta #320).
+
+**Cosa devi fare tu.** Scrivere «ok 356» e mandare il messaggio nel vostro canale con gli agenti. Insieme allega la pagina tascabile delle obiezioni e le frasi del Natale.
+
+**Cosa non ho verificato.** Se la visita del 5/12 a Frolla Couture c'è stata. Se Te La Do Io La Merenda vende cibo da negozio: una scheda web vecchia la dice pizzeria da asporto.
+
+Cosa cambia: fra martedì 15 e giovedì 17 dicembre quattro negozi ricevono un ripasso di 10 minuti, con una richiesta piccola ciascuno. Sono Frolla Couture, Torrefazione Pelizzeni, La forneria e Te La Do Io La Merenda.
+Se va bene: venerdì 18 dicembre conto preventivi accettati e negozi con prodotti online. Tu archivi a mano il profilo doppione della torrefazione che il titolare non usa, mai eliminarlo.
+
+Contenuto (testo che Nicola manda agli agenti):
+> Ciao, prima di Natale quattro negozi di alimentari aspettano un vostro ripasso di 10 minuti. Frolla Couture, martedì 15, se è già approvata: 5 dolci con la foto, prezzo e allergeni li conferma la titolare. Torrefazione Pelizzeni, martedì 15: preventivo accettato dal suo telefono al banco; chiedete con quale profilo entra, ne risultano due. La forneria, mercoledì 16: preventivo accettato al banco, poi 5 prodotti con la foto. Te La Do Io La Merenda, giovedì 17: una domanda sola, cosa vende da portare via.
+> Cosa offrite, e nient'altro: stare su MyCity non si paga. Oggi il bonifico arriva senza trattenute, perché la percentuale è sospesa finché MyCity non apre la partita IVA. Poi la percentuale riparte. Il cliente ritira in bottega senza spese. Niente sconti, prenotazioni o caparre: se le chiedono, rispondete «lo chiedo». L'ora la sceglie il titolare. Vi allego la pagina con le risposte alle obiezioni e le frasi per mestiere. Scrivetemi l'esito la sera stessa.
+
+Dettagli: `consegne/vendite/2026-12-11-conquista-negozi/` (01 chiusura, 02 Natale, 04 obiezioni). Id: Frolla Couture `f84ba26a`, Torrefazione Pelizzeni `88469da0`, doppione probabile `31bb7d25`, La forneria `3fbd9e3c`, Te La Do Io La Merenda `bdc183ed`. Database letto l'11/12 14:35-14:44: preventivi aperti 10, gli stessi del 4/12.
+
+---
+
+### 🔴 #355 — Dimmi quanto costa una visita di SDG, poi decidi se la versione gratis tiene una visita al mese · ⏳ accodata 2026-12-11 14:35 · @controllo-gestione
+
+Il conto del milione regge o crolla su un numero che non abbiamo: quanto costa a MyCity una visita di SDG sul posto. Con 900 abbonati e un'attività gratis per ogni abbonato, le visite sono circa 32.400 l'anno.
+- A 20 euro a visita il milione lascia circa 123.000 euro prima delle tasse.
+- A 35 euro a visita si perdono circa 363.000 euro.
+- Sopra circa 24 euro a visita non si sta in piedi. Senza la visita mensile della versione gratis il limite sale a circa 36 euro.
+La riga di costo più grande è la versione gratis con una visita al mese per sempre: ogni attività che non si abbona costa una visita al mese senza un euro di ricavo.
+- Primo passo, tuo: dire come è pagata SDG (a visita, a ora o a mese) e quanto. Senza questo il conto resta un'ipotesi.
+- Secondo passo, dopo la misura: scegliere se la versione gratis tiene la visita al mese, la tiene solo per i primi mesi, o la sostituisce con le foto mandate dal negoziante.
+Cambiare la versione gratis cambia il listino firmato il 06/12: per questo è rosso e lo decidi tu.
+
+Cosa cambia: sappiamo se ogni abbonato da 100 euro al mese porta un guadagno o una perdita, prima di cercarne altri cento.
+Se va bene: controllo-gestione rifà il conto con il costo vero entro il 15/01/2027 e prepara la proposta sulla versione gratis da firmare.
+
+Dettagli: conto completo in `consegne/controllo-gestione/2026-12-11-un-milione-e-autonomia.md`, sezione 2. Fatti del registro: `pricing.abbonamento`, `sdg.abbonamenti`. Non è un doppione: #330 e #297 riguardano partita IVA e fatturazione, non il costo della visita. Nessun messaggio a negozi o a SDG parte da questa card.
+
+---
+
+### 🔴 #354 — Chiedi al fornaio se pudding, hummus e pesto vanno in frigo, e segnali come freschi · ⏳ accodata 2026-12-11 12:40 · @seo
+
+Da oggi la scheda di ogni prodotto dice a Google se si può restituire. Lo decide la stessa regola della pagina: spunta «non si restituisce», categoria di freschi o conservazione «Frigorifero». I due kefir di Pane Quotidiano sono già esclusi, perché hanno «Frigorifero». Gli altri tre prodotti no: pudding alla vaniglia, hummus e pesto stanno nella categoria generica «Alimentari», senza conservazione. Quindi direbbero a Google «reso entro 14 giorni». Se vanno in frigo, è falso: il sito scrive che i freschi sono esclusi.
+- Che vadano in frigo è un'ipotesi: lo sa solo il fornaio. Il pesto in vasetto potrebbe anche essere da dispensa.
+- Va chiesto insieme alle correzioni della #337: stesso messaggio, stessa visita. Non è una seconda richiesta.
+- Testo da mandare (WhatsApp, dopo il tuo sì): «Ciao! Il pudding alla vaniglia, l'hummus e il pesto vanno tenuti in frigo? Se sì, nella pagina di modifica del prodotto scegli "Frigorifero" alla voce Conservazione (o la sottocategoria giusta): così il sito sa che non hanno i 14 giorni di recesso, come dice la legge per i freschi.»
+- Nessuna scrittura nel database da parte nostra: la modifica la fa il negozio, o tu con lui.
+
+Cosa cambia: la scheda dell'hummus da 2,95 € smette di promettere a Google un reso che il negozio per legge non deve dare.
+Se va bene: le cinque schede alimentari dicono a Google la stessa cosa della pagina Resi.
+
+Dettagli: letto dal database alle 12:3x dell'11/12: 8 prodotti in vendita, 3 servizi e 5 alimenti. Kefir 418b20af… e 90386a8f… hanno `conservazione: Frigorifero`; pudding e6ba0473…, hummus faa5f3ac…, pesto 034d599d… stanno sulla radice `alimentari`, senza conservazione e con `non_recedibile = false`. Regola: `lib/ordini/recesso-per-categoria.ts`. Lavoro t-dae794, consegna `consegne/seo/2026-12-11-spedizione-e-resi-etichetta-prodotto.md`.
+
+---
+
+### 🔴 #353 — Metti su Vercel la chiave che fa avvisare Bing delle pagine nuove · ⏳ accodata 2026-12-11 12:24 · @seo
+
+Oggi Bing scopre un prodotto nuovo di MyCity solo quando ripassa la mappa del sito, e la mappa non dice quando una pagina è cambiata. Il codice che avvisa Bing appena nasce una pagina è pronto nella richiesta mycity#442, in bozza. Per accenderlo servono due cose, in quest'ordine.
+- Primo: guarda che i controlli di GitHub sulla mycity#442 siano verdi. Le prove non hanno potuto girare nella sessione che l'ha scritta. Se sono verdi, togli la bozza e unisci. Senza la chiave il codice unito resta spento.
+- Secondo: su Vercel, progetto mycity, Settings → Environment Variables, aggiungi `INDEXNOW_KEY`, solo Production. Il valore lo inventi tu: da 8 a 128 caratteri, solo lettere, cifre e trattino. Per esempio un codice lungo generato da un generatore di password, senza simboli. Poi rifai il deploy.
+- La chiave non è segreta come una password: la pagina `/indexnow-key.txt` la mostra a tutti apposta. Non va comunque scritta in chat.
+
+Cosa cambia: quando approvi una scheda dalle foto di Pane Quotidiano, l'indirizzo del prodotto parte verso Bing nello stesso minuto, invece di aspettare il suo prossimo passaggio sulla mappa.
+Se va bene: apri mycity-marketplace.com/indexnow-key.txt e vedi la chiave. Dopo la prima scheda approvata, in Bing Webmaster Tools alla voce IndexNow trovi l'indirizzo arrivato.
+
+Dettagli: https://github.com/NicolaeRotaru/mycity/pull/442 (ramo `claude/vibrant-planck-u1udnz`). Consegna `consegne/seo/2026-12-11-indexnow-avviso-automatico.md`. Lavoro t-6e2544. Agganci messi: POST `app/api/admin/products`, `app/api/admin/schede-dalle-foto`, `app/api/admin/users/[id]/moderate`. Mancano: il prodotto creato dal negozio nel suo pannello (scrive dal browser, nessuna rotta server), l'import a lotti, il PATCH verso `available`. Numero 348: su main la più alta è 339, e le richieste aperte usano già 340, 346 e 347.
+
+---
+
+### 🟡 #352 — Decidi se tenere in sospeso o archiviare due idee ferme per Pane Quotidiano · ⏳ accodata 2026-12-11 12:22 · @builder-automazioni
+
+Ho smistato un file di mosse che il Pannello non mostrava: 39 voci scritte fra l'1 luglio e il 24 agosto. 36 su 39 erano superate o già passate da te. Restano due idee, mai arrivate su una tua card, tutte e due per Pane Quotidiano:
+- A. Il kit per la vetrina: QR in cassa, adesivo sul vetro, sacchetti col marchio. I file sono pronti. Manca il preventivo della tipografia: la spesa la firmi tu, dopo.
+- B. Il bollino «Negozio verificato»: cinque criteri scritti a luglio. Sono identità vera, negozio attivo, pagamenti sicuri, consegna provata, regole rispettate. Pane Quotidiano non li passa ancora: oggi alle 12:23 carta e versamenti sono spenti, e gli ordini consegnati sono 0 su 6 (letti dal database).
+Tutte e due aspettano la stessa cosa: il primo ordine vero consegnato. «ok 352 A,B» le tiene in sospeso fino a quel giorno. «no 352» le archivia. Si può scegliere una lettera sola.
+
+Cosa cambia: con il sì, il giorno del primo ordine consegnato di Pane Quotidiano ti arrivano subito le card della stampa e del bollino, senza ripartire da zero.
+Se va bene: quel giorno chiedo un preventivo a una tipografia di Piacenza e ricontrollo i cinque criteri del bollino sui dati veri.
+
+Dettagli: in `MyCity-Vault/90-Memoria-AI/AZIONI-PRONTE.md` erano A35, il kit. Il bollino era A24 più A39. I rimandi «#38», «#48», «#49», «#51» dentro quei blocchi usano la numerazione di luglio, oggi riusata da altre card. File pronti: `consegne/vendite/2026-07-20-playbook-capillarita.md`, `consegne/trust-safety/2026-07-20-playbook-badge-negozio-verificato.md`. Non ricontrollato oggi: se il sito mostra ancora «Verificato» a tutti i negozi (difetto scritto in A39 a luglio). Ricontrollato dall'AD l'11/12 alle 12:23 sul database del marketplace: `stripe_charges_enabled` e `stripe_payouts_enabled` false, 0 ordini `DELIVERED` su 6 del venditore. Smistamento intero: `consegne/builder-automazioni/2026-12-11-voci-ferme-azioni-pronte.md`.
+
+---
+
+### 🟡 #351 — Correggi il nome del sito in «MyCity Piacenza» in tutte le pagine, in un ramo separato · ⏳ accodata 2026-12-11 12:24 · @seo
+
+Il sito oggi si presenta con due nomi. Il titolo della home dice «MyCity Piacenza», ma il campo «nome del sito» delle anteprime dice «MyCity» da solo in 25 file su 25. Anche 69 titoli di pagina su 82 finiscono con «· MyCity». «MyCity» da solo lo usano almeno 14 servizi diversi, contati con la ricerca web della sessione l'11/12. «Piacenza» è la parola che nessuno di loro ha.
+- Esempio: la pagina «Come funziona» diventa «Come funziona · MyCity Piacenza».
+- La modifica è scritta e pronta, con una prova che oggi fallisce. Non è stata applicata e non è stata fatta girare.
+- Prima di aprire il ramo va sentito chi lavora già sullo stesso codice (due lavori aperti del senior SEO toccano già la mappa del sito e la pagina «Chi siamo»).
+- **Attenzione, proposta opposta:** la PR del sito 443, nata alle 12:30, dice a Google il contrario: nome «MyCity», con «MyCity Piacenza» come nome alternativo. Prima di unire una delle due va scelto il nome: o questa card o la 443.
+
+Cosa cambia: Google e i telefoni ricevono un nome solo, «MyCity Piacenza», in ogni pagina. Chi compra non vede differenze nelle pagine: cambiano i titoli nella scheda del browser e i dati che legge Google.
+Se va bene: la messa online la firmi tu a parte. Dopo, si chiede a Google di rileggere la home, e dopo 4 settimane si misura la ricerca «mycity piacenza» in Search Console (card #340).
+
+Dettagli: patch e prova in `consegne/seo/2026-12-11-proteggere-nome-mycity-piacenza.md`, sezione «Patch pronta» (lib/site-branding.ts con NOME_DEL_SITO, datiOrganizzazione, datiSitoWeb; app/layout.tsx:140,165,171,175,212-225; app/page.tsx blocco WebSite; 25 siteName; 10 titoli principali; components/Footer.tsx:424; public/manifest.json:2). Prova: tests/unit/il-sito-si-presenta-come-mycity-piacenza.test.ts. Niente SearchAction: corregge la patch 4 del 2026-12-09. Lavoro trovato t-22d950. Lavori aperti che toccano gli stessi file: t-fc50f2 e t-5f6b96. Da decidere prima: NicolaeRotaru/mycity#443 (aperta da un'altra sessione) fa la scelta opposta, nome «MyCity» e nome alternativo «MyCity Piacenza», in lib/seo/nome-del-sito.ts, e tocca gli stessi app/layout.tsx e app/page.tsx. Se vince questa card, la patch si scrive sopra lib/seo/nome-del-sito.ts e non accanto.
+
+---
+
+### 🔴 #350 — Chiedi a Pane Quotidiano l'accesso alla sua scheda Google e la conferma del codice postale · ⏳ accodata 2026-12-11 12:21 · @seo
+
+**In parole semplici.** La scheda Google è il riquadro che compare su Google Maps quando qualcuno cerca un negozio. Quella di Pane Quotidiano non l'ha mai letta nessuno. Il flusso automatico non può: aspetta la tua decisione sui costi di Google (card 265). Il controllo a mano dell'11/12 non è riuscito: questa sessione non può aprire google.com. Nel frattempo è emerso un errore vero: nel marketplace Pane Quotidiano ha il codice postale 29100. Via Calzolai sta nel 29121, come un'altra attività registrata al civico 24.
+
+**Cosa devi fare tu.** Prima, se puoi, due minuti su Google Maps dal telefono: cerca «Pane Quotidiano Via Calzolai Piacenza» e guarda se c'è la scheda, con che nome, indirizzo, categoria e orari. Poi scrivi «ok 350» e il messaggio qui sotto parte al negozio su WhatsApp.
+
+Testo per il negozio (WhatsApp): «Buongiorno! Per aiutarvi a farvi trovare su Google Maps da chi cerca i vostri prodotti in centro, ci servirebbe un'occhiata alla vostra scheda Google. Se ce l'avete già, potete aggiungerci come gestori? Se non ce l'avete, la prepariamo noi e voi la confermate. Non cambiamo niente senza farvi vedere prima l'anteprima. Un'ultima cosa: il vostro codice postale è 29121? Sul nostro sito risulta 29100 e lo vorremmo correggere.»
+
+**Cosa non ho verificato.** Se la scheda esiste: la ricerca web di questa sessione non la trova, ma non è Google. La categoria giusta: i 5 prodotti nel marketplace sono tutti alimentari bio (kefir, hummus, pesto, pudding), quindi «Negozio di alimenti biologici» è un'ipotesi da confermare col negozio.
+
+Cosa cambia: Pane Quotidiano, l'unico negozio vero che vende sul marketplace, ha un indirizzo identico su MyCity e su Google, e possiamo sistemargli categoria, orari di Natale e foto della scheda.
+Se va bene: il negozio ci aggiunge come gestori della scheda. L'AD prepara la scheda completa in anteprima e gliela manda da approvare. Il codice postale si corregge nel marketplace dopo il suo sì.
+
+- **Colore:** 🔴. È un messaggio a un negozio reale. La scheda Google vera e il suo indirizzo cambiano solo col suo sì.
+- **Reparto:** seo
+- **Dettagli tecnici:** negozio `c0b240c0-2a86-4218-9d0f-5154f08ff929`, assente da `analisi_negozi`. Campo `profiles.store_address` = «Via Calzolai, 25, 29100 Piacenza PC» (SELECT dell'AD, 2026-12-11 12:18). Causa del canale Google vuoto: `mycity/lib/agenzia/analisi.ts:63-65`. Non duplica la card 265 (chiavi Google Places e DataForSEO): questa è il lavoro a mano sul solo negozio faro. Consegna: `consegne/seo/2026-12-11-schede-google-controllo-a-mano.md`. Lavoro trovato t-b2a5a7.
+- **Riga unica dell'indirizzo, dopo il sì del negozio:** «Via Calzolai, 25 – 29121 Piacenza (PC)», identica su marketplace, pagina MyCity e scheda Google. Il senior SEO l'ha preparata alle 12:25 con le fonti (due botteghe della stessa via, civici 6 e 14, usano 29121): `consegne/seo/2026-12-11-indirizzo-pane-quotidiano.md`. Era una card a parte, unita qui l'11/12 alle 12:55 perché chiedeva la stessa cosa allo stesso negozio.
+
+---
+
+### 🔴 #349 — Decidi se contare le visite del sito senza cookie · ⏳ accodata 2026-12-11 12:10 · @cro
+
+Oggi MyCity non sa quante persone aprono il sito. Il registro delle visite conta solo chi dice sì alle statistiche, e dal 3 dicembre nessuno l'ha detto: 6 no, 0 sì.
+La proposta è un contatore che fa +1 per ogni pagina aperta, per giorno. Niente cookie, niente IP, niente codice del visitatore.
+Il legale dice che si può fare senza chiedere il consenso, con cinque condizioni, ed è sicuro all'80%. Serve una frase nuova nella cookie policy, da far validare a un legale abilitato.
+- «ok 349» vuol dire: cro e tech costruiscono il contatore in una richiesta sul sito, con la sua prova, più la frase per la cookie policy. Niente va online finché non unisci tu.
+- «no 349» vuol dire: si resta così, e il numero delle visite resta sconosciuto.
+
+Cosa cambia: dopo una settimana sai quante volte si apre la vetrina di Pane Quotidiano o la pagina di un prodotto, anche da chi rifiuta le statistiche.
+Se va bene: con il totale delle visite e gli ordini veri si calcola il tasso di conversione, cioè quanti visitatori su cento comprano. È il numero di cro, oggi impossibile da misurare.
+
+Dettagli: consegna `consegne/cro/2026-12-11-registro-visite.md` (prove, parere del legale con le condizioni). Il codice del filtro consenso: `app/api/track/route.ts:154`, `components/ActivityTracker.tsx:65`. Nessuna modifica al sito in questa corsa.
+
+---
+
+### 🔴 #348 — Decidi se i cinque ordini fermi del fornaio sono prove da annullare · ⏳ accodata 2026-12-11 12:07 · @dispatch
+
+**In parole semplici.** Questa carta serve a chiudere in una volta sola i 5 ordini aperti del fornaio Pane Quotidiano. Sono fermi da 10 a 28 giorni e valgono 72,55 € in contanti, mai incassati. Vengono tutti dallo stesso account cliente, che ha fatto 6 ordini su 6 nella storia del sito. Consegne riuscite: 0. Un ordine è entrato alle 02:23 di notte, un altro è stato accettato alle 02:51. L'unico fattorino iscritto è sospeso. Sono indizi di ordini di prova, non prove: solo tu sai di chi è quell'account. Dati letti dal database l'11/12 alle 12:02. Questa carta sostituisce e assorbe la #259, che copriva solo l'ordine del 13/11.
+
+**Cosa cambia per te.** Una risposta chiude tutti e 5. Attenzione: un annullo non è silenzioso. Per esempio, 5 annulli mandano al fornaio 5 email «ordine annullato», più un avviso nel sito. Anche il cliente riceve 5 email. Il fornaio è un negozio vero.
+
+**Cosa devi fare tu.** Rispondi con una riga: «tutti prova» (la mia raccomandazione), «tutti veri» oppure «misto: veri #…». Se «tutti prova»: avvisi il fornaio a voce, poi nella pagina Ordini dell'amministratore premi «Annulla» su ognuno e confermi. I prodotti tornano in vendita e non si muovono soldi. Se «tutti veri»: dal pannello oggi non si possono segnare consegnati. Il bottone «Chiudi la consegna» compare solo con un fattorino assegnato, quindi si passa dalla carta del giorno della chiave (#210). Lì approvi il fattorino, lui porta gli ordini e i contanti vanno interi al fornaio.
+
+**Cosa non ho verificato.** Non so se le email partono davvero in produzione: dipende dalla chiave del servizio email, che non ho letto. Non ho visto chi c'è dietro l'account. Il sito ha un controllo che annullerebbe da solo gli ordini mai accettati e scaduti, ma oggi è spento apposta, come tutti i lavori a orario del sito. Se lo accendi prima di decidere, i 3 ordini mai accettati si annullano da soli, con le stesse email.
+
+Cosa cambia: i 5 ordini del fornaio, 72,55 € in contanti mai incassati, escono dal sospeso; con «tutti prova» il fornaio e il cliente ricevono 5 email di annullo ciascuno.
+Se va bene: annulli i 5 ordini dalla pagina Ordini, gli ordini aperti tornano a 0 e i giri ripartono puliti dal primo ordine vero.
+
+Dettagli: file `consegne/dispatch/2026-12-11-cinque-ordini-aperti.md` · ordini 0d5c8c5c, c04fc6cc, a7a4dab6, 210f7d33, 0c967187 · seller c0b240c0 · user_id 9262fa38 · rotta `app/api/admin/orders/[id]/cancel/route.ts` → `lib/ordini/annulla.ts` · lavori a orario fermi finché `LAVORI_A_ORARIO` non vale `accesi` (`lib/cron/fermo-dei-lavori.ts`) · assorbe #259 · collegate #210, #330 · lavoro t-97e8c3, collegato t-b5a994.
+
+---
+
 <!-- trigger-esterno-anti-churn -->
 
 
@@ -30,6 +370,131 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 <!-- radiografia-totale-sito-3-9 -->
 
 <!-- fasce-nuove-della-cassa -->
+
+### 🟡 #347 — Controlla su Vercel che il sito viva a un indirizzo solo, poi fai mettere nel sito i ritocchi per i motori di ricerca · ⏳ accodata 2026-12-11 12:20 · @seo con @frontend-dev
+
+**In parole semplici.** Otto senior hanno riletto il sito come lo legge un motore di ricerca: Google, Bing e gli assistenti con l'AI. Il sito è già in buono stato: niente stelle finte, prezzi giusti, link veri. Restano ritocchi piccoli. Cinque pagine-raccolta non dichiarano un indirizzo ufficiale: Novità, Promozioni, Tutte le categorie, I più recensiti, Piccoli prezzi. Due hanno lo stesso titolo della home. Preferiti, liste e carrello condiviso sono aperti ai motori. E il codice, se manca una variabile su Vercel, ripiega sul dominio senza «www», mentre il dominio vero è con il «www».
+
+**Cosa cambia per te.** I motori smettono di vedere copie della home e pagine private. Esempio: oggi «Piccoli prezzi» si presenta sui motori col titolo della home; dopo, col suo titolo. Finché non unisci, online resta tutto com'è.
+
+**Cosa devi fare tu.** Due passi. ① Su Vercel, 2 minuti: nelle variabili di Produzione `NEXT_PUBLIC_APP_URL` deve valere `https://www.mycity-marketplace.com`; nei domini, quello senza «www» deve rimandare al «www». Solo tu puoi entrare. ② Scrivi «vai» nella chat dell'Ufficio sulla SEO: una sessione con i pacchetti installati mette i ritocchi in un ramo del sito, fa girare le prove e apre la richiesta di unione. La unisci tu, entro venerdì 18/12, insieme alla 342.
+
+**Cosa non ho verificato.** Nessuna prova è girata: qui i pacchetti del sito non sono installati. Il sito vivo non si apre da questa sessione. Il valore della variabile su Vercel non lo vedo. Il «falso 404» (pagina inesistente che risponde 200) l'ho letto nel codice, non misurato: lo dirà Search Console.
+
+Cosa cambia: cinque pagine del sito smettono di sembrare copie della home ai motori, e le pagine private escono dai risultati.
+Se va bene: dopo l'unione, in 2-4 settimane Search Console e Bing Webmaster mostrano meno pagine doppie e meno «falsi 404».
+
+Dettagli: base mycity main 4234c20. ① `lib/env.ts:124` usa `DOMINIO_MYCITY` = `mycity-marketplace.com` senza www (`lib/contatti-pubblici.ts:59`). Il dominio vero è col www (`lib/dominio-unico.ts:5`). Nessun rimando www in `next.config.js`/`vercel.json`. Lo dice consegne/devops-sre/2026-12-11-indirizzo-unico-e-intestazioni.md, con le card rosse su `next.config.js`, non accodate. ② Patch `consegne/frontend/2026-12-11-pagine-inesistenti-e-doppioni.patch` (6 file, +90 −3, `git apply --check` OK alle 12:17, prova vitest non eseguita): usare i testi di `consegne/copy/2026-12-11-titoli-e-descrizioni-pagine-fisse.md` al posto di quelli della patch. Poi, nello stesso ramo, tre cose. Il noindex su /favorites, /lists, /shared-cart e su /search con parametri (frontend §2-4). Le tre etichette di `consegne/seo/2026-12-11-dati-strutturati-e-canonical.md`: briciole delle categorie nel layout del server, stelle del negozio solo se la sezione recensioni è accesa `app/store/[id]/page.tsx:117`, niente `image: []`. Le patch del mattino accessibility e platform-infra, con le correzioni di `consegne/qa/2026-12-11-collaudo-patch-seo.md`: manca la prova che fallisce senza la patch. Il 404 vero (togliere `app/loading.tsx`) è una scelta tua, non entra. Le 7 risposte pronte di `consegne/guide-e-aiuto/2026-12-11-domande-che-la-gente-fa-ai-motori.md` entrano solo dopo la card #325. Il motivo: la frase del prezzo ai negozi dice ancora il 10%. Non tocca `app/sitemap.ts`, `app/robots.ts`, `lib/negozi-di-prova.ts` (sono nella 437).
+
+---
+
+### 🔴 #346 — Fai firmare agli agenti un impegno di riservatezza prima della fila delle attività · ⏳ accodata 2026-12-11 11:25 · @dpo
+
+Ogni agente ha sul telefono la fila dei posti da visitare: 671 attività, di cui 89 col numero di telefono. Molte sono ditte di una persona sola, quindi quel numero è un dato personale del titolare. Oggi l'agente entra spuntando solo condizioni e privacy: nessun foglio gli dice cosa può fare con quei numeri. Il testo dell'impegno è pronto, si legge in un minuto. Prima servono 4 tue risposte, una parola ciascuna: lavorano da soli sotto le tue istruzioni? vuoi una penale? la firma chiude tutte le 6 pagine dell'agente o solo la fila? il telefono si vede solo dopo «Ci vado io»?
+- «ok 346» con le 4 risposte: il reparto tecnico costruisce la seconda spunta e la porta chiusa su un ramo di prova del sito. Niente va online.
+- La modifica al database (la categoria nuova nel registro dei consensi) la applichi tu, prima del codice. Al contrario la fila si chiude per tutti.
+- Prima dell'uso vero, il testo va riletto da un avvocato o da un DPO abilitato: l'hanno scritto due senior, non un professionista.
+
+**Da decidere insieme: card #346, #359, #360 e #365.** Parlano tutte delle stesse 671 attività della fila degli agenti, e vengono da tre lavori diversi dell'11/12. Su due punti dicono cose diverse. Il primo è per quanto tenerle: la #360 propone 6 mesi se mai visitate e 12 dalla visita, la #365 dice 12 mesi. Il secondo è se avvisarle una per una: la #360 lo lascia scegliere all'avvocato, la #365 dice di no. Basta una risposta sola per tutte e quattro.
+
+Cosa cambia: i 4 agenti attivi, al primo accesso dopo la modifica, firmano prima di rivedere le 671 attività. Ogni firma resta a verbale con giorno, ora e versione del testo: è la prova da mostrare al Garante.
+Se va bene: con le tue 4 risposte preparo la richiesta di unione del sito con le sue prove; tu applichi la modifica al database e unisci.
+
+Dettagli: `consegne/dpo/2026-12-11-impegno-riservatezza-agenti.md` (testo dell'impegno in sezione 2, specifica e prove in sezione 3, domande in sezione 5). Codice letto: `app/invito-agente/InvitoAgente.tsx` 121-122, `app/api/invito-agente/attiva/route.ts`, `lib/agenti/rotta.ts` (`conAgente`, 6 rotte), `lib/agenti/clienti.ts` 64 e 79 (il telefono arriva a ogni agente anche sulle attività prese da altri). Vincolo `consent_log_categoria_check` in `migrations/127_minori_22_agosto.sql` 695-699: serve una migrazione per `riservatezza_agenti` (rossa). Numeri: database letto 2026-12-11 11:11 (Piacenza). Lavoro trovato t-103b31. Collegati, non doppi: t-acb868 (informativa: chi riceve la fila e da dove viene) e t-fbf8f2 (registro dei trattamenti).
+
+---
+
+### 🔴 #345 — Scegli il nome della scheda Google di MyCity e dai l'indirizzo per la verifica · ⏳ accodata 2026-12-11 11:20 · @seo
+
+**In parole semplici.** Il riquadro che vede chi cerca MyCity su Google o su Maps si chiama scheda Google. Il testo è pronto da incollare: categorie, descrizione di 555 caratteri su 750, servizi, zona, primo post. Mancano due cose che puoi dare solo tu: il nome e un indirizzo per la verifica.
+
+**Cosa cambia per te.** Con la scheda aperta, MyCity può comparire su Maps a Piacenza. Poi arrivano Bing, Apple e Pagine Gialle, con gli stessi dati.
+
+**Cosa devi fare tu.** Tre scelte. Il nome: il senior seo consiglia «MyCity», perché Google vieta la città nel nome se non fa parte del marchio; il registro dei fatti e il senior degli elenchi dicono «MyCity Piacenza». L'indirizzo per la verifica: Google lo chiede, ma resta nascosto. Quando aprirla: il senior consiglia dopo la prima consegna vera, perché Google sospende le schede di consegna che non lavorano.
+
+**Cosa non ho verificato.** I nomi italiani delle categorie Google sono scritti a memoria. Non so se Apple accetta un'attività senza sede aperta al pubblico. Il telefono aziendale non c'è nel codice del sito.
+
+Cosa cambia: MyCity ha la sua scheda su Google Maps, e gli elenchi online partono tutti con gli stessi dati.
+Se va bene: si apre la scheda, poi Bing Places si importa da Google con un clic, dopo la card 340.
+
+Dettagli: testo in `consegne/seo/2026-12-11-scheda-google-mycity-e-parole.md`, parte 1. Dati per gli elenchi e ordine (Bing Places, Apple Business Connect, Pagine Gialle base) in `consegne/elenchi-online/2026-12-11-scheda-dati-mycity-per-elenchi.md`. Nome nel codice: `app/layout.tsx:140` «MyCity Piacenza», `:171` siteName «MyCity». Registro: `social.profili-mycity`. Chiude t-seo-gbp (la pubblicazione aspetta Nicola).
+
+Nota dell'AD: 2026-12-11 12:05. Nicola nell'Ufficio alle 11:55: «quando dicevo google mi riferivo al motore di ricerca in generale e non alla maps». Questa card riguarda solo Maps: la propongo ferma finché non la chiedi tu di nuovo. Non serve firmarla adesso. Se vuoi toglierla dalla vista, archiviala dal Pannello: niente si cancella.
+
+---
+
+### 🟡 #344 — Correggi i link social in fondo al sito: oggi portano a profili che non sono di MyCity · ⏳ accodata 2026-12-11 11:20 · @elenchi-online
+
+**In parole semplici.** In fondo a ogni pagina del sito ci sono 6 link ai social, tutti col nome «mycitypiacenza». I profili veri di MyCity, aperti da te l'8/12, sono altri: si chiamano mycity.pc su Instagram e @mycity054 su TikTok. Su Facebook la pagina di MyCity si chiama «mycity». Se il nome «mycitypiacenza» è libero, chiunque può prenderlo e ricevere i clic di chi arriva dal nostro sito.
+
+**Cosa cambia per te.** Chi clicca Instagram, TikTok o Facebook in fondo al sito arriva ai profili veri. X, LinkedIn e YouTube, che non abbiamo, spariscono. Anche Google legge quei link per capire quali profili sono di MyCity.
+
+**Cosa devi fare tu.** Dai l'indirizzo esatto della pagina Facebook «mycity» e dì se va bene nascondere i tre profili che non abbiamo. Poi una sessione fa la correzione in un ramo del sito, con la sua prova, e la unisci tu.
+
+**Cosa non ho verificato.** Non so di chi sono oggi i profili «mycitypiacenza». Li ho cercati sul web da qui senza trovarli, ma questa ricerca non è Google.
+
+Cosa cambia: i link del sito portano ai profili veri di MyCity, e nessun estraneo riceve i suoi clic.
+Se va bene: lo stesso nome compare nel sito, nella scheda Google e negli elenchi.
+
+Dettagli: `components/Footer.tsx` righe 34-84, gli href con «mycitypiacenza». Profili veri nel registro, `social.profili-mycity` (fonte: tre schermate di Nicola, 2026-12-08 00:23). Testo completo in `consegne/elenchi-online/2026-12-11-scheda-dati-mycity-per-elenchi.md`.
+
+
+Nota dell'AD: 2026-12-11 12:05. Resta valida anche dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca, non Maps). I link in fondo al sito dicono a Google e a Bing quali profili sono di MyCity. Se va bene, gli stessi tre profili entrano anche nei dati strutturati di tutto il sito (il campo sameAs, oggi presente solo nella pagina di un negozio, `app/store/[id]/page.tsx:113`, e assente in `app/layout.tsx`).
+
+---
+
+### 🔴 #343 — Chiedi al titolare di Pane Quotidiano il sì sui nomi nuovi dei suoi 5 prodotti e sulla sua scheda Google · ⏳ accodata 2026-12-11 11:20 · @qualita-schede
+
+**In parole semplici.** Le pagine dei 5 prodotti di Pane Quotidiano sono quelle che Google legge già oggi. Alcuni nomi non contengono la parola che la gente cerca. Esempio: il prodotto si chiama «Pudding alla vaniglia bio», ma la sua descrizione dice «Budino». I due kefir stanno in due categorie diverse. I testi nuovi sono pronti e usano solo quello che c'è già nei dati.
+
+**Cosa cambia per te.** Le pagine dei prodotti diventano più facili da trovare per chi cerca kefir, hummus, pesto o budino a Piacenza. Sono cose del negozio: senza il sì del titolare non si tocca niente.
+
+**Cosa devi fare tu.** Falle tutte nella stessa visita, insieme alla card 341 e alla card 337. La 341 è la descrizione del negozio, la 337 sono allergeni e ingredienti. Chiedi al titolare il sì sui nomi e sulle descrizioni nuove. Chiedigli se il pesto è in vasetto o in carta: i dati dicono tutte e due. Chiedigli anche se vuole prendere in mano la sua scheda Google: il messaggio è pronto.
+
+**Cosa non ho verificato.** Due senior hanno proposto nomi un po' diversi per gli stessi prodotti. Consiglio la versione di qualita-schede: toglie anche due frasi sulla salute («benessere della flora intestinale», «ricca di probiotici»), che potrebbero essere vietate sulle etichette. Che lo siano è un'ipotesi: lo deve dire il senior dell'etichettatura. Le ricerche indicate per ogni prodotto sono ipotesi: i numeri veri arrivano solo da Search Console. Non so se Pane Quotidiano ha già una scheda Google rivendicata.
+
+Cosa cambia: i 5 prodotti di Pane Quotidiano su Google hanno nomi e descrizioni con le parole che la gente cerca, e le due card del titolare si chiudono in una visita.
+Se va bene: si incollano i testi; dopo 2-4 settimane Search Console dice per quali ricerche compaiono le schede.
+
+Dettagli: nomi e descrizioni in `consegne/copy/2026-12-11-schede-pane-quotidiano-per-google.md`. Categorie, foto doppie e abbonamenti senza categoria in `consegne/qualita-schede/2026-12-11-schede-per-google.md`. Messaggio per la scheda Google in `consegne/seo/2026-12-11-scheda-google-mycity-e-parole.md`, parte 4. Prodotti: 418b20af-…, faa5f3ac-…, 90386a8f-…, 034d599d-…, e6ba0473-… del negozio c0b240c0-2a86-4218-9d0f-5154f08ff929. Scrittura con `node cervello/marketplace.mjs` dopo il sì, backup della riga prima.
+
+Nota dell'AD: 2026-12-11 12:05. Nicola alle 11:55 ha precisato che la SEO guarda Google come motore di ricerca e non Maps. Quindi nella visita la domanda sulla scheda Google del titolare non si fa. Al posto dell'ultima frase di «Cosa devi fare tu» (quella sulla scheda Google del titolare) vale: «La scheda di Pane Quotidiano su Google Maps non si chiede in questa visita: resta ferma finché Nicola decide sulla card 345.» Nomi e descrizioni dei prodotti restano utili: li leggono Google e Bing allo stesso modo. Secondo qualita-schede, nella versione consigliata i prodotti che cambiano nome sono 4 su 5, perché l'hummus resta com'è.
+
+---
+
+### 🔴 #341 — Chiedi a Pane Quotidiano il sì alla sua descrizione nuova e mettila online · ⏳ accodata 2026-12-11 10:28 · aggiornata 2026-12-11 12:19 · @seo
+
+Oggi la vetrina di Pane Quotidiano dice che vende pane e miele. I suoi 5 prodotti su 5 sono kefir, hummus, pesto e pudding biologici (database, 11/12 alle 12:13). Quel testo è anche la descrizione che Google mostra e l'anteprima del link su WhatsApp. Il testo nuovo ha 152 caratteri su 160, esce intero e dice solo fatti controllati:
+
+> Pane Quotidiano è la bottega di alimenti biologici di Via Calzolai 25, nel centro di Piacenza. Su MyCity ordini i suoi prodotti bio con consegna a casa.
+
+È la vetrina del negozio: prima serve il suo sì al testo. Conviene chiederlo nello stesso messaggio delle correzioni delle schede (card #337), così il fornaio riceve un messaggio solo. Poi il negozio incolla il testo nel suo Profilo. Se preferisce che lo faccia MyCity, scrive da «Scrivi all'AD» e tu premi «Approva» in Admin. «ok 341» vale per il messaggio al negozio; il resto lo fa lui.
+
+Cosa cambia: chi apre la vetrina di Pane Quotidiano legge nome, Via Calzolai 25, centro di Piacenza e consegna a casa. Vale da Google e da un link su WhatsApp. Oggi invece legge pane e miele, che online non ci sono.
+Se va bene: si apre la vetrina e si controlla il testo parola per parola; fra 2-4 settimane Search Console dice quante volte esce e quanti la cliccano.
+
+Dettagli: `consegne/seo/2026-12-11-descrizione-pane-quotidiano.md` (testo vecchio di 133 caratteri come backup, conti fatti sulla funzione `descrizioneDelNegozio` in `lib/queries/metadati-vetrina.ts:88`, titolo in `app/store/[id]/layout.tsx:93-95`). Negozio `c0b240c0-2a86-4218-9d0f-5154f08ff929`, campo `store_description`. Tolti «dal 1976» e «dietetici» della proposta del 20/7: nessuna fonte affidabile. Il comando `marketplace.mjs aggiorna profiles` del 20/7 scrive sul database: non va usato. Lavoro t-040deb.
+
+---
+
+### 🟡 #340 — Collega il sito a Search Console e manda a Google la mappa del sito · ⏳ accodata 2026-12-11 10:28 · @seo
+
+**In parole semplici.** Search Console è lo strumento gratuito di Google che dice quante pagine di MyCity conosce e quante volte le mostra. Non è mai stato collegato. Senza, nessuno sa se Google ci ha visti.
+
+**Cosa cambia per te.** Google riceve la lista delle pagine del sito e noi vediamo numeri veri. Bing arriva insieme, con un'importazione sola. Per la lettura automatica ogni lunedì serve poi una chiave di sola lettura, che crei tu: è una decisione a parte.
+
+**Cosa devi fare tu.** Circa 10 minuti, entro mercoledì 16/12. Aggiungi la proprietà «Dominio» per mycity-marketplace.com, metti il record TXT su Vercel, premi «Verifica», invia sitemap.xml, poi importa su Bing Webmaster. Scrivi «fatto» qui e parto io con la lettura.
+
+**Cosa non ho verificato.** Non so se il sito è già verificato in un altro modo: nella home non c'è il segno di verifica, ma un record TXT da qui non si vede. Non so se il dominio è gestito da Vercel o da chi l'ha venduto.
+
+Cosa cambia: Google riceve la mappa del sito e MyCity ha il primo numero SEO vero, dopo sei mesi senza.
+Se va bene: lunedì 28/12 il primo cruscotto, e sapremo se Google conosce la pagina di Pane Quotidiano.
+
+Dettagli: passi completi in `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md` §«I passi di Search Console». Proprietà di tipo Dominio (copre www e senza www). Nessuna chiave API: quella resta una decisione separata. Origine: piano del 9/12 punto 4.8, `consegne/seo/2026-12-09-prima-pagina-google-dieci-senior.md`.
+
+Nota dell'AD: 2026-12-11 12:05. Nicola alle 11:55 ha chiarito che per SEO intende tutti i motori di ricerca, non Maps. Per questo la card resta la prima mossa e vale per Google e per Bing insieme. Il senior seo aggiunge un passo: dopo l'importazione su Bing Webmaster, apri il riquadro «AI Performance». Dice quando Copilot e le risposte AI di Bing citano le nostre pagine. Piano: `consegne/seo/2026-12-11-seo-motori-di-ricerca-non-maps.md`, punto 2.d.
+
+---
 
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
@@ -1053,6 +1518,8 @@ Dettagli: quaderno `consegne/riparazioni/2026-11-12-sito-tutto/REGIA-ONDA-5.md`,
 ---
 
 ### 🟡 #259 — Dimmi cosa fare dell'ordine del 13 novembre, fermo nel negozio da venerdì · ⏳ accodata 2026-11-16 01:41 · @operations
+
+**Aggiornamento 2026-12-11 12:07:** questo ordine adesso sta nella carta #348, insieme agli altri 4 ordini aperti dello stesso account. Rispondi lì: una risposta decide tutti e 5.
 
 **Numero cambiato il 17/11:** nella richiesta del giro del 16/11 (#974) questa carta era la #256. Quel numero era già della carta dell'onda 3, accodata il 15/11 alle 11:35, e la 257 e la 258 sono nate dopo. Il primo numero libero è 259.
 
@@ -2225,6 +2692,25 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
+## Dimmi a cosa serve il video da 10 minuti e firma la prova da 2 dollari (aggiunta 2026-12-11 15:08)
+- **Stato:** firmata da Nicola l'11/12 alle 15:35. Ha scelto la strada A con 10 scene sole, circa 28 secondi, e un tetto di 3,50 $. Fatto l'11/12 alle 19:00: il video è montato e sono stati spesi 1,97 $. Il seguito è nella scheda qui sotto.
+- **Reparto:** @ai-video.
+- **Colore:** 🔴. Il noleggio della scheda su vast.ai spende soldi veri.
+- **Contenuto:** il preventivo con tre strade e il programma che rifà il conto, in consegne/video/2026-12-11-video-10-minuti/PREVENTIVO.md e preventivo.mjs. Tutto in movimento costa circa 58 $, metà movimento e metà foto circa 34 $, solo foto mosse circa 9 $. La prova consigliata dura 30 secondi: 5 scene in movimento e 5 foto, circa 1,85 $ e circa 1 ora e 45 di scheda, col generatore di oggi. Sul credito vast.ai ci sono 16,73 $ (11/12 15:05).
+- **Cosa cambia:** la prova misura due cose che oggi sono stime: quanto dura portare una clip a 1080p e quante scene AI vanno buttate. Con quelle misure il prezzo dei 10 minuti diventa un numero vero, prima di spendere i 30-60 $ del video intero.
+- **Se va bene:** rispondi con tre cose. La prima: a cosa serve il video, cioè chi lo guarda e dove esce. La seconda: la strada scelta, A, B o C. La terza: «ok prova video 2 $». Faccio scrivere testo e scaletta del primo capitolo dai senior, lancio la prova e ti mando la clip con il costo letto dal credito. Poi propongo le modifiche al generatore per il video lungo, in una PR.
+
+---
+
+## Firma 1 dollaro per rifare due scene del video Memento (aggiunta 2026-12-11 19:00)
+- **Reparto:** @ai-video.
+- **Colore:** 🔴. Si paga la scheda noleggiata su vast.ai. L'ultimo giro si è fermato a metà, quindi il freno chiede una firma nuova.
+- **Contenuto:** il video corretto è consegne/video/2026-12-11-video-10-minuti/prima-memento-v2.mp4. Il collaudo è COLLAUDO.md accanto. Due scene su dieci sono bocciate. Nella prima la cornetta del telefono vola da sola. Nell'ultima telefono, cappotto e disco hanno colori diversi dalle scene prima. Si rifanno con le foto di partenza descritte meglio, insieme al bicchiere senza i cerchi d'acqua: circa 0,92 $ e circa 70 minuti di scheda. Della firma restano 1,47 $.
+- **Cosa cambia:** il video apre senza l'oggetto che vola e chiude con la stessa stanza vista prima, tutta intatta. Così la frase «Guardalo di nuovo.» ha senso.
+- **Se va bene:** rispondi «ok rifai 1 $». Lancio la prova corta e poi il giro. Rimonto e ti mando il video finale con il costo letto dal credito. Se rispondi «tienilo così», chiudo il lavoro con la v2.
+
+---
+
 ## Fai partire la pubblicità del Tropico sui lunedì delle feste (aggiunta 2026-12-07 02:16)
 - **Reparto:** @ads-performance.
 - **Colore:** 🔴. Soldi veri del titolare (circa 80 euro a Meta) e una pubblicità che esce a nome del locale.
@@ -2260,6 +2746,8 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 ## Rispondi alle domande sui difetti del sito (2026-12-05 08:40)
 - **Contenuto:** 32 voci in consegne/riparazioni/2026-12-04-duecento/per-nicola.md.
 - **Anche (5/12 23:50):** tre scelte per spendere meno, capitolo 6 di consegne/audit/2026-12-05-lezioni-duecento/analisi.md: «sì prove comuni», «sì migrazioni», «sì sessione unica».
+- **Risposta 2026-12-11 10:40-11:00:** «sì prove comuni», «sì migrazioni»; la sessione unica no, sessioni separate. Le 138 voci le rispondi all'AD, 20 alla volta: restano qui finché non sono finite.
+- **Aggiornamento 2026-12-11 10:35:** hai chiesto di risolvere 200 difetti. Le tre scelte decidono quanti: senza firme l'atteso è circa 175 chiusi, con «sì prove comuni» e «sì migrazioni» circa 200-210. «Sì sessione unica» è la tappa 1 della proposta. Analisi in consegne/riparazioni/2026-12-11-duecento/analisi-prima.md; la lista aggiornata è per-nicola.md nella stessa cartella, 138 voci.
 - **Cosa cambia:** le voci entrano in riparazione.
 - **Se va bene:** rispondi all'AD.
 
@@ -2373,11 +2861,11 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ## Manda a Ora del Gusto il preventivo di SDG e fallo iscrivere su MyCity (aggiunta 2026-11-24 02:20, corretta 03:50)
 - **Reparto:** @onboarding-negozi · **Colore:** 🔴 (preventivo a un cliente vero; iscrizione sul sito vero)
-- **Contenuto:** preventivo di SDG Agenzia `consegne/preventivi/2026-11-24-ora-del-gusto/preventivo-sdg-ora-del-gusto.pdf` (⚠️ il PDF dice Base 300 · Business 600 · Premium 900 €/mese, i prezzi del 27/11: dal 2026-12-02 sono 100, 200 e 300, quindi va rifatto prima di mandarlo; nessun vincolo con 30 giorni di preavviso). Prima di mandarlo scrivi a mano email e WhatsApp di SDG e il nome del titolare. Iscrizione MyCity: il titolare da mycity-marketplace.com/sell, tipo «Bar o caffetteria».
+- **Contenuto:** preventivo di SDG Agenzia `consegne/preventivi/2026-11-24-ora-del-gusto/preventivo-sdg-ora-del-gusto.pdf` (⚠️ il PDF dice Base 300 · Business 600 · Premium 900 €/mese, i prezzi del 27/11: dal 2026-12-02 sono 100, 200 e 300, quindi va rifatto prima di mandarlo; nessun vincolo con 30 giorni di preavviso). Prima di mandarlo scrivi a mano email e WhatsApp di SDG e il nome del titolare. Iscrizione MyCity: il titolare da mycity-marketplace.com/sell con email, password e il nome «Ora del Gusto», obbligatorio dall'11/12; tipo «Bar o caffetteria», partita IVA e telefono si possono scrivere anche dopo, dal pannello.
 - **Cosa cambia:** Ora del Gusto diventa il primo cliente degli abbonamenti di SDG. Col Business sono 200 euro al mese, il primo mese 100: i prezzi decisi da Nicola il 2/12. ⚠️ Il PDF dice ancora 300, 600 e 900 euro: prima di mandarlo va rifatto coi prezzi nuovi (la scheda e la proposta di Ora del Gusto sono già rifatte, 2026-12-02).
 - **Se va bene:** firmato il preventivo, fissi l'incontro nel locale per foto, scheda Google e primi post.
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 184.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 185.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.

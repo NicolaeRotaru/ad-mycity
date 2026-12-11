@@ -1,0 +1,1520 @@
+{
+  "casa": "sito",
+  "profilo": "scelta",
+  "creato": "2026-12-11 10:06",
+  "registro": "MyCity-Vault/90-Memoria-AI/auto-coscienza/radiografia-marketplace.json",
+  "deposito": "NicolaeRotaru/mycity",
+  "base": "4234c206f52c35f69dc2019a417e34c5bde74b3a",
+  "filtri": {
+    "gravita": null,
+    "dimensioni": null,
+    "chiavi": 156,
+    "nati_dal": null,
+    "diff": null,
+    "anche_umani": false,
+    "anche_rimandati": false,
+    "anche_ritentate": false
+  },
+  "conti": {
+    "aperti": 781,
+    "nel_filtro": 156,
+    "lavorabili": 156,
+    "riservate": 0,
+    "domande": 0,
+    "rimandati": 0,
+    "umani": 0,
+    "gia_tentate": 0,
+    "sospese": 0,
+    "senza_percorso": 0
+  },
+  "lavorabili": [
+    {
+      "chiave": "accessibilita-visiva|nella legenda della mappa «sì / iscritta» e «già su mycity» hanno lo stesso pallino verde, senza la spunta che li distingue",
+      "titolo": "Nella legenda della mappa «sì / iscritta» e «già su MyCity» hanno lo stesso pallino verde, senza la spunta che li distingue",
+      "gravita": "minore",
+      "dimensione": "accessibilita-visiva",
+      "file": [
+        "app/agente/clienti/page.tsx",
+        "lib/agenti/clienti-vista.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|la regola del 3/12 per «gastronomia» non scatta mai sulle rotte dell'assistente: leggono le categorie senza la colonna dell'obbligo, e lo spostamento arriva al database che lo rifiuta",
+      "titolo": "La regola del 3/12 per «Gastronomia» non scatta mai sulle rotte dell'assistente: leggono le categorie senza la colonna dell'obbligo, e lo spostamento arriva al database che lo rifiuta",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/ai/catalog-apply/route.ts",
+        "app/api/ai/catalog-apply-bulk/route.ts",
+        "app/api/ai/catalog-batch/apply/route.ts",
+        "app/api/ai/catalog-chat/route.ts",
+        "lib/products/prontoPerLaVendita.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|il riassunto ia delle recensioni (oggi spento) scarta le recensioni con le sole stelle: «nessuna recensione» su un prodotto che ne ha venti",
+      "titolo": "Il riassunto IA delle recensioni (oggi spento) scarta le recensioni con le sole stelle: «nessuna recensione» su un prodotto che ne ha venti",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/ai/reviews-summary/route.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|se l'avviso all'autore della recensione nascosta non parte, lo staff legge solo «decisione registrata»",
+      "titolo": "Se l'avviso all'autore della recensione nascosta non parte, lo staff legge solo «Decisione registrata»",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/admin/segnalazioni/accogli/route.ts",
+        "app/admin/segnalazioni/page.tsx"
+      ]
+    },
+    {
+      "chiave": "api-backend|la decisione sulla segnalazione e lo stato vero della recensione possono dire due cose diverse",
+      "titolo": "La decisione sulla segnalazione e lo stato vero della recensione possono dire due cose diverse",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/admin/segnalazioni/page.tsx",
+        "app/api/admin/segnalazioni/accogli/route.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|se la lettura delle categorie cade, la modifica di un prodotto dalla chat salta il controllo dei campi obbligatori invece di fermarsi",
+      "titolo": "Se la lettura delle categorie cade, la modifica di un prodotto dalla chat salta il controllo dei campi obbligatori invece di fermarsi",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/ai/catalog-apply/route.ts",
+        "app/api/ai/catalog-apply-bulk/route.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|se n8n è giù per un momento, la pagina dell'agente smette di seguire la scheda come se non esistesse",
+      "titolo": "Se n8n è giù per un momento, la pagina dell'agente smette di seguire la scheda come se non esistesse",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/agente/stato/route.ts",
+        "app/api/agente/aggiungi/route.ts",
+        "app/agente/page.tsx"
+      ]
+    },
+    {
+      "chiave": "api-backend|il controllo di salute del sito resta appeso se il database risponde alla prima domanda e si blocca sulla seconda",
+      "titolo": "Il controllo di salute del sito resta appeso se il database risponde alla prima domanda e si blocca sulla seconda",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/health/route.ts",
+        "app/api/health/ready/route.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|se la lettura del catalogo fallisce, il copilota e la chat assistenza dicono al negozio che non ha prodotti",
+      "titolo": "Se la lettura del catalogo fallisce, il copilota e la chat assistenza dicono al negozio che non ha prodotti",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/ai/copilot/route.ts",
+        "app/api/ai/catalog-chat/route.ts",
+        "app/api/ai/catalog-batch/start/route.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|nei suggerimenti di varianti ogni voce dell'elenco entra intera nel prompt, e un elenco scritto male fa cadere la rotta",
+      "titolo": "Nei suggerimenti di varianti ogni voce dell'elenco entra intera nel prompt, e un elenco scritto male fa cadere la rotta",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/ai/variants/route.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|il suggerimento seo e la traduzione propongono tag doppi, uno con lo spazio in fondo, che il server poi non salva così",
+      "titolo": "Il suggerimento SEO e la traduzione propongono tag doppi, uno con lo spazio in fondo, che il server poi non salva così",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/ai/seo/route.ts",
+        "app/api/ai/translate/route.ts",
+        "lib/products/aiPatch.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|il copilota e la chat assistenza non hanno l'interruttore dell'ai in testa, e con l'ai spenta il copilota dice «servizio non configurato»",
+      "titolo": "Il copilota e la chat assistenza non hanno l'interruttore dell'AI in testa, e con l'AI spenta il copilota dice «servizio non configurato»",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/ai/copilot/route.ts",
+        "app/api/ai/catalog-chat/route.ts",
+        "lib/funzioni-al-lancio.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|aprendo una conversazione col primo messaggio si aggira il limite dei messaggi della chat",
+      "titolo": "Aprendo una conversazione col primo messaggio si aggira il limite dei messaggi della chat",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/chat/conversations/route.ts",
+        "app/api/chat/messages/route.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|un caricamento di documento interrotto a metà fa cadere la rotta con un errore del server invece di dire riprova",
+      "titolo": "Un caricamento di documento interrotto a metà fa cadere la rotta con un errore del server invece di dire riprova",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/kyc/upload-document/route.ts",
+        "lib/api/middleware.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|se la lettura delle categorie cade, la lettura di più prodotti da foto le lascia tutte vuote senza lasciare traccia",
+      "titolo": "Se la lettura delle categorie cade, la lettura di più prodotti da foto le lascia tutte vuote senza lasciare traccia",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/vision/extract-products/route.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|«riattiva» rimette in servizio un fattorino in scooter senza polizza, mentre con la polizza scaduta lo ferma",
+      "titolo": "«Riattiva» rimette in servizio un fattorino in scooter senza polizza, mentre con la polizza scaduta lo ferma",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/admin/regole-approvazione.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|«analizza» va in errore se il sito incollato è un linktr.ee o un google sites con una lettera codificata male",
+      "titolo": "«Analizza» va in errore se il sito incollato è un linktr.ee o un Google Sites con una lettera codificata male",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/agenti/caselle.ts",
+        "app/api/agente/analizza/route.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|agente, fascia e servizi sul preventivo risultano scritti anche quando non è cambiato niente",
+      "titolo": "Agente, fascia e servizi sul preventivo risultano scritti anche quando non è cambiato niente",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/agenti/aggiungi.ts",
+        "lib/agenzia/abbonamento-contanti.ts",
+        "lib/agenti/completa-dopo.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|il tempo massimo di 45 minuti per piano, sito e analisi dell'ordine riparte da capo ogni volta che un altro pezzo scrive sulla stessa riga",
+      "titolo": "Il tempo massimo di 45 minuti per piano, sito e analisi dell'ordine riparte da capo ogni volta che un altro pezzo scrive sulla stessa riga",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/agenzia/ordine-sdg.ts",
+        "lib/agenzia/pezzi-dell-ordine.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|oltre mille negozi l'elenco delle bozze del sito perde le bozze già fatte e le richiede all'ad",
+      "titolo": "Oltre mille negozi l'elenco delle bozze del sito perde le bozze già fatte e le richiede all'AD",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/agenzia/bozze-in-attesa.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|il preventivo dice che manca il sito a chi un sito ce l'ha già",
+      "titolo": "Il preventivo dice che manca il sito a chi un sito ce l'ha già",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/agenzia/preventivo.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|il nome del contatore degli errori è scritto due volte, e se uno cambia l'allarme tace",
+      "titolo": "Il nome del contatore degli errori è scritto due volte, e se uno cambia l'allarme tace",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/logger.ts",
+        "app/api/cron/operational-alerts/route.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|il caricamento da file accetta nomi e descrizioni più lunghi di quelli che il database tiene, e allora rifiuta il file intero senza dire quale riga",
+      "titolo": "Il caricamento da file accetta nomi e descrizioni più lunghi di quelli che il database tiene, e allora rifiuta il file intero senza dire quale riga",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/products/righe-dal-file.ts",
+        "app/api/seller/products/import/route.ts",
+        "lib/products/schema.ts",
+        "lib/products/prontoPerLaVendita.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|se la lettura dei servizi cade su un blocco di prodotti, quei servizi compaiono nelle griglie come prodotti da mettere nel carrello",
+      "titolo": "Se la lettura dei servizi cade su un blocco di prodotti, quei servizi compaiono nelle griglie come prodotti da mettere nel carrello",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/products/servizio.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|le fasce di prodotti spariscono in silenzio quando la lettura dal database non riesce",
+      "titolo": "Le fasce di prodotti spariscono in silenzio quando la lettura dal database non riesce",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/queries/fasce-prodotti.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|nella vetrina dei negozi una lettura caduta diventa «nessuna recensione»",
+      "titolo": "Nella vetrina dei negozi una lettura caduta diventa «nessuna recensione»",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/queries/vetrina-negozi.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|le categorie con prodotti si calcolano su un massimo di 5000 prodotti e 2000 negozi, e oltre spariscono senza avviso",
+      "titolo": "Le categorie con prodotti si calcolano su un massimo di 5000 prodotti e 2000 negozi, e oltre spariscono senza avviso",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/queries/categorie-piene.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|i termini dicono «14 giorni dalla consegna» e non dicono che se l'ultimo giorno cade di sabato, domenica o festivo la scadenza slitta",
+      "titolo": "I termini dicono «14 giorni dalla consegna» e non dicono che se l'ultimo giorno cade di sabato, domenica o festivo la scadenza slitta",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/terms/page.tsx",
+        "lib/ordini/termine-del-recesso.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|la vecchia regola «almeno un servizio» per il modulo dell'agente è rimasta nel codice, ma non la usa più nessuno",
+      "titolo": "La vecchia regola «almeno un servizio» per il modulo dell'agente è rimasta nel codice, ma non la usa più nessuno",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/servizi-scelti.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|il controllo «manca la colonna» per la scelta su mycity è riscritto a parte, e rifà una svista già corretta nel controllo comune",
+      "titolo": "Il controllo «manca la colonna» per la scelta su MyCity è riscritto a parte, e rifà una svista già corretta nel controllo comune",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/solo-mycity.ts",
+        "lib/db/migrazione-148.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|un canale scritto troppo lungo dà l'errore sotto il campo del sito, non sotto il canale sbagliato",
+      "titolo": "Un canale scritto troppo lungo dà l'errore sotto il campo del sito, non sotto il canale sbagliato",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/canali.ts"
+      ]
+    },
+    {
+      "chiave": "coerenza-brand|il pallino verde «aperto ora» e l'icona dell'allarme nel pannello crescono e svaniscono, perché due animazioni diverse hanno lo stesso nome",
+      "titolo": "Il pallino verde «aperto ora» e l'icona dell'allarme nel pannello crescono e svaniscono, perché due animazioni diverse hanno lo stesso nome",
+      "gravita": "minore",
+      "dimensione": "coerenza-brand",
+      "file": [
+        "tailwind.config.ts",
+        "app/globals.css",
+        "components/StorePreviewCard.tsx",
+        "components/home/HeroStoreCard.tsx",
+        "components/LiveActivityFeed.tsx",
+        "app/admin/sos/page.tsx"
+      ]
+    },
+    {
+      "chiave": "dati-analytics|da «prodotti da inserire», «salva come bozza» dice «prodotto inserito nella vetrina» e lo conta fra gli inseriti",
+      "titolo": "Da «Prodotti da inserire», «Salva come bozza» dice «Prodotto inserito nella vetrina» e lo conta fra gli inseriti",
+      "gravita": "minore",
+      "dimensione": "dati-analytics",
+      "file": [
+        "app/admin/products/new/page.tsx",
+        "components/seller/ProductForm.tsx"
+      ]
+    },
+    {
+      "chiave": "deploy-sre|il lavoro del rilascio finisce rosso a ogni unione su main anche quando è spento apposta: un rosso fisso insegna a non guardarlo",
+      "titolo": "Il lavoro del rilascio finisce rosso a ogni unione su main anche quando è spento apposta: un rosso fisso insegna a non guardarlo",
+      "gravita": "minore",
+      "dimensione": "deploy-sre",
+      "file": [
+        ".github/workflows/deploy-dopo-ci.yml"
+      ]
+    },
+    {
+      "chiave": "deploy-sre|il readme insegna a chi arriva cose false: migrazioni «tutte ripetibili senza paura», solo fino alla 037, next 14, node 20 e lavori a orario da fuori",
+      "titolo": "Il README insegna a chi arriva cose false: migrazioni «tutte ripetibili senza paura», solo fino alla 037, Next 14, Node 20 e lavori a orario da fuori",
+      "gravita": "minore",
+      "dimensione": "deploy-sre",
+      "file": [
+        "README.md"
+      ]
+    },
+    {
+      "chiave": "deploy-sre|il freno che limita gli aiutanti delle sessioni di riparazione si spegne in silenzio se la sessione non sta proprio accanto alla cartella dell'ad",
+      "titolo": "Il freno che limita gli aiutanti delle sessioni di riparazione si spegne in silenzio se la sessione non sta proprio accanto alla cartella dell'AD",
+      "gravita": "minore",
+      "dimensione": "deploy-sre",
+      "file": [
+        ".claude/settings.json"
+      ]
+    },
+    {
+      "chiave": "deploy-sre|lo script del rilascio registra la migrazione per ultima: un intoppo la lascia fatta ma non segnata, e due lanci insieme la applicano due volte",
+      "titolo": "Lo script del rilascio registra la migrazione per ultima: un intoppo la lascia fatta ma non segnata, e due lanci insieme la applicano due volte",
+      "gravita": "minore",
+      "dimensione": "deploy-sre",
+      "file": [
+        "scripts/applica-migrazioni-mancanti.sh"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|su un alimento vecchio senza allergeni, la scheda della chat spegne applica su proposte che il server accetterebbe, e tace su una che il server poi rifiuta",
+      "titolo": "Su un alimento vecchio senza allergeni, la scheda della chat spegne Applica su proposte che il server accetterebbe, e tace su una che il server poi rifiuta",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "lib/products/prontoPerLaVendita.ts",
+        "lib/products/aiPatch.ts",
+        "components/SupportProductAssistant.tsx"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|nel lavoro massivo, su un alimento vecchio, gli attributi nuovi vengono scartati con la nota «categoria non cambiata» anche quando la categoria non si stava cambiando",
+      "titolo": "Nel lavoro massivo, su un alimento vecchio, gli attributi nuovi vengono scartati con la nota «categoria non cambiata» anche quando la categoria non si stava cambiando",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "app/api/ai/catalog-batch/apply/route.ts",
+        "lib/products/prontoPerLaVendita.ts"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|una posizione salvata fuori da piacenza si riapre come «confermata» e senza avviso: il negozio lo scopre solo al momento dell'invio",
+      "titolo": "Una posizione salvata fuori da Piacenza si riapre come «confermata» e senza avviso: il negozio lo scopre solo al momento dell'invio",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "components/StoreLocationPicker.tsx",
+        "app/api/seller/apply/route.ts"
+      ]
+    },
+    {
+      "chiave": "layout-responsive|sul computer i riquadri di mycity e dell'abbonamento fermo sono larghi quasi il doppio di quelli sotto, e la casella di mycity finisce a 673 px dal suo titolo",
+      "titolo": "Sul computer i riquadri di MyCity e dell'abbonamento fermo sono larghi quasi il doppio di quelli sotto, e la casella di MyCity finisce a 673 px dal suo titolo",
+      "gravita": "minore",
+      "dimensione": "layout-responsive",
+      "file": [
+        "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+        "app/preventivo/[codice]/page.tsx"
+      ]
+    },
+    {
+      "chiave": "microcopy|/sell promette «ti contatteremo entro 48 ore lavorative» proprio sopra «per approvare ci manca…», che dopo il modulo corto vale sempre",
+      "titolo": "/sell promette «ti contatteremo entro 48 ore lavorative» proprio sopra «per approvare ci manca…», che dopo il modulo corto vale sempre",
+      "gravita": "minore",
+      "dimensione": "microcopy",
+      "file": [
+        "app/sell/page.tsx"
+      ]
+    },
+    {
+      "chiave": "microcopy|il modulo «diventa venditore» invita anche i negozi di abbigliamento, che al lancio non sono previsti",
+      "titolo": "Il modulo «Diventa venditore» invita anche i negozi di abbigliamento, che al lancio non sono previsti",
+      "gravita": "minore",
+      "dimensione": "microcopy",
+      "file": [
+        "lib/agenzia/tipi-attivita.ts",
+        "components/SellerApplicationForm.tsx"
+      ]
+    },
+    {
+      "chiave": "microcopy|in modalità demo il modulo prodotto dice «pubblica prodotto» e «come la vede il cliente», ma i clienti non vedono niente",
+      "titolo": "In modalità demo il modulo prodotto dice «Pubblica prodotto» e «come la vede il cliente», ma i clienti non vedono niente",
+      "gravita": "minore",
+      "dimensione": "microcopy",
+      "file": [
+        "components/seller/ProductForm.tsx",
+        "app/seller/products/new/page.tsx"
+      ]
+    },
+    {
+      "chiave": "microcopy|nello stesso riquadro la posizione si chiama «pin» in cinque frasi e «segnaposto» nella frase nuova",
+      "titolo": "Nello stesso riquadro la posizione si chiama «pin» in cinque frasi e «segnaposto» nella frase nuova",
+      "gravita": "minore",
+      "dimensione": "microcopy",
+      "file": [
+        "components/StoreLocationPicker.tsx"
+      ]
+    },
+    {
+      "chiave": "microcopy|dopo «no, solo i servizi» il modulo dell'agente scrive «bar sport duomo è aggiunta», al femminile qualunque sia il nome",
+      "titolo": "Dopo «No, solo i servizi» il modulo dell'agente scrive «Bar Sport Duomo è aggiunta», al femminile qualunque sia il nome",
+      "gravita": "minore",
+      "dimensione": "microcopy",
+      "file": [
+        "components/agenti/AggiungiAttivita.tsx"
+      ]
+    },
+    {
+      "chiave": "microcopy|nelle pagine degli abbonamenti di sdg si dice ancora «il tuo negozio» invece di «la tua attività»",
+      "titolo": "Nelle pagine degli abbonamenti di SDG si dice ancora «il tuo negozio» invece di «la tua attività»",
+      "gravita": "minore",
+      "dimensione": "microcopy",
+      "file": [
+        "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+        "lib/agenzia/prodotti-sdg.ts"
+      ]
+    },
+    {
+      "chiave": "microcopy|la campanella scrive «1 ore fa»",
+      "titolo": "La campanella scrive «1 ore fa»",
+      "gravita": "minore",
+      "dimensione": "microcopy",
+      "file": [
+        "lib/notifiche-aspetto.ts"
+      ]
+    },
+    {
+      "chiave": "performance|il testo ricco della vetrina non c'è nell'html che leggono google e chi non ha javascript",
+      "titolo": "Il testo ricco della vetrina non c'è nell'HTML che leggono Google e chi non ha JavaScript",
+      "gravita": "minore",
+      "dimensione": "performance",
+      "file": [
+        "components/store-sections/SectionRenderer.tsx",
+        "components/store-sections/RichTextSection.tsx"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|rimettere «in vendita» un prodotto esaurito sulla sola categoria «alimentari»: il modulo dice «sottocategoria (opzionale)», poi il server rifiuta",
+      "titolo": "Rimettere «in vendita» un prodotto esaurito sulla sola categoria «Alimentari»: il modulo dice «sottocategoria (opzionale)», poi il server rifiuta",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "components/seller/ProductForm.tsx",
+        "lib/products/salvataggio-tracciato.ts",
+        "lib/ordini/recesso-per-categoria.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|lo stesso negozio scritto con «interno 3» o «1° piano» dopo il civico viene rifiutato come se fosse un altro negozio con lo stesso nome",
+      "titolo": "Lo stesso negozio scritto con «interno 3» o «1° piano» dopo il civico viene rifiutato come se fosse un altro negozio con lo stesso nome",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "lib/agenzia/indirizzo-certo.ts",
+        "lib/agenzia/nuova-attivita.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|la prova che i dati demo si caricano ancora esiste, ma la ci non la lancia: si erano già rotti una volta senza allarme",
+      "titolo": "La prova che i dati demo si caricano ancora esiste, ma la CI non la lancia: si erano già rotti una volta senza allarme",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "tests/sql/harness/riparazione-r12-le-semine-girano.sh",
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|la prova del contratto fra mycity e il flusso n8n degli inviti si salta sempre in ci, senza che nessuno lo dichiari",
+      "titolo": "La prova del contratto fra MyCity e il flusso n8n degli inviti si salta sempre in CI, senza che nessuno lo dichiari",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "tests/unit/agenti/fasce-inviti-contratto.test.ts",
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|due prove diventano rosse quando il computer è carico, perché sforano il tempo massimo, e da sole passano",
+      "titolo": "Due prove diventano rosse quando il computer è carico, perché sforano il tempo massimo, e da sole passano",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "tests/unit/il-rilascio-non-riallinea-da-solo-un-database-rimasto-indietro.test.ts",
+        "tests/unit/le-chiavi-della-cache-si-usano-tutte.test.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|tre file di prove passano solo se i casi girano nell'ordine in cui sono scritti",
+      "titolo": "Tre file di prove passano solo se i casi girano nell'ordine in cui sono scritti",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "tests/unit/i-documenti-dell-iscrizione-a-meta-scadono.test.ts",
+        "tests/unit/il-copilot-dice-cosa-non-e-entrato.test.ts",
+        "tests/unit/i-nomi-si-leggono-anche-coi-profili-chiusi.test.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|la prova del doppio clic sulle storie diventa rossa quando la macchina è carica, perché aspetta trenta millesimi di secondo invece di aspettare la pagina",
+      "titolo": "La prova del doppio clic sulle storie diventa rossa quando la macchina è carica, perché aspetta trenta millesimi di secondo invece di aspettare la pagina",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "tests/unit/riparazione-r16-storie-doppio-clic.test.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|se il campo «disponibilità» resta vuoto, il prodotto si pubblica con 0 pezzi e in vetrina è «esaurito», senza nessun avviso",
+      "titolo": "Se il campo «disponibilità» resta vuoto, il prodotto si pubblica con 0 pezzi e in vetrina è «esaurito», senza nessun avviso",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "lib/products/schema.ts",
+        "components/seller/ProductForm.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|dopo «rimetti visibile» la segnalazione resta «accolta», e il bottone parte senza conferma pur avvisando l'autore",
+      "titolo": "Dopo «Rimetti visibile» la segnalazione resta «Accolta», e il bottone parte senza conferma pur avvisando l'autore",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "app/admin/segnalazioni/page.tsx",
+        "app/api/admin/segnalazioni/accogli/route.ts"
+      ]
+    },
+    {
+      "chiave": "stati-ui|la pagina del resoconto per un negozio entrato gratis si apre col titolo «adesso tocca a sdg», poi cambia in «iscrizione su mycity»",
+      "titolo": "La pagina del resoconto per un negozio entrato gratis si apre col titolo «Adesso tocca a SDG», poi cambia in «Iscrizione su MyCity»",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "app/agente/tocca-a-sdg/page.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|la frase rossa «per salvare aggiungi gli allergeni» resta a video anche dopo averli scritti, o dopo aver scelto «esaurito», che invece si salva",
+      "titolo": "La frase rossa «Per salvare aggiungi gli allergeni» resta a video anche dopo averli scritti, o dopo aver scelto «Esaurito», che invece si salva",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "components/seller/ProductForm.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|nella pagina attività la ricerca guarda solo gli ultimi 300 eventi e, se non trova, dice «nessun evento»",
+      "titolo": "Nella pagina attività la ricerca guarda solo gli ultimi 300 eventi e, se non trova, dice «Nessun evento»",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "app/admin/activity/page.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|in una chat con più di 500 messaggi, riaprendola si vedono i primi 500 e i più recenti non compaiono",
+      "titolo": "In una chat con più di 500 messaggi, riaprendola si vedono i primi 500 e i più recenti non compaiono",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "app/messages/[id]/page.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|la pagina dell'agente continua a chiedere lo stato dell'analisi ogni 3 secondi anche dopo che si è usciti dalla pagina",
+      "titolo": "La pagina dell'agente continua a chiedere lo stato dell'analisi ogni 3 secondi anche dopo che si è usciti dalla pagina",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "app/agente/page.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|«vicino a te» prende 200 negozi qualsiasi prima di ordinarli per distanza, e ignora gli errori di recensioni e schede",
+      "titolo": "«Vicino a te» prende 200 negozi qualsiasi prima di ordinarli per distanza, e ignora gli errori di recensioni e schede",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "app/near/page.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|il cruscotto del negozio legge gli ordini di trenta giorni senza tetto: oltre mille ordini i totali si fermano in silenzio",
+      "titolo": "Il cruscotto del negozio legge gli ordini di trenta giorni senza tetto: oltre mille ordini i totali si fermano in silenzio",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "app/seller/dashboard/page.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|nel caricamento da file, se l'elenco categorie non si legge, ogni riga risulta «categoria inesistente»; e a sessione scaduta la pagina resta in caricamento",
+      "titolo": "Nel caricamento da file, se l'elenco categorie non si legge, ogni riga risulta «categoria inesistente»; e a sessione scaduta la pagina resta in caricamento",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "app/seller/products/import/page.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|il nuovo prodotto si scrive dal browser dritto nel database: i controlli del server (bozza se mancano foto o descrizione) non si applicano",
+      "titolo": "Il nuovo prodotto si scrive dal browser dritto nel database: i controlli del server (bozza se mancano foto o descrizione) non si applicano",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "app/seller/products/new/page.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|«negozio del mese»: se la lettura del proprio voto cade, la pagina mostra come se non avessi votato",
+      "titolo": "«Negozio del mese»: se la lettura del proprio voto cade, la pagina mostra come se non avessi votato",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "app/shop-of-month/page.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|storie: se il salvataggio della storia fallisce, la foto già caricata resta nel magazzino senza storia",
+      "titolo": "Storie: se il salvataggio della storia fallisce, la foto già caricata resta nel magazzino senza storia",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "app/seller/stories/page.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|la pagina aiuto del fattorino promette il whatsapp rider dalle 7 alle 23 tutti i giorni, un presidio che nessuna fonte registra",
+      "titolo": "La pagina aiuto del fattorino promette il WhatsApp rider dalle 7 alle 23 tutti i giorni, un presidio che nessuna fonte registra",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "app/rider/help/page.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|nella chat dell'assistente prodotti un doppio tocco veloce può mandare due volte lo stesso messaggio, o applicare o creare due volte la stessa modifica",
+      "titolo": "Nella chat dell'assistente prodotti un doppio tocco veloce può mandare due volte lo stesso messaggio, o applicare o creare due volte la stessa modifica",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "components/SupportProductAssistant.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|le chiamate della chat prodotti non hanno tempo massimo e si rompono se il server risponde con una pagina d'errore invece di dati",
+      "titolo": "Le chiamate della chat prodotti non hanno tempo massimo e si rompono se il server risponde con una pagina d'errore invece di dati",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "components/SupportProductAssistant.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|cercando il prodotto dal codice a barre, se la rete cade il negoziante non vede nessun avviso",
+      "titolo": "Cercando il prodotto dal codice a barre, se la rete cade il negoziante non vede nessun avviso",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "components/seller/ProductForm.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|se il negoziante continua a scrivere mentre il sito si salva, quello che ha aggiunto sparisce senza avviso",
+      "titolo": "Se il negoziante continua a scrivere mentre il sito si salva, quello che ha aggiunto sparisce senza avviso",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "components/seller/site/SiteEditor.tsx"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|il titolo della pagina dice «profilo negozio» mentre la voce del menu in verifica dice «dati del negozio»",
+      "titolo": "Il titolo della pagina dice «Profilo negozio» mentre la voce del menu in verifica dice «Dati del negozio»",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "app/seller/profile/page.tsx",
+        "components/seller/SellerShell.tsx"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+      "titolo": "Faccine nei titoli delle notifiche scritte dal codice del sito",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "app/api/orders/[id]/cancel/route.ts",
+        "app/api/seller/orders/[id]/reject/route.ts",
+        "app/api/orders/cod/route.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+      "titolo": "Il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/analisi-dell-ordine-ad.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|il campo «canali e tono» scritto dall'ad non è confrontato col listino",
+      "titolo": "Il campo «Canali e tono» scritto dall'AD non è confrontato col listino",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/piano-completo-ad.ts"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|il riquadro della dashboard promette la vetrina a chi ha scelto solo i servizi",
+      "titolo": "Il riquadro della dashboard promette la vetrina a chi ha scelto solo i servizi",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "lib/agenzia/riquadro-abbonamento.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|l'allarme sul fattorino che non ritira conta da quando l'ordine è pronto, non da quando lui l'ha preso",
+      "titolo": "L'allarme sul fattorino che non ritira conta da quando l'ordine è pronto, non da quando lui l'ha preso",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "app/api/cron/operational-alerts/route.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|un messaggio segnalato non si può accogliere né togliere dal pannello",
+      "titolo": "Un messaggio segnalato non si può accogliere né togliere dal pannello",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/admin/segnalazioni/page.tsx",
+        "app/api/segnalazioni/route.ts"
+      ]
+    },
+    {
+      "chiave": "microcopy|la campanella della posta spenta dice ancora «avvisa tu il negozio», ma ora l'email arriva fino a 3 giorni dopo",
+      "titolo": "La campanella della posta spenta dice ancora «avvisa tu il negozio», ma ora l'email arriva fino a 3 giorni dopo",
+      "gravita": "minore",
+      "dimensione": "microcopy",
+      "file": [
+        "app/api/orders/cod/route.ts",
+        "lib/stripe/webhook/posta-non-partita.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|la prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma in (...)",
+      "titolo": "La prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma IN (...)",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|sotto una radice con l'obbligo diversa da alimentari il modulo non vede l'obbligo: niente allergeni/ingredienti, la 363 rifiuta",
+      "titolo": "Sotto una radice con l'obbligo diversa da Alimentari il modulo non vede l'obbligo: niente Allergeni/Ingredienti, la 363 rifiuta",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/seller/products/[id]/edit/page.tsx",
+        "app/seller/products/new/page.tsx",
+        "lib/products/salvataggio-tracciato.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|la pagella del negozio conta le recensioni nascoste: legge col client di servizio senza filtro",
+      "titolo": "La pagella del negozio conta le recensioni nascoste: legge col client di servizio senza filtro",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/seller/pagella/route.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|il riassunto delle recensioni prende le ultime n righe prima di togliere le nascoste: ne usa meno del previsto",
+      "titolo": "Il riassunto delle recensioni prende le ultime N righe prima di togliere le nascoste: ne usa meno del previsto",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/ai/reviews-summary/route.ts"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|chi ha la recensione nascosta rivede il modulo per recensire e poi riceve «hai già recensito»",
+      "titolo": "Chi ha la recensione nascosta rivede il modulo per recensire e poi riceve «hai già recensito»",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "app/product/[id]/page.tsx"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|se le note sui clienti non si leggono, il file per excel esce senza note e non lo dice",
+      "titolo": "Se le note sui clienti non si leggono, il file per Excel esce senza note e non lo dice",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "app/seller/customers/page.tsx"
+      ]
+    },
+    {
+      "chiave": "architettura|npm audit trova tre avvisi nuovi nelle librerie del sito (cross-spawn critico, dompurify alto, ws alto) che si chiudono senza aggiornamenti che rompono",
+      "titolo": "npm audit trova tre avvisi nuovi nelle librerie del sito (cross-spawn critico, dompurify alto, ws alto) che si chiudono senza aggiornamenti che rompono",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|la prova del rilascio che non ha provato niente pretende «da solo» senza guardare vercel.json, e diventa rossa il giorno che si spegne il rilascio automatico",
+      "titolo": "la prova del rilascio che non ha provato niente pretende «da solo» senza guardare vercel.json, e diventa rossa il giorno che si spegne il rilascio automatico",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "tests/unit/il-rilascio-che-non-ha-provato-niente-non-esce-verde.test.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|i tipi di react nelle prove sono ancora alla 18 mentre il sito gira col 19",
+      "titolo": "i tipi di React nelle prove sono ancora alla 18 mentre il sito gira col 19",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "package.json"
+      ]
+    },
+    {
+      "chiave": "microcopy|gli avvisi e la ricevuta di una domanda segnalata dicono «segnalato domanda» e «cosa hai segnalato: domanda», senza articolo",
+      "titolo": "Gli avvisi e la ricevuta di una domanda segnalata dicono «Segnalato domanda» e «Cosa hai segnalato: domanda», senza articolo",
+      "gravita": "minore",
+      "dimensione": "microcopy",
+      "file": [
+        "lib/admin/segnalazioni-testi.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|il portale dell'abbonamento dice ancora che il suo interruttore sospende anche le sponsorizzate",
+      "titolo": "il portale dell'abbonamento dice ancora che il suo interruttore sospende anche le sponsorizzate",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "app/api/seller/subscription/portal/route.ts"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|senza la 999zm il link di un'iscrizione senza venditore (modulo 12) offre ancora il «no» a mycity, che il server rifiuta con 409",
+      "titolo": "Senza la 999zm il link di un'iscrizione senza venditore (modulo 12) offre ancora il «no» a MyCity, che il server rifiuta con 409",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "app/preventivo/[codice]/ConfermaAbbonamento.tsx"
+      ]
+    },
+    {
+      "chiave": "ai-endpoints|il su misura delle schede già salvate arriva all'ordine di sdg senza ripassare dal filtro delle promesse",
+      "titolo": "Il su misura delle schede già salvate arriva all'ordine di SDG senza ripassare dal filtro delle promesse",
+      "gravita": "minore",
+      "dimensione": "ai-endpoints",
+      "file": [
+        "lib/agenzia/ordine-sdg.ts"
+      ]
+    },
+    {
+      "chiave": "ai-endpoints|il motivo dello scarto, nel premium, nomina storie e visite che il premium dà",
+      "titolo": "Il motivo dello scarto, nel Premium, nomina storie e visite che il Premium dà",
+      "gravita": "minore",
+      "dimensione": "ai-endpoints",
+      "file": [
+        "lib/agenti/scheda.ts"
+      ]
+    },
+    {
+      "chiave": "ai-endpoints|il filtro delle promesse non capisce le frasi coordinate né «n volte a settimana»",
+      "titolo": "Il filtro delle promesse non capisce le frasi coordinate né «N volte a settimana»",
+      "gravita": "minore",
+      "dimensione": "ai-endpoints",
+      "file": [
+        "lib/agenti/scheda.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|il readme dice di applicare le migrazioni dal sql editor di supabase e che sono idempotenti",
+      "titolo": "Il README dice di applicare le migrazioni dal SQL Editor di Supabase e che sono idempotenti",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "README.md"
+      ]
+    },
+    {
+      "chiave": "architettura|il nome del locale si toglie anche dentro altre parole nella bozza del sito dell'ad",
+      "titolo": "Il nome del locale si toglie anche dentro altre parole nella bozza del sito dell'AD",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/sito-dell-ordine-ad.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|il nome del locale si toglie anche dentro altre parole nel piano dell'ad",
+      "titolo": "Il nome del locale si toglie anche dentro altre parole nel piano dell'AD",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/piano-completo-ad.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|una sola frase scartata fa cadere l'analisi, la bozza del sito o il piano interi",
+      "titolo": "Una sola frase scartata fa cadere l'analisi, la bozza del sito o il piano interi",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/analisi-dell-ordine-ad.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|le librerie di produzione hanno una falla critica e due alte che si chiudono senza salti maggiori",
+      "titolo": "Le librerie di produzione hanno una falla critica e due alte che si chiudono senza salti maggiori",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|una prova sql sul salvataggio dei prodotti è rossa su un database appena ricostruito",
+      "titolo": "una prova SQL sul salvataggio dei prodotti è rossa su un database appena ricostruito",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql"
+      ]
+    },
+    {
+      "chiave": "microcopy|col ritiro in negozio il riepilogo mostra ancora «consegna mycity · gratis»",
+      "titolo": "col ritiro in negozio il riepilogo mostra ancora «Consegna MyCity · Gratis»",
+      "gravita": "minore",
+      "dimensione": "microcopy",
+      "file": [
+        "components/checkout/OrderSummary.tsx"
+      ]
+    },
+    {
+      "chiave": "flussi-conversione|sulla pagina di un abbonamento sdg «contatta il venditore» scrive a un utente che non entra mai",
+      "titolo": "sulla pagina di un abbonamento SDG «Contatta il venditore» scrive a un utente che non entra mai",
+      "gravita": "minore",
+      "dimensione": "flussi-conversione",
+      "file": [
+        "app/product/[id]/page.tsx"
+      ]
+    },
+    {
+      "chiave": "microcopy|sulla pagina di un abbonamento sdg si promettono recensioni che nessuno potrà mai lasciare",
+      "titolo": "sulla pagina di un abbonamento SDG si promettono recensioni che nessuno potrà mai lasciare",
+      "gravita": "minore",
+      "dimensione": "microcopy",
+      "file": [
+        "app/product/[id]/page.tsx"
+      ]
+    },
+    {
+      "chiave": "architettura|commenti superati che descrivono la vetrina come «abbonamento o segno»",
+      "titolo": "commenti superati che descrivono la vetrina come «abbonamento o segno»",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/solo-mycity.ts"
+      ]
+    },
+    {
+      "chiave": "flussi-conversione|il filtro per categoria della vetrina del negozio non legge ?categoria",
+      "titolo": "il filtro per categoria della vetrina del negozio non legge ?categoria",
+      "gravita": "minore",
+      "dimensione": "flussi-conversione",
+      "file": [
+        "components/StoreProductExplorer.tsx"
+      ]
+    },
+    {
+      "chiave": "stati-ui|se a essere scartata è la home del sito del negozio, la prima pagina personalizzata diventa la home",
+      "titolo": "se a essere scartata è la home del sito del negozio, la prima pagina personalizzata diventa la home",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "lib/store-site.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|la vetrina scrive un avviso nel log a ogni disegno quando un pezzo del sito è scartato",
+      "titolo": "la vetrina scrive un avviso nel log a ogni disegno quando un pezzo del sito è scartato",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "components/store-sections/useStorePageData.ts"
+      ]
+    },
+    {
+      "chiave": "stati-ui|il blocco scartato dalla lettura tollerante non viene detto al negoziante e il primo «salva sito» lo cancella",
+      "titolo": "il blocco scartato dalla lettura tollerante non viene detto al negoziante e il primo «Salva sito» lo cancella",
+      "gravita": "minore",
+      "dimensione": "stati-ui",
+      "file": [
+        "lib/store-site.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|il commento del guscio del negozio dice che lo scheletro del negozio è tolto, ma c'è",
+      "titolo": "il commento del guscio del negozio dice che lo scheletro del negozio è tolto, ma c'è",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "app/store/[id]/layout.tsx"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|con «chiuso fino al…» la scheda orari elenca un giorno alla volta",
+      "titolo": "con «chiuso fino al…» la scheda Orari elenca un giorno alla volta",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "components/store-sections/HoursSection.tsx"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|anche la pagina di un servizio manda all'aiuto chiuso il negozio in verifica",
+      "titolo": "anche la pagina di un servizio manda all'Aiuto chiuso il negozio in verifica",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "app/seller/servizi/[servizio]/page.tsx"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|una proposta della chat con la sola categoria radice toglie la sottocategoria a un alimento, mentre la scheda tiene acceso «applica»",
+      "titolo": "una proposta della chat con la sola categoria radice toglie la sottocategoria a un alimento, mentre la scheda tiene acceso «Applica»",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "lib/products/aiPatch.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|le rotte dell assistente controllano le schede senza l obbligo della radice",
+      "titolo": "Le rotte dell assistente controllano le schede senza l obbligo della radice",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/ai/catalog-apply/route.ts"
+      ]
+    },
+    {
+      "chiave": "layout-responsive|il cerchio «tu» del venditore tiene il posto per la cuffietta dell assistenza, che non c è più",
+      "titolo": "Il cerchio «Tu» del venditore tiene il posto per la cuffietta dell assistenza, che non c è più",
+      "gravita": "minore",
+      "dimensione": "layout-responsive",
+      "file": [
+        "components/MobileTabBar.tsx"
+      ]
+    },
+    {
+      "chiave": "microcopy|la pagina del sito consegnato del caffè promette un dominio col nome del bar «da scegliere insieme», ma nessun codice compra o collega un dominio",
+      "titolo": "la pagina del sito consegnato del caffè promette un dominio col nome del bar «da scegliere insieme», ma nessun codice compra o collega un dominio",
+      "gravita": "minore",
+      "dimensione": "microcopy",
+      "file": [
+        "lib/agenzia/lavoro-consegnato/caffe-di-piacenza/sito.json"
+      ]
+    },
+    {
+      "chiave": "api-backend|il freno delle iscrizioni dentro app/sign-up/azioni.ts non lo chiama più nessuno",
+      "titolo": "Il freno delle iscrizioni dentro app/sign-up/azioni.ts non lo chiama più nessuno",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/sign-up/azioni.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|l'avviso del giro dei carrelli scaduti si intitola «carrello scaduto con ordini gia creati» anche quando nessun ordine è nato",
+      "titolo": "L'avviso del giro dei carrelli scaduti si intitola «Carrello scaduto con ordini gia creati» anche quando nessun ordine è nato",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "app/api/cron/expire-checkouts/route.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|la fascia persa con l'ordine già nato non avvisa gli amministratori, il carrello scaduto sì",
+      "titolo": "La fascia persa con l'ordine già nato non avvisa gli amministratori, il carrello scaduto sì",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "lib/stripe/webhook/fascia-al-pagamento.ts"
+      ]
+    },
+    {
+      "chiave": "flussi-conversione|una vetrina con un blocco non valido si riapre senza quel blocco, e il primo «salva» lo cancella senza dirlo",
+      "titolo": "Una vetrina con un blocco non valido si riapre senza quel blocco, e il primo «Salva» lo cancella senza dirlo",
+      "gravita": "minore",
+      "dimensione": "flussi-conversione",
+      "file": [
+        "lib/store-site.ts"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|«finito per oggi» e «chiuso fino al» usano il giorno in cui la pagina è stata disegnata",
+      "titolo": "«Finito per oggi» e «Chiuso fino al» usano il giorno in cui la pagina è stata disegnata",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "components/seller/StoreHoursEditor.tsx"
+      ]
+    },
+    {
+      "chiave": "deploy-sre|il commento di sendemail dice di sorvegliare una frase che sul sito vero non esce più",
+      "titolo": "Il commento di sendEmail dice di sorvegliare una frase che sul sito vero non esce più",
+      "gravita": "minore",
+      "dimensione": "deploy-sre",
+      "file": [
+        "lib/email/client.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|i voti detti senza stelle né conteggio passano ancora il controllo comune delle frasi",
+      "titolo": "I voti detti senza stelle né conteggio passano ancora il controllo comune delle frasi",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/rapporto.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|un obiettivo del piano come «raccogliere 30 recensioni entro marzo» viene scartato dal controllo comune delle frasi",
+      "titolo": "Un obiettivo del piano come «Raccogliere 30 recensioni entro marzo» viene scartato dal controllo comune delle frasi",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/rapporto.ts"
+      ]
+    },
+    {
+      "chiave": "microcopy|dopo il sì il sito di esempio del caffè promette ancora un'anteprima da approvare",
+      "titolo": "Dopo il sì il sito di esempio del caffè promette ancora un'anteprima da approvare",
+      "gravita": "minore",
+      "dimensione": "microcopy",
+      "file": [
+        "lib/agenzia/lavoro-consegnato/caffe-di-piacenza/sito.json"
+      ]
+    },
+    {
+      "chiave": "api-backend|lo staff accoglie un messaggio segnalato senza poterne leggere il testo nel pannello",
+      "titolo": "Lo staff accoglie un messaggio segnalato senza poterne leggere il testo nel pannello",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/admin/segnalazioni/page.tsx"
+      ]
+    },
+    {
+      "chiave": "deploy-sre|un commento dice che il giro degli allarmi corre ogni 15 minuti, ma corre ogni 5",
+      "titolo": "un commento dice che il giro degli allarmi corre ogni 15 minuti, ma corre ogni 5",
+      "gravita": "minore",
+      "dimensione": "deploy-sre",
+      "file": [
+        "app/api/cron/operational-alerts/route.ts"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|chi ha già una recensione visibile rivede il modulo a ogni apertura e sa di aver già recensito solo dopo l'invio",
+      "titolo": "Chi ha già una recensione visibile rivede il modulo a ogni apertura e sa di aver già recensito solo dopo l'invio",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "app/product/[id]/page.tsx"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|gli allarmi del fattorino fermo in consegna e della merce pronta senza fattorino tengono i posti ai casi più vecchi",
+      "titolo": "Gli allarmi del fattorino fermo in consegna e della merce pronta senza fattorino tengono i posti ai casi più vecchi",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "app/api/cron/operational-alerts/route.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|il piano dell'ad toglie in silenzio frasi lecite come «rispondiamo ai commenti su instagram ogni giorno» da «canali e tono»",
+      "titolo": "Il piano dell'AD toglie in silenzio frasi lecite come «rispondiamo ai commenti su Instagram ogni giorno» da «canali e tono»",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/piano-completo-ad.ts"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|un amministratore con la propria recensione nascosta legge ancora «resta pubblicata la recensione di prima»",
+      "titolo": "Un amministratore con la propria recensione nascosta legge ancora «resta pubblicata la recensione di prima»",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "app/product/[id]/page.tsx"
+      ]
+    },
+    {
+      "chiave": "tipografia|la sostituzione automatica delle misure del testo ha cambiato tre commenti, che ora dicono una cosa senza senso o il contrario",
+      "titolo": "La sostituzione automatica delle misure del testo ha cambiato tre commenti, che ora dicono una cosa senza senso o il contrario",
+      "gravita": "minore",
+      "dimensione": "tipografia",
+      "file": [
+        "app/globals.css",
+        "components/ui/Badge.tsx",
+        "components/ProductCard.tsx"
+      ]
+    },
+    {
+      "chiave": "tipografia|la prova della scala del testo non vede le misure con la virgola, e sei restano a mano nei file appena ripuliti",
+      "titolo": "La prova della scala del testo non vede le misure con la virgola, e sei restano a mano nei file appena ripuliti",
+      "gravita": "minore",
+      "dimensione": "tipografia",
+      "file": [
+        "tests/unit/riparazione-r16-scala-testo.test.ts",
+        "app/rider/page.tsx",
+        "components/ui/AuthShell.tsx"
+      ]
+    },
+    {
+      "chiave": "deploy-sre|il controllo della deriva (e la sentinella notturna deriva-migrazioni-produzione.yml:122) dice di applicare le migrazioni mancanti dal sql editor, dalla cli o con…",
+      "titolo": "Il controllo della deriva (e la sentinella notturna deriva-migrazioni-produzione.yml:122) dice di applicare le migrazioni mancanti dal SQL editor, dalla CLI o con…",
+      "gravita": "minore",
+      "dimensione": "deploy-sre",
+      "file": [
+        "scripts/check-migration-drift.mjs"
+      ]
+    },
+    {
+      "chiave": "api-backend|con un esito skipped senza incoda (niente tentato: email non transazionale o fuori dal sito vero) segnalacodaselapostaespenta scrive lo stesso incoda:true, e la…",
+      "titolo": "Con un esito skipped senza inCoda (niente tentato: email non transazionale o fuori dal sito vero) segnaLaCodaSeLaPostaESpenta scrive lo stesso inCoda:true, e la…",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/stripe/webhook/posta-non-partita.ts",
+        "lib/email/client.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|giaincoda non filtra su sent_at: per un avviso già spedito dalla coda risponde «già in coda» e l'avviso agli amministratori dice «è in coda» per un messaggio già partito.",
+      "titolo": "giaInCoda non filtra su sent_at: per un avviso già spedito dalla coda risponde «già in coda» e l'avviso agli amministratori dice «è in coda» per un messaggio già partito.",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/email/client.ts"
+      ]
+    },
+    {
+      "chiave": "ai-endpoints|la catena della bozza del sito del 24/11 controlla i testi solo con senzaprezzo: nessun filtro sui voti, né quello vecchio né quello nuovo di frasemostrabile.",
+      "titolo": "La catena della bozza del sito del 24/11 controlla i testi solo con senzaPrezzo: nessun filtro sui voti, né quello vecchio né quello nuovo di fraseMostrabile.",
+      "gravita": "minore",
+      "dimensione": "ai-endpoints",
+      "file": [
+        "lib/agenzia/bozza-sito-ad.ts",
+        "app/api/agenzia/bozza-sito/route.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|il mutante «if (error)» al posto di colonnanontrovata lascia la prova verde.",
+      "titolo": "Il mutante «if (error)» al posto di colonnaNonTrovata lascia la prova verde.",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "app/product/[id]/page.tsx",
+        "tests/unit/riparazione-r18-recensioni-nascoste-nella-scheda.test.tsx"
+      ]
+    },
+    {
+      "chiave": "ai-endpoints|la sola «alimentari» proposta su un prodotto che sta già in «panificio» non scrive niente, e la chat risponde «nessuna modifica valida» invece di dire che il prodotto resta dov'è",
+      "titolo": "La sola «Alimentari» proposta su un prodotto che sta già in «Panificio» non scrive niente, e la chat risponde «Nessuna modifica valida» invece di dire che il prodotto resta dov'è",
+      "gravita": "minore",
+      "dimensione": "ai-endpoints",
+      "file": [
+        "lib/products/aiPatch.ts",
+        "app/api/ai/catalog-apply/route.ts"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|la pagina del lotto non mostra il motivo degli esiti «applicato»: la categoria proposta e non spostata, o «categoria non cambiata, mancano…», non si vedono",
+      "titolo": "La pagina del lotto non mostra il motivo degli esiti «applicato»: la categoria proposta e non spostata, o «categoria non cambiata, mancano…», non si vedono",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "app/seller/products/ai-batch/page.tsx",
+        "app/api/ai/catalog-batch/apply/route.ts"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|senza la chiave dell'ia, il fumetto delle foto dice «riprova con scatti più nitidi» e quello della chat «ops, qualcosa è andato storto»: il negoziante rifà le foto per niente",
+      "titolo": "Senza la chiave dell'IA, il fumetto delle foto dice «Riprova con scatti più nitidi» e quello della chat «Ops, qualcosa è andato storto»: il negoziante rifà le foto per niente",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "components/SupportProductAssistant.tsx",
+        "components/seller/ProductChatAssistant.tsx"
+      ]
+    },
+    {
+      "chiave": "api-backend|il freno di «scrivi all'ad» conta anche gli invii rifiutati (aperto)",
+      "titolo": "Il freno di «Scrivi all'AD» conta anche gli invii rifiutati (aperto)",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/seller/scrivi-all-ad/route.ts"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|le pagine «richieste dei negozi» e «scrivi all'ad» non hanno una prova automatica della pagina (aperto)",
+      "titolo": "Le pagine «Richieste dei negozi» e «Scrivi all'AD» non hanno una prova automatica della pagina (aperto)",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "app/admin/richieste-negozi/page.tsx",
+        "components/seller/ScriviAllAd.tsx"
+      ]
+    },
+    {
+      "chiave": "api-backend|nessuna prova a due sessioni sul lucchetto dell'«approva»: togliere il for update lascia tutto verde (aperto)",
+      "titolo": "Nessuna prova a due sessioni sul lucchetto dell'«Approva»: togliere il FOR UPDATE lascia tutto verde (aperto)",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "migrations/999zs_le_richieste_dei_negozi.sql"
+      ]
+    },
+    {
+      "chiave": "api-backend|il taglio dei consigli d'uso arriva fino al punto e salta gli ingredienti scritti dopo nella stessa frase senza una parola di ricetta («perfetta con lo yogurt, con avena, nocciole») (migliorato in f2d818e: visti 7 ingredienti su 16, prima 2; aperto)",
+      "titolo": "Il taglio dei consigli d'uso arriva fino al punto e salta gli ingredienti scritti dopo nella stessa frase senza una parola di ricetta («perfetta con lo yogurt, con avena, nocciole») (migliorato in f2d818e: visti 7 ingredienti su 16, prima 2; aperto)",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/products/controllo-della-scheda.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|un consiglio d'uso con dentro «ripieni», «fatti», «contiene» o «ingredienti» fa scattare un allergene falso: ricotta «ideale per ripieni di tortelli» → glutine (aperto)",
+      "titolo": "Un consiglio d'uso con dentro «ripieni», «fatti», «contiene» o «ingredienti» fa scattare un allergene falso: ricotta «ideale per ripieni di tortelli» → glutine (aperto)",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/products/controllo-della-scheda.ts"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|le foto doppie si fermano solo nella stessa sessione del modulo: chi riapre la bozza più tardi può ricaricare la stessa foto (aperto)",
+      "titolo": "Le foto doppie si fermano solo nella stessa sessione del modulo: chi riapre la bozza più tardi può ricaricare la stessa foto (aperto)",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "components/seller/ProductImagesField.tsx"
+      ]
+    },
+    {
+      "chiave": "api-backend|nelle richieste dei negozi un nome che sembra cibo ferma un lavoro normale: spostare il libro «la pasta fresca della nonna» in libri, mettere in vendita «uovo di dinosauro» (aperto)",
+      "titolo": "Nelle richieste dei negozi un nome che sembra cibo ferma un lavoro normale: spostare il libro «La pasta fresca della nonna» in Libri, mettere in vendita «Uovo di dinosauro» (aperto)",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/ad/richieste-dei-negozi-server.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|il controllo «sembra un alimento» perde ancora parte del cibo: «x alla y» (11 su 12), «barrette proteiche cioccolato», «pastiera»; 20 alimenti su 80 non riconosciuti (aperto)",
+      "titolo": "Il controllo «sembra un alimento» perde ancora parte del cibo: «X alla Y» (11 su 12), «Barrette proteiche cioccolato», «Pastiera»; 20 alimenti su 80 non riconosciuti (aperto)",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/products/controllo-della-scheda.ts"
+      ]
+    },
+    {
+      "chiave": "microcopy|avviso al negozio: un vietato scritto nel nome e nella descrizione compare due volte; con un vietato l'avviso apre con «per metterla in vetrina manca…»; per un falso allarme del cibo non dice di cambiare categoria (aperto)",
+      "titolo": "Avviso al negozio: un vietato scritto nel nome e nella descrizione compare due volte; con un vietato l'avviso apre con «Per metterla in vetrina manca…»; per un falso allarme del cibo non dice di cambiare categoria (aperto)",
+      "gravita": "minore",
+      "dimensione": "microcopy",
+      "file": [
+        "app/api/admin/schede-dalle-foto/route.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|la card di «da approvare» legge al massimo 5.000 prodotti per tutti i negozi in coda insieme, l'«approva» 5.000 per negozio, senza ordine: possono confrontare liste diverse (aperto)",
+      "titolo": "La card di «Da approvare» legge al massimo 5.000 prodotti per tutti i negozi in coda insieme, l'«Approva» 5.000 per negozio, senza ordine: possono confrontare liste diverse (aperto)",
+      "gravita": "minore",
+      "dimensione": "architettura",
+      "file": [
+        "app/api/admin/schede-dalle-foto/route.ts"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|un doppione fra due schede in attesa insieme non si vede nella card di nicola; lo vede solo il secondo «approva» (aperto)",
+      "titolo": "Un doppione fra due schede in attesa insieme non si vede nella card di Nicola; lo vede solo il secondo «Approva» (aperto)",
+      "gravita": "minore",
+      "dimensione": "frontend-ux",
+      "file": [
+        "app/api/admin/schede-dalle-foto/route.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|«grappa di gutturnio» descritta come «distillato delle vinacce del gutturnio» fa scattare la domanda sui solfiti (aperto)",
+      "titolo": "«Grappa di Gutturnio» descritta come «distillato delle vinacce del Gutturnio» fa scattare la domanda sui solfiti (aperto)",
+      "gravita": "minore",
+      "dimensione": "api-backend",
+      "file": [
+        "lib/products/controllo-della-scheda.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|la prova del carrello «il conto solo sulle righe ordinabili» è instabile quando la macchina è carica: aspetta 12 giri del ciclo degli eventi (aperto)",
+      "titolo": "La prova del carrello «il conto solo sulle righe ordinabili» è instabile quando la macchina è carica: aspetta 12 giri del ciclo degli eventi (aperto)",
+      "gravita": "minore",
+      "dimensione": "qa-flussi",
+      "file": [
+        "tests/unit/onda3-r18-006-il-conto-solo-sulle-righe-ordinabili.test.ts"
+      ]
+    }
+  ],
+  "fuori": {
+    "riservate": [],
+    "domande": [],
+    "rimandati": [],
+    "umani": [],
+    "gia_tentate": [],
+    "sospese": [],
+    "senza_percorso": []
+  },
+  "perche_gia_tentate": {},
+  "percorsi_spariti": []
+}
