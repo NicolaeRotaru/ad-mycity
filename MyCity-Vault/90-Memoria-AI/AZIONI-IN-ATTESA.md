@@ -22,6 +22,24 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ---
 
+### 🔴 #355 — Dimmi quanto costa una visita di SDG, poi decidi se la versione gratis tiene una visita al mese · ⏳ accodata 2026-12-11 14:35 · @controllo-gestione
+
+Il conto del milione regge o crolla su un numero che non abbiamo: quanto costa a MyCity una visita di SDG sul posto. Con 900 abbonati e un'attività gratis per ogni abbonato, le visite sono circa 32.400 l'anno.
+- A 20 euro a visita il milione lascia circa 123.000 euro prima delle tasse.
+- A 35 euro a visita si perdono circa 363.000 euro.
+- Sopra circa 24 euro a visita non si sta in piedi. Senza la visita mensile della versione gratis il limite sale a circa 36 euro.
+La riga di costo più grande è la versione gratis con una visita al mese per sempre: ogni attività che non si abbona costa una visita al mese senza un euro di ricavo.
+- Primo passo, tuo: dire come è pagata SDG (a visita, a ora o a mese) e quanto. Senza questo il conto resta un'ipotesi.
+- Secondo passo, dopo la misura: scegliere se la versione gratis tiene la visita al mese, la tiene solo per i primi mesi, o la sostituisce con le foto mandate dal negoziante.
+Cambiare la versione gratis cambia il listino firmato il 06/12: per questo è rosso e lo decidi tu.
+
+Cosa cambia: sappiamo se ogni abbonato da 100 euro al mese porta un guadagno o una perdita, prima di cercarne altri cento.
+Se va bene: controllo-gestione rifà il conto con il costo vero entro il 15/01/2027 e prepara la proposta sulla versione gratis da firmare.
+
+Dettagli: conto completo in `consegne/controllo-gestione/2026-12-11-un-milione-e-autonomia.md`, sezione 2. Fatti del registro: `pricing.abbonamento`, `sdg.abbonamenti`. Non è un doppione: #330 e #297 riguardano partita IVA e fatturazione, non il costo della visita. Nessun messaggio a negozi o a SDG parte da questa card.
+
+---
+
 ### 🔴 #354 — Chiedi al fornaio se pudding, hummus e pesto vanno in frigo, e segnali come freschi · ⏳ accodata 2026-12-11 12:40 · @seo
 
 Da oggi la scheda di ogni prodotto dice a Google se si può restituire. Lo decide la stessa regola della pagina: spunta «non si restituisce», categoria di freschi o conservazione «Frigorifero». I due kefir di Pane Quotidiano sono già esclusi, perché hanno «Frigorifero». Pudding alla vaniglia, hummus e pesto no: stanno nella categoria generica «Alimentari», senza conservazione. Quindi direbbero a Google «reso entro 14 giorni». Se vanno in frigo, è falso: il sito scrive che i freschi sono esclusi.

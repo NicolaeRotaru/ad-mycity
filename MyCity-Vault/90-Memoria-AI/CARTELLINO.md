@@ -57,3 +57,5 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-11 12:27 · @seo · FATTO · etichetta prodotto con consegna e reso veri, prova 7/7, card #354 (t-dae794)
 - 2026-12-11 12:22 · @seo · FACCIO · indirizzo ufficiale (canonical) del profilo pubblico /u/{handle}
 - 2026-12-11 12:24 · @seo · FATTO · canonical e og:url del profilo pubblico /u/{handle} con l'handle salvato, più prova che morde
+- 2026-12-11 14:22 · @controllo-gestione · FACCIO · Come MyCity arriva a 1.000.000 euro e quanto si gestisce da sola (1-100%)
+- 2026-12-11 14:32 · @controllo-gestione · FATTO · Conto del milione (circa 1.017 abbonati, più città) e autonomia (circa 28% oggi, circa 60% al milione); card #355
