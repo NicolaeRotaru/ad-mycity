@@ -19,13 +19,14 @@ Quando la patch entra, Google smette di ricevere sei tipi di pagina inutili.
 Sono: il negozio «PROVA», la ricerca, i negozi senza prodotti, e quattro aree private.
 In più la scheda prodotto dice a Google che il prodotto è nuovo e indica la vetrina del negozio.
 Il conteggio «negozi attivi» della pagina «Chi siamo» scende di uno se il negozio di prova era contato.
+Un esempio con i dati di oggi, letti alle 10:24. Nella mappa restano Pane Quotidiano, con 5 prodotti, e SDG Agenzia, con 3 servizi. Esce «PROVA - Raquel Cafè», che ha 0 prodotti.
 
 ## Cosa devi fare
 Niente adesso. Quando vuoi, di' «vai» e la sessione dopo applica la patch in un minuto.
 Prima dell'unione va eseguita la prova automatica (vedi sotto): da qui non sono riuscito a eseguirla.
 
 ## Cosa non ho verificato
-- **La prova automatica NON è stata eseguita.** L'installazione dei pacchetti (`npm ci`) si è rotta tre volte su un errore interno di npm («Exit handler never called»). Quindi non ho visto il test rosso sul codice vecchio né verde sul nuovo.
+- **La prova automatica NON è stata eseguita.** L'installazione dei pacchetti si è rotta tre volte, sempre sullo stesso errore interno. Quindi non ho visto il test rosso sul codice vecchio. Non ho visto neanche il verde sul nuovo.
 - Ho controllato solo la sintassi degli 8 file con TypeScript 6.0.2: tutti senza errori. Non ho controllato i tipi (`tsc --noEmit` richiede i pacchetti).
 - Non ho letto il database: l'id del negozio di prova viene dal tuo messaggio (letto ieri 10/12 alle 23:48).
 - Non ho verificato su Search Console come Google vede oggi queste pagine.
