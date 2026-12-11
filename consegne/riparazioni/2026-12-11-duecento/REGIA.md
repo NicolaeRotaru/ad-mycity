@@ -1,7 +1,7 @@
 ---
 tipo: quaderno-di-bordo
 campagna: 2026-12-11-duecento
-aggiornato: 2026-12-11 10:25
+aggiornato: 2026-12-11 11:52
 ad: session_015BmpnUrZdc8y6gYFW9ACsd (Nicola parla lì: fermate ed esiti con send_message, nei quattro blocchi)
 ---
 
@@ -72,11 +72,9 @@ Valgono sopra la skill, dove la stringono.
 - ad-mycity: `claude/gallant-babbage-b7k53y-duecento` (della regia), PR in bozza ad-mycity#1331. Collaudatori e controllori: `…-kNN`, `…-cNN`.
 - mycity: integrazione `claude/gallant-babbage-b7k53y-duecento`, riparatori `…-mNN`. Titoli N.. normali, D.. delicati, G.. gravi; tag `riparazione-2026-12-11-duecento` e `onda-N-<ruolo>`.
 
-## Il prossimo passo (tuo)
-1. Piani di N01-N10, sorveglianza muta (`sorveglia.sh --attendi`), collaudo a catena, unione, controllore C01.
-2. `delicati/`: rilettura in corso (`delicati/rilettura.json`), poi `dividi` sull'integrazione unita. Firma «rimessa a mano»: chiesta dall'AD.
+## Il prossimo passo (della regista nuova)
+Leggi `normali/passaggio-regia-1.md`: stato di ogni sessione, decisioni prese, passi in ordine. Regia 1 passa la mano a 626 mila token.
 
 ## Fatto finora
-- 2026-12-11 10:30 analisi (`analisi-prima.md`), ad-mycity#1328. 11:05 sotto-campagne e onda 1 dei normali divise.
-- 2026-12-11 10:15 schede dell'onda 1 dei normali, controlli verdi; regole in più dei riparatori in `normali/regole-della-campagna.md`.
-- 10:20 aperte N01-N10. Gli id stanno in `normali/sessioni.json`. Piani approvati: R01, R02, R03, R04. stima_usd onda 1: 500.
+- 2026-12-11 10:15-10:28 schede, N01-N10 aperte, piani approvati. Rilettura dei delicati: 113 veri, 165 leggeri.
+- 11:52 sei riparatori hanno finito e tre sono in giro di correzione. K01 e K02 sono archiviati. stima_usd onda 1: 500.
