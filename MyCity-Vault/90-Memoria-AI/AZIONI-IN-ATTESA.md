@@ -31,14 +31,14 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #340 — Manda agli agenti il ripasso dei quattro alimentari prima di Natale · ⏳ accodata 2026-12-11 14:52 · @negoziatore
+### 🔴 #356 — Manda agli agenti il ripasso dei quattro alimentari prima di Natale · ⏳ accodata 2026-12-11 14:52 · @negoziatore
 
 **In parole semplici.** Quattro negozi di alimentari hanno già sentito un agente e sono fermi da 8 giorni con 0 prodotti. Uno ha già detto sì. Il messaggio dà a ogni agente un giorno, un negozio e un passo piccolo da chiedere.
 Esempio: martedì 15 dicembre l'agente ripassa da Frolla Couture e mette online i 5 dolci che vende di più, con la foto. Prezzo e allergeni li conferma la titolare.
 
 **Cosa cambia per te.** Prende il posto della scadenza del 12/12 della carta #321, che resta valida per gli altri preventivi. Prima va approvata Frolla Couture (carta #320).
 
-**Cosa devi fare tu.** Scrivere «ok 340» e mandare il messaggio nel vostro canale con gli agenti. Insieme allega la pagina tascabile delle obiezioni e le frasi del Natale.
+**Cosa devi fare tu.** Scrivere «ok 356» e mandare il messaggio nel vostro canale con gli agenti. Insieme allega la pagina tascabile delle obiezioni e le frasi del Natale.
 
 **Cosa non ho verificato.** Se la visita del 5/12 a Frolla Couture c'è stata. Se Te La Do Io La Merenda vende cibo da negozio: una scheda web vecchia la dice pizzeria da asporto.
 
@@ -53,7 +53,7 @@ Dettagli: `consegne/vendite/2026-12-11-conquista-negozi/` (01 chiusura, 02 Natal
 
 ---
 
-### 🔴 #341 — Decidi due frasi sulla partita IVA che gli agenti dicono al banco · ⏳ accodata 2026-12-11 14:52 · @gestione-obiezioni
+### 🔴 #357 — Decidi due frasi sulla partita IVA che gli agenti dicono al banco · ⏳ accodata 2026-12-11 14:52 · @gestione-obiezioni
 
 **In parole semplici.** Gli agenti diranno che oggi la percentuale è sospesa finché MyCity non apre la partita IVA. Al banco nasceranno due domande. Serve una risposta tua, uguale per tutti.
 Esempio: la titolare di La forneria chiede «ma siete in regola senza partita IVA?». Oggi l'agente improvviserebbe.

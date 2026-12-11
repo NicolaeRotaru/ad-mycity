@@ -22,8 +22,8 @@ Gli agenti entrano con una pagina tascabile: le 7 obiezioni di dicembre, la fras
 
 ## Cosa devi fare
 1. Approva Frolla Couture, dalla pagina admin degli utenti (carta #320, in coda dal 4/12).
-2. Leggi e firma il messaggio agli agenti per il ripasso dei quattro alimentari (carta nuova #340). Si unisce alla #321, che scadeva il 12/12.
-3. Rispondi alle due domande sulla partita IVA che gli agenti si sentiranno fare al banco (carta nuova #341).
+2. Leggi e firma il messaggio agli agenti per il ripasso dei quattro alimentari (carta nuova #356). Si unisce alla #321, che scadeva il 12/12.
+3. Rispondi alle due domande sulla partita IVA che gli agenti si sentiranno fare al banco (carta nuova #357).
 
 ## Cosa non ho verificato
 - Se la visita del 5/12 a Frolla Couture c'è stata: nel database c'è solo l'appuntamento.
@@ -56,5 +56,5 @@ Il consiglio a tutti è entrare con la versione gratis. L'abbonamento da 100 eur
 - Numeri: `profiles` (14 venditori, 3 approvati, 11 con 0 prodotti), `preventivi_con_codice` (12: 2 accettati di cui 1 prova, 10 aperti), `agenti` (4 attivi), `orders` (6, tutti `c0b240c0`, `payment_status` PENDING), `clienti_da_visitare` (fresco: 33 da visitare). Letti l'11/12 14:35-14:44. Dettaglio in `00-fatti-di-oggi.md`.
 - Id: Frolla Couture `f84ba26a`, Torrefazione Pelizzeni `88469da0`, doppione probabile `31bb7d25`, La forneria `3fbd9e3c`, Te La Do Io La Merenda `bdc183ed`.
 - Correzioni dell'AD ai fogli dei senior (segnate nei fogli): 01 orario di visita allineato al 02; 02 «finito per oggi» chiude il negozio intero, il prodotto si segna esaurito (`StoreHoursEditor.tsx:35-40`, `app/seller/products/page.tsx:54`); 03 domanda sull'abbonamento ristretta al mese gratis, perché il registro (`sdg.pagamento`) dice già che oggi si usa senza pagare; 04 il numero degli ordini tolto dalle risposte.
-- Carte: #320, #321, #330, #294 già in coda; nuove #340 e #341. La carta proposta dal foglio 05 (chiedere a Pane Quotidiano il permesso di citarlo ai vicini) non è accodata: Pane Quotidiano è in attesa concordata fino all'1/1/2027, va col riavvio della #294 ed è segnata in `LAVORO-APERTO.md`.
+- Carte: #320, #321, #330, #294 già in coda; nuove #356 e #357. La carta proposta dal foglio 05 (chiedere a Pane Quotidiano il permesso di citarlo ai vicini) non è accodata: Pane Quotidiano è in attesa concordata fino all'1/1/2027, va col riavvio della #294 ed è segnata in `LAVORO-APERTO.md`.
 - Controllato nel codice del sito (`mycity` a `4234c20`): ritiro in negozio acceso (`app/api/orders/cod/route.ts:537-542`), «Pronto per il ritiro» (`lib/order-status.ts:45`).
