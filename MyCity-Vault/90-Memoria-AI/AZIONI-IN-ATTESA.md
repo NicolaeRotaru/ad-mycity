@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-09 04:14** — Automatico: **100 aperte · 182 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-11 10:23** — Automatico: **103 aperte · 184 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -30,24 +30,6 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 <!-- radiografia-totale-sito-3-9 -->
 
 <!-- fasce-nuove-della-cassa -->
-
-### 🔴 #339 — Premi «Migrazioni a mano» per accendere il pulsante «Genera il mio sito» · ⏳ accodata 2026-12-11 03:19 · @backend-dev
-
-Aggiornata il 2026-12-11 09:57: Nicola ha detto «margia», e la richiesta del sito è unita. Resta solo «Migrazioni a mano».
-
-Il pulsante che fa nascere il sito del negozio è pronto. Il collaudo del decimo giro è promosso, senza difetti gravi né medi. Per funzionare gli servono tre tabelle nuove sul database vero, dove tiene il conto.
-- Premi «Migrazioni a mano» su GitHub: il primo lavoro conta le migrazioni che mancano e te le mostra.
-- Finché non lo premi, il negozio non vede il pulsante: legge «Il pulsante per generare il sito si accende a breve.»
-- Scrivi «ok 339» e controllo con te il conto delle migrazioni.
-
-Non ho verificato il percorso vero n8n → AD → sito, né il database vero: le prove girano su una copia locale.
-
-Cosa cambia: i negozi si fanno il sito da soli dalla pagina «Sito web». Un negozio gratis ne genera fino a 10 al mese, un abbonato senza tetto al mese, e ognuno al massimo 3 volte al giorno.
-Se va bene: con le tabelle create il pulsante si accende da solo; proviamo insieme il primo sito di un negozio vero e guardiamo che arrivi entro 45 minuti.
-
-Dettagli: PR NicolaeRotaru/mycity#434, migrazione `migrations/999zt_il_sito_dal_pulsante_del_negozio.sql` (dopo la 999zs, NicolaeRotaru/mycity#432), fatto `sito.pulsante-genera`. Difetti vecchi trovati dal collaudo, da aprire a parte: E-1 il preventivo tratta l'abbonato come gratis se la lettura dell'abbonamento cade; E-2 le 12 voci dicono al negozio gratis «Il sito arriva con l'abbonamento Base».
-
----
 
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
@@ -177,6 +159,7 @@ Cosa cambia: sai se MyCity può aspettare il primo incasso per aprire la partita
 Se va bene: la risposta entra nel registro dei fatti, alla voce della partita IVA, e i senior la leggono da lì.
 
 Dettagli: fatti `fiscale.partita-iva` e `clienti.reali` in `registro-fatti.json`. La domanda per il commercialista, strada B (dal kit del commercialista, 2026-12-11 00:18): «MyCity è un marketplace di negozi di Piacenza. Lo gestisce Nicola da privato, senza partita IVA e senza società. Ha deciso di non incassare niente finché non apre la partita IVA: niente canoni, niente commissione, la merce pagata intera al negozio. ① Così l'attività conta già come iniziata ai fini IVA, o si può aspettare il primo incasso per aprire la partita IVA? ② La consegna: oggi il cliente paga da 3 a 8 € e il fattorino, cioè Nicola, ne tiene una parte. È un ricavo che obbliga ad aprire subito? ③ Nicola raccoglie i contanti della merce e li gira al negozio con un bonifico il lunedì. Se un ordine viene annullato, rimborsa il cliente con un bonifico dal suo conto e si fa restituire la cifra intera dal negozio. Va bene senza partita IVA? ④ Un fattorino esterno: la posizione INAIL si apre senza partita IVA? ⑤ DAC7: un privato che gestisce una piattaforma deve comunicare i venditori entro il 31 gennaio? ⑥ Quando si apre: forfettario, con quale codice ATECO e quale gestione INPS, commercianti o separata? Il ricavo è il 10% o lo scontrino intero? ⑦ SDG fa le foto e i video dell'abbonamento ai servizi: se ha una partita IVA sua, chi lo fattura, MyCity o SDG? E se il cliente paga un servizio di SDG dal sito di MyCity?». La domanda di prima (canoni e 10% sotto i 5.000 €) è superata dalla strada B. Le quattro domande ancora precedenti, superate, restano in `consegne/prova-di-vita/2026-12-06/commercialista.md`. Il parere intero di contabilita è la risposta al compito dell'Ufficio del 10/12 alle 12:50 (tabella `lavori`, id fc6924aa).
+
 ---
 
 ### 🔴 #329 — Compra un tablet Samsung usato per vedere gli ordini sul banco del negozio · ⏳ accodata 2026-12-05 23:50 · @operations
@@ -2396,5 +2379,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 182.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 184.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.
