@@ -111,12 +111,12 @@
    "onda": 1,
    "titolo": "N10",
    "partenza": "2026-12-11 10:12",
-   "punta": "b0fe93aafb08a0c6781e799d4cc88573c355787c",
-   "testa": "665cd4bcf57ca2bbf0f751e191d052284b11d004",
+   "punta": "0fa1b6b42cb6d571f01ba9f2ef9bf06f3fbcac38",
+   "testa": "c6a7c1af4823086e74e2b1715b0170c14c797571",
    "finita": true,
-   "costo_usd": 21.79,
+   "costo_usd": 24.96,
    "serve_file_altrui_diff": "normali/serve-file-altrui/R10.md",
-   "dopo_collaudo": "12:37 annulla 003 (rompe_altro, a 6 agenti: niente giro, va all onda dopo)"
+   "dopo_collaudo": "12:50 003 annullata (3 revert), script uguale alla base"
   }
  },
  "collaudatori": {

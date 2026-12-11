@@ -192,3 +192,4 @@
 2026-12-11 12:38 · R03 · giro C chiuso (25,37 $, oltre il 70%) · guardia ✅ · referto ✅ 16 voci (7 riparati, 4 parziali, 3 non_fatto, 2 già riparati) · segnalazioni identica alla base · ricollaudo a K03 2.0
 2026-12-11 12:41 · K03 2.0 · ricollaudo di R03 (989eaed, guardia ✅, valida-collaudo ✅): 001 e 002 tolte davvero, segnalazioni uguale alla base, 007 008 010 011 013 reggono ancora, 004 e 009 parziali onesti · 2,09 $ letti · copiato in collaudi/K03.json · archiviato
 2026-12-11 12:48 · regia · segnale «ramo fermo» di K02 secondo atteso (archiviato) · aggiunti ai noti i rami fermi dei finiti; R02 R06 R10 avvisano per messaggio
+2026-12-11 12:51 · R10 · 003 annullata (870a8bc, 014abdd, c6a7c1a) · guardia ✅ · referto ✅ · applica-migrazioni-mancanti.sh uguale alla base · 24,96 $ · pronto per l'unione

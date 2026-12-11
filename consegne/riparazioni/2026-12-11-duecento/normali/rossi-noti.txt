@@ -48,3 +48,4 @@ ferma R05 241966a
 ferma R07 7e2aa73
 ferma R08 2ab7dc6
 ferma R09 6ef6dad
+ferma R10 0fa1b6b
