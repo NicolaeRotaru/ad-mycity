@@ -232,3 +232,4 @@
 2026-12-11 17:49 · R13 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
 2026-12-11 17:49 · onda 2 · prova-unione ✅
 2026-12-11 18:16 · R11 · finita · guardia ✅ · referto 16 voci di 16 · unione ✅ · dato a K05 (session_015BmpnVX78DHZhq15NxELj3), 4 prove comuni in più assegnate a R11
+2026-12-11 18:20 · R13 · al lavoro (lotto 3) · 19,41 $ · sì alla correzione di R13-004 sul modello grande solo se dopo il lotto 3 è a 26 $ o meno, altrimenti parziale e revert; finita entro 30 $
