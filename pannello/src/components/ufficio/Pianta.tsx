@@ -37,6 +37,8 @@ const SOGLIA_VERTICALE = 16;
 const RAGGIO_DITO = 21;
 /** Da questo ingrandimento (punti per quadretto) le persone si toccano una per una. */
 const K_PERSONE = 13;
+/** Di quanto ingrandisce un doppio clic: la sezione aurea. */
+const PHI_ZOOM = 1.618;
 
 export type Cam = { k: number; ox: number; oy: number };
 type Walker = { nm: string; pts: { x: number; y: number }[]; t0: number; v: number; foglio: boolean; resta: boolean };
@@ -54,6 +56,10 @@ export type OpzioniPianta = {
   posto: Record<string, string>;
   wk: boolean | null;
   codaPiu: number;
+  /** I compiti in viaggio, per senior: «attesa» (in coda), «corso» (ci lavora), «errore»; `da` = quando l'hai dato. */
+  lavori?: Record<string, { s: "attesa" | "corso" | "errore"; da: number }>;
+  /** Le risposte arrivate e non ancora aperte: la busta sulla scrivania di Nicola. */
+  posta?: number;
 };
 
 export type PiantaHandle = {
@@ -78,6 +84,8 @@ type Props = {
   onMossa?: () => void;
   /** Dice se la pianta intera è più larga dello spazio (e quindi si trascina di lato) o ci sta tutta. */
   onCopre?: (copre: boolean) => void;
+  /** La busta sulla scrivania di Nicola: apre le risposte da leggere. */
+  onPosta?: () => void;
 };
 
 /**
@@ -112,7 +120,7 @@ export function limita(v: Cam, L: { w: number; h: number }, cw: number, ch: numb
   return { k, ox: asse(v.ox, x0, x1, cw), oy: asse(v.oy, y0, y1, ch) };
 }
 
-const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, versione, fermo, etichetta, onSenior, onStanza, onMossa, onCopre }, ref) {
+const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, versione, fermo, etichetta, onSenior, onStanza, onMossa, onCopre, onPosta }, ref) {
   const cvRef = useRef<HTMLCanvasElement | null>(null);
   const contRef = useRef<HTMLDivElement | null>(null);
   const stato = useRef({
@@ -149,6 +157,8 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
     vistaMisura: "",
     copre: null as boolean | null,
     onCopre: undefined as ((copre: boolean) => void) | undefined,
+    /** La piantina in un angolo quando si è ingrandito a mano: [x, y, larghezza, altezza, scala]. */
+    mini: null as null | [number, number, number, number, number],
   });
   const s = stato.current;
   s.sede = sede;
@@ -220,7 +230,15 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
     s.walkers = s.walkers.filter((w) => tt - w.t0 < (w.resta ? lungh(w.pts) / w.v + 0.05 : (2 * lungh(w.pts)) / w.v + 0.9));
     const via: Record<string, true> = {};
     for (const w of s.walkers) via[w.nm] = true;
-    const o = { ...s.opzioni, via, walkers: s.walkers, hover: s.hover, compatto: s.compatto };
+    // Il tasto «Vedi solo: … ✕» (Ufficio.tsx) sta sopra la pianta: il disegno ne lascia libero lo spazio VERO. Prima era
+    // un riquadro fisso misurato sul computer, che sul telefono copriva tutta la prima fila (terzo collaudo del 10/12).
+    let tastoFiltro: number[] | null = null;
+    if (s.opzioni.filtro) {
+      const tb = document.querySelector<HTMLElement>("[data-tasto-filtro]")?.getBoundingClientRect();
+      const cb = cv.getBoundingClientRect();
+      if (tb && tb.width > 0) tastoFiltro = [tb.left - cb.left, tb.top - cb.top, tb.width, tb.height];
+    }
+    const o = { ...s.opzioni, via, walkers: s.walkers, hover: s.hover, compatto: s.compatto, fermo: s.fermo, adesso: Date.now(), tastoFiltro };
     const cam = camera(cw, ch);
     const z = o.zoom as unknown[] | null;
     const chiave = [
@@ -256,8 +274,120 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
     g.clearRect(0, 0, W, H);
     g.drawImage(f, 0, 0);
     disegnaVivo(g, s.sede, o, cam, dpr, tt);
+    piantina(g, cam, cw, ch, dpr);
     // Per le prove sullo schermo vero (c2-schermo): dove guarda la telecamera e dove stanno i nomi scritti.
-    (cv as unknown as { __pianta?: unknown }).__pianta = { cam, w: s.sede.w, h: s.sede.h, compatto: s.compatto, nomi: (s.sede as unknown as { _nomi?: unknown[] })._nomi || [], cartellini: (s.sede as unknown as { _cartellini?: unknown[] })._cartellini || [], segnalini: (s.sede as unknown as { _segnalini?: unknown[] })._segnalini || [], scelto: (s.sede as unknown as { _scelto?: string | null })._scelto ?? null, stanze: s.sede.r.map((r) => [r[0], r[1], r[2], r[3], r[4], r[5]]) };
+    (cv as unknown as { __pianta?: unknown }).__pianta = { cam, w: s.sede.w, h: s.sede.h, compatto: s.compatto, nomi: (s.sede as unknown as { _nomi?: unknown[] })._nomi || [], cartellini: (s.sede as unknown as { _cartellini?: unknown[] })._cartellini || [], segnalini: (s.sede as unknown as { _segnalini?: unknown[] })._segnalini || [], fumetti: (s.sede as unknown as { _fumetti?: unknown[] })._fumetti || [], targhe: (s.sede as unknown as { _targhe?: unknown[] })._targhe || [], posta: (s.sede as unknown as { _posta?: unknown })._posta ?? null, tasto: tastoFiltro, scelto: (s.sede as unknown as { _scelto?: string | null })._scelto ?? null, stanze: s.sede.r.map((r) => [r[0], r[1], r[2], r[3], r[4], r[5]]) };
+  };
+
+  /**
+   * La piantina (Nicola, 9/12/2026): quando hai ingrandito a mano, in basso a destra la pianta intera in piccolo, col
+   * rettangolo di quello che stai guardando. Toccala e la vista va lì. Solo sul computer: sul telefono c'è la striscia.
+   */
+  const piantina = (g: CanvasRenderingContext2D, cam: Cam, cw: number, ch: number, dpr: number) => {
+    s.mini = null;
+    if (s.compatto || !s.vista || cam.k <= base(cw, ch).k * 1.15) return;
+    const L = s.sede as unknown as { w: number; h: number; r: number[][] };
+    const W = 144;
+    const sc = W / L.w;
+    const H = L.h * sc;
+    // In alto a destra: in basso c'è la legenda. Se è acceso un filtro, il suo bottone sta lì e la piantina scende.
+    const x = cw - W - 13;
+    const y = s.opzioni.filtro ? 68 : 18;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = "rgba(24,19,15,0.88)";
+    g.beginPath();
+    g.roundRect(x - 5, y - 5, W + 10, H + 10, 8);
+    g.fill();
+    g.strokeStyle = "rgba(255,236,214,0.12)";
+    g.lineWidth = 1;
+    g.stroke();
+    for (const r of L.r) {
+      g.fillStyle = (r[1] as unknown as string) === "s" ? "rgba(255,236,214,0.2)" : "rgba(255,236,214,0.1)";
+      g.fillRect(x + r[2] * sc, y + r[3] * sc, Math.max(1, r[4] * sc), Math.max(1, r[5] * sc));
+    }
+    const vx = Math.max(0, -cam.ox / cam.k);
+    const vy = Math.max(0, -cam.oy / cam.k);
+    const vw = Math.min(L.w - vx, cw / cam.k);
+    const vh = Math.min(L.h - vy, ch / cam.k);
+    g.strokeStyle = "#f4c25b";
+    g.lineWidth = 1.6;
+    g.strokeRect(x + vx * sc, y + vy * sc, vw * sc, vh * sc);
+    s.mini = [x - 5, y - 5, W + 10, H + 10, sc];
+  };
+
+  /** Ingrandisce (f > 1) o rimpicciolisce attorno a un punto dello schermo: la rotella e il doppio clic del mouse. */
+  const ingrandisci = (mx: number, my: number, f: number) => {
+    const box = contRef.current;
+    if (!box || !s.cam) return;
+    const cw = box.clientWidth;
+    const ch = box.clientHeight;
+    const b = base(cw, ch);
+    const { kMin, kMax } = confini(cw, ch, b);
+    const c0 = s.vista ?? s.cam;
+    const k = Math.min(kMax, Math.max(kMin, c0.k * f));
+    const wx = (mx - c0.ox) / c0.k;
+    const wy = (my - c0.oy) / c0.k;
+    const nuova = limita({ k, ox: mx - wx * k, oy: my - wy * k }, s.sede, cw, ch, kMin, kMax, b);
+    const comeBase = Math.abs(nuova.k - b.k) < 1e-6 && Math.abs(nuova.ox - b.ox) < 0.5 && Math.abs(nuova.oy - b.oy) < 0.5;
+    s.vista = comeBase ? null : nuova;
+    s.vistaMisura = `${cw}x${ch}`;
+    if (!s.mossaDetta) {
+      s.mossaDetta = true;
+      onMossa?.();
+    }
+    if (!s.disegnoChiesto) {
+      s.disegnoChiesto = true;
+      requestAnimationFrame(() => {
+        s.disegnoChiesto = false;
+        disegna();
+      });
+    }
+  };
+  /** Porta il centro della vista su un punto della pianta (la piantina). */
+  const centraSu = (wx: number, wy: number) => {
+    const box = contRef.current;
+    if (!box || !s.cam) return;
+    const cw = box.clientWidth;
+    const ch = box.clientHeight;
+    const b = base(cw, ch);
+    const { kMin, kMax } = confini(cw, ch, b);
+    const c0 = s.vista ?? s.cam;
+    s.vista = limita({ k: c0.k, ox: cw / 2 - wx * c0.k, oy: ch / 2 - wy * c0.k }, s.sede, cw, ch, kMin, kMax, b);
+    s.vistaMisura = `${cw}x${ch}`;
+    requestAnimationFrame(() => disegna());
+  };
+  // La rotella del mouse ingrandisce verso il puntatore (solo sul computer). Va registrata a mano e non «passiva»:
+  // React registra la rotella come passiva, e allora la pagina scorrerebbe insieme.
+  useEffect(() => {
+    const cv = cvRef.current;
+    if (!cv) return;
+    const ruota = (ev: WheelEvent) => {
+      if (s.compatto || !s.cam || (!ev.ctrlKey && Math.abs(ev.deltaX) > Math.abs(ev.deltaY))) return;
+      ev.preventDefault();
+      const rc = cv.getBoundingClientRect();
+      const passo = ev.deltaMode === 1 ? ev.deltaY * 33 : ev.deltaY;
+      ingrandisci(ev.clientX - rc.left, ev.clientY - rc.top, Math.exp(-Math.max(-233, Math.min(233, passo)) * 0.0015));
+    };
+    cv.addEventListener("wheel", ruota, { passive: false });
+    return () => cv.removeEventListener("wheel", ruota);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /** Quello che sta sopra la pianta e si tocca: la busta di Nicola, un fumetto, la piantina. */
+  const sopra = (mx: number, my: number): { tipo: "posta" } | { tipo: "fumetto"; nome: string } | { tipo: "mini"; wx: number; wy: number } | null => {
+    const L = s.sede as unknown as { _posta?: number[] | null; _fumetti?: [number, number, number, number, string, number, number][] };
+    const dentro = (b: readonly (number | string)[]) => {
+      const [x, y, w, h] = b as number[];
+      return mx >= x && mx <= x + w && my >= y && my <= y + h;
+    };
+    if (L._posta && dentro(L._posta)) return { tipo: "posta" };
+    // Dall'ultimo disegnato: se due fumetti si toccano, il tocco apre quello che si vede sopra (quarto collaudo del 10/12:
+    // partendo dal primo apriva il vicino nascosto sotto).
+    const fumetti = L._fumetti || [];
+    for (let i = fumetti.length - 1; i >= 0; i--) if (dentro(fumetti[i])) return { tipo: "fumetto", nome: fumetti[i][4] };
+    const m = s.mini;
+    if (m && dentro(m)) return { tipo: "mini", wx: (mx - m[0] - 5) / m[4], wy: (my - m[1] - 5) / m[4] };
+    return null;
   };
 
   // ── il ciclo: si ferma quando la pianta non si vede ────────────────────────────────────────────
@@ -290,6 +420,9 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
           o.wk,
           o.codaPiu,
           s.versione,
+          JSON.stringify(o.lavori ?? null),
+          o.posta ?? 0,
+          Math.floor(Date.now() / 60000), // i minuti nei fumetti
         ].join("|");
         if (viva !== s.chiaveViva || !s.chiave) {
           disegna();
@@ -505,6 +638,11 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
             s.trascinato = false;
             return;
           }
+          const rc0 = ev.currentTarget.getBoundingClientRect();
+          const so = sopra(ev.clientX - rc0.left, ev.clientY - rc0.top);
+          if (so?.tipo === "posta") return onPosta?.();
+          if (so?.tipo === "fumetto") return onSenior(so.nome);
+          if (so?.tipo === "mini") return centraSu(so.wx, so.wy);
           const h = sotto(ev);
           const z = s.opzioni.zoom as unknown[] | null;
           if (!h) {
@@ -515,7 +653,18 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
           else if (!z || z[0] !== h.r[0]) onStanza(h.r);
           else if (!s.compatto) onStanza(null);
         }}
+        onDoubleClick={(ev) => {
+          // Il doppio clic ingrandisce lì (col Maiuscolo rimpicciolisce): solo sul computer.
+          if (s.compatto) return;
+          const rc = ev.currentTarget.getBoundingClientRect();
+          ingrandisci(ev.clientX - rc.left, ev.clientY - rc.top, ev.shiftKey ? 1 / PHI_ZOOM : PHI_ZOOM);
+        }}
         onMouseMove={(ev) => {
+          const rc0 = ev.currentTarget.getBoundingClientRect();
+          if (sopra(ev.clientX - rc0.left, ev.clientY - rc0.top)) {
+            ev.currentTarget.style.cursor = "pointer";
+            return;
+          }
           const h = sotto(ev);
           const n = h && h.tipo === "p" ? h.nome : null;
           // Sul telefono anche un ufficio si apre al clic: la manina compare anche lì.
