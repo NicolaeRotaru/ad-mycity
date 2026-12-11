@@ -103,6 +103,17 @@
    ],
    "titolo": "K08",
    "aperta": "2026-12-12 00:31"
+  },
+  "K09": {
+   "id": "session_015BmpnZSip9Juj72RkCieFi",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-k09",
+   "partenza": "8b01ed90ef83897a146b6eebbb809412bf260e2a",
+   "riparatori": [
+    "R07",
+    "R08"
+   ],
+   "titolo": "K09",
+   "aperta": "2026-12-12 00:40"
   }
  }
 }
