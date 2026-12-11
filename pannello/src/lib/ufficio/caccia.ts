@@ -1091,6 +1091,24 @@ export function cacciaLavori(input: {
 }
 
 /**
+ * L'ordine della casella del Pannello (Nicola, 11/12/2026: «mettili in ordine di data, quindi anche ora»): in cima il
+ * lavoro scritto più di recente. Nello stesso minuto viene prima il rosso, poi il giallo, poi il verde; con lo stesso
+ * colore resta l'ordine della caccia. Un lavoro dai dati del marketplace si data da quando i dati sono stati letti,
+ * cioè dall'ora che la casella gli mostra. Una data che non si legge va in fondo.
+ * L'ordine di `cacciaLavori` non cambia: la scrivania e `lavori-trovati.mjs` mettono ancora prima le promesse scadute.
+ */
+export function ordinePerData<T extends Pick<LavoroTrovato, "quando" | "colore" | "fonte">>(lavori: readonly T[], marketplaceLetto?: string | null): T[] {
+  const minuto = (l: T) => {
+    const ms = Date.parse(l.fonte === "marketplace" && marketplaceLetto ? marketplaceLetto : l.quando);
+    return Number.isNaN(ms) ? -Infinity : Math.floor(ms / 60_000);
+  };
+  return lavori
+    .map((l, i) => ({ l, i, m: minuto(l) }))
+    .sort((a, b) => (a.m === b.m ? 0 : b.m > a.m ? 1 : -1) || PESO_COLORE[a.l.colore] - PESO_COLORE[b.l.colore] || a.i - b.i)
+    .map((x) => x.l);
+}
+
+/**
  * Le due letture dei compiti messe insieme: gli ultimi, più quelli vecchi che portano ancora una riga per la casella.
  * Letti a metà (gli ultimi sì, i vecchi no) non sono «letti»: una promessa vecchia sparirebbe e nessuno lo saprebbe.
  * Nel dubbio la fonte si dice non letta, e la scrivania non dice mai «niente in sospeso».
