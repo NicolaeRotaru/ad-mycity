@@ -116,35 +116,61 @@ test('le camere: tutte uguali è rosso, tre di fila è un avviso', () => {
 });
 
 // Collaudo dell'11/12 (G1): la lista di parole sbagliava 27 frasi su 28. La tabella del collaudo, nelle due direzioni.
-const PIU_PERSONE = [
+// Le persone: tabelle dei due collaudi dell'11/12, nelle due direzioni. Il rosso sta solo dove il filtro è preciso
+// (un plurale di persona, un numero in lettere davanti a una persona); il resto deve dare almeno un avviso.
+const ROSSE_CERTE = [
   'due donne al banco', 'tre ragazze in vetrina', 'la gente in fila', 'women chatting', 'bakers kneading', 'shoppers browsing',
-  'tourists walking past', 'waiters carrying plates', 'a man and a woman share a loaf', 'un uomo e una donna al banco',
-  'a baker and his apprentice', 'two bakers knead dough side by side', '2 women', 'a mother and her daughter',
-  'dozens of shoppers', 'a pair of shoppers', 'passers-by', 'a woman hands a loaf to a man', 'una signora e il fornaio',
-  'four friends laughing at the counter', 'two kids running', 'a couple of friends',
+  'tourists walking past', 'waiters carrying plates', 'two bakers knead dough side by side', '2 women', 'dozens of shoppers',
+  'a pair of shoppers', 'passers-by', 'four friends laughing at the counter', 'two kids running', 'a couple of friends',
+  'a line of people waiting outside the shop', 'musicians playing in the square', 'colleghi che brindano al bancone',
+  'sei fornai al lavoro',
 ];
-const SOLO_OGGETTI = [
+const ALMENO_AVVISO = [
+  'a man and a woman share a loaf', 'un uomo e una donna al banco', 'a baker and his apprentice', 'a mother and her daughter',
+  'a woman hands a loaf to a man', 'una signora e il fornaio', 'the owner chats with a regular at the counter',
+  'nonno e nipote impastano insieme', 'the staff of three behind the counter', 'a couple holding hands under the arcade',
+  'kids playing in the square in front of the shop', 'a family having breakfast at the corner table',
+  'a crowded market square on saturday morning', 'a barber shaving a customer',
+  'the pharmacist hands a box of medicine to an old man', 'a waiter serving a table of four',
+  'una mamma col passeggino e il suo bimbo', 'the baker hands a warm loaf to someone at the door',
+  'the bride and groom in front of the florist',
+];
+const MAI_ROSSE = [
   'a couple of croissants', 'a small family bakery', "a children's clothing shop window", 'a group of loaves',
   'a box of kids shoes', 'a sign that reads customers welcome', 'una coppia di cornetti', 'il forno di famiglia',
+  'a baker seen from behind, far away', "the baker's hands shape the dough", 'a woman from behind, the woman walks away',
+  "the baker's floury hands shaping a loaf", 'at 4 am the baker lights the oven, seen from behind',
+  'alle 4 il fornaio accende il forno, di spalle', 'the bread cooks slowly in the wood-fired oven',
+  "a pair of ladies' shoes in the shop window", 'in 1952 the baker opened the shop, an old photo on the wall',
+  'a chalkboard sign that reads 1 loaf per customer', 'two cups of coffee on a marble counter',
+  "a man's coat hanging next to a woman's umbrella", 'a single shopkeeper far away, seen from behind',
+  'una sola commessa di spalle, lontana, sistema la vetrina', 'a family-run bakery sign above the door',
+  'sei il primo cliente della giornata: una tazza fumante sul banco', "girls' summer dresses on a rail",
 ];
-const UNA_PERSONA = ['a baker seen from behind, far away', "the baker's hands shape the dough", 'a woman from behind, the woman walks away'];
 
-test('più persone in scena è rosso: la tabella del collaudo, in inglese e in italiano', () => {
-  for (const frase of PIU_PERSONE) {
-    assert.ok(contaPersone(frase).troppe, `dovrebbe contare più persone: «${frase}»`);
+test('più persone in scena: rosso dove è certo, almeno un avviso dove è sospetto', () => {
+  for (const frase of ROSSE_CERTE) {
+    assert.ok(contaPersone(frase).troppe, `dovrebbe essere rosso: «${frase}»`);
     const p = base(); p.scene[1].prompt = frase;
     assert.ok(ha(errori(p), 'più persone in scena'), frase);
   }
+  for (const frase of ALMENO_AVVISO) {
+    const c = contaPersone(frase);
+    assert.ok(c.troppe || c.ambigua, `dovrebbe dare almeno un avviso: «${frase}»`);
+    const p = base(); p.scene[1].prompt = frase;
+    assert.ok(ha(errori(p), 'più persone in scena') || ha(avvisi(p), 'può voler dire più persone'), frase);
+  }
 });
 
-test('soli oggetti e una persona sola non sono rossi; le parole ambigue sono un avviso', () => {
-  for (const frase of [...SOLO_OGGETTI, ...UNA_PERSONA]) {
-    assert.equal(contaPersone(frase).troppe, null, `non dovrebbe contare più persone: «${frase}»`);
+test('soli oggetti, una persona sola, orari, anni e verbi non sono mai rossi', () => {
+  for (const frase of MAI_ROSSE) {
+    assert.equal(contaPersone(frase).troppe, null, `non dovrebbe essere rosso: «${frase}»`);
     const p = base(); p.scene[1].prompt = frase;
     assert.ok(!ha(errori(p), 'più persone in scena'), frase);
   }
-  const p = base(); p.scene[1].prompt = 'a couple of croissants';
-  assert.ok(ha(avvisi(p), 'può voler dire più persone'));
+  for (const frase of ['a couple of croissants', 'una coppia di cornetti', 'two cups of coffee on a marble counter']) {
+    assert.equal(contaPersone(frase).ambigua, null, `nemmeno un avviso: «${frase}»`);
+  }
 });
 
 test('i casi limite del collaudo (m1-m4)', () => {

@@ -23,44 +23,75 @@ export const MECCANISMI = {
 // Collaudo dell'11/12 (G1): una lista di parole sbagliava 27 frasi su 28. Qui si CONTANO le persone:
 // rosso per un plurale di persona, per un numero davanti a una persona, per due persone diverse nominate.
 // Le parole collettive ambigue («a couple of croissants», «il forno di famiglia») sono solo un avviso.
+// Le persone nel prompt (collaudo dell'11/12, due giri rossi). Una lista di parole non riconosce le persone: ripara
+// le frasi provate e lascia fuori le prossime. Per questo il rosso sta solo dove il filtro è preciso: un plurale di
+// persona («bakers», «donne») o un numero scritto in lettere davanti a una persona («two bakers», «due donne»).
+// Tutto il resto è un avviso. Il filtro è una rete, non una garanzia: il controllo vero resta l'occhio sui fotogrammi.
 const PERSONA_UNA = [
   'man', 'woman', 'person', 'boy', 'girl', 'guy', 'lady', 'gentleman', 'baker', 'apprentice', 'chef', 'cook', 'waiter',
-  'waitress', 'shopper', 'tourist', 'worker', 'owner', 'shopkeeper', 'vendor', 'butcher', 'barista', 'florist',
-  'hairdresser', 'client', 'customer', 'passer-by', 'passerby', 'pedestrian', 'cyclist', 'teenager', 'friend', 'mother',
-  'father', 'daughter', 'son', 'grandmother', 'grandfather', 'grandma', 'grandpa', 'wife', 'husband', 'student', 'child', 'kid',
+  'waitress', 'shopper', 'tourist', 'worker', 'owner', 'shopkeeper', 'vendor', 'butcher', 'barista', 'florist', 'barber',
+  'pharmacist', 'hairdresser', 'client', 'customer', 'passer-by', 'passerby', 'pedestrian', 'cyclist', 'teenager', 'friend',
+  'mother', 'father', 'daughter', 'son', 'grandmother', 'grandfather', 'grandma', 'grandpa', 'wife', 'husband', 'bride',
+  'groom', 'student', 'child', 'kid', 'baby', 'someone', 'somebody',
   'uomo', 'donna', 'persona', 'ragazzo', 'ragazza', 'signora', 'signore', 'fornaio', 'fornaia', 'apprendista', 'cuoco', 'cuoca',
   'cameriere', 'cameriera', 'commesso', 'commessa', 'cliente', 'turista', 'passante', 'negoziante', 'titolare', 'macellaio',
-  'nonna', 'nonno', 'madre', 'padre', 'figlia', 'figlio', 'mamma', 'papà', 'amico', 'amica', 'bambino', 'bambina',
+  'barbiere', 'farmacista', 'nonna', 'nonno', 'nipote', 'madre', 'padre', 'figlia', 'figlio', 'mamma', 'papà', 'amico',
+  'amica', 'bambino', 'bambina', 'bimbo', 'bimba', 'sposa', 'sposo', 'collega', 'qualcuno', 'qualcuna',
 ];
+// Solo plurali che non sono anche un verbo: «cooks» è fuori, perché «the bread cooks slowly».
 const PERSONE_TANTE = [
   'men', 'women', 'people', 'persons', 'boys', 'girls', 'guys', 'ladies', 'gentlemen', 'bakers', 'apprentices', 'chefs',
-  'cooks', 'waiters', 'waitresses', 'shoppers', 'tourists', 'workers', 'owners', 'shopkeepers', 'vendors', 'butchers',
-  'baristas', 'florists', 'hairdressers', 'clients', 'passers-by', 'passersby', 'pedestrians', 'cyclists', 'teenagers',
+  'waiters', 'waitresses', 'shoppers', 'tourists', 'workers', 'owners', 'shopkeepers', 'vendors', 'butchers', 'baristas',
+  'florists', 'barbers', 'hairdressers', 'clients', 'passers-by', 'passersby', 'pedestrians', 'cyclists', 'teenagers',
   'friends', 'mothers', 'fathers', 'daughters', 'sons', 'students', 'crowd', 'crowds', 'folks', 'diners', 'guests',
-  'audience', 'visitors', 'locals', 'neighbours', 'neighbors', 'residents',
+  'audience', 'visitors', 'locals', 'neighbours', 'neighbors', 'residents', 'musicians', 'dancers', 'singers',
+  'colleagues', 'parents', 'grandparents', 'newlyweds',
   'uomini', 'donne', 'persone', 'ragazzi', 'ragazze', 'signori', 'fornai', 'fornaie', 'cuochi', 'cuoche', 'camerieri',
   'commessi', 'commesse', 'clienti', 'turisti', 'passanti', 'negozianti', 'nonni', 'amici', 'amiche', 'gente', 'folla',
+  'musicisti', 'colleghi', 'colleghe', 'genitori', 'sposi', 'ospiti', 'avventori', 'visitatori', 'studenti', 'bimbi',
 ];
+// Parole che possono essere persone o no: decide la parola dopo, e la decide l'occhio.
 const AMBIGUE = ['children', 'kids', 'customers', 'family', 'families', 'couple', 'couples', 'group', 'team', 'staff',
-  'bambini', 'famiglia', 'famiglie', 'coppia', 'gruppo', 'squadra'];
-const QUANTI = String.raw`(?:two|three|four|five|six|seven|eight|nine|ten|both|several|many|a few|a pair of|pairs of|dozens of|a dozen|hundreds of|\d+|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|alcuni|alcune|molti|molte|tanti|tante|un paio di|una coppia di|decine di|entrambi|entrambe)`;
-const parolaIntera = (lista) => String.raw`(?<![\p{L}'-])(?:${lista.join('|')})(?![\p{L}-]|'s\b|’s\b)`;
-const RE_UNA = new RegExp(parolaIntera(PERSONA_UNA), 'giu');
-const RE_TANTE = new RegExp(parolaIntera(PERSONE_TANTE), 'iu');
-const RE_AMBIGUA = new RegExp(parolaIntera(AMBIGUE), 'iu');
-const RE_QUANTI_PERSONA = new RegExp(String.raw`(?<![\p{L}])${QUANTI}\s+(?:[\p{L}-]+\s+){0,2}?${parolaIntera([...PERSONA_UNA, ...PERSONE_TANTE, ...AMBIGUE])}`, 'iu');
+  'bambini', 'famiglia', 'famiglie', 'coppia', 'gruppo', 'squadra', 'personale'];
+// Parole che dicono che in scena c'è qualcun altro, anche se è nominata una persona sola.
+const ALTRI = String.raw`(?:together|insieme|each other|a vicenda|crowded|busy with people|affollat\p{L}*|hands?\s+(?:a|an|the|over)\b|gives?\s|passes\s|serv(?:es|ing)|shav(?:es|ing)|greet(?:s|ing)|hug(?:s|ging)|kiss(?:es|ing)|chat(?:s|ting)|talk(?:s|ing)\s+(?:to|with)|porge|porgono|serve\s|saluta|abbraccia|chiacchiera|parla con|rade\s|brinda\p{L}*|toast(?:s|ing))`;
+// Il numero in lettere: rosso. «sei» conta solo se lo segue subito un plurale di persona («sei il primo cliente» è il verbo).
+const NUMERO_LETTERE = String.raw`(?:two|three|four|five|six|seven|eight|nine|ten|twelve|both|several|a dozen|dozens of|hundreds of|due|tre|quattro|cinque|sette|otto|nove|dieci|dodici|entrambi|entrambe|decine di)`;
+// Le cifre: solo avviso, e non quando sono un orario o un anno («at 4 am», «alle 4», «in 1952»).
+const CIFRA = String.raw`(?<![\p{L}\d:.,])(?<!\b(?:at|alle|ore|in|nel|dal|dalle|since|from|by|per|of)\s)\d{1,3}(?![\d:.,]|\s*(?:am|pm|a\.m\.|p\.m\.|h)\b)`;
+const intera = (lista) => String.raw`(?<![\p{L}'’-])(?:${lista.join('|')})(?![\p{L}'’-])`;
+const PERSONA = intera([...PERSONA_UNA, ...PERSONE_TANTE, ...AMBIGUE]);
+const RE_UNA = new RegExp(intera(PERSONA_UNA), 'giu');
+const RE_TANTE = new RegExp(intera(PERSONE_TANTE), 'iu');
+const RE_AMBIGUA = new RegExp(intera(AMBIGUE), 'giu');
+// «a couple of croissants», «una coppia di cornetti», «a group of loaves»: dopo «of/di» viene una cosa, non persone.
+const RE_DI_COSA = new RegExp(String.raw`^\s+(?:of|di)\s+(?![\p{L}-]*\s*${PERSONA})`, 'iu');
+const QUANTITA_DI = new Set(['couple', 'couples', 'coppia', 'group', 'gruppo']);
+function ambiguaVera(t) {
+  for (const m of t.matchAll(RE_AMBIGUA)) {
+    if (QUANTITA_DI.has(m[0].toLowerCase()) && RE_DI_COSA.test(t.slice(m.index + m[0].length))) continue;
+    return m;
+  }
+  return null;
+}
+const RE_NUMERO_PERSONA = new RegExp(String.raw`(?<![\p{L}])(?:${NUMERO_LETTERE}\s+(?:[\p{L}-]+\s+)?${PERSONA}|sei\s+${intera(PERSONE_TANTE)})`, 'iu');
+const RE_CIFRA_PERSONA = new RegExp(String.raw`${CIFRA}\s+(?:[\p{L}-]+\s+)?${PERSONA}`, 'iu');
+const RE_ALTRI = new RegExp(String.raw`(?<![\p{L}])${ALTRI}`, 'iu');
+const RE_AFFOLLATO = /\b(?:crowded|busy with people)\b|affollat\p{L}*/iu;
 
-/** Quante persone nomina un testo: { troppe: <il pezzo che lo dice> | null, ambigua: <parola> | null }. */
+/**
+ * Quante persone nomina un testo: { troppe, ambigua }.
+ * troppe = il pezzo che dice con certezza più persone (rosso); ambigua = il pezzo che le fa sospettare (avviso).
+ */
 export function contaPersone(testo) {
   const t = String(testo || '');
-  const quanti = t.match(RE_QUANTI_PERSONA);
-  if (quanti) return { troppe: quanti[0], ambigua: null };
-  const tante = t.match(RE_TANTE);
-  if (tante) return { troppe: tante[0], ambigua: null };
+  const certo = t.match(RE_NUMERO_PERSONA) || t.match(RE_TANTE);
+  if (certo) return { troppe: certo[0], ambigua: null };
   const diverse = [...new Set([...t.matchAll(RE_UNA)].map((m) => m[0].toLowerCase()))];
-  if (diverse.length >= 2) return { troppe: diverse.join(' e '), ambigua: null };
-  const amb = t.match(RE_AMBIGUA);
-  return { troppe: null, ambigua: amb ? amb[0] : null };
+  if (diverse.length >= 2) return { troppe: null, ambigua: diverse.join(' e ') };
+  const sospetto = t.match(RE_CIFRA_PERSONA) || ambiguaVera(t) || t.match(RE_AFFOLLATO)
+    || (diverse.length === 1 ? t.match(RE_ALTRI) : null);
+  return { troppe: null, ambigua: sospetto ? sospetto[0] : null };
 }
 
 // Lezione dell'11/12 (prova corta di «prima»): chiesto «a miniature dollhouse», il modello ha disegnato la stanza vera.
@@ -187,7 +218,7 @@ export function controllaRegia(p) {
     const testo = [s.immagine_prompt, s.prompt].filter((x) => typeof x === 'string').join(' ');
     const { troppe, ambigua } = contaPersone(testo);
     if (troppe) errori.push(`scena ${s.id}: «${troppe}» mette più persone in scena. Il 7/12 il modello ha girato le teste e fuso le dita: racconta con gli oggetti, o una persona sola, di spalle e lontana`);
-    else if (ambigua) avvisi.push(`scena ${s.id}: «${ambigua}» può voler dire più persone. Se sono persone, il modello non le sa fare: se sono oggetti, va bene`);
+    else if (ambigua) avvisi.push(`scena ${s.id}: «${ambigua}» può voler dire più persone. Se sono persone, il modello non le sa fare: riscrivi la scena con gli oggetti. Il filtro è una rete: guarda comunque i fotogrammi`);
   }
 
   // il suono: la colonna si scrive sui tagli

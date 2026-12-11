@@ -2,7 +2,7 @@
 data: 2026-12-11 16:54
 pezzo: creativi/generatore/lib/regia.mjs · regia.mjs · suono/colonna-regia.py · test/regia.test.mjs
 collaudatore: qa (chi ha costruito non collauda)
-verdetto: NON REGGE (un difetto grave: il controllo dei gruppi di persone)
+verdetto: NON REGGE (un difetto grave: il controllo dei gruppi di persone) · ricollaudo G1 2026-12-11 17:00: NON REGGE ancora
 ---
 
 # Collaudo della regia dei video AI (11/12/2026)
@@ -161,3 +161,63 @@ Cura: una seconda finestra prima del taglio (da −0,3 a −0,02 s) che deve sup
 - **Minori:** m1 confine del 55% · m2 mezzanotte · m3 orari impossibili · m4 stile verde senza immagini · m5 secondi 0 o negativi nella colonna · m6 traccia Python · m7 `tagli` muto sui piani rotti · m8 prova della colonna che non vede la nota.
 - **Regge:** stile, logline, meccanismo, rima, orari in discesa, camere, musica, il caso vero «prima», la colonna su 10 piani strani, e le 2 mutazioni chieste.
 - Ricollaudo dopo la riparazione: solo la lente su G1, rilanciando la tabella delle 27 frasi.
+
+---
+
+## Ricollaudo G1 (2026-12-11 17:00)
+
+**In parole semplici.** La riparazione ferma tutte le 28 frasi del primo collaudo: 28 giuste su 28.
+Su 30 frasi nuove, scritte come le scriverebbe un regista, ne sbaglia 23: G1 non regge ancora.
+Esempio: «a barber shaving a customer», un barbiere che rade un cliente, passa verde.
+Esempio opposto: «alle 4 il fornaio accende il forno, di spalle» è rossa, ed è una persona sola.
+Il filtro è ancora una lista di parole, solo più lunga: ripara le frasi che gli abbiamo dato e non le altre.
+
+**Cosa non ho verificato.** Non ho ricollaudato m1-m8: il mandato era solo G1. La suite chiude 20 su 20.
+Alcune frasi nuove le ho cercate apposta ai bordi del filtro. Quelle che pesano sono le naturali, segnate qui sotto.
+
+### Domanda 1 — la batteria vecchia sul codice nuovo
+`node /tmp/claude-0/s/062581800461/scratchpad/c/gruppi.mjs` → **0 sbagliate su 28.** Le 19 frasi con più persone sono rosse, le 9 di soli oggetti verdi.
+`node --test creativi/generatore/test/regia.test.mjs` → `# pass 20 # fail 0`.
+
+### Domanda 2 — 30 frasi nuove, nessuna nella tabella della prova
+`node /tmp/claude-0/s/062581800461/scratchpad/c/gruppi2.mjs` → **sbagliate 23 su 30.**
+
+**Più persone, dovrebbero essere ROSSE: 15 sbagliate su 16.**
+- Verdi senza nessun avviso (11): the owner chats with a regular at the counter · nonno e nipote impastano insieme · a crowded market square on saturday morning · a barber shaving a customer · the pharmacist hands a box of medicine to an old man · a waiter serving a table of four · una mamma col passeggino e il suo bimbo · the baker hands a warm loaf to someone at the door · musicians playing in the square · colleghi che brindano al bancone · the bride and groom in front of the florist.
+- Verdi con il solo avviso «può voler dire più persone» (4): the staff of three behind the counter · a couple holding hands under the arcade · kids playing in the square in front of the shop · a family having breakfast at the corner table.
+- Giusta (1): a line of people waiting outside the shop → rossa su «people».
+
+**Errore mio.** Le quattro con il solo avviso nascono dalla mia proposta ③ del primo collaudo: «le collettive ambigue sono un avviso».
+Distinguevo male. «a couple of croissants» è un oggetto, «a couple holding hands» sono due persone.
+La parola è la stessa: cambia quello che viene dopo.
+
+**Una persona sola o soli oggetti, dovrebbero essere VERDI: 8 sbagliate su 14.**
+Rosse per sbaglio, con il pezzo che il programma stampa:
+- «at 4 am the baker lights the oven, seen from behind» → «4 am the baker». L'orario viene letto come un numero di persone.
+- «alle 4 il fornaio accende il forno, di spalle» → «4 il fornaio». Stesso difetto, in italiano.
+- «in 1952 the baker opened the shop, an old photo on the wall» → «1952 the baker». L'anno viene letto come una quantità.
+- «a chalkboard sign that reads 1 loaf per customer» → «1 loaf per customer». Anche «1» conta come quantità.
+- «sei il primo cliente della giornata: una tazza fumante sul banco» → «sei il primo cliente». Qui «sei» è il verbo essere, non il numero.
+- «the bread cooks slowly in the wood-fired oven» → «cooks». È il verbo cuocere, non i cuochi.
+- «a pair of ladies' shoes in the shop window» → «a pair of ladies». Il possessivo plurale (ladies') non viene escluso.
+- «girls' summer dresses on a rail» → «girls». Stesso difetto.
+Giuste (6): the baker's floury hands · two cups of coffee · a man's coat next to a woman's umbrella · a single shopkeeper far away · una sola commessa di spalle · a family-run bakery sign.
+
+**Le più pesanti, perché capitano nel lavoro normale:**
+- L'orario davanti al fornaio è rosso, in inglese e in italiano. In un filmato «al-contrario» l'orario è il dispositivo stesso.
+- «the bread cooks» è rosso: è la descrizione di movimento più ovvia per un forno.
+- Un negoziante con un cliente passa verde. Lo stesso per una coppia, i bambini in piazza o il mercato affollato: sono le scene tipiche di una bottega di Piacenza.
+
+### Domanda 3 — Verdetto su G1: NON REGGE
+Questo è il **secondo rosso** su G1. Per la regola d'arresto della skill `collaudo`, al terzo rosso non parte un quarto giro: decide Nicola.
+**Raccomandazione, una sola: restringere prima del terzo giro.**
+1. Il rosso resta solo dove il filtro è preciso: un plurale di persona, o un numero scritto in lettere davanti a una persona.
+2. Le cifre, i nomi singolari e le collettive diventano un avviso che il regista deve togliere a mano.
+3. La skill dice chiaro che il filtro è una rete, non una garanzia. L'occhio sui fotogrammi resta il controllo vero.
+In più si chiudono le classi di falso rosso che costano poco:
+- una cifra seguita da am/pm o preceduta da at/alle/in, oppure un anno di quattro cifre;
+- «sei» seguito da articolo;
+- «cooks» seguito da avverbio o da «in»;
+- i possessivi plurali (ladies', girls').
+Le 30 frasi entrano nella tabella della prova, nelle due direzioni.
+Alternativa scartata: allungare ancora la lista. Ogni giro aggiunge le parole provate e lascia fuori le prossime, e questo ricollaudo lo dimostra.
