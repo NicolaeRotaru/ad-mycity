@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-11 23:58
+aggiornato: 2026-12-12 00:50
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**La casella dei lavori trovati parla come te: una richiesta da unire (aperto 2026-12-11 23:40, aggiornato 2026-12-12 00:50).** Ogni lavoro apre con una frase semplice: il problema, perché conta, cosa si propone. Al posto di «dpo» c'è «l'esperto della privacy», al posto di «Engineering» c'è «Tecnica del sito». La riga tecnica del senior resta sotto, in «Dettagli per chi lo fa». I 133 lavori trovati finora li ho riscritti io; da adesso i senior scrivono anche la frase semplice. Tocca a te: unire la richiesta ad-mycity#1388. Quando vuoi: dire se la frase semplice va scritta anche nel mansionario dei 201 senior, come la riga «Cosa cambia» qui sotto nella sezione 3.
 
 **Le richieste aperte dell'11/12: unite la sera, restano quattro scelte tue (aperto 2026-12-11 12:00, unite il 2026-12-11: la macchina alle 21:10, il sito alle 20:45).** Alle 19:50 hai detto di controllarle, sentire le sessioni e unirle. Della macchina stasera ne entrano 39: 37 in una richiesta sola, più le prove dell'Ufficio (unite da sole alle 20:01) e la riparazione di 50 difetti della macchina. Altre 8 erano doppioni: chiuse senza unirle. Del sito sono online 5 richieste: il nome del negozio obbligatorio, «Compila in automatico», le migrazioni dopo la 999zz, l'email del carrello e l'indirizzo del profilo pubblico. La sesta è la mappa del sito per Google senza il negozio di prova, i negozi vuoti e la pagina della ricerca: unita alle 20:45 e online dalle 20:50. Provata alle 20:51: la mappa vera ha 31 indirizzi, nessun negozio di prova e nessuna pagina della ricerca; i negozi dentro sono 2, Pane Quotidiano e SDG Agenzia. Restano a te quattro scelte. Prima, l'esenzione scaduta di round2-applica.mjs, che tiene rosso un controllo su ogni richiesta. Seconda, il nome del sito, per la #443 del sito (card #351). Terza, le card della privacy delle 671 attività, da decidere insieme: la #447 del sito aspetta loro. Quarta, la ad-mycity#1364. Resta da correggere la #444 del sito: rilegge il prodotto due volte a ogni visita.
 

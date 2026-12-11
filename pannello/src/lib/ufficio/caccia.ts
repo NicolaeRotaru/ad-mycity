@@ -87,7 +87,17 @@ export type LavoroTrovato = {
    * nessuno (ricollaudo del 10/12/2026, AR-1443 e AR-1444). Assente per le altre fonti, o se nessun compito era in corso.
    */
   durante?: { compito: string; primaRiga: string }[];
+  /**
+   * Il lavoro detto in parole semplici (Nicola, 11/12/2026: «parla una lingua diversa dalla mia, … che sia più
+   * semplice per capire»): il problema come lo si direbbe a voce, perché conta, cosa si propone. Lo scrive il senior in
+   * fondo alla riga («In parole semplici: …») o l'AD nel file delle frasi semplici. Assente: la casella mostra la riga
+   * del senior com'è.
+   */
+  semplice?: Semplice | null;
 };
+
+/** Il lavoro detto come a voce: il titolo è il problema, `spiega` cosa si è visto e perché conta, `propone` cosa fare. */
+export type Semplice = { titolo: string; spiega: string; propone: string };
 
 export type PromessaNonValida = { chi: string; quando: string; perche: string };
 
@@ -240,6 +250,101 @@ export function separaCambia(testo: string): { perche: string; cambia: string } 
   return { perche, cambia };
 }
 
+/** Le parole che aprono il lavoro detto in parole semplici, in fondo alla riga TROVATO; e quelle della proposta. */
+export const PAROLA_SEMPLICE = "In parole semplici:";
+export const PAROLA_PROPONGO = "Propongo:";
+// Come per «Cosa cambia»: dopo un segno anche in minuscolo, senza segni solo con la I maiuscola. «detto in parole
+// semplici: …» dentro la prova resta prova.
+const RE_SEMPLICE_DOPO_SEGNO = /(?:^|\s*[.;,·]\s*|\s+[-—–]\s+)in\s+parole\s+semplici\s*:\s*/iu;
+const RE_SEMPLICE_MAIUSCOLA = /\s+In\s+parole\s+semplici\s*:\s*/u;
+const RE_PROPONGO = /(?:^|\s*[.;,·]?\s+)propongo\s*:\s*/iu;
+/** I tetti del lavoro in parole semplici: un titolo da dire a voce, due frasi corte, una proposta. */
+export const MAX_SEMPLICE = { titolo: 90, spiega: 300, propone: 160 } as const;
+const maiuscolaIniziale = (t: string) => (t ? t.charAt(0).toLocaleUpperCase("it") + t.slice(1) : t);
+
+/**
+ * I tre pezzi del lavoro in parole semplici, già puliti; null se non reggono. Il titolo deve dire il problema (almeno 8
+ * lettere) e la spiegazione dire qualcosa (almeno 12): un «ok» non è una spiegazione. La proposta può mancare. Un pezzo
+ * che è ancora il segnaposto della Carta («<…>») non vale.
+ */
+export function semplicePulito(titolo: unknown, spiega: unknown, propone: unknown): Semplice | null {
+  const s: Semplice = {
+    titolo: pulisci(String(titolo ?? ""), MAX_SEMPLICE.titolo).replace(/[.;:,\s]+$/u, ""),
+    spiega: pulisci(String(spiega ?? ""), MAX_SEMPLICE.spiega),
+    propone: maiuscolaIniziale(pulisci(String(propone ?? ""), MAX_SEMPLICE.propone)),
+  };
+  if (Array.from(s.titolo).length < 8 || Array.from(s.spiega).length < 12) return null;
+  if ([s.titolo, s.spiega, s.propone].some((x) => /<[^<>]{2,60}>/u.test(x))) return null;
+  return { ...s, titolo: maiuscolaIniziale(s.titolo) };
+}
+
+/**
+ * Stacca dalla fine della riga «In parole semplici: <il problema>. <perché conta>. Propongo: <cosa fare>». La prima frase è
+ * il titolo, il resto fino a «Propongo:» la spiegazione. `resto` è la riga senza quel pezzo, da dividere come sempre;
+ * senza il pezzo, o con un pezzo che non regge, `semplice` è null e la riga resta com'era (prima del pezzo).
+ */
+export function staccaSemplice(testo: string): { resto: string; semplice: Semplice | null } {
+  const t = String(testo ?? "");
+  const a = RE_SEMPLICE_DOPO_SEGNO.exec(t);
+  const b = RE_SEMPLICE_MAIUSCOLA.exec(t);
+  const m = a && b ? (a.index <= b.index ? a : b) : a ?? b;
+  if (!m) return { resto: t.trim(), semplice: null };
+  // Il punto che chiude la prova resta: «… notturna. In parole semplici: …» rilegge «… notturna.», come senza il pezzo.
+  const inizio = m.index + m[0].search(/in\s+parole/iu);
+  const resto = t.slice(0, inizio).replace(/[\s,;·—–-]+$/u, "").trim();
+  const dopo = t.slice(m.index + m[0].length).replace(/\s+/g, " ").trim();
+  const p = RE_PROPONGO.exec(dopo);
+  const detto = (p ? dopo.slice(0, p.index + p[0].search(/propongo/iu)) : dopo).replace(/[\s,;·—–-]+$/u, "").trim();
+  const propone = p ? dopo.slice(p.index + p[0].length).trim() : "";
+  // La prima frase finisce al primo punto (o ! ?) seguito da uno spazio e da una maiuscola o una cifra.
+  const f = /[.!?](?=\s+[\p{Lu}\d«"“])/u.exec(detto);
+  const titolo = f ? detto.slice(0, f.index) : detto;
+  const spiega = f ? detto.slice(f.index + 1).trim() : "";
+  return { resto, semplice: semplicePulito(titolo, spiega, propone) };
+}
+
+/** Il pezzo da scrivere in fondo alla riga TROVATO, nella forma che `staccaSemplice` rilegge. */
+export function testoSemplice(s: Semplice): string {
+  const spiega = s.spiega.replace(/\s+$/u, "");
+  const punto = /[.!?…]$/u.test(spiega) ? "" : ".";
+  return `${PAROLA_SEMPLICE} ${s.titolo}. ${spiega}${punto}${s.propone ? ` ${PAROLA_PROPONGO} ${s.propone}` : ""}`;
+}
+
+/**
+ * Le frasi semplici scritte a parte, nel file della memoria (lavori-trovati-semplici.json): un elenco di
+ * `{ id, titolo, spiega, propone }`. Quello che non regge si salta senza far cadere il resto. Lo stesso id due volte:
+ * vale l'ultima, che è la più recente in fondo al file.
+ */
+export function leggiSemplici(dati: unknown): Map<string, Semplice> {
+  const fuori = new Map<string, Semplice>();
+  const voci = Array.isArray(dati) ? dati : dati && typeof dati === "object" && Array.isArray((dati as { voci?: unknown }).voci) ? (dati as { voci: unknown[] }).voci : [];
+  for (const v of voci) {
+    if (!v || typeof v !== "object") continue;
+    const o = v as Record<string, unknown>;
+    const id = String(o.id ?? "");
+    if (!/^t-[0-9a-f]{6}$/.test(id)) continue;
+    const s = semplicePulito(o.titolo, o.spiega, o.propone);
+    if (s) fuori.set(id, s);
+  }
+  return fuori;
+}
+
+/** Il testo del file, letto come JSON. Un file che manca o non si legge non ferma la casella: niente frasi semplici. */
+export function sempliciDaTesto(testo: string | null): Map<string, Semplice> {
+  if (!testo) return new Map();
+  try {
+    return leggiSemplici(JSON.parse(testo));
+  } catch {
+    return new Map();
+  }
+}
+
+/** Attacca le frasi semplici del file ai lavori: il file vince sulla riga, perché l'ha riletto qualcuno dopo. */
+export function applicaSemplici<T extends { id: string; semplice?: Semplice | null }>(lavori: T[], voci: Map<string, Semplice>): T[] {
+  if (!voci.size) return lavori;
+  return lavori.map((l) => (voci.has(l.id) ? { ...l, semplice: voci.get(l.id)! } : l));
+}
+
 function giorno(iso: string): string {
   const t = Date.parse(iso);
   if (!Number.isFinite(t)) return iso.slice(0, 10);
@@ -350,6 +455,16 @@ export function rispostaPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche"> &
  * Il compito che fa cercare lavoro a un senior (il tasto «Trova lavoro da solo» del suo profilo). Non esegue
  * niente: guarda, e risponde con una riga TROVATO per ogni lavoro. Le righe arrivano nella casella dell'ufficio.
  */
+/**
+ * Come si chiede ai senior la frase semplice (Nicola, 11/12/2026: «che sia più semplice per capire»). La usano la caccia,
+ * il turno e le regole di ogni compito dell'ufficio (lib/ufficio/compito): una frase sola, così dicono tutti la stessa cosa.
+ */
+export const SEMPLICE_PER_I_SENIOR =
+  `In fondo alla stessa riga scrivi «In parole semplici:» e racconta il lavoro come lo diresti a voce a chi non sa di informatica: ` +
+  `una frase col problema, una col perché conta (per i negozi, i clienti, gli incassi o la legge), poi «Propongo:» e cosa fare. ` +
+  `Lì niente sigle, nomi di file, parole inglesi o tecniche: «l'archivio del sito», non «la tabella»; «la legge sulla privacy», non «il GDPR». ` +
+  `Solo numeri che hai già scritto nella prova.`;
+
 export function compitoCaccia(senior: string): string {
   return CACCIA + (senior && senior !== "AD" ? "" : " Se sei l'AD, metti davanti al titolo il senior che lo deve fare: «TROVATO: @seo · verde · …».");
 }
@@ -358,10 +473,11 @@ export function compitoCaccia(senior: string): string {
 export const CACCIA =
   `Caccia al lavoro: guarda il tuo campo e trova da solo fino a 3 lavori che nessuno ti ha chiesto e che fanno crescere MyCity. ` +
   `Parti dal numero che possiedi in OKR-Squadra, dalle tue sentinelle, dal registro della squadra e dai dati veri. ` +
-  `Non eseguirli: per ognuno scrivi una riga sola, così: «TROVATO: giallo · Chiama il fornaio per confermare l'ordine — l'ordine di sabato è fermo da 3 giorni (database del sito, letto il 9/12). Cosa cambia: il fornaio incassa e il cliente riceve la spesa». ` +
+  `Non eseguirli: per ognuno scrivi una riga sola, così: «TROVATO: giallo · Chiama il fornaio per confermare l'ordine — l'ordine di sabato è fermo da 3 giorni (database del sito, letto il 9/12). Cosa cambia: il fornaio incassa e il cliente riceve la spesa. In parole semplici: Un ordine del fornaio è fermo da 3 giorni. Il cliente aspetta la spesa e il fornaio non incassa. Propongo: chiamare il fornaio per farlo confermare.» ` +
   `Il colore è quello dei tre colori. Il titolo dice cosa fare, attacca con un verbo e sta sotto le 15 parole, senza sigle né percorsi. ` +
   `Dopo il trattino la prova: quello che hai visto, con un numero vero, e la fonte tra parentesi; percorsi dei file e codici solo lì dentro. ` +
   `Dopo «Cosa cambia:» quello che guadagna MyCity o il negozio se si fa, in parole semplici. ` +
+  `${SEMPLICE_PER_I_SENIOR} ` +
   `Se non trovi niente che valga, scrivi «TROVATO: niente» e perché.`;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -373,7 +489,7 @@ export const TIPO_CHIUSO = "CHIUSO";
 export const TIPO_PRESO = "PRESO";
 
 /** La riga che il programma aggiunge in fondo al registro. Lancia un errore che dice cosa non va. */
-export function rigaTrovato(i: { senior: string; titolo: string; perche: string; cambia?: string; colore: string; quando: string; roster: Set<string> }): { riga: string; id: string } {
+export function rigaTrovato(i: { senior: string; titolo: string; perche: string; cambia?: string; semplice?: string; colore: string; quando: string; roster: Set<string> }): { riga: string; id: string } {
   const chi = String(i.senior ?? "").replace(/^@/, "").trim();
   if (chi !== "AD" && !i.roster.has(chi)) throw new Error(`«${chi}» non è nella squadra (.claude/agents): un dipendente inventato non trova lavori`);
   const colore = leggiColore(i.colore);
@@ -383,14 +499,22 @@ export function rigaTrovato(i: { senior: string; titolo: string; perche: string;
   if (/\bAR-\d+|`|\b[\w.-]+\/[\w./-]*\.(?:md|mjs|js|cjs|ts|tsx|json|sh|sql|yml|yaml)\b|(?:^|\s)\/[\w-]+\/|https?:\/\//.test(titolo))
     throw new Error("il titolo si legge a voce: niente sigle AR-, percorsi o codice. Mettili nel perché");
   // «Cosa cambia» può arrivare a parte (--cambia) o già dentro il perché: si legge in tutti e due i modi, e si scrive uno.
-  const diviso = separaCambia(String(i.perche ?? ""));
+  // Le parole semplici possono arrivare a parte (--semplice) o in fondo al perché o a «cosa cambia»: si scrivono una volta.
+  const dalPerche = staccaSemplice(String(i.perche ?? ""));
+  const dalCambia = staccaSemplice(String(i.cambia ?? ""));
+  const aParteSemplice = String(i.semplice ?? "").trim();
+  const semplice = aParteSemplice ? staccaSemplice(RE_SEMPLICE_DOPO_SEGNO.test(aParteSemplice) ? aParteSemplice : `${PAROLA_SEMPLICE} ${aParteSemplice}`).semplice : dalPerche.semplice ?? dalCambia.semplice;
+  if (aParteSemplice && !semplice)
+    throw new Error("le parole semplici non reggono: scrivi il problema in una frase, poi perché conta, poi «Propongo: …» («Un ordine è fermo da 3 giorni. Il cliente aspetta. Propongo: chiamare il fornaio.»)");
+  const diviso = separaCambia(dalPerche.resto);
   const perche = pulisci(diviso.perche, 320);
   if (Array.from(perche).length < 12) throw new Error("manca il perché: un lavoro trovato senza prova (un numero, una fonte) non è un lavoro trovato");
   // --cambia "Cosa cambia: …" (come lo mostra la Carta) vale quanto --cambia "…": il prefisso non lo svuota (collaudo del 10/12).
-  const aParte = separaCambia(String(i.cambia ?? ""));
+  const aParte = separaCambia(dalCambia.resto);
   const cambia = pulisci(aParte.perche || aParte.cambia || diviso.cambia, MAX_CAMBIA);
   const id = segnoDi(chi, titolo);
-  const coda = cambia ? `${perche.replace(/[.;,\s]+$/u, "")}. ${PAROLA_CAMBIA} ${cambia}` : perche;
+  const conCambia = cambia ? `${perche.replace(/[.;,\s]+$/u, "")}. ${PAROLA_CAMBIA} ${cambia}` : perche;
+  const coda = semplice ? `${conCambia.replace(/[.;,\s]+$/u, "")}. ${testoSemplice(semplice)}` : conCambia;
   return { riga: `- ${i.quando} · @${chi} · ${TIPO_TROVATO} · ${colore} · ${titolo} — ${coda} · ${id}`, id };
 }
 
@@ -421,7 +545,7 @@ export function rigaPreso(i: { senior: string; id: string; entro: string; quando
   return `- ${i.quando} · @${chi} · ${TIPO_PRESO} · ${i.id} · entro ${entro}${motivo ? ` · ${motivo}` : ""}`;
 }
 
-type Scritto = { id: string; senior: string; titolo: string; perche: string; cambia: string; colore: Colore; quando: string; n?: number };
+type Scritto = { id: string; senior: string; titolo: string; perche: string; cambia: string; colore: Colore; quando: string; n?: number; semplice?: Semplice | null };
 type Chiuso = { id: string; quando: string; esito: string; n: number };
 type Preso = { id: string; chi: string; entro: string; quando: string; motivo: string | null; n: number };
 
@@ -453,11 +577,12 @@ export function leggiRegistro(testo: string | null, roster: Set<string>, aIso: (
     const colore = leggiColore(parti[0]) ?? "giallo";
     const corpo = leggiColore(parti[0]) ? parti.slice(1) : parti;
     const segno = corpo.length > 1 && /^t-[0-9a-f]{6}$/.test(corpo[corpo.length - 1]) ? corpo.pop()! : null;
-    const { titolo, perche: tutto } = divide(corpo.join(" - "));
+    const { resto: senzaSemplice, semplice } = staccaSemplice(corpo.join(" - "));
+    const { titolo, perche: tutto } = divide(senzaSemplice);
     if (!titolo) continue;
     const { perche, cambia } = separaCambia(tutto);
     const senior = normalizzaChi(r.reparto, roster);
-    trovati.push({ id: segno ?? segnoDi(senior, titolo), senior, titolo, perche, cambia: pulisci(cambia, MAX_CAMBIA), colore, quando: iso, n });
+    trovati.push({ id: segno ?? segnoDi(senior, titolo), senior, titolo, perche, cambia: pulisci(cambia, MAX_CAMBIA), colore, quando: iso, n, semplice });
   }
   return { trovati, chiusi, presi };
 }
@@ -511,6 +636,10 @@ export function trovatiNellaRisposta(c: CompitoMinimo, roster: Set<string>): Scr
   for (const m of testo.matchAll(RE_RIGA_TROVATO)) {
     // La coda della riga della Carta, ricopiata per sbaglio, non è parte del lavoro: finiva dentro «Cosa cambia».
     let resto = m[1].replace(/\*\*/g, "").replace(/\s*\(una riga per lavoro, oppure «niente»\)\s*$/u, "").trim();
+    // Il pezzo in parole semplici sta in fondo: si stacca prima di tutto, se no il tetto di 720 lettere lo taglierebbe
+    // e finirebbe dentro «Cosa cambia».
+    const staccato = staccaSemplice(resto);
+    resto = staccato.resto;
     // Il segnaposto rimasto solo in «Cosa cambia»: il lavoro è vero, si perde solo quella parte (collaudo del 10/12:
     // si scartava tutto il lavoro, senza dirlo).
     const soloCambia = separaCambia(resto);
@@ -533,7 +662,7 @@ export function trovatiNellaRisposta(c: CompitoMinimo, roster: Set<string>): Scr
     // Le stesse soglie del registro: un lavoro senza titolo vero o senza prova non è un lavoro trovato.
     if (Array.from(titolo).length < 8 || Array.from(perche).length < 12 || eNiente(titolo)) continue;
     const s = senior ?? (!c.squadra && (roster.has(c.chi) || c.chi === "AD") ? c.chi : "AD");
-    fuori.push({ id: segnoDi(s, titolo), senior: s, titolo: pulisci(titolo, 140), perche: pulisci(perche, 320), cambia: pulisci(cambia, MAX_CAMBIA), colore, quando: c.aggiornato });
+    fuori.push({ id: segnoDi(s, titolo), senior: s, titolo: pulisci(titolo, 140), perche: pulisci(perche, 320), cambia: pulisci(cambia, MAX_CAMBIA), colore, quando: c.aggiornato, semplice: staccato.semplice });
   }
   return fuori;
 }
@@ -900,7 +1029,10 @@ export function cacciaLavori(input: {
     // perde: se la prima volta non l'aveva e un'altra sì, lo prende da lì (collaudo del 10/12).
     const primo = !c || Date.parse(l.quando) < Date.parse(c.quando) ? l : c;
     const altro = primo === l ? c : l;
-    tutti.set(l.id, !primo.cambia && altro?.cambia ? { ...primo, cambia: altro.cambia } : primo);
+    let unito = !primo.cambia && altro?.cambia ? { ...primo, cambia: altro.cambia } : primo;
+    // Lo stesso per le parole semplici: le ha scritte un'altra volta, non si perdono.
+    if (!unito.semplice && altro?.semplice) unito = { ...unito, semplice: altro.semplice };
+    tutti.set(l.id, unito);
   };
 
   const reg = input.registro == null ? null : leggiRegistro(input.registro, roster, aIso);
@@ -995,7 +1127,7 @@ export function cacciaLavori(input: {
         const r = riviste[0].t;
         const quando = new Date(riviste[0].ms).toISOString();
         // Riaperto durante una sveglia: conta la riga che l'ha riaperto, non la prima volta (AR-1443).
-        l = { ...l, perche: r.perche, cambia: r.cambia, colore: r.colore, quando, durante: durante(quando).durante };
+        l = { ...l, perche: r.perche, cambia: r.cambia, colore: r.colore, quando, durante: durante(quando).durante, semplice: r.semplice ?? l.semplice };
       }
       // Il compito che l'ha preso porta il segno: il più recente decide.
       const presi = (input.compiti ?? [])
@@ -1501,7 +1633,8 @@ export function fraseQuadro(q: QuadroTrovati): string {
   const prima = `${q.totale === 1 ? "1 lavoro da fare" : `${q.totale} lavori da fare`}: ${colori.join(", ")}.`;
   const seconda = [
     q.aspettanoTe ? (q.aspettanoTe === 1 ? "1 aspetta una tua parola" : `${q.aspettanoTe} aspettano una tua parola`) : "",
-    q.scaduti ? (q.scaduti === 1 ? "1 promessa è scaduta" : `${q.scaduti} promesse sono scadute`) : "",
+    // «In ritardo sul giorno promesso», non «promessa scaduta» (Nicola, 11/12/2026: «che sia più semplice per capire»).
+    q.scaduti ? (q.scaduti === 1 ? "1 è in ritardo sul giorno promesso" : `${q.scaduti} sono in ritardo sul giorno promesso`) : "",
   ].filter(Boolean);
   return seconda.length ? `${prima} ${seconda.join(", ")}.` : prima;
 }

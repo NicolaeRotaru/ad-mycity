@@ -8,6 +8,7 @@ reparto: tech
 > Formato: AAAA-MM-GG · contesto · cosa ha funzionato o no · numero · lezione · #tag
 
 ## Esiti
+- 2026-12-12 00:49 · Casella lavori trovati in parole semplici: frase semplice per lavoro, mestieri al posto delle sigle, 133 lavori riscritti e collaudati · V5 C5 A5 K5 I3 M4 E3 (media 4.29) · atteso Nicola capisce ogni lavoro senza tradurre il gergo; collaudo pulito → reale Collaudo indipendente: 25 errori in 23 frasi su 133, corretti; browser 0 errori · #pannello #scrittura-umana
 - 2026-12-11 23:38 · Tolto il tetto di 40 corse al giorno di Chiedi all'AD (90 e 90b), firma di Nicola 11/12 23:33 · V5 C5 A5 K4 I3 M4 E5 (media 4.43) · atteso compiti fermati dal tetto del giorno: 0 → reale da misurare col compito rimesso nella casella · #n8n #tetto
 - 2026-12-12 00:02 · Casella lavori trovati: quadro in cima e righe che si aprono (Ufficio del Pannello) · V5 C5 A5 K5 I3 M4 E3 (media 4.29) · atteso con 98 lavori, colori, aspettano te e stanze contati in cima; una riga corta per lavoro → reale 82/82 prove verdi, rosse senza la parte nuova; browser computer e telefono: 15 righe chiuse, filtro rossi 9 su 25, rossi+aspettano te 2, bozza ritrovata dopo la chiusura; 0 errori nella pagina · #pannello #ufficio #lavori-trovati
 - 2026-12-11 21:13 · Casella lavori trovati in ordine di data e ora (richiesta di Nicola 11/12 21:09) · V4 C5 A5 K5 I3 M3 E5 (media 4.29) · atteso il più recente in cima, rosso prima a parità di minuto → reale 78 prove verdi, tsc verde; sui 99 lavori veri del Pannello non visto da qui · #pannello #ordine

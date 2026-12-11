@@ -13,7 +13,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { leggiSala } from "./ufficio/stato.ts";
-import { compitoPerCaccia, MAX_TESTO, preparaCompito } from "./ufficio/compito.ts";
+import { compitoPerCaccia, MAX_TESTO, preparaCompito, REGOLE } from "./ufficio/compito.ts";
 import { motivoOrfano } from "./ufficio/turno.ts";
 import {
   cacciaLavori,
@@ -49,6 +49,12 @@ import {
   trovatiNeiDati,
   trovatiNellaRisposta,
   unisciCompiti,
+  applicaSemplici,
+  CACCIA,
+  leggiSemplici,
+  sempliciDaTesto,
+  staccaSemplice,
+  testoSemplice,
   type CompitoMinimo,
   type NegozioSalute,
 } from "./ufficio/caccia.ts";
@@ -1249,7 +1255,7 @@ test("ogni numero del quadro è un filtro: colore, aspetta te, stanza, anche ins
 
 test("il quadro si dice in due frasi; i singolari tornano e un colore a zero non si nomina", () => {
   const q = quadroTrovati(nelQuadro() as never, stanzaProva);
-  assert.equal(fraseQuadro(q), "7 lavori da fare: 2 rossi, 3 gialli, 2 verdi. 2 aspettano una tua parola, 1 promessa è scaduta.");
+  assert.equal(fraseQuadro(q), "7 lavori da fare: 2 rossi, 3 gialli, 2 verdi. 2 aspettano una tua parola, 1 è in ritardo sul giorno promesso.");
   const uno = quadroTrovati([nelQuadro()[1]] as never, stanzaProva);
   assert.equal(fraseQuadro(uno), "1 lavoro da fare: 1 rosso.");
   const zero = quadroTrovati([], stanzaProva);
@@ -1261,4 +1267,119 @@ test("la riga corta di «Se lo affidi» non promette più della frase intera", (
   // Il collaudo del 10/12: «lo fa da solo» sopra un lavoro che toccava un negozio. Il verde e il giallo lo dicono.
   for (const c of ["verde", "giallo"] as const) assert.match(seLoAffidiBreve(c), /negozi, clienti veri o soldi aspetta la tua firma/);
   assert.match(seLoAffidiBreve("rosso"), /parte solo con la tua firma/);
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IN PAROLE SEMPLICI (Nicola, 11/12/2026: «parla una lingua diversa dalla mia, … che sia più semplice per capire»)
+// ─────────────────────────────────────────────────────────────────────────────
+
+const CODA_SEMPLICE =
+  " In parole semplici: Alcuni dati dei clienti non si cancellano mai. Abbiamo salvati 12 email, 47 avvisi e 12 schede che restano lì per sempre. La legge sulla privacy chiede di tenerli solo per il tempo che serve. Propongo: decidere dopo quanto tempo si cancellano da soli.";
+
+test("la frase semplice in fondo alla riga si stacca in titolo, spiegazione e proposta, e la riga resta quella di prima", () => {
+  const { resto, semplice } = staccaSemplice(VERA_DPO + CODA_SEMPLICE);
+  assert.equal(resto, VERA_DPO);
+  assert.deepEqual(semplice, {
+    titolo: "Alcuni dati dei clienti non si cancellano mai",
+    spiega: "Abbiamo salvati 12 email, 47 avvisi e 12 schede che restano lì per sempre. La legge sulla privacy chiede di tenerli solo per il tempo che serve.",
+    propone: "Decidere dopo quanto tempo si cancellano da soli.",
+  });
+  // Senza «Propongo» la proposta è vuota, il resto regge.
+  assert.equal(staccaSemplice("x — y. In parole semplici: Un ordine è fermo da 3 giorni. Il cliente aspetta la spesa.").semplice?.propone, "");
+  // Detta dentro la prova, in minuscolo e senza un segno davanti, è prova: non si stacca.
+  const dentro = "Scrivi la guida — detto in parole semplici: la cassa non torna (quaderno)";
+  assert.deepEqual(staccaSemplice(dentro), { resto: dentro, semplice: null });
+  // Una frase semplice che non dice niente (un «ok») o che è ancora il modello della Carta non vale: la riga resta com'era.
+  assert.equal(staccaSemplice("x — y. In parole semplici: ok. Propongo: ok").semplice, null);
+  assert.equal(staccaSemplice("x — y. In parole semplici: <il problema in una frase>. <perché conta>. Propongo: <cosa fare>").semplice, null);
+  // Quello che si scrive si rilegge uguale.
+  const s = staccaSemplice(VERA_DPO + CODA_SEMPLICE).semplice!;
+  assert.deepEqual(staccaSemplice(`x — y. ${testoSemplice(s)}`).semplice, s);
+});
+
+test("la riga TROVATO di un compito porta la sua frase semplice, e il resto del lavoro non cambia", () => {
+  const roster = new Set([...ROSTER, "dpo"]);
+  const senza = trovatiNellaRisposta(compito({ risposta: `Fatto.\nTROVATO: ${VERA_DPO}` }), roster)[0];
+  const con = trovatiNellaRisposta(compito({ risposta: `Fatto.\nTROVATO: ${VERA_DPO}${CODA_SEMPLICE}` }), roster)[0];
+  assert.equal(senza.semplice, null);
+  assert.equal(con.semplice?.titolo, "Alcuni dati dei clienti non si cancellano mai");
+  // Stesso segno, stesso titolo, stesso perché: la frase semplice non finisce dentro la prova né dentro «Cosa cambia».
+  assert.deepEqual({ ...con, semplice: null }, senza);
+  // Anche dopo «Cosa cambia»: le due parti si dividono giuste.
+  const conCambia = trovatiNellaRisposta(compito({ risposta: `TROVATO: ${VERA_DPO} Cosa cambia: nessun dato resta oltre il dovuto.${CODA_SEMPLICE}` }), roster)[0];
+  assert.equal(conCambia.cambia, "nessun dato resta oltre il dovuto.");
+  assert.equal(conCambia.semplice?.propone, "Decidere dopo quanto tempo si cancellano da soli.");
+});
+
+test("il registro scrive e rilegge la frase semplice, e la casella la tiene anche se la prima volta mancava", () => {
+  const base = { senior: "seo", titolo: "Completa la scheda Google", perche: "mancano orari e foto, vista il 9/12", colore: "giallo", roster };
+  const a = rigaTrovato({ ...base, quando: "2026-12-08 10:00" });
+  const b = rigaTrovato({ ...base, quando: "2026-12-08 11:00", semplice: "La nostra scheda su Google è incompleta. Chi ci cerca non trova orari né foto. Propongo: aggiungere orari e foto." });
+  assert.equal(a.id, b.id);
+  assert.match(b.riga, / — mancano orari e foto, vista il 9\/12\. In parole semplici: La nostra scheda su Google è incompleta\. /);
+  assert.equal(b.riga.split(" · ").length, 6);
+  const [riletto] = leggiRegistro(b.riga, roster, aIso).trovati;
+  assert.equal(riletto.perche, "mancano orari e foto, vista il 9/12.");
+  assert.equal(riletto.semplice?.titolo, "La nostra scheda su Google è incompleta");
+  // Trovato due volte, la prima senza: resta la prima volta (la data), ma la frase semplice non si perde.
+  const c = cacciaLavori({ roster: ROSTER, registro: [a.riga, b.riga].join("\n"), sala: [], compiti: [], marketplace: null, aIso, adesso });
+  assert.equal(c.lavori.length, 1);
+  assert.equal(c.lavori[0].quando, aIso("2026-12-08 10:00"));
+  assert.equal(c.lavori[0].semplice?.propone, "Aggiungere orari e foto.");
+  // Una frase semplice data a parte che non regge si ferma con un errore che dice come scriverla.
+  assert.throws(() => rigaTrovato({ ...base, quando: "2026-12-08 12:00", semplice: "boh" }), /parole semplici non reggono/);
+});
+
+test("il file delle frasi semplici vince sulla riga, e quello che non regge si salta senza far cadere il resto", () => {
+  const voci = leggiSemplici({
+    voci: [
+      { id: "t-aaaaaa", titolo: "Un ordine è fermo da tre giorni", spiega: "Il cliente aspetta la spesa da sabato.", propone: "chiamare il fornaio" },
+      { id: "t-bbbbbb", titolo: "corto", spiega: "Questa spiegazione è lunga abbastanza.", propone: "" },
+      { id: "non-un-segno", titolo: "Un titolo abbastanza lungo", spiega: "Una spiegazione abbastanza lunga.", propone: "" },
+      null,
+      { id: "t-aaaaaa", titolo: "Un ordine del fornaio è fermo", spiega: "Il cliente aspetta la spesa da sabato.", propone: "chiamare il fornaio" },
+    ],
+  });
+  assert.deepEqual([...voci.keys()], ["t-aaaaaa"]);
+  assert.equal(voci.get("t-aaaaaa")?.titolo, "Un ordine del fornaio è fermo");
+  assert.equal(voci.get("t-aaaaaa")?.propone, "Chiamare il fornaio");
+  const lavori = [
+    { id: "t-aaaaaa", semplice: { titolo: "Dalla riga del senior", spiega: "Scritta in fondo alla riga TROVATO.", propone: "" } },
+    { id: "t-cccccc", semplice: null },
+  ];
+  const fuori = applicaSemplici(lavori, voci);
+  assert.equal(fuori[0].semplice?.titolo, "Un ordine del fornaio è fermo");
+  assert.equal(fuori[1].semplice, null);
+  // Il file che manca, vuoto o rotto non ferma la casella: niente frasi semplici, e basta.
+  assert.equal(sempliciDaTesto(null).size, 0);
+  assert.equal(sempliciDaTesto("{ non è json").size, 0);
+  assert.equal(sempliciDaTesto("[]").size, 0);
+});
+
+test("la caccia, il turno e ogni compito dell'ufficio chiedono ai senior anche la frase semplice", () => {
+  assert.match(CACCIA, /In parole semplici:/);
+  assert.match(CACCIA, /Propongo:/);
+  assert.match(REGOLE, /In parole semplici:/);
+  // L'esempio della caccia si legge con le stesse regole della casella: titolo, spiegazione e proposta.
+  const esempio = CACCIA.match(/«TROVATO: ([^»]+)»/)?.[1] ?? "";
+  const [l] = trovatiNellaRisposta(compito({ risposta: `TROVATO: ${esempio}` }), roster);
+  assert.equal(l.semplice?.titolo, "Un ordine del fornaio è fermo da 3 giorni");
+  assert.equal(l.semplice?.propone, "Chiamare il fornaio per farlo confermare.");
+});
+
+test("il file delle frasi semplici nella memoria si legge tutto, e ogni frase è di un lavoro vero", () => {
+  const testo = readFileSync(join(QUI, "../../../MyCity-Vault/90-Memoria-AI/lavori-trovati-semplici.json"), "utf8");
+  const dati = JSON.parse(testo) as { voci: { id: string; originale: string; scritto: string }[] };
+  const lette = sempliciDaTesto(testo);
+  assert.ok(dati.voci.length >= 100, `${dati.voci.length} voci: ne aspettavo almeno 100`);
+  // Nessuna voce si perde in lettura: una che non regge sparirebbe in silenzio dalla casella.
+  assert.equal(lette.size, new Set(dati.voci.map((v) => v.id)).size);
+  for (const v of dati.voci) {
+    assert.match(v.scritto, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/, `${v.id}: «scritto» va con data e ora`);
+    assert.ok(v.originale.length >= 8, `${v.id}: manca il titolo originale del senior`);
+    const s = lette.get(v.id)!;
+    // Sopra la riga «Dettagli» niente sigle, percorsi o parole tecniche (cervello/scrittura-umana.md).
+    for (const t of [s.titolo, s.spiega, s.propone])
+      assert.doesNotMatch(t, /\bAR-\d|\bt-[0-9a-f]{6}\b|\.(?:ts|tsx|mjs|md|json|sql)\b|\bUTC\b|\bGDPR\b|\bRLS\b|\bAPI\b|\bPR\b/, `${v.id}: «${t}»`);
+  }
 });
