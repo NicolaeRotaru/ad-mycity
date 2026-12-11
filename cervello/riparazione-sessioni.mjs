@@ -1149,9 +1149,11 @@ export function giudicaPercorso(p, ctx) {
   // segue le regole di chi lo possiede. Le cartelle col punto del 5/11 (`.montati/`) erano tutte nuove.
   if (!allaBase && TEMPORANEI.some((re) => re.test(p))) return `${p}: sembra un file temporaneo o di lavoro, non va nel ramo`;
   if (eMigrazione(p) && allaBase) return `${p}: una migrazione già esistente non si modifica, se ne scrive una nuova`;
-  // Una fascia numerica (piani vecchi, 1000-1099) guarda solo i nomi a cifre, come prima dell'11/12; una fascia
-  // di nomi guarda ogni file .sql di migrations/, perché il sito li applica tutti.
+  // Una fascia numerica (piani vecchi, 1000-1099) giudica i nomi a cifre come prima dell'11/12. Un nome con la
+  // lettera, lì, non è della sessione: il sito rifiuta 1000_, e chi ripiega da solo su 999zza si scontra con le
+  // fasce di nomi delle onde dopo (secondo collaudo dell'11/12). Una fascia di nomi guarda ogni .sql di migrations/.
   const numerica = eFasciaNumerica(ctx.fascia);
+  if (numerica && eMigrazione(p) && !eMigrazioneNumerata(p)) return `${p}: la fascia di questa sessione è a numeri (${ctx.fascia[0]}-${ctx.fascia[1]}), e un nome con la lettera non è suo: la regia divide un'onda nuova con le fasce di nomi`;
   if (numerica ? eMigrazioneNumerata(p) : eMigrazione(p)) {
     if (!ctx.fascia) return `${p}: questa sessione non ha una fascia di migrazioni`;
     if (numerica) {

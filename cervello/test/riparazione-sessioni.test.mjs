@@ -1450,12 +1450,14 @@ test("migrazioni col nome · la guardia vuole un nome della fascia, che il sito 
 });
 
 test("migrazioni col nome · un piano vecchio con la fascia a numeri si giudica come prima", () => {
-  // La campagna del 11/12 (consegne/riparazioni/2026-12-11-duecento) ha 1000-1099 ed è in corso: non cambia niente,
-  // tranne che una migrazione già esistente con la lettera non si modifica più.
+  // La campagna del 11/12 (consegne/riparazioni/2026-12-11-duecento) ha 1000-1099 ed è in corso: i nomi a cifre si
+  // giudicano come prima; una migrazione già esistente con la lettera non si modifica più.
   const ctx = ctxNomi({ fascia: [1000, 1009] });
   assert.equal(giudicaPercorso("migrations/1003_nella_fascia.sql", ctx), null);
   assert.match(String(giudicaPercorso("migrations/1010_fuori.sql", ctx)), /il numero 1010 è fuori dalla fascia 1000-1009/);
-  assert.equal(giudicaPercorso("migrations/999zu_nuova_con_la_lettera.sql", ctx), null, "come prima: la fascia a numeri non guarda i nomi con la lettera");
+  // L'unica differenza: un nome con la lettera non è della sessione. Prima passava come file nuovo, e chi ripiegava da
+  // solo su 999zza (il sito rifiuta 1000_) si scontrava con le fasce di nomi delle onde dopo.
+  assert.match(String(giudicaPercorso("migrations/999zza_ripiego_da_solo.sql", ctx)), /la fascia di questa sessione è a numeri \(1000-1009\), e un nome con la lettera non è suo/);
   assert.match(String(giudicaPercorso("migrations/999zt_il_sito.sql", ctx)), /già esistente non si modifica/);
 });
 

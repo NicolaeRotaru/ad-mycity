@@ -14801,12 +14801,12 @@
   "lotto": "2026-12-11 migrazioni con il nome",
   "difetto": "AR-1194",
   "lezione": "AR-1163",
-  "nome": "la fascia a numeri dei piani vecchi comincia a fermare i nomi con la lettera",
+  "nome": "con la fascia a numeri un nome con la lettera torna a passare come file nuovo",
   "file": "cervello/riparazione-sessioni.mjs",
-  "cerca": "  if (numerica ? eMigrazioneNumerata(p) : eMigrazione(p)) {",
-  "sostituisci": "  if (eMigrazione(p)) {",
+  "cerca": "  if (numerica && eMigrazione(p) && !eMigrazioneNumerata(p)) return",
+  "sostituisci": "  if (false) return",
   "test": "cervello/test/riparazione-sessioni.test.mjs",
-  "perche_conta": "La campagna dell'11/12 (1000-1099) è in corso: per lei la guardia deve giudicare come prima, e qui un nome con la lettera diventerebbe «il numero NaN è fuori dalla fascia»."
+  "perche_conta": "Secondo collaudo dell'11/12: una sessione con la fascia 1000-1009 che ripiega da sola su 999zza (il sito rifiuta 1000_) si scontra con le fasce di nomi delle onde dopo, e nessuno la ferma."
  },
  {
   "lotto": "2026-12-11 migrazioni con il nome",
