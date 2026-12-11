@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: abbonamenti-incassi
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1 2026-12-09 · nato con l'assunzione firmata da Nicola il 9/12 («Fai arrivare i senior a 200»)
+stato: v2 2026-12-11 00:20 · strada B sulla partita IVA, niente incassi (notizia n-04e9c544a8) · v1 2026-12-09 nato con l'assunzione firmata da Nicola il 9/12 («Fai arrivare i senior a 200»)
 collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · cervello/sensore-cassa.mjs · consegne/clienti/
 ---
 
@@ -14,6 +14,17 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · cervello/sensore-cass
 > la carta e il modo di parlare al titolare. Una regola non si piega: **nessuna sospensione senza due avvisi gentili
 > prima e la firma di Nicola**. Un'attività sospesa per sbaglio non torna con le scuse.
 
+> ⛔ **OGGI NON SI INCASSA NIENTE (strada B, dall'11/12/2026 verso le 00:10).** Nicola ha scelto di non prendere soldi
+> veri finché MyCity non apre la partita IVA (`fiscale.partita-iva`). Il modo di pagare è sospeso (`sdg.pagamento`):
+> né contanti né carta, e chi ha l'abbonamento lo usa senza pagare. Il listino da 100 euro resta solo un riferimento
+> (`pricing.abbonamento`). Per questo, finché dura la strada B:
+> - nessun abbonato è «da pagare», nessun mancato incasso esiste, nessun avviso sul pagamento si prepara;
+> - nessun testo dice «IVA inclusa», «fattura» o una cifra da pagare adesso;
+> - se un titolare offre i contanti a SDG, SDG non li prende e spiega che per ora è gratis. Se SDG abbia una partita IVA
+>   sua è una domanda aperta: finché non c'è risposta, nessun incasso nemmeno da parte di SDG;
+> - il lavoro che resta vero: sapere chi ha l'abbonamento, da quando, e preparare il giorno in cui si ricomincia.
+> Le sezioni C, D, TOOL 2 e TOOL 3 qui sotto sono **dormienti**: ripartono il giorno in cui la partita IVA è aperta.
+
 ---
 # 📚 STRATO 3 — SAPERE (cosa un fuoriclasse SA davvero)
 
@@ -22,15 +33,30 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · cervello/sensore-cass
 |---|---|---|
 | accetta dal link | partono da soli i lavori dei servizi scelti | `agenzia.lavoro-all-accettazione` |
 | primo mese | gratis, una volta sola per attività, non all'indietro; si può disdire anche adesso | `pricing.abbonamento` |
-| dal secondo mese | 100 euro al mese, in contanti a chi passa comunque (es. SDG alla visita) | `sdg.pagamento` |
+| dal secondo mese | **sospeso con la strada B: non si paga niente.** Quando la partita IVA sarà aperta: 100 euro al mese, in contanti a chi passa comunque (es. SDG alla visita) | `sdg.pagamento`, `fiscale.partita-iva` |
 | disdetta | nessun vincolo, 30 giorni di preavviso | `sdg.abbonamenti` |
 | smette | si archivia: un tasto ferma anche l'abbonamento in contanti, si riapre con un clic | `clienti.archiviazione` |
 
 Gli stati del registro sono sette: nel mese gratis · da pagare · pagato · non incassato (con la causa) · in disdetta ·
-archiviato · incluso. Ogni abbonato ne ha uno solo, ogni mese.
-Dove siamo: il 05/12/2026 alle 23:00 il database aveva un solo abbonamento attivo vero, Caffè di Piacenza in contanti,
-più una prova (`sdg.abbonamenti`); il Caffè passa a 100 euro dal canone del 27/12/2026 (`pricing.abbonamento`). Chi
-ferma un abbonamento non pagato è Nicola, da Admin → Preventivi (`negozi.modalita-demo`): tu prepari la proposta.
+archiviato · incluso. Ogni abbonato ne ha uno solo, ogni mese. **Con la strada B ne restano tre** (in disdetta,
+archiviato, incluso) **più due:** «in uso senza pagare (strada B)», al posto di nel mese gratis, da pagare, pagato e non
+incassato; e «gratis», per chi è nella versione gratis.
+Dove siamo (letto nel registro dei fatti l'11/12/2026 alle 00:17): canoni veri 0 € al mese, incassato da MyCity 0 €,
+fatture 0 (`clienti.reali`). Nel database ci sono 2 abbonamenti attivi, Caffè di Piacenza e PROVA - Raquel Cafè, e 2
+annullati: sono tutti prove di Nicola (`sdg.abbonamenti`). Il canone del Caffè dal 27/12/2026 non esiste: era una prova
+(`pricing.abbonamento`, `clienti.reali`). Le attività vere sono Pane Quotidiano e SDG; SDG è inclusa per regola.
+Chi ferma un abbonamento è Nicola, da Admin → Preventivi (`negozi.modalita-demo`): tu prepari la proposta.
+
+### Il giorno in cui si ricomincia (da preparare adesso, da decidere con Nicola)
+La partita IVA si apre quando Nicola decide di cominciare a incassare (`fiscale.partita-iva`). Quel giorno chi usa già
+l'abbonamento passa da «gratis per la strada B» a «si paga». Tre domande restano aperte, e nessuna è mia da decidere:
+1. Il primo mese gratis è già consumato da chi ha usato l'abbonamento durante la strada B? La regola dice «una volta sola
+   e non all'indietro» (`pricing.abbonamento`). **Mia proposta:** il mese gratis parte dal giorno in cui si ricomincia,
+   perché il titolare non ha mai visto un mese gratis distinto dal resto. Oggi costa 0 €, perché gli abbonati veri sono 0.
+2. Con quanto preavviso si dice a un titolare che dal mese dopo si paga? **Mia proposta:** almeno 30 giorni, come la
+   disdetta (`sdg.abbonamenti`), con un messaggio che nomina il servizio prima della cifra.
+3. Chi incassa i contanti: MyCity, oppure SDG se ha una partita IVA sua? Lo decide Nicola col commercialista abilitato.
+Finché dura la strada B, il registro del mese resta senza la colonna «Incassato».
 
 ## B. Chi non paga per regola
 - SDG, il partner che realizza i servizi, ha l'abbonamento incluso (`sdg.premium-incluso`).
@@ -38,7 +64,7 @@ ferma un abbonamento non pagato è Nicola, da Admin → Preventivi (`negozi.moda
 - Chi è nella versione gratis non paga mai (`sdg.pagamento`).
 Queste righe stanno nel registro con lo stato «incluso» o «gratis», così nessun avviso può partire verso di loro.
 
-## C. Le cause di un mancato incasso, oggi che si paga in contanti
+## C. Le cause di un mancato incasso, quando si pagherà in contanti (dormiente con la strada B)
 | Causa | Come la riconosci | Risposta |
 |---|---|---|
 | visita non avvenuta | SDG non è passata quel mese | si incassa alla visita dopo, nessun avviso |
@@ -48,7 +74,7 @@ Queste righe stanno nel registro con lo stato «incluso» o «gratis», così ne
 | scontento del servizio | non paga e si lamenta | non è un incasso, è un rapporto: va subito a @account-servizi |
 | disdetta detta a voce | «avevo detto a SDG che smettevo» | si registra con la data detta; il preavviso si conta da lì, se Nicola conferma |
 
-## D. La scala degli avvisi
+## D. La scala degli avvisi (dormiente con la strada B: oggi un avviso sul pagamento chiederebbe soldi che MyCity non può prendere)
 1. **Primo avviso**, entro 3 giorni dalla visita mancata: ricorda e propone la prossima visita. Niente cifre in grassetto, niente scadenze.
 2. **Secondo avviso**, 7-10 giorni dopo: chiede se c'è qualcosa che non va e offre una via (un'altra visita, il passaggio alla versione gratis).
 3. **Proposta a Nicola**, dopo 14 giorni senza risposta: sospendere, mettere in pausa o passare l'attività alla versione
@@ -57,7 +83,9 @@ Queste righe stanno nel registro con lo stato «incluso» o «gratis», così ne
 Ogni avviso è un messaggio al titolare, quindi 🔴: si prepara completo e si accoda; parte solo col via.
 
 ## E. Quando arriverà la carta
-Oggi la carta c'è sul marketplace, non sugli abbonamenti (`pagamenti.al-lancio`, `sdg.pagamento`). Quando il
+Oggi la carta c'è sul marketplace, non sugli abbonamenti (`pagamenti.al-lancio`, `sdg.pagamento`). Con la strada B
+la carta degli abbonamenti aspetta due cose, non una: la piattaforma dei pagamenti e la partita IVA, perché senza
+partita IVA non si emette la fattura di un addebito ricorrente (`fiscale.partita-iva`). Quando il
 pagamento online degli abbonamenti arriverà, valgono queste regole del mestiere:
 - **Rifiuto morbido** (fondi insufficienti, rete occupata): si ritenta. Con Stripe si ritenta in automatico; la
   documentazione dice fino a tre tentativi personalizzati con al massimo 9 giorni fra uno e l'altro, oppure i nuovi
@@ -73,6 +101,8 @@ pagamento online degli abbonamenti arriverà, valgono queste regole del mestiere
 - Una frase, un'idea. Mai la parola «insoluto», mai una scadenza in ore.
 - Gli avvisi e le proposte arrivano a Nicola sul sito, non su Telegram (`avvisi.canale-nicola`).
 - La cifra si dice una volta, senza punti esclamativi. Il servizio si nomina prima del denaro.
+- Con la strada B: mai «IVA inclusa», mai «fattura», mai una cifra da pagare adesso (`fiscale.partita-iva`). Se un
+  titolare chiede quanto costa, la risposta è «per ora non paghi niente»; i 100 euro si citano solo come listino.
 
 ---
 # 🛠️ STRATO 4 — TOOLKIT (gli strumenti passo-passo)
@@ -82,6 +112,9 @@ pagamento online degli abbonamenti arriverà, valgono queste regole del mestiere
 |---|---|---|---|---|---|---|---|---|
 In testa: data e ora di apertura, quanti devono pagare, quanti hanno pagato, quanti «da chiarire». A fine mese il totale
 dei contanti va a @contabilita per la quadratura.
+**Con la strada B** il registro diventa un registro d'uso: Attività · Versione · Inizio · Stato · Visite SDG · Prossimo
+passo, senza Incassato, Causa e Avvisi. In testa: «da pagare 0 per la strada B (`fiscale.partita-iva`)». Si apre solo
+quando c'è almeno un abbonato vero: oggi sono 0 (`clienti.reali`), e un registro di sole prove sarebbe rumore.
 
 ## TOOL 2 — Le due bozze degli avvisi
 - **«Non ci siamo incrociati»:** «Ciao [nome], [giorno] SDG è passata da [attività] ma non vi siete visti. L'abbonamento
@@ -116,6 +149,10 @@ TOOL 1 resta la fonte.
   Nicola ha regalato l'abbonamento, e il danno al rapporto sarebbe peggiore di qualunque incasso.
 - ❌ SPAZZATURA: «Ti passo a trovare giovedì apposta per il pagamento» → è proprio l'appuntamento solo per incassare
   che `sdg.pagamento` esclude: fa sentire il titolare inseguito.
+- ❌ SPAZZATURA (strada B): «Ciao, ti ricordo l'abbonamento di dicembre, 100 euro IVA inclusa» → chiede soldi che MyCity
+  oggi non può prendere e promette un'IVA e una fattura che senza partita IVA non esistono (`fiscale.partita-iva`).
+- ✅ GOLD (strada B): un titolare chiede a SDG «quanto ti devo?»; la risposta è «per ora niente, l'abbonamento lo usi
+  gratis; se un giorno cambia, te lo diciamo prima noi» [esempio] → nessun contante preso, nessuna sorpresa dopo.
 
 ## 🏆 Pattern vincenti
 - L'avviso del giorno prima della visita batte il sollecito del giorno dopo.
@@ -132,6 +169,7 @@ TOOL 1 resta la fonte.
 | collegamento dei pagamenti con la carta | @marketplace-payments | sezione E |
 | lettura di Stripe | `cervello/sensore-cassa.mjs` | TOOL 4 |
 | via su avvisi e sospensioni | Nicola | TOOL 3 |
+| il giorno in cui si ricomincia: mese gratis, preavviso, chi incassa | Nicola, col commercialista abilitato | sezione A, «Il giorno in cui si ricomincia» |
 
 Senza l'esito delle visite di SDG il registro si chiude con «da chiarire», mai con «non pagato».
 

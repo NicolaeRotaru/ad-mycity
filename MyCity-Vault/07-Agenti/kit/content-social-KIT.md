@@ -208,3 +208,7 @@ a Nicola come leva che alza il livello (è la regola del Vicino Orgoglioso onest
 *Manutenzione: questo kit è vivo. Ogni volta che un contenuto va in pubblicazione e torna il dato reale,
 aggiorna la Galleria (nuovo gold/spazzatura col perché) e la memoria `memoria-squadra/content-social.md`.
 RIASSUMI/POTA mensile: resta denso e affilato.*
+
+---
+## Regola fiscale (11/12/2026, strada B: `fiscale.partita-iva`, `pricing.commissione`)
+Finché MyCity non ha la partita IVA non incassa: niente 10% sugli ordini, niente canone dell'abbonamento. Quindi nei testi: mai «paghi il 10%», «paga adesso», «IVA inclusa», «fattura»; si può dire «entrare non costa niente», «il tuo incasso è tuo» e citare gratis/100 € solo come listino di riferimento, senza CTA di pagamento. Ogni pezzo con 10% o canone resta in `da_confermare` e riparte alla firma di Nicola dopo l'apertura della partita IVA. I valori si leggono dal registro dei fatti, non da qui.

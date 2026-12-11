@@ -249,6 +249,427 @@
       "esclusi": [],
       "da_chiedere_a_nicola": [],
       "altri_possibili": []
+    },
+    {
+      "quando": "2026-12-11 00:22",
+      "notizia": "n-04e9c544a8",
+      "fatti": [
+        {
+          "id": "fiscale.partita-iva",
+          "aggiornato": "2026-12-11 00:14",
+          "impronta": "82e7e72170"
+        },
+        {
+          "id": "pricing.commissione",
+          "aggiornato": "2026-12-11 00:14",
+          "impronta": "5516a212e7"
+        },
+        {
+          "id": "sdg.pagamento",
+          "aggiornato": "2026-12-11 00:14",
+          "impronta": "1bb08f5deb"
+        },
+        {
+          "id": "pricing.abbonamento",
+          "aggiornato": "2026-12-11 00:14",
+          "impronta": "57f21ae841"
+        },
+        {
+          "id": "pricing.mycity_gratuita",
+          "aggiornato": "2026-12-11 00:14",
+          "impronta": "391d065e82"
+        }
+      ],
+      "parole": [
+        "fiscale.partita-iva",
+        "pricing.commissione",
+        "sdg.pagamento",
+        "pricing.abbonamento",
+        "pricing.mycity_gratuita",
+        "La scelta fra A e B è di Nicola e non è ancora fatta",
+        "partita IVA,strada B,10%,trattenuta,canone,contanti,incasso,fattura,bonifico del lunedì"
+      ],
+      "tetto": 8,
+      "tetto_del_registro": 8,
+      "firma": "",
+      "svegliati": [
+        {
+          "senior": "prodotto-servizi",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «pricing.abbonamento»",
+            "kit: 9 righe (es. «stato: v1.1 2026-12-10 13:59 · nato il 9/12 con l'assunzione firmata da Nicola («Fai arrivare i senior a 200») · 10/12 aggiornato per la not»)",
+            "mansionario: 4 righe (es. «- **Stessa cura, quantità diversa** — la qualità è la stessa nella versione gratis e nell'abbonamento, cambia solo la quantità (`social.qual»)"
+          ],
+          "esito": "Kit alla 1.2 con 7 modifiche: la frase «resta il 10%» ora rimanda a pricing.commissione; aggiunta la regola «quando nessuno paga», una riga su pilota e strumenti, un esempio da evitare. Coerenza dei fatti in sola lettura passa; riga ESITO nel quaderno. Il listino resta scritto, ma l abbonamento costa 0 € a chi lo usa, mentre per SDG costa 2 visite al mese invece di 1: una squadra ne fa circa 70, quindi regge al massimo 35 abbonamenti regalati. L uso gratis non dimostra che il titolare pagherebbe. Fatto rimasto indietro: sdg.abbonamenti dice ancora «resta il 10%» e «si paga in contanti». Proposta rossa non accodata: le attività nuove partono dalla versione gratis finché MyCity non incassa; l abbonamento si propone dal giorno della partita IVA. Consiglia che l uso gratis durante la B non consumi il primo mese gratis."
+        },
+        {
+          "senior": "abbonamenti-incassi",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «sdg.pagamento»",
+            "kit: 7 righe (es. «| primo mese | gratis, una volta sola per attività, non all'indietro; si può disdire anche adesso | `pricing.abbonamento` |»)",
+            "mansionario: 5 righe (es. «- **Oggi il pagamento è di persona** — si paga in contanti a chi passa comunque, per esempio SDG quando viene per foto e video, senza appunt»)"
+          ],
+          "esito": "Kit alla v2 con in testa il blocco «oggi non si incassa»: nessun abbonato da pagare, nessun avviso, mai «IVA inclusa», «fattura» o una cifra da pagare adesso; se un titolare offre contanti a SDG, non si prendono. Cause, avvisi e bozze restano scritti ma sospesi; il registro del mese diventa l elenco di chi usa l abbonamento, senza colonna incassato. Corretto un errore vecchio del kit (il Caffè di Piacenza a 100 € dal 27/12, che era una prova). Riga ESITO nel quaderno. Abbonati veri 0, euro da incassare 0. Tre fatti rimasti indietro, da allineare con Nicola: sdg.abbonamenti («per ora si paga in contanti»), negozi.modalita-demo («i contanti si ritirano al primo servizio»), clienti.tropico-premium (chiama cliente Tropico Latino). Testi proposti per OKR e mansionario. Da Nicola, per il giorno della partita IVA: il mese gratis parte da quel giorno? preavviso di 30 giorni? chi incassa, MyCity o SDG?"
+        },
+        {
+          "senior": "commercialista",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «fiscale.partita-iva»",
+            "card #330 «Chiedi a un commercialista se MyCity può restare senza partita IVA fino a 5.000 euro»",
+            "kit: 2 righe (es. «> numero o bozza fiscale leggi `fiscale.partita-iva` e `clienti.reali`. Qui stanno solo le regole che ne seguono.»)"
+          ],
+          "esito": "Sezione «MyCity oggi» del kit riscritta per la strada B (versione 1.2), con la domanda nuova in 7 punti per un commercialista abilitato. Riga ESITO nel quaderno (11/12 00:19). Superate la domanda della card #330 (incassare canoni e 10% sotto i 5.000 €) e la regola «zero incassi per prudenza», che ora è la regola. Buco rosso: la B non sospende la consegna; il cliente paga da 3 a 8 € (consegna.promessa) e l euro della consegna veloce e della spesa sotto i 10 € resta a MyCity (logistica.compenso-fattorino): sono ricavi. Testo proposto: con la B la consegna è gratis per il cliente e nessuno tiene euro della consegna; alternativa: aprire la partita IVA prima della prima consegna pagata. Frase ambigua in fiscale.partita-iva: «i contanti della consegna» (merce o tariffa?). Con la B la domanda sui 5.000 € all anno, al mese o in tutto non cambia niente. Da chiedere all abilitato: INAIL di un fattorino esterno senza partita IVA; la comunicazione DAC7 dei venditori. Da Nicola: cosa paga il cliente per la consegna con la B (consiglia niente)."
+        },
+        {
+          "senior": "pricing-scientist",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «pricing.commissione»",
+            "responsabile di «pricing.abbonamento»",
+            "responsabile di «pricing.mycity_gratuita»",
+            "card #325 «Decidi come il sito dice il prezzo ai negozi»",
+            "kit: 1 righe (es. «**Stato reale di MyCity (aggiornato 2026-12-10 13:58, fonte: `clienti.reali`, `fiscale.partita-iva` nel registro dei fatti):**»)"
+          ],
+          "esito": "Kit riscritto per la strada B: oggi MyCity incassa 0, il 10% e il canone sono sospesi, il listino resta come riferimento dal giorno della partita IVA. Riga ESITO nel quaderno. Oggi gratis e abbonamento costano 0 € al negozio: il limite vero sono le visite di SDG (circa 70 al mese per squadra). Rischio: alla ripartenza il negozio vive il passaggio da 0 a 100 € e da 0% a 10% come un aumento, con rischio di uscita a 60-90 giorni. Niente test di prezzo con soldi veri. La card #325 va bene così. Restano nel registro tre regole che fanno entrare soldi a MyCity, in contrasto con la B: il +1 € della consegna veloce e della spesa sotto i 10 € (logistica.compenso-fattorino) e il rimborso in contanti che toglie al negozio il 90% (pagamenti.rimborso-contanti). Costo senza ricavo: la commissione della carta. Da Nicola: durante la B un negozio nuovo prende l abbonamento gratis o solo la versione gratis? Alla ripartenza chi l ha già usato ha ancora il mese gratis? (consiglia di no, con 30 giorni di preavviso)."
+        },
+        {
+          "senior": "contabilita",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «fiscale.partita-iva»",
+            "kit: 2 righe (es. «> Fonte unica: `registro-fatti.json`, fatti `fiscale.partita-iva`, `clienti.reali`, `finanza.soglia-costi-extra`.»)"
+          ],
+          "esito": "Kit riscritto per la strada B: le regole sospese ripartono identiche il giorno della partita IVA. La chiusura «incassato MyCity = 0 € al centesimo» diventa una regola con tre prove: contante intero al negozio, saldo Stripe di MyCity a 0 dopo il bonifico del lunedì, abbonamenti incassati 0. Tolta la sentinella della soglia, che con la B non scatta mai; aggiunto un esempio di chiusura mese a zero; riga ESITO nel quaderno. Buco nel registro: logistica.compenso-fattorino lascia a MyCity gli euro della consegna veloce e della spesa sotto i 10 €, quindi oggi sarebbero incassi veri; consiglia di non far pagare la consegna finché vale la B, o di darla intera al negozio. Testi per le card: #330 con titolo e domanda nuovi per un MyCity che non incassa niente; #297 domanda 1 da riscrivere per la B. Da Nicola: con la B la consegna si paga o no, e a chi vanno i soldi; chi paga le commissioni della carta quando si accende."
+        },
+        {
+          "senior": "finanza",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «pricing.commissione»",
+            "kit: 1 righe (es. «- **Senza partita IVA il ricavo di oggi è zero per definizione** (`fiscale.partita-iva`): niente fatture, niente»)",
+            "quaderno: 1 righe (es. «- 2026-12-10 14:00 · notizia n-53a5290242, fatti clienti.reali + fiscale.partita-iva + finanza.soglia-costi-extra cambiati · kit aggiornato »)"
+          ],
+          "esito": "Sezione F del kit riscritta: con la B il ricavo è zero per costruzione e il negozio riceve il 100% della merce, in contanti e con la carta; un bonifico al 90% diventa anomalia rossa. Riga ESITO nel quaderno (11/12 00:18). Problema grosso: il codice del sito trattiene ancora il 10% (MARKETPLACE_FEE_BPS = 1000 in lib/constants.ts, copia locale del 10/12): bonifico calcolato, pagina Guadagni e domande frequenti sbagliano del 10% finché tech non lo porta a 0 in un ramo; oggi il danno è 0 € perché le consegne vere sono 0. Con la carta accesa ogni ordine costa a MyCity: su 18 € circa −0,76 € di commissioni (stima). Tre fatti contraddicono la B: soldi.conto-della-sera, pagamenti.rimborso-contanti, consegna.promessa e logistica.compenso-fattorino (l euro della consegna veloce e della spesa sotto i 10 € resta a MyCity). Da Nicola: dove va quell euro (consiglia al fattorino); quale evento fa aprire la partita IVA (consiglia prima del primo cliente pronto a pagare e prima di accendere la carta)."
+        },
+        {
+          "senior": "content-social",
+          "gruppo": "card",
+          "motivi": [
+            "card #288 «Guarda la prima settimana dei social e dimmi cosa può uscire»",
+            "quaderno: 1 righe (es. «- 2026-12-10 13:58 · notizia n-53a5290242 su card #288 · letta: nessun pezzo in consegne/social cita IVA, fattura o i 4 negozi di prova; i p»)",
+            "mansionario: 1 righe (es. «e Facebook (`pricing.abbonamento`, firmato il 06/12/2026). Su TikTok il reel è verticale 9:16 come per Instagram, con»)"
+          ],
+          "esito": "Cinque pezzi del calendario della campagna di dicembre di MyCity dicono «Paghi il 10% solo su quello che vendi» (mc-2026-12-07-campagna, mc-2026-12-08-campagna, mc-2026-12-08-storia-4, mc-2026-12-18-storia-4, mc-2026-12-19-storia-4): con la strada B non escono così. Testo proposto: «Entrare e stare su MyCity non costa niente. Per ora l'incasso resta tutto tuo, senza trattenute.» Il calendario di SDG a 30 giorni cita l'abbonamento col primo mese gratis: da rileggere prima di uscire. Regola fiscale aggiunta al kit, riga ESITO nel quaderno. Da Nicola: via libera a riscrivere i cinque pezzi o tenerli fermi."
+        },
+        {
+          "senior": "growth-monetizzazione",
+          "gruppo": "card",
+          "motivi": [
+            "card #317 «Decidi cosa diamo a chi porta i negozi»"
+          ],
+          "esito": "Rilette le card #317 e #322 con la strada B; lezione nel kit (sezione E), ESITO e testi nuovi delle due card nel quaderno. La #322 (buono da 5 €) va fermata: senza il 10% ogni buono costa 5 € pieni, fino a 1.000 € senza incassare; in più i codici sconto del sito sono spenti e se riaccesi lo sconto lo paga il negozio. La #317: la regola «paghiamo solo quando incassiamo» resta e oggi vuol dire zero soldi; cadono i 100 € alla torrefazione, il mese gratis ai soci delle associazioni e il mese di Base a chi porta un collega. Conto ombra settimanale di quanto avremmo incassato. Per l AD: nel kit dei portatori le righe 62, 92, 120, 155 dicono ancora «paga il 10%»; parentesi quadre da togliere alle righe 64, 92, 194. Lavoro giallo per tech: il codice calcola ancora il 10%. Da Nicola: ok a fermare la #322; ok a «nessun compenso in denaro, nemmeno promesso» sulla #317; come si pagano oggi i quattro agenti; il momento in cui aprire la partita IVA (propone: il primo cliente che accetta l abbonamento a pagamento)."
+        }
+      ],
+      "mancati": [],
+      "esclusi": [],
+      "da_chiedere_a_nicola": [],
+      "altri_possibili": [
+        "account-servizi",
+        "controllo-gestione",
+        "business-case-negozio",
+        "rete-vendita-esterna",
+        "copywriter-campagne",
+        "claim-pubblicitari",
+        "gestione-obiezioni",
+        "menu-engineering",
+        "correttore-bozze",
+        "negoziatore",
+        "punti-ritiro",
+        "siti-clienti",
+        "supporto-negozi",
+        "traffic-manager",
+        "fotografo-sul-posto",
+        "recensioni-google",
+        "social-analytics",
+        "vendite",
+        "analisi-clienti",
+        "brand-fondatore",
+        "community-manager",
+        "custode-memoria",
+        "elenchi-online",
+        "produttori-agricoli",
+        "vendite-aziende",
+        "visual-merchandiser",
+        "account-negozi",
+        "espansione-citta",
+        "bandi-per-negozi",
+        "fidelity-negozi",
+        "prenotazioni",
+        "allenatore-vendita",
+        "esperto-mestieri",
+        "passaparola-negozianti",
+        "prova-sociale",
+        "psicologo-negoziante"
+      ],
+      "in_panchina": []
+    },
+    {
+      "quando": "2026-12-11 00:28",
+      "notizia": "n-2b830bfd96",
+      "fatti": [
+        {
+          "id": "pagamenti.rimborso-contanti",
+          "aggiornato": "2026-12-11 00:22",
+          "impronta": "b8eb4a73f4"
+        },
+        {
+          "id": "sdg.abbonamenti",
+          "aggiornato": "2026-12-11 00:22",
+          "impronta": "7817587257"
+        },
+        {
+          "id": "soldi.conto-della-sera",
+          "aggiornato": "2026-12-11 00:22",
+          "impronta": "0b3e8e89b4"
+        },
+        {
+          "id": "fiscale.partita-iva",
+          "aggiornato": "2026-12-11 00:22",
+          "impronta": "c535068c77"
+        }
+      ],
+      "parole": [
+        "pagamenti.rimborso-contanti",
+        "sdg.abbonamenti",
+        "soldi.conto-della-sera",
+        "fiscale.partita-iva",
+        "10%,strada B,partita IVA,rimborso,compensazioni"
+      ],
+      "tetto": 8,
+      "tetto_del_registro": 8,
+      "firma": "",
+      "svegliati": [
+        {
+          "senior": "prodotto-servizi",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «sdg.abbonamenti»",
+            "kit: 7 righe (es. «stato: v1.2 2026-12-11 00:17 · nato il 9/12 con l'assunzione firmata da Nicola («Fai arrivare i senior a 200») · 10/12 aggiornato per la not»)",
+            "mansionario: 3 righe (es. «1. Leggi dal registro `pricing.abbonamento` e `sdg.abbonamenti` (mai copiati a memoria) e il conto dell'uso da @account-servizi.»)"
+          ],
+          "esito": "Cercati i quattro fatti e le parole 10%, contanti, canone, trattenuta in kit, quaderno e mansionario: citano solo gli id, nessuna riga col valore vecchio, niente da correggere. Riga ESITO nel quaderno (11/12 00:26). Niente di nuovo rispetto al giro delle 00:17: il kit v1.2 dice già che con la B nessuno paga niente. Proposta per l AD: in sdg.abbonamenti «sui servizi prenotati e pagati dal sito è ancora aperto» non dice cosa resta aperto; riscriverlo «se il 10% vale anche sui servizi prenotati e pagati dal sito è ancora da decidere». Da Nicola: niente."
+        },
+        {
+          "senior": "account-servizi",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «sdg.abbonamenti»",
+            "kit: 5 righe (es. «collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · registro-fatti `pricing.abbonamento` · `sdg.pagamento` · `sdg.abbonamenti` · `clien»)",
+            "mansionario: 2 righe (es. «- **Il mese gratis ha una data** — il primo mese dell'abbonamento è gratis una volta sola per attività, e si può disdire anche durante (`pri»)"
+          ],
+          "esito": "Kit portato alla v1.2: corrette 11 righe che davano per scontato che l abbonamento si paga; scritta la strada B e tolta la vecchia scelta fra A e B; contante sospeso; TOOL 3, galleria e pattern valgono solo con la partita IVA aperta; chiuso il contrasto con sdg.pagamento del 10/12. Riga ESITO nel quaderno (11/12 00:28). Nessun messaggio chiede i 100 euro o promette una fattura; conto dei limiti del mese come prima; regola nuova: quando la partita IVA si apre nessuno passa a pagamento in silenzio, prima il conto e la scelta con una settimana di preavviso. Attività in abbonamento vere: 0. Proposta per l AD: due righe del mansionario citano ancora la scelta fra A e B. Da Nicola: un attività nuova riceve l abbonamento gratis o solo la versione gratis? L uso durante la strada B consuma il primo mese gratis?"
+        },
+        {
+          "senior": "commercialista",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «fiscale.partita-iva»",
+            "card #330 «Chiedi a un commercialista se MyCity può lavorare senza partita IVA finché non incassa nie»",
+            "kit: 2 righe (es. «> numero o bozza fiscale leggi `fiscale.partita-iva` e `clienti.reali`. Qui stanno solo le regole che ne seguono.»)"
+          ],
+          "esito": "Kit e quaderno già allineati; kit portato alla v1.3: i casi aperti sono due, la consegna (nel registro «da decidere») e i servizi di SDG pagati dal sito (sdg.abbonamenti «ancora aperto»); aggiunta la regola del rimborso in contanti al 100%. Riga ESITO nel quaderno (11/12 00:27). Il rimborso parte dal conto privato di Nicola: secondo lui sono soldi di passaggio, non un ricavo (fiducia 70%), da tracciare ordine per ordine. Proposte: card #330 punto ③ aggiungere il rimborso con bonifico e restituzione intera dal negozio; punto ⑦ aggiungere i servizi di SDG pagati dal sito di MyCity (entrambe inserite dall AD); in pagamenti.rimborso-contanti scrivere «toglie al negozio la sua parte: il 90%, con la strada B il 100%». Da Nicola: cosa paga il cliente per la consegna; dove vanno i soldi dei servizi di SDG pagati dal sito."
+        },
+        {
+          "senior": "contabilita",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «fiscale.partita-iva»",
+            "kit: 3 righe (es. «> Fonte unica: `registro-fatti.json`, fatti `fiscale.partita-iva`, `pricing.commissione`, `sdg.pagamento`,»)"
+          ],
+          "esito": "Kit corretto in quattro punti: contanti interi al negozio sono quelli della merce; compensazioni del 10% a 0,00 € nel conto della sera; rimborso in contanti al 100%; 10% sui servizi pagati dal sito a zero; buco della consegna segnato come aperto. Riga ESITO nel quaderno (11/12 00:27). Ogni sera la riga delle compensazioni deve essere zero, se no anomalia rossa; il bonifico di Nicola al cliente su un rimborso deve essere uguale al centesimo alla somma tolta al negozio. Proposte sul registro: rimborso-contanti «toglie al negozio il 90% della merce rimborsata (con la strada B il 100%, finché MyCity non apre la partita IVA)»; sdg.abbonamenti: il 10% sui servizi pagati dal sito «sospeso anche questo». Da Nicola: cosa paga il cliente per la consegna con la B e a chi va l euro della veloce e della spesa piccola."
+        },
+        {
+          "senior": "finanza",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «pagamenti.rimborso-contanti»",
+            "responsabile di «soldi.conto-della-sera»",
+            "kit: 1 righe (es. «- **Strada B: senza partita IVA MyCity non incassa niente** (`fiscale.partita-iva`, `pricing.commissione`,»)",
+            "quaderno: 2 righe (es. «- 2026-12-11 00:18 · notizia n-04e9c544a8, strada B sulla partita IVA (fatti fiscale.partita-iva + pricing.commissione + sdg.pagamento + pri»)"
+          ],
+          "esito": "Kit e quaderno già giusti dalle 00:18 (compensazioni a zero, bonifico e rimborso al 100%); aggiunte 4 righe nella sezione F: i due fatti dicono la stessa cosa e chi scriverà il programma del conto legge la percentuale da pricing.commissione, mai un 10% fisso. Riga ESITO nel quaderno (11/12 00:27). Nessun programma calcola oggi il conto della sera: in questa repo non c è codice per quel conto. Il 10% resta solo nel sito (MARKETPLACE_FEE_BPS = 1000, lib/constants.ts:156, dalla copia del 10/12, non ricontrollata). Per l AD: in pagamenti.rimborso-contanti mettere il 100% per primo. Da Nicola: niente."
+        },
+        {
+          "senior": "supporto",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «pagamenti.rimborso-contanti»"
+          ],
+          "esito": "Cercati «90%», «10%» e «trattien» nel kit e nel quaderno: nessuna riga superata, niente da correggere. Riga ESITO nel quaderno (11/12 00:26). Sui rimborsi in contanti non parla più di trattenuta del 10%: con la strada B il negozio restituisce il 100%; il giro resta lo stesso (reclamo dal sito, avviso a Nicola, bonifico fatto da lui). Proposta per l AD: il fatto dice «toglie al negozio il 90%» e subito dopo «restituisce il 100%»: va riscritto perché sembra contraddirsi. Da Nicola: niente."
+        },
+        {
+          "senior": "pricing-scientist",
+          "gruppo": "card",
+          "motivi": [
+            "card #325 «Decidi come il sito dice il prezzo ai negozi»",
+            "kit: 2 righe (es. «**Stato reale di MyCity (aggiornato 2026-12-11 00:17, fonte: `fiscale.partita-iva`, `pricing.commissione`,»)"
+          ],
+          "esito": "Corretto il kit nella parte «Stato reale»; riga ESITO nel quaderno (11/12 00:27). Il rimborso in contanti ora è pari nei due sensi (100% ricevuto, 100% restituito), tolto dagli euro aperti. Per la card #325 la frase al negozio diventa: «incassi il 100% della merce, se un ordine viene rimborsato restituisci il 100%»; la consegna resta fuori dalla frase. Aperti: consegna pagata dal cliente, euro della veloce e della spesa sotto i 10 €, 10% sui servizi pagati dal sito. Per l AD: in pagamenti.rimborso-contanti la prima frase dice ancora «toglie al negozio il 90%». Da Nicola: cosa paga il cliente per la consegna con la B e a chi va l euro della veloce e della spesa piccola."
+        }
+      ],
+      "mancati": [],
+      "esclusi": [],
+      "da_chiedere_a_nicola": [],
+      "altri_possibili": [
+        "abbonamenti-incassi",
+        "processi-lean",
+        "comunicazione-crisi",
+        "content-social",
+        "punti-ritiro",
+        "release-manager",
+        "supporto-negozi",
+        "account-negozi",
+        "custode-accessi",
+        "dba-postgres",
+        "finops-costi-tech",
+        "fotografo-sul-posto",
+        "growth-monetizzazione",
+        "tutela-consumatori",
+        "business-case-negozio",
+        "controllo-gestione",
+        "rete-vendita-esterna",
+        "claim-pubblicitari",
+        "traffic-manager"
+      ],
+      "in_panchina": []
+    },
+    {
+      "quando": "2026-12-11 00:41",
+      "notizia": "n-d874f17625",
+      "fatti": [
+        {
+          "id": "pricing.commissione",
+          "aggiornato": "2026-12-11 00:40",
+          "impronta": "d874f17625"
+        }
+      ],
+      "parole": [
+        "pricing.commissione",
+        "commissione,10%,strada B"
+      ],
+      "tetto": 8,
+      "tetto_del_registro": 8,
+      "firma": "",
+      "svegliati": [
+        {
+          "senior": "finanza",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «pricing.commissione»",
+            "kit: 2 righe (es. «- **Strada B: senza partita IVA MyCity non incassa niente** (`fiscale.partita-iva`, `pricing.commissione`,»)",
+            "quaderno: 1 righe (es. «- 2026-12-11 00:18 · notizia n-04e9c544a8, strada B sulla partita IVA (fatti fiscale.partita-iva + pricing.commissione + sdg.pagamento + pri»)"
+          ],
+          "esito": "Nessun conto cambia: con la strada B MyCity non trattiene niente, niente da ricalcolare. Riga ESITO nel quaderno (11/12 00:41). Nel kit, riga 102, aggiunta la mezza riga: «legge la percentuale della regola, non la prima che compare nel testo». Il test 19 su 19 non l ha rilanciato."
+        },
+        {
+          "senior": "pricing-scientist",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «pricing.commissione»",
+            "kit: 1 righe (es. «**Stato reale di MyCity (aggiornato 2026-12-11 00:26, fonte: `fiscale.partita-iva`, `pricing.commissione`,»)"
+          ],
+          "esito": "Ritocco solo di forma, la sostanza non cambia. Riga ESITO nel quaderno (11/12 00:41) con la lezione: niente numeri nella frase di stato di un fatto letto da una macchina. Test non rilanciato."
+        },
+        {
+          "senior": "commercialista",
+          "gruppo": "card",
+          "motivi": [
+            "card #330 «Chiedi a un commercialista se MyCity può lavorare senza partita IVA finché non incassa nie»"
+          ],
+          "esito": "Riga ESITO nel quaderno (11/12 00:41). Ritocco solo di forma: nessun numero fiscale cambia, la card #330 resta com è; senza partita IVA non c è commissione da fatturare né da dichiarare."
+        }
+      ],
+      "mancati": [],
+      "esclusi": [],
+      "da_chiedere_a_nicola": [],
+      "altri_possibili": [
+        "punti-ritiro",
+        "copywriter-campagne",
+        "business-case-negozio",
+        "claim-pubblicitari",
+        "controllo-gestione",
+        "gestione-obiezioni",
+        "menu-engineering",
+        "rete-vendita-esterna",
+        "vendite",
+        "brand-fondatore",
+        "correttore-bozze",
+        "prodotto-servizi",
+        "produttori-agricoli",
+        "supporto-negozi",
+        "vendite-aziende",
+        "visual-merchandiser",
+        "contabilita",
+        "growth-monetizzazione",
+        "content-social",
+        "fidelity-negozi"
+      ],
+      "in_panchina": []
+    },
+    {
+      "quando": "2026-12-11 04:37",
+      "notizia": "n-f36ab03d05",
+      "fatti": [
+        {
+          "id": "sito.pulsante-genera",
+          "aggiornato": "2026-12-10 23:10",
+          "impronta": "f36ab03d05"
+        }
+      ],
+      "parole": [
+        "sito.pulsante-genera",
+        "3 volte al mese nella versione gratis e 30 con l'abbonamento",
+        "3 siti al mese per i negozi gratis e 30 con l'abbonamento",
+        "tetti 3 al mese gratis e 30 con l'abbonamento",
+        "pulsante del sito,Genera il mio sito,sito del pulsante"
+      ],
+      "tetto": 8,
+      "tetto_del_registro": 8,
+      "firma": "",
+      "svegliati": [
+        {
+          "senior": "prodotto-servizi",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «sito.pulsante-genera»"
+          ],
+          "esito": "Kit portato alla 1.3 con tre aggiunte che citano sito.pulsante-genera senza copiarne i numeri: come si tratta il pulsante, il contrasto aperto, l'esempio da evitare («siti illimitati»). Nessuna copia vecchia nei suoi file. Riga ESITO nel quaderno (11/12 04:35). Per Nicola: il listino dà al sito 2 modifiche gratis e 20 con l'abbonamento, il pulsante 10 e nessun tetto; raccomanda di tenere separati «modifiche fatte da SDG» e «siti generati col pulsante»."
+        },
+        {
+          "senior": "siti-clienti",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «sito.pulsante-genera»"
+          ],
+          "esito": "Kit portato alla v2 con la sezione G sul sito del pulsante (tetti, 45 minuti, indirizzo /sito/<nome>-<8 cifre> controllato nel codice); separati i due contatori in A ed E. Riga ESITO nel quaderno (11/12 04:36). Le pressioni del pulsante non sono modifiche. Per Nicola lo stesso contrasto col listino: raccomanda di leggere il «tieni 10» del 10/12 23:10 come detto solo del pulsante. Propone una frase per il suo mansionario, da firmare."
+        },
+        {
+          "senior": "backend-dev",
+          "gruppo": "card",
+          "motivi": [
+            "card #339 «Unisci il pulsante «Genera il mio sito» e poi premi «Migrazioni a mano»»"
+          ],
+          "esito": "Riletta la carta #339 contro il fatto e la migrazione 999zt a ed79ce7: 10 al mese gratis, nessun tetto per l'abbonato, 3 al giorno per negozio, 10 al giorno in tutto. Zero differenze fra fatto, carta e codice: la carta resta com'è. Riga ESITO nel quaderno (11/12 04:35). Da Nicola la firma di prima: unire mycity#434, poi «Migrazioni a mano»."
+        }
+      ],
+      "mancati": [],
+      "esclusi": [],
+      "da_chiedere_a_nicola": [],
+      "altri_possibili": [],
+      "in_panchina": []
     }
   ]
 }

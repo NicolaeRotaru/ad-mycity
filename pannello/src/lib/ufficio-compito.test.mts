@@ -76,6 +76,12 @@ test("si rifiuta senza scrivere niente: testo vuoto o troppo lungo, nessuno o du
   };
   no({ senior: "tech", testo: "  " }, /Scrivi il compito/);
   no({ senior: "tech", testo: "ab" }, /Scrivi il compito/);
+  // Dentro una chat già aperta basta «sì» (due lettere); una lettera sola no, e fuori dalla chat «sì» resta troppo poco.
+  const chat = "0b6f2f8e-5d0a-4c3e-9a51-7f1c2d3e4f50";
+  assert.equal(preparaCompito({ senior: "tech", testo: "sì", chat }, SQUADRA, ADESSO).ok, true);
+  assert.equal(preparaCompito({ senior: "tech", testo: "ok", chat }, SQUADRA, ADESSO).ok, true);
+  no({ senior: "tech", testo: "s", chat }, /Scrivi il compito/);
+  no({ senior: "tech", testo: "sì", chat: "non-una-chat" }, /Scrivi il compito/);
   no({ senior: "tech", testo: "x".repeat(MAX_TESTO + 1) }, /troppo lungo/);
   no({ testo: "fai qualcosa" }, /a chi dare/);
   no({ senior: "tech", stanza: "Bandi", testo: "fai qualcosa" }, /a chi dare/);

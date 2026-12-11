@@ -5,6 +5,7 @@
 
 import { comeRitentareScrittura } from "./atto-unico";
 import { CENTRO, negozioPerLaCoda, siPuoRipiegareSenzaNegozio } from "./lavoro-negozio";
+import { domandaLavoriBattito } from "./ufficio/battito";
 
 const URL = process.env.SUPABASE_URL;
 const KEY = process.env.SUPABASE_SERVICE_KEY;
@@ -648,6 +649,23 @@ export async function leggiCompitiUfficioColSegno(segno: string, dal: string, li
 }
 
 /**
+ * I lavori finiti (o finiti in errore) aggiornati da `dal` in poi, solo i campi che servono al battito dell'ufficio
+ * (pannello/src/lib/ufficio/battito.ts, `lavoriPerBattito`). `null` se la memoria non risponde.
+ */
+export async function leggiLavoriFinitiDal(dal: string, limit: number): Promise<Pick<Lavoro, "created_at" | "updated_at" | "stato" | "tipo" | "esperto">[] | null> {
+  if (!memoryConnected()) return null;
+  const params = domandaLavoriBattito(dal, limit);
+  try {
+    const res = await sbGet(`${URL}/rest/v1/lavori?${params}`, { headers: headers(), cache: "no-store" });
+    if (!res.ok) return null;
+    const j = await res.json();
+    return Array.isArray(j) ? j : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * I compiti dati dall'ufficio (/ufficio), dal più recente: le righe la cui richiesta comincia col segno
  * «[ufficio]». `null` se la lettura non riesce, come leggiLavoriOppureNull: «nessun compito» e «non so»
  * sono due cose diverse.
@@ -665,6 +683,31 @@ export async function leggiRigheCompitiUfficio(limit: number): Promise<Lavoro[] 
     if (!res.ok) return null;
     const j = await res.json();
     return Array.isArray(j) ? (j as Lavoro[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * UN compito dell'ufficio, con la risposta intera (Nicola, 9/12/2026: il lettore dell'Ufficio). leggiCompito taglia la
+ * risposta a 8000 lettere perché l'elenco ne porta 120 ogni minuto; il lettore la chiede intera, una alla volta.
+ * Solo righe che cominciano con «[ufficio]»: da qui non si legge un lavoro qualsiasi della coda.
+ * `undefined` = non trovato; `null` = la memoria non risponde (due verdetti diversi).
+ */
+export async function leggiRigaCompitoUfficio(id: string): Promise<Lavoro | undefined | null> {
+  if (!memoryConnected()) return null;
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return undefined;
+  const params = new URLSearchParams({
+    select: "id,created_at,updated_at,stato,richiesta,risultato,esperto",
+    id: `eq.${id}`,
+    richiesta: "like.[ufficio]*",
+    limit: "1",
+  });
+  try {
+    const res = await sbGet(`${URL}/rest/v1/lavori?${params}`, { headers: headers(), cache: "no-store" });
+    if (!res.ok) return null;
+    const j = await res.json();
+    return Array.isArray(j) && j[0] ? (j[0] as Lavoro) : undefined;
   } catch {
     return null;
   }

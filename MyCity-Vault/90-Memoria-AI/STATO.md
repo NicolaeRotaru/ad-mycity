@@ -1,8 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-10 18:34
+aggiornato: 2026-12-11 00:04
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🟢 **2026-12-11 00:04 — Stanotte sono entrate tre modifiche della macchina: due aspettano un tuo passo per lavorare davvero.**
+>
+> Alle 23:37 hai scritto di unire le richieste pronte, dopo aver chiesto alle sessioni. Le sessioni hanno detto sì. Alle 23:40 sono entrati i mansionari dei senior, con la regola nuova su quando si scrive a clienti o negozi reali. Alle 23:47 è entrato il giro della notizia: quando cambi un fatto, i senior che lo usano ci lavorano. Lavora solo dopo che incolli il testo nuovo nella routine «Compiti dell'Ufficio». Alle 00:03 è entrata la sveglia dei senior, nel Pannello e su n8n. Nasce spenta e in prova, e la prova la accendi tu con la card #338. L'accensione vera aspetta una riparazione: oggi un senior potrebbe risvegliarsi da solo per un lavoro scritto da lui. Il Pannello è online col giro della notizia, senza errori. La pagina dell'Ufficio resta fuori: il sesto collaudo l'ha bocciata su pochi casi al bordo dello schermo.
 
 > 🟢 **2026-12-10 18:34 — Da stasera n8n fa davvero i lavori del vecchio server.**
 >
@@ -1188,28 +1192,6 @@ fonte: AD digitale (giro, cervello/giro.md)
 > radar l'ho solo riletto, non condotto io in prima persona in questo passaggio.
 >
 > Briefing completo: [[Briefing/2026-09-01]].
-
----
-
-> ☀️ **1/9 06:25 — Piano del mattino: il fermo del server è finito, resta il dominio sbagliato.** Richiesta tua implicita: cadenza fissa del mattino.
->
-> **In parole semplici.** Ho riverificato il business sul database vero. Ancora 0 ordini pagati su 1
-> totale. Lo stallo oggi tocca **69 giorni**. Una cosa buona: i commit automatici di stanotte e di
-> ieri sera dimostrano che il server è tornato a lavorare da solo. Il fermo era stato segnalato il 22
-> agosto, card #168. Il sito pubblico resta comunque HTTP 503, per una causa diversa e già nota da 10
-> giorni. Il dominio vero punta ancora ai vecchi server, Render, non più pagato. E mancano due chiavi
-> su Vercel.
->
-> **Le 3 priorità di oggi**, tutte già pronte in coda e in attesa solo della tua firma:
-> 1. Rimettere online il sito vero: dominio su Vercel + chiavi mancanti (#154+#155). Senza questo un
->    pagamento riuscito non diventerebbe mai un ordine, anche con tutto il resto a posto.
-> 2. Sbloccare i pagamenti con carta di Pane Quotidiano (#182).
-> 3. Applicare le quattro migrazioni ferme sul database di produzione (#184), perché non si rompa il
->    checkout al primo cliente vero.
->
-> **Cosa non ho verificato.** Da quando esattamente sia ripartito il server. Ho visto solo le tracce
-> nel repository, non una connessione diretta. E non ho riverificato lo stato reale delle quattro cose
-> della scadenza del 29 agosto (card #185), ancora senza risposta.
 
 ---
 
