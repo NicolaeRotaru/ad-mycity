@@ -28,3 +28,4 @@ finita R03
 ramo K02 secondo claude/gallant-babbage-b7k53y-duecento-k02
 finita R06
 ramo K04 claude/gallant-babbage-b7k53y-duecento-k04
+ramo K03 claude/gallant-babbage-b7k53y-duecento-k03
