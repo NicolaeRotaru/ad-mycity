@@ -73,6 +73,12 @@ Niente sul Pannello. Se la richiesta di unione è verde, la puoi unire: tocca so
 - Le cinque prove sono verdi, anche con la nebbia vera nel Pannello, tutte sotto i 280 s per file. Typecheck verde. `cancello-lotto.mjs --solo-prove` dice «SI PUÒ CONSEGNARE».
 - `setFixedTime` e `setSystemTime` esistono in playwright-core 1.56.1 (codice letto, non eseguito).
 - Minori applicati dopo il collaudo, nel commit `84ab37ed3`: il lampo di «notte» al primo disegno (adesso il server scrive lo sfondo della luce vera: alle 18:04 era `#3a2620`, il tramonto) e l'orologio fermo nelle prove. Dopo questi due ho rifatto girare le cinque prove, 26 su 26 verdi, e la mutazione del cielo presa dal registro è ancora rossa.
+- Ricollaudo stretto sul commit `84ab37ed3`, stesso collaudatore: **regge**, nessun minore nuovo.
+  - L'HTML del server alle 18:06 ha lo sfondo del tramonto (`#3a2620`).
+  - `c2-schermo-sera` con `setSystemTime` dà 2 su 2, con la console vuota a ogni luce.
+  - La mutazione del registro morde ancora.
+  - Togliendo SOLO l'`useEffect` che corregge col browser, la sera cade: «in alto doveva dire «a Piacenza è giorno, 0° e neve», dice «… è il tramonto …»».
+  - La pausa dei tocchi ora finisce: il tocco subito dopo una scelta è fermato, lo stesso tocco un secondo dopo passa.
 - Buco aperto: con la nebbia, il `c2-schermo` vecchio perde anche «la pianta riempie la sua altezza» e «chi lavora porta un segnalino» (`locator('canvas').boundingBox`). Su GitHub erano 5 rossi, non 7: da verificare sulle corse. Una spiegazione possibile: ogni fetta gira su una macchina sua, con il suo Pannello e la sua lettura del meteo. Se il servizio non risponde in 4 secondi, la pagina non riceve nessun tempo e non stende il velo. Lo stesso spiega la prova del bordo, rossa nella suite e verde al rilancio.
 
 **Non toccato.** Il rosso «porte gemelle» del cancello del lotto, cioè l'esenzione scaduta di `cervello/round2-applica.mjs`: non è di questo lavoro.
