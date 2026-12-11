@@ -3,35 +3,6 @@
   "aggiornato": "2026-12-11 02:22",
   "scansioni": [
     {
-      "quando": "2026-11-13 01:47",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "Riletta la sezione 'Quello che può far salire il conto' (commit 699b7c6) con le lenti cadenza-esecuzione e chiusura-volano. Due punti deboli già noti, nessun difetto nuovo: il tetto di 12 subagenti per figlia e i 400 mila token della chat dell'AD reggono sulla disciplina (debito dichiarato nel MANUALE: nessun guardiano conta i turni); il confronto atteso-reale del preventivo a fine onda è promesso dalla card 237 e dalla Regola 3-ter, non dalla sezione.",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "bde91b917edc"
-      }
-    },
-    {
-      "quando": "2026-11-13 02:04",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "Aggiunta la regola delle cartelle (Nicola 13/11). Riletta con cadenza-esecuzione: chi apre la cartella (la regista, a inizio onda), chi la risveglia (la regista, per ogni collaudatore in catena), chi inoltra le cadute (la cartella). Il passaggio del testo intero ai riparatori resta alla regista via send_message, entro 64 KiB. Nessun difetto nuovo.",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "e9c4335699ad",
-        ".claude/skills/radiografia-sessioni/SKILL.md": "96f0ae2f0b8b"
-      }
-    },
-    {
       "quando": "2026-11-13 03:02",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
@@ -7437,6 +7408,36 @@
       "nota": "",
       "file": {
         "migrations/999zt_il_sito_dal_pulsante_del_negozio.sql": "eaa8aaf1d89d"
+      }
+    },
+    {
+      "quando": "2026-12-11 00:16",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "0ade205c2005",
+        "pannello/src/lib/ufficio/chat.ts": "977c6d64b3c2"
+      }
+    },
+    {
+      "quando": "2026-12-11 00:19",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "riguardati di nuovo dopo l unione di main (#1323): dentro Ufficio.tsx main porta solo RiquadroSveglia, fuori dalla chat",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "1a02a154c8d1",
+        "pannello/src/lib/ufficio/chat.ts": "977c6d64b3c2"
       }
     },
     {
