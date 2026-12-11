@@ -2226,6 +2226,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 ---
 
 ## Dimmi a cosa serve il video da 10 minuti e firma la prova da 2 dollari (aggiunta 2026-12-11 15:08)
+- **Stato:** firmata da Nicola l'11/12 alle 15:35. Ha scelto la strada A con 10 scene sole, circa 28 secondi, e un tetto di 3,50 $. Il lavoro è partito.
 - **Reparto:** @ai-video.
 - **Colore:** 🔴. Il noleggio della scheda su vast.ai spende soldi veri.
 - **Contenuto:** il preventivo con tre strade e il programma che rifà il conto, in consegne/video/2026-12-11-video-10-minuti/PREVENTIVO.md e preventivo.mjs. Tutto in movimento costa circa 58 $, metà movimento e metà foto circa 34 $, solo foto mosse circa 9 $. La prova consigliata dura 30 secondi: 5 scene in movimento e 5 foto, circa 1,85 $ e circa 1 ora e 45 di scheda, col generatore di oggi. Sul credito vast.ai ci sono 16,73 $ (11/12 15:05).
