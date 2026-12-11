@@ -10,3 +10,9 @@ tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql · R09-009 · serv
 tests/unit/riparazione-r16-scala-testo.test.ts · R10 · comune (file di R01, R02, R05, R08, R09, R10) · 2026-12-11 10:28
 tests/unit/i-documenti-dell-iscrizione-a-meta-scadono.test.ts, il-copilot-dice-cosa-non-e-entrato.test.ts, i-nomi-si-leggono-anche-coi-profili-chiusi.test.ts · R10-009 · serve_file_altrui
 .github/workflows/deriva-migrazioni-produzione.yml (non è una prova, di nessuno) · R10-004 · serve_file_altrui
+tests/unit/riparazione-r14-codice-storto.test.ts · R03 · comune (funzioni-al-lancio di R02) · 10:33
+tests/unit/api-ai-reviews-summary.test.ts · R03 · comune (funzioni-al-lancio di R02) · 10:33
+tests/unit/la-pagella-del-negozio-nell-analisi.test.ts · R03 · comune (logger di R04) · 10:33
+tests/unit/onda3-cucitura-r12-009-i-giorni-chiusi-si-scrivono-e-si-vedono.test.tsx · R05 · comune · 10:33
+tests/unit/la-pagina-del-servizio-regge-se-la-rotta-sbaglia.test.tsx · R05 · comune · 10:33
+tests/unit/pagina-servizio-con-lavoro-consegnato.test.tsx · R05 · comune · 10:33
