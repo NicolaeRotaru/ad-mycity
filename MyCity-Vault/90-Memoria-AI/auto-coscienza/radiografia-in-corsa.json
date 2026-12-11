@@ -1,26 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 22:05",
+  "aggiornato": "2026-12-12 00:15",
   "scansioni": [
-    {
-      "quando": "2026-11-23 01:27",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Due negozi con le stesse prime sei cifre si scambiavano l'avviso del preventivo",
-        "Un guasto nel leggere le impostazioni dell'agenzia rimetteva un prezzo tolto",
-        "Il preventivo accettato due volte nello stesso giorno con scelte diverse lascia avvisi che si contraddicono"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/seller/preventivo/route.ts": "39ffceebc43c",
-        "app/api/seller/apply/route.ts": "9a57eda18d10"
-      }
-    },
     {
       "quando": "2026-11-23 01:27",
       "casa": "marketplace",
@@ -7859,6 +7840,20 @@
         "pannello/src/lib/fiducia-contrappeso.ts": "ae06fd73cb10",
         "pannello/src/lib/testi-elenco.ts": "fa8a2d12ccbf",
         "pannello/src/lib/ufficio/caccia.ts": "775aa45a7cb1"
+      }
+    },
+    {
+      "quando": "2026-12-12 00:15",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/cancello-stop.mjs": "aee76ea81a14"
       }
     }
   ]
