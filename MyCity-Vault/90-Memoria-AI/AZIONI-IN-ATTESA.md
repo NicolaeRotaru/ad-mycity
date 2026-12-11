@@ -31,6 +31,24 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #349 — Firma una volta le due mail che chiedono un gesto a tre alimentari iscritti · ⏳ accodata 2026-12-11 17:12 · @negoziatore
+
+Hai chiesto di conquistare i negozi «senza che io e nessuno debba fare niente». Questa è la firma che toglie il lavoro a te e agli agenti: dopo, i negozi li chiama il sito con una mail. Il titolare fa un gesto dal telefono, nessuno va in negozio.
+- **Mail A, solo a Frolla Couture:** fotografare i 5 dolci che vende di più e caricarli in «Manda le foto». La pagina per lei si apre già: è in verifica e ha mandato la richiesta il 3/12.
+- **Mail B, a Torrefazione Pelizzeni e a La forneria:** aprire il link del proprio preventivo e toccare «Confermo». Poi il sito chiede partita IVA e dati di chi firma.
+- **Canale:** solo email dal sito, all'indirizzo con cui il negozio si è iscritto. Una mail, più un solo promemoria dopo 7 giorni a chi non ha fatto il gesto.
+- **Scadenza della firma:** 31/12/2026 alle 23:59.
+- **Testi:** quelli della consegna, sezione 2, parola per parola.
+
+Cosa NON autorizza: scrivere ad altri negozi (fuori Te La Do Io La Merenda, il profilo doppione e Pane Quotidiano); cambiare i testi; WhatsApp o telefono; sconti o promesse fuori listino; approvare un negozio (Frolla resta sulla #320); mettere online una scheda senza il sì del titolare su prezzo e allergeni e il tuo in Admin.
+
+Cosa cambia: entro un giorno dalla firma 3 alimentari che oggi hanno 0 prodotti ricevono una mail con un solo gesto da fare. Frolla Couture manda le foto, torrefazione e forneria confermano il preventivo. Tu e gli agenti non fate niente; la visita degli agenti della #340 diventa il piano di riserva.
+Se va bene: arrivano le foto e la macchina scrive le schede da sola. Il titolare conferma prezzo e allergeni, tu approvi la #320 e le schede in Admin. Venerdì 18/12 la macchina conta chi ha risposto e chi ha prodotti in vetrina.
+
+Dettagli: consegne/vendite/2026-12-11-conquista-da-sola/02-una-firma-sola.md (sezione 2 i testi, sezione 3 la carta, sezione 4 la decisione su bdc183ed). Negozi: f84ba26a (mail A), 88469da0 e 3fbd9e3c (mail B). Esclusi: bdc183ed (decisione a parte), 31bb7d25 (probabile doppione della torrefazione, da archiviare e mai eliminare), c0b240c0 (attesa concordata fino all'1/1/2027). Controllato nel database alle 17:06 (sola lettura): solo f84ba26a ha approval_requested_at; gli altri hanno il preventivo «aperto». Codice: app/seller/layout.tsx:294 e lib/auth/decisione-portiere.ts:263 (le foto si aprono a chi è in verifica con la richiesta mandata); app/api/preventivo/[codice]/accetta/route.ts:175. Prima dell'invio: legale-privacy rilegge i testi; builder-automazioni prepara l'invio e il promemoria dal canale email del sito (non ho verificato che oggi esista un comando pronto per mandarla). Chi esegue al via: l'AD, dal canale email del marketplace.
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.
