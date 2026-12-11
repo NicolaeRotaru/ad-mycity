@@ -1,0 +1,7 @@
+# Onda 1 dei normali: domande e cose da mostrare a Nicola alla fermata (una riga ciascuna)
+- Firma «rimessa a mano» per le voci di sole prove (chiesta dall'AD alle 10:25): R01-003, R01-009, R05-002 aspettano lei.
+- R01-005: serve una migrazione (una funzione del database per la propria recensione): aspetta i nomi nuovi di B01.
+- R10-001: il freno del sito diventa «fallisce chiuso»: senza ad-mycity accanto, una sessione del sito ha Agent, Task e Workflow bloccati.
+- R04-001: testo legale dei termini del recesso cambiato per dire quello che il calcolo fa già: da guardare all'unione.
+- R07: vuoi che la prova del contratto n8n giri davvero nella CI? Serve una copia del deposito di n8n, con un token se è privato.
+- Prove che cadono solo con la macchina carica (non dei riparatori): la campanella del contante (R05), il pulsante del sito dopo la pressione (R07).
