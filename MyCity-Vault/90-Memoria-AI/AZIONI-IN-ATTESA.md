@@ -31,6 +31,23 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🟡 #347 — Controlla su Vercel che il sito viva a un indirizzo solo, poi fai mettere nel sito i ritocchi per i motori di ricerca · ⏳ accodata 2026-12-11 12:20 · @seo con @frontend-dev
+
+**In parole semplici.** Otto senior hanno riletto il sito come lo legge un motore di ricerca: Google, Bing e gli assistenti con l'AI. Il sito è già in buono stato: niente stelle finte, prezzi giusti, link veri. Restano ritocchi piccoli. Cinque pagine-raccolta (Novità, Promozioni, Tutte le categorie, I più recensiti, Piccoli prezzi) non dichiarano un indirizzo ufficiale; due hanno lo stesso titolo della home. Preferiti, liste e carrello condiviso sono aperti ai motori. E il codice, se manca una variabile su Vercel, ripiega sul dominio senza «www», mentre il dominio vero è con il «www».
+
+**Cosa cambia per te.** I motori smettono di vedere copie della home e pagine private. Esempio: oggi «Piccoli prezzi» si presenta sui motori col titolo della home; dopo, col suo titolo. Il sito vero non cambia finché non unisci.
+
+**Cosa devi fare tu.** Due passi. ① Su Vercel, 2 minuti: nelle variabili di Produzione `NEXT_PUBLIC_APP_URL` deve valere `https://www.mycity-marketplace.com`; nei domini, quello senza «www» deve rimandare al «www». Solo tu puoi entrare. ② Scrivi «vai» nella chat dell'Ufficio sulla SEO: una sessione con i pacchetti installati mette i ritocchi in un ramo del sito, fa girare le prove e apre la richiesta di unione. La unisci tu, entro venerdì 18/12, insieme alla 342.
+
+**Cosa non ho verificato.** Nessuna prova è girata: qui i pacchetti del sito non sono installati. Il sito vivo non si apre da questa sessione. Il valore della variabile su Vercel non lo vedo. Il «falso 404» (pagina inesistente che risponde 200) l'ho letto nel codice, non misurato: lo dirà Search Console.
+
+Cosa cambia: cinque pagine del sito smettono di sembrare copie della home ai motori, e le pagine private escono dai risultati.
+Se va bene: dopo l'unione, in 2-4 settimane Search Console e Bing Webmaster mostrano meno pagine doppie e meno «falsi 404».
+
+Dettagli: base mycity main 4234c20. ① `lib/env.ts:124` usa `DOMINIO_MYCITY` = `mycity-marketplace.com` senza www (`lib/contatti-pubblici.ts:59`); il dominio vero è col www (`lib/dominio-unico.ts:5`); nessun rimando www in `next.config.js`/`vercel.json` (consegne/devops-sre/2026-12-11-indirizzo-unico-e-intestazioni.md, con le card rosse su `next.config.js`, non accodate). ② Patch `consegne/frontend/2026-12-11-pagine-inesistenti-e-doppioni.patch` (6 file, +90 −3, `git apply --check` OK alle 12:17; prova vitest non eseguita): usare i testi di `consegne/copy/2026-12-11-titoli-e-descrizioni-pagine-fisse.md` al posto di quelli della patch. Poi, nello stesso ramo: noindex su /favorites, /lists, /shared-cart e su /search con parametri (frontend §2-4); le tre etichette di `consegne/seo/2026-12-11-dati-strutturati-e-canonical.md` (briciole delle categorie nel layout del server, stelle del negozio solo se la sezione recensioni è accesa `app/store/[id]/page.tsx:117`, niente `image: []`); le patch del mattino accessibility e platform-infra con le correzioni di `consegne/qa/2026-12-11-collaudo-patch-seo.md` (manca la prova che fallisce senza la patch). Il 404 vero (togliere `app/loading.tsx`) è una scelta tua, non entra. Le 7 risposte pronte di `consegne/guide-e-aiuto/2026-12-11-domande-che-la-gente-fa-ai-motori.md` entrano solo dopo la card #325 (la frase del prezzo ai negozi dice ancora il 10%). Non tocca `app/sitemap.ts`, `app/robots.ts`, `lib/negozi-di-prova.ts` (sono nella 437).
+
+---
+
 ### 🔴 #345 — Scegli il nome della scheda Google di MyCity e dai l'indirizzo per la verifica · ⏳ accodata 2026-12-11 11:20 · @seo
 
 **In parole semplici.** La scheda Google di MyCity è il riquadro che compare su Google e su Maps quando qualcuno cerca MyCity. Il testo è pronto da incollare: categorie, descrizione di 555 caratteri su 750, servizi, zona, primo post. Mancano due cose che puoi dare solo tu: il nome e un indirizzo per la verifica.

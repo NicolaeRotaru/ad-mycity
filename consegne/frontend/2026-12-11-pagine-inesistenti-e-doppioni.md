@@ -26,12 +26,12 @@ Con la correzione c'è anche una prova automatica che diventa rossa se qualcuno 
 
 ## Cosa devi fare
 Niente adesso. L'AD apre la richiesta di modifica sul sito; tu la approvi quando la vedi (card gialla più sotto).
-Le altre due correzioni (pagine private e «404 vero») sono proposte, non scritte.
+Le altre due correzioni sono proposte, non scritte. Riguardano le pagine private e la risposta «pagina inesistente».
 
 ## Cosa non ho verificato
 - **La prova non l'ho fatta girare**: nel codice del sito non sono installate le librerie (`node_modules` manca). Ho verificato solo che la modifica si applica pulita (`git apply --check` passa).
 - Non ho aperto il sito vero: le risposte vengono dalla lettura del codice, non da una visita con un motore.
-- Che il sito risponda oggi «200» invece di «404» lo dice il codice stesso, in tre commenti (sotto). Non l'ho misurato con una richiesta vera: va controllato in Search Console / Bing Webmaster (rapporto «Soft 404»).
+- Che il sito risponda oggi col codice «tutto ok» (200) invece di «pagina inesistente» (404) lo dice il codice stesso, in tre commenti (sotto). Non l'ho misurato con una richiesta vera: va controllato in Search Console / Bing Webmaster (rapporto «Soft 404»).
 - Non ho letto il database: non so quanti prodotti cancellati abbiano ancora un indirizzo in giro. Quel numero manca.
 
 ---
@@ -53,10 +53,10 @@ Le altre due correzioni (pagine private e «404 vero») sono proposte, non scrit
 |---|---|---|---|---|
 | `/search` | Sì, 9: `q, cat, min, max, aperti, promo, disponibili, stelle, ordine` (`app/search/page.tsx:188-196`, scritti con `router.replace` a `:199`) | `/search` fisso (`app/search/layout.tsx:7`) | No | Illimitate (testo libero e prezzi). Tutte dichiarano `/search` come ufficiale, ma mostrano risultati diversi: il canonico è un suggerimento, e il motore può ignorarlo quando il contenuto è diverso. |
 | `/novita` | No | **Manca** (`app/novita/layout.tsx:6`, solo titolo) | No | 1 + una per ogni coda esterna (`?fbclid=`, `?utm_…`) |
-| `/promozioni` | No | **Manca** (`app/promozioni/layout.tsx:6`) | No | come sopra |
-| `/categorie` | No | **Manca** (`app/categorie/layout.tsx:6`) | No | come sopra |
-| `/piu-venduti` | No | **Manca, e manca anche il layout**: titolo e descrizione sono quelli della home (`app/layout.tsx:140` e `:142`) | No | come sopra, **e in più è una copia della home** per titolo e descrizione |
-| `/piccoli-prezzi` | No | **Manca, come sopra** | No | come sopra, copia della home |
+| `/promozioni` | No | **Manca** (`app/promozioni/layout.tsx:6`) | No | 1 + una per ogni coda esterna (`?fbclid=`, `?utm_…`) |
+| `/categorie` | No | **Manca** (`app/categorie/layout.tsx:6`) | No | 1 + una per ogni coda esterna (`?fbclid=`, `?utm_…`) |
+| `/piu-venduti` | No | **Manca, e manca anche il layout**: titolo e descrizione sono quelli della home (`app/layout.tsx:140` e `:142`) | No | 1 + una per ogni coda esterna, **e in più è una copia della home** per titolo e descrizione |
+| `/piccoli-prezzi` | No | **Manca, e manca anche il layout** (titolo e descrizione della home) | No | 1 + una per ogni coda esterna, e copia della home |
 | `/category/[slug]` | No | `/category/<slug>` (`app/category/[slug]/layout.tsx:103`) | Sì se vuota (`:104`) | 1. Corretta. |
 
 Ordinamento (`?sort=`) e pagine (`?page=`) **non esistono nell'indirizzo** delle cinque raccolte e della categoria. Lo dice la ricerca nel codice: tra queste pagine solo `app/search/page.tsx:49` usa `useSearchParams`. L'ordine resta nella memoria della pagina: nessun doppione da lì.
@@ -81,9 +81,9 @@ Ordinamento (`?sort=`) e pagine (`?page=`) **non esistono nell'indirizzo** delle
 - Esempio: `app/cart/layout.tsx:6` dichiara solo il titolo. `app/profile/layout.tsx` e `app/favorites/layout.tsx` non hanno metadati.
 - Il `robots.txt` (`app/robots.ts:27-45`) blocca `/cart`, `/checkout`, `/profile`, `/orders`, `/messages`, `/notifications`, `/returns/`. Per queste basta: un motore che non può entrare non vede nemmeno un noindex.
 - **Restano scoperte tre**, né bloccate né noindex:
-  - `/favorites` — nessun metadato (`app/favorites/layout.tsx:1-5`).
-  - `/lists` — dichiara addirittura un canonico e una descrizione da pagina pubblica (`app/lists/layout.tsx:7`). E **ogni `/lists/<id>` eredita quel canonico `/lists`**: `app/lists/[id]/page.tsx` è `'use client'` e non ha metadati suoi.
-  - `/shared-cart?cart=…` — nessun metadato, titolo della home; ogni carrello condiviso è un indirizzo in più (`app/shared-cart/page.tsx:97-98`).
+  - `/favorites` non ha metadati (`app/favorites/layout.tsx:1-5`).
+  - `/lists` dichiara un canonico e una descrizione da pagina pubblica (`app/lists/layout.tsx:7`). Ogni `/lists/<id>` **eredita quel canonico `/lists`**. Il motivo: `app/lists/[id]/page.tsx` è `'use client'` e non ha metadati suoi.
+  - `/shared-cart?cart=…` non ha metadati e porta il titolo della home. Ogni carrello condiviso è un indirizzo in più (`app/shared-cart/page.tsx:97-98`).
 
 ## 5. Le tre correzioni che rendono di più, in ordine
 
@@ -102,7 +102,7 @@ Ordinamento (`?sort=`) e pagine (`?page=`) **non esistono nell'indirizzo** delle
 
 **Se va bene:** l'AD apre la richiesta di modifica sul sito con la prova automatica. Dopo il tuo via e la pubblicazione, tra 2-4 settimane controlliamo in Search Console che le cinque pagine abbiano il loro titolo e nessun doppione.
 
-**Effetto atteso (stima onesta):** meno pagine doppie nell'indice; titolo giusto nei risultati per due pagine oggi «gemelle» della home. Non so dire quante visite in più: oggi non abbiamo il dato di Search Console.
+**Effetto atteso (stima onesta):** meno pagine doppie nell'indice dei motori. Due pagine oggi «gemelle» della home avranno il loro titolo nei risultati. Non so dire quante visite in più: oggi non abbiamo il dato di Search Console.
 
 ---
 

@@ -8,6 +8,9 @@ colore: verde (lettura e proposte) · le tre correzioni sono rosse o gialle, sol
 
 # Un indirizzo solo per ogni pagina, e le intestazioni che i motori leggono
 
+**In due righe:** nessuna intestazione blocca le pagine pubbliche e gli script pesanti sono già in ordine.
+Il punto da fissare è il dominio con il www: va controllato su Vercel, poi conviene una cache delle letture per le schede.
+
 ## In parole semplici
 Un motore di ricerca deve trovare ogni pagina a **un indirizzo solo**. Se la stessa scheda vive a due indirizzi, il motore divide il suo giudizio tra i due.
 Nel codice ho trovato una cosa buona e due punti deboli.
@@ -20,9 +23,9 @@ Oggi niente si rompe. Il rischio è silenzioso: pagine doppie se la variabile ma
 Ti chiedo una verifica di due minuti su Vercel. Le correzioni di codice sono proposte, non le ho fatte.
 
 ## Cosa devi fare
-1. Su Vercel, progetto del sito, impostazioni, variabili: controlla che `NEXT_PUBLIC_APP_URL` in Produzione valga esattamente `https://www.mycity-marketplace.com` (con www, con https, senza barra finale).
-2. Su Vercel, impostazioni, domini: controlla che `mycity-marketplace.com` (senza www) rimandi a `www.mycity-marketplace.com` con un rimando permanente (308 o 301).
-3. Firma o scarta le tre correzioni in fondo. La prima conta di più.
+- Su Vercel, nelle variabili di Produzione, controlla `NEXT_PUBLIC_APP_URL`. Deve valere esattamente `https://www.mycity-marketplace.com`: con www, con https, senza barra finale.
+- Su Vercel, nella sezione Domini, controlla il dominio senza www. Deve rimandare a `www.mycity-marketplace.com` con un rimando permanente (308 o 301).
+- Firma o scarta le tre correzioni in fondo. La prima conta di più.
 
 ## Cosa non ho verificato
 - **Il sito vivo**: da questa sessione la rete è bloccata. Non ho chiesto nessuna pagina vera. Ogni comportamento «dal vivo» qui sotto è letto dal codice o dalla documentazione di Vercel, e lo segno come ipotesi.
@@ -74,12 +77,12 @@ Ti chiedo una verifica di due minuti su Vercel. Le correzioni di codice sono pro
 - Il motivo è la sicurezza: ogni pagina ha una «parola d'ordine» nuova per gli script (CSP con nonce, middleware.ts:377). Una pagina preparata in anticipo non può averla. Il commento in app/layout.tsx:128-132 dice di non togliere `force-dynamic` prima di aver cambiato la CSP.
 - **Quindi mettere `revalidate = 300` sulle due pagine non renderebbe niente più veloce.** Sarebbe una riga che promette una cache che non c'è.
 
-**Cosa succede quando passa un motore:** ogni scheda visitata è un giro completo della funzione su Vercel (regione Parigi, vercel.json:4) più letture al database:
-- precarico del prodotto o del negozio, una volta per richiesta (lib/queries/precarico.ts:52);
-- controllo «il prodotto esiste?» con la chiave di servizio (app/product/[id]/layout.tsx:45);
-- sconti attivi (app/product/[id]/layout.tsx:74);
-- le categorie del menu sono in cache 60 secondi per tutti (app/layout.tsx:40-43, lib/queries/cache-pubblica.ts:35);
-- la memoria dei metadati dura **2 secondi** e vale per una sola istanza (lib/supabase/lettura-per-metadati.ts:57, 110).
+**Cosa succede quando passa un motore:** ogni scheda visitata è un giro completo della funzione su Vercel, regione Parigi (vercel.json:4). In più ci sono le letture al database.
+- Il precarico del prodotto o del negozio: una volta per richiesta (lib/queries/precarico.ts:52).
+- Il controllo «il prodotto esiste?» con la chiave di servizio (app/product/[id]/layout.tsx:45).
+- Gli sconti attivi (app/product/[id]/layout.tsx:74).
+- Le categorie del menu: in cache 60 secondi per tutti (app/layout.tsx:40-43, lib/queries/cache-pubblica.ts:35).
+- La memoria dei metadati: dura **2 secondi** e vale per una sola istanza (lib/supabase/lettura-per-metadati.ts:57, 110).
 - Quante letture fa una scheda in tutto: **numero che manca** (non ho letto il database).
 
 **Rischio di pagine lente o errori 5xx:** sì, esiste.
