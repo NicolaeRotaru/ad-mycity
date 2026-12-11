@@ -37,3 +37,5 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-11 12:08 · @cro · FATTO · Registro visite: non è rotto, dal 3/12 nessun sì alle statistiche; proposta contatore senza cookie in coda
 - 2026-12-11 12:14 · @seo · FACCIO · controllo a mano schede Google di Pane Quotidiano e delle 2 botteghe non trovate (t-b2a5a7)
 - 2026-12-11 12:18 · @seo · FATTO · controllo a mano 3 schede Google: 0 su 3 lette (google.com bloccato), CAP sbagliato di Pane Quotidiano trovato, card 350
+- 2026-12-11 12:03 · @cro · FACCIO · Richiamo dei 5 carrelli abbandonati mai avvisati (t-cbc3e8)
+- 2026-12-11 12:06 · @cro · FATTO · Ricontrollo t-cbc3e8: motivo non più vero, nessun richiamo, regola di conteggio proposta
