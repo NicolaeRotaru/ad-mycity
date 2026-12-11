@@ -33,3 +33,4 @@
 2026-12-11 11:00 · R10 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
 2026-12-11 11:00 · onda 1 · prova-unione ⏳
 2026-12-11 11:02 · R01 · finita · guardia ✅ · referto 12 di 12 ✅ · unione ⏳ · aperto K01; R05 e R08 guardia 🔴 su prove comuni, corretti con messaggio
+2026-12-11 11:12 · K01 · verdetto su R01: 7 reggono, 011 parziale → giro di correzione a R01 (209k token, 9,04 $)
