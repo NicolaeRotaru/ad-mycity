@@ -33575,6 +33575,886 @@
         "nota": "La prova col compito di Nicola va aggiunta con la riparazione. Oggi le prove passano anche col difetto: non usarle per chiudere la scheda."
       },
       "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1448",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/autopilota.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "L'esecutore delle azioni firmate manda testi senza passare dal controllo d'onestà",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia autopilota",
+      "dove": "cervello/esegui-azione.mjs",
+      "descrizione": "L'esecutore delle azioni firmate manda testi senza passare dal controllo d'onestà",
+      "causa_radice": "È la stessa malattia di AR-210 su un'altra porta: la guardia d'onestà sta nel Pannello (mani.ts) e ora nei publisher, ma esegui-azione.mjs non la chiama; l'elenco di tutte le uscite (uscite-reali.json) non ha un campo per le guardie richieste, quindi nessun controllo può vedere la porta priva.",
+      "fix_proposto": "Dare a cervello/uscite-reali.json un campo «guardie» per ogni uscita che tocca il pubblico e far fallire cervello/uscite-check.mjs quando una porta ne è priva, misurando la guardia come fa portePriveDiGuardie (una sonda disonesta in prova a secco). In esegui-azione.mjs, chiamare esaminaTestoPubblico (publishers/index.mjs) o giudica (onesta-check.mjs) prima di ogni invio.",
+      "dimensione": "worker-pubblicazione",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1449",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/autopilota.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "La card dell'autopilota promette che con la firma il contenuto parte, ma una voce non verde non parte mai",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia autopilota",
+      "dove": "cervello/autopilot.mjs (scriviInCoda, riga «Come far partire») · decidiVoce",
+      "descrizione": "La card dell'autopilota promette che con la firma il contenuto parte, ma una voce non verde non parte mai",
+      "causa_radice": "Il percorso della firma (azioneId → consensoInvio) è agganciato solo alle voci verdi: una voce gialla o rossa, anche firmata in coda, al giro dopo viene solo riconosciuta «già in coda». La riga «Come far partire» della card dice il contrario. Esisteva già prima di questo lotto.",
+      "fix_proposto": "Decidere con Nicola come una firma in coda arriva allo scheduler: per esempio, una voce con azioneId di una card firmata passa da consensoInvio anche se non è verde; oppure la card dice in chiaro che la pubblicazione si fa a mano. Poi una prova che giri una voce gialla firmata dall'inizio alla fine.",
+      "dimensione": "worker-pubblicazione",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1450",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/autopilota.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il metro d'onestà dei post pubblici è quello severo dei documenti: un prezzo o uno sconto nel post lo fa fermare",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia autopilota",
+      "dove": "cervello/publishers/index.mjs (METRO_ONESTA) · cervello/onesta-check.mjs (regolePer)",
+      "descrizione": "Il metro d'onestà dei post pubblici è quello severo dei documenti: un prezzo o uno sconto nel post lo fa fermare",
+      "causa_radice": "I profili del metro sono «contenuto», «lettera» e «audit»; un post social non ha un profilo suo, e «contenuto» vuole una fonte per ogni numero. È fail-closed (il post si ferma e si accoda), ma a lungo andare spinge a staccare la guardia, come già successo con AR-433.",
+      "fix_proposto": "Quando Nicola avrà visto le otto mail di prova di AR-791 (decisione del 28/8 ancora aperta), valutare il profilo «solo-claim» anche per i post, con le stesse prove del banco mail.",
+      "dimensione": "worker-pubblicazione",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1451",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/guardiani.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il perimetro del turno di cancello-stop ha la stessa malattia di AR-560: un'ancora più vecchia dell'antenato comune fa entrare il lavoro di main come lavoro del turno",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia guardiani",
+      "dove": "cervello/cancello-stop.mjs:345 (scegliPerimetro) e ~1366 (main: perimetro.da)",
+      "descrizione": "Il perimetro del turno di cancello-stop ha la stessa malattia di AR-560: un'ancora più vecchia dell'antenato comune fa entrare il lavoro di main come lavoro del turno",
+      "causa_radice": "ancoraDelTurno accetta qualunque ancora che sia antenata di HEAD. Dopo un reset o un rebase su un main più nuovo, l'ancora vecchia resta antenata. Allora righeAggiunteNelle(perimetro.da, 'consegne') e la coda nel perimetro contano consegne e card arrivate da main. I testi si salvano grazie all'intersezione di AR-657, gli allarmi no.",
+      "fix_proposto": "Passare l'ancora dalla stessa funzione pura ancoraAllaBaseVera (esportata da cervello/collaudo.mjs) prima di scegliPerimetro, con una prova sul deposito finto con la base che si sposta (la stessa forma di collaudo-base-che-si-sposta.test.mjs).",
+      "dimensione": "guardiani-verita",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1452",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/guardiani.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "La mutazione di AR-878 ha un `cerca` che compare due volte in puntatori-scollegati.mjs",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia guardiani",
+      "dove": "cervello/mutanti.json (AR-878, file cervello/puntatori-scollegati.mjs)",
+      "descrizione": "La mutazione di AR-878 ha un `cerca` che compare due volte in puntatori-scollegati.mjs",
+      "causa_radice": "«  if (tetto === null || tetto === undefined) {» compare 2 volte nel file. Non so quale delle due rompe chi applica la mutazione. Non nasce da questo lotto: puntatori-scollegati.mjs non è stato toccato.",
+      "fix_proposto": "Allungare il cerca con la riga dopo, così compare una volta sola, e verificare che il test di AR-878 diventi rosso.",
+      "dimensione": "guardiani-verita",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1453",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/guardiani.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il commento accanto all'aggancio di puntatori-scollegati nel cancello porta numeri vecchi di copertura",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia guardiani",
+      "dove": "cervello/cancello-lotto.mjs:1155-1158",
+      "descrizione": "Il commento accanto all'aggancio di puntatori-scollegati nel cancello porta numeri vecchi di copertura",
+      "causa_radice": "Dice «10 schede di 600, al massimo 133, sulle altre 467». Oggi il guardiano stampa 35 di 687, al massimo 188, 499 cieche: è un numero scritto a mano che invecchia (scorciatoia C8).",
+      "fix_proposto": "Togliere i numeri e rimandare alla riga che il guardiano stampa sotto ogni verde (node cervello/puntatori-scollegati.mjs). Non l'ho fatto per non toccare il cancello senza necessità.",
+      "dimensione": "guardiani-verita",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1454",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/memoria-pannello.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Lo spostamento automatico di STATO dice «fatto» senza aver spostato niente",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia memoria-pannello",
+      "dove": "cervello/housekeeping-stato.mjs: vociDaSpostare e main (righe ~110-125 e ~190)",
+      "descrizione": "Lo spostamento automatico di STATO dice «fatto» senza aver spostato niente",
+      "causa_radice": "Guarda solo le voci sotto «## Passaggi precedenti», mentre da settembre le note nuove si scrivono in cima. Prima della mia potatura, con STATO a 199.497 caratteri (sopra la sua soglia di 160.000), stampava «✅ … sposto 0 voci» ed usciva 0: un verde muto, che giro.sh legge come fatto.",
+      "fix_proposto": "Sopra soglia con 0 voci spostabili esce 2 (⚪ «non riesco a scendere sotto la soglia»), oppure si ritira e lascia il lavoro a `peso-contesto.mjs --ruota`, che conosce le note in cima. Due strumenti che potano lo stesso file in due archivi diversi (Archivio/STATO-archivio.md e Storico/) vanno ridotti a uno.",
+      "dimensione": "memoria-e-registri",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1455",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/memoria-pannello.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "La potatura vecchia spezza le note di STATO a metà",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia memoria-pannello",
+      "dove": "cervello/archivio-memoria.mjs: dividiInNote e APRE_NOTA (usata da pota-memoria.mjs)",
+      "descrizione": "La potatura vecchia spezza le note di STATO a metà",
+      "causa_radice": "Ogni riga citata in grassetto («> **Cosa cambia per te.**») apre una nota nuova: su STATO contava 740 note dove ce n'erano 119. Con NOTE_TENUTE=12 avrebbe tenuto 12 pezzi (circa 10 KB), forse tagliando una nota a metà, e lasciato nel file vivo centinaia di righe vuote fra una nota e l'altra.",
+      "fix_proposto": "Una nota si apre solo con emoji e data in grassetto, come in peso-contesto.mjs (APRE «note-in-cima»), oppure pota-memoria si ritira per STATO e Sala a favore di `--ruota`.",
+      "dimensione": "memoria-e-registri",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1456",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/memoria-pannello.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il lavoro aperto è al 97% di quello che il controllo dei testi riesce a leggere",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia memoria-pannello",
+      "dove": "MyCity-Vault/90-Memoria-AI/LAVORO-APERTO.md (194.864 caratteri su un campo di 200.000)",
+      "descrizione": "Il lavoro aperto è al 97% di quello che il controllo dei testi riesce a leggere",
+      "causa_radice": "Non è un diario e non ha nessuna pulizia: le voci chiuse restano dentro. Fra poche aggiunte uscirà dal campo visivo, e col tetto del lotto a 0 fermerà il cancello di tutti.",
+      "fix_proposto": "Le voci chiuse vanno in Archivio/LAVORO-APERTO-archivio.md, che esiste già, con una regola che giri da sola (non una rotazione per data: qui si sposta solo il chiuso).",
+      "dimensione": "memoria-e-registri",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1457",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/memoria-pannello.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "La radiografia della macchina riscriverà intero il file vivo",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia memoria-pannello",
+      "dove": "cervello/auto-radiografia.md:120 (punto 3 di «Cosa scrivi»)",
+      "descrizione": "La radiografia della macchina riscriverà intero il file vivo",
+      "causa_radice": "L'istruzione dice di scrivere il referto umano in RADIOGRAFIA-MACCHINA.md e l'archivio in consegne/audit/. Così la prossima radiografia rimette nel file vivo 300 KB e più, fuori dal campo visivo.",
+      "fix_proposto": "Nel file vivo solo la sintesi e le due liste, con il rimando al referto intero in consegne/audit/AAAA-MM-GG-auto-radiografia.md (la forma che ho lasciato oggi nel file).",
+      "dimensione": "memoria-e-registri",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1458",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/memoria-pannello.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "La lettura dei dettagli dei lavori lancia un errore quando cade la rete",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia memoria-pannello",
+      "dove": "pannello/src/lib/parla.ts:196 (leggiDettagliLavori)",
+      "descrizione": "La lettura dei dettagli dei lavori lancia un errore quando cade la rete",
+      "causa_radice": "La fetch non ha try/catch: se la rete salta, chi la chiama riceve un errore invece di una lista vuota. In precaricaTestiDelleChat l'ho gestito, ma arricchisciPerThread (parla.ts:239) la usa allo stesso modo.",
+      "fix_proposto": "leggiDettagliLavori torna [] su errore di rete, come già fa quando il JSON non si legge, così ogni chiamante tratta «non è tornato niente» allo stesso modo.",
+      "dimensione": "memoria-e-registri",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1459",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/pubblicazione.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il salvataggio del lavoro intrappolato salva solo metà pila se l'albero è rimasto a metà rebase",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia pubblicazione",
+      "dove": "cervello/vps/aggiorna-cervello.sh:salva_il_lavoro_intrappolato (testa=\"$(git rev-parse HEAD)\")",
+      "descrizione": "Il salvataggio del lavoro intrappolato salva solo metà pila se l'albero è rimasto a metà rebase",
+      "causa_radice": "Dopo un abort fallito HEAD sta su un avanzamento parziale. Il salvataggio spinge HEAD sul ramo vps/salvataggio-<data> e scrive «I N commit sono al sicuro», ma ci sono solo i commit già riapplicati. Visto nel banco: push in_corso=1 verso il ramo di salvataggio.",
+      "fix_proposto": "Se c'è un rebase in corso, salvare la punta originale (.git/rebase-merge/orig-head) invece di HEAD, e dirlo nel messaggio. Prova: lo stesso banco di allineamento-push-a-meta-rebase.test.mjs, controllando cosa arriva sul ramo di salvataggio.",
+      "dimensione": "worker-pubblicazione",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1460",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/pubblicazione.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Un albero lasciato a metà rebase viene buttato dal giro di allineamento successivo",
+      "gravita": "grave",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia pubblicazione",
+      "dove": "cervello/vps/aggiorna-cervello.sh (il ciclo dei commit pendenti parte solo se HEAD è sul ramo; poi checkout -f -B)",
+      "descrizione": "Un albero lasciato a metà rebase viene buttato dal giro di allineamento successivo",
+      "causa_radice": "Dopo un abort fallito HEAD resta staccato. Al giro dopo il ciclo dei commit pendenti non parte, perché guarda solo il caso «HEAD sul ramo», e il checkout -f -B main riporta tutto a main: i commit non ancora riapplicati restano solo nel reflog. Dormiente: il server è spento.",
+      "fix_proposto": "All'inizio, se rebase_in_corso, non allineare: salvare orig-head sul ramo di salvataggio e uscire con 5, con la causa scritta per watch-main.",
+      "dimensione": "worker-pubblicazione",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1461",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/pubblicazione.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il freno «una cadenza sta scrivendo» dell'allineamento è spento da quando il copione gira da una copia di sé",
+      "gravita": "grave",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia pubblicazione",
+      "dove": "cervello/vps/aggiorna-cervello.sh: SCRIPT_DIR_CERVELLO=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")/..\" && pwd)\"",
+      "descrizione": "Il freno «una cadenza sta scrivendo» dell'allineamento è spento da quando il copione gira da una copia di sé",
+      "causa_radice": "Dal 22/8 il copione si esegue da una copia in /tmp. BASH_SOURCE[0] è la copia, quindi la cartella diventa «/» e lib-cadenza.sh non si trova: il controllo AR-317 viene saltato in silenzio e il checkout -f può strappare il lavoro di una cadenza in corso. Dormiente: il server è spento.",
+      "fix_proposto": "Calcolare la cartella da $REPO/cervello, come il resto del copione; prova: il copione lanciato dalla copia con un marcatore di scrittura fresco deve uscire 3.",
+      "dimensione": "worker-pubblicazione",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1462",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/pubblicazione.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "La classificazione del rebase chiama «albero a metà» anche il rebase che non è mai partito",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia pubblicazione",
+      "dove": "cervello/esito-scrittura.mjs:decidiRebase",
+      "descrizione": "La classificazione del rebase chiama «albero a metà» anche il rebase che non è mai partito",
+      "causa_radice": "Con rebase rc=1, abort rc=128 e nessuna cartella di rebase (il rebase si è rifiutato di partire per modifiche non salvate), il messaggio dice «non pubblico un avanzamento parziale». È la riga che il server ha stampato per giorni ad agosto mentre la causa vera era l'albero sporco (AR-522): manda a cercare nel posto sbagliato.",
+      "fix_proposto": "Un quarto esito «non-partito» (abort≠0 e nessun rebase in corso): resta non pubblicabile, ma il motivo dice che il rebase non è partito e perché.",
+      "dimensione": "worker-pubblicazione",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1463",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/pubblicazione.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il battito esterno sorveglia un server spento per decisione e chiede ogni ora di riavviarlo",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia pubblicazione",
+      "dove": "cervello/battito-esterno.mjs:decidiAzione · .github/workflows/battito-esterno.yml",
+      "descrizione": "Il battito esterno sorveglia un server spento per decisione e chiede ogni ora di riavviarlo",
+      "causa_radice": "Il battito legge tracce che scrivevano solo i processi del server. Dal 16/11 non ne arriva nessuna, e oggi decide «apri: La macchina è ferma da 609 ore» con l'istruzione di riavviare il VPS: il contrario della decisione di Nicola del 24/11. Un allarme permanente che si impara a ignorare.",
+      "fix_proposto": "Decisione di Nicola: archiviare il workflow (non cancellarlo) oppure puntarlo su ciò che è vivo oggi (la guardia del Pannello ogni 5 minuti, n8n), e allora il verdetto va negli Avvisi del Pannello e non solo in una issue.",
+      "dimensione": "worker-pubblicazione",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1464",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/registri.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il raggio del sorvegliante si ristampa identico a ogni chiamata di strumento, e la stretta sulle ripetizioni non lo tocca",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia registri",
+      "dove": "cervello/sorvegliante.mjs, bustaPerIlModello (blocco `raggi`)",
+      "descrizione": "Il raggio del sorvegliante si ristampa identico a ogni chiamata di strumento, e la stretta sulle ripetizioni non lo tocca",
+      "causa_radice": "Il raggio è un'informativa, quindi non entra nel registro delle viste e non ha un contatore. Con 30 file toccati la sua riga supera i 3.000 caratteri e torna uguale a ogni chiamata di ogni sessione, insieme alla riga 🧭 della deriva. Misurato in questa sessione: da 30 a 40 file nel raggio, ristampati a ogni chiamata per ore. È contesto che si paga in token a ogni passo e copre le righe che contano.",
+      "fix_proposto": "Stampare il raggio (e la deriva) solo quando cambia rispetto allo scatto precedente: un'impronta nel battito, accanto a `viste`. Altrimenti una riga corta «raggio invariato: N file, vedi node cervello/sorvegliante.mjs». Prova: due scatti con lo stesso raggio, il secondo non lo ristampa; un file in più, torna intero.",
+      "dimensione": "memoria-e-registri",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1465",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/registri.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il guardiano delle capacità è rosso da prima del lotto per due skill tracciate che nessun comando nomina",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia registri",
+      "dove": "cervello/guardiano-capacita.mjs (skillOrfane) · COMANDI.md",
+      "descrizione": "Il guardiano delle capacità è rosso da prima del lotto per due skill tracciate che nessun comando nomina",
+      "causa_radice": "Le skill `armonia` (commit 9e57cb755) e `contenuti-cliente` (commit 563209c2e) sono tracciate in git ma non compaiono in COMANDI.md né in CLAUDE.md: drift 2, verdetto rosso, identico nel worktree di partenza. Un rosso che nessuno guarda è la malattia di questa corsia.",
+      "fix_proposto": "Una riga in COMANDI.md per ognuna con la frase con cui si apre (le descrizioni nei loro SKILL.md danno già le frasi: «fai i contenuti di [cliente]» per contenuti-cliente; ogni lavoro sui siti per armonia). Il testo delle frasi lo sceglie l'AD, non una corsia di riparazione.",
+      "dimensione": "memoria-e-registri",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1466",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/senior.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il controllo dei colori legge riga per riga: un giallo su una riga e il messaggio al negoziante sulla riga sotto passano",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia senior",
+      "dove": "cervello/colore-messaggi.mjs:24",
+      "descrizione": "Il controllo dei colori legge riga per riga: un giallo su una riga e il messaggio al negoziante sulla riga sotto passano",
+      "causa_radice": "righeSbagliate guarda una riga alla volta; un elenco puntato a capo divide il colore dall'oggetto.",
+      "fix_proposto": "Giudicare il punto d'elenco intero (la riga col segno più le righe rientrate che la seguono), con un caso di prova su due righe.",
+      "dimensione": "ad-e-senior",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1467",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/senior.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Bash resta a tutti i senior, e i 200 che scrivono possono scrivere anche nella copia del marketplace",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia senior",
+      "dove": ".claude/settings.json (permessi di sessione) · .claude/agents/*.md frontmatter",
+      "descrizione": "Bash resta a tutti i senior, e i 200 che scrivono possono scrivere anche nella copia del marketplace",
+      "causa_radice": "Il frontmatter tools: limita lo strumento, non il percorso: Write/Edit/Bash valgono ovunque.",
+      "fix_proposto": "Regole deny per percorso (Write/Edit su marketplace/**) nei permessi di sessione, firmate da Nicola, e un guardiano che le verifichi contro i contratti «sola lettura» dei mansionari.",
+      "dimensione": "ad-e-senior",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1468",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/senior.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il debito dello stampo porta 11 righe già guarite",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia senior",
+      "dove": "cervello/stampo-baseline.json (debito)",
+      "descrizione": "Il debito dello stampo porta 11 righe già guarite",
+      "causa_radice": "Le righe guarite si tolgono a mano (lo stampa stampo-check: 2 kit_sottile del cluster e 9 quaderno_vuoto); nessuno le ha tolte.",
+      "fix_proposto": "Toglierle come dice azioneDelGuarito (per i quaderni: scrivere anche ultimo_esito), così il debito misura quello che resta davvero.",
+      "dimensione": "ad-e-senior",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1469",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/sensori.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "La sentinella dei dati accoda i suoi lavori in una coda che nessuno esegue più, e lei stessa non la lancia nessuno",
+      "gravita": "grave",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia sensori",
+      "dove": "cervello/sentinella-dati.mjs:897 (accodaLavoro → tabella `lavori`) e :990 (esce senza chiavi della memoria)",
+      "descrizione": "La sentinella dei dati accoda i suoi lavori in una coda che nessuno esegue più, e lei stessa non la lancia nessuno",
+      "causa_radice": "Il server dell'AD è spento per sempre dal 24/11 (fatto ad.uso-e-crediti). La tabella `lavori` la leggeva solo il worker di quel server, e la sentinella stessa girava da un suo timer. Oggi ogni evento che non è «solo avviso» finisce in una coda morta: payout fermo, recensione bassa, referto vecchio, occhio guasto. E la sentinella non parte se nessuno la lancia con le chiavi della memoria. Il flusso 21 di n8n la sostituisce solo in parte: manda avvisi su Telegram e non accoda lavori.",
+      "fix_proposto": "Ogni evento che oggi va in `lavori` passi anche da un canale vivo: la card in AZIONI-IN-ATTESA, come fanno già i «solo avviso» e, da questo lotto, le contestazioni carta (ancheCard). Oppure le regole pure di valutaRegole si portino nel flusso 21 di n8n o nel giro, che una sessione lancia. Più una prova che diventa rossa se una regola accoda solo verso un esecutore spento.",
+      "dimensione": "sensori-e-verita",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1470",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/sensori.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il registro dei sensori è fermo al 16/11 e il suo «cieco da 219 giri» non lo rimisura nessuno",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia sensori",
+      "dove": "MyCity-Vault/90-Memoria-AI/auto-coscienza/sensori-cecita.json (aggiornato 2026-11-16 01:35)",
+      "descrizione": "Il registro dei sensori è fermo al 16/11 e il suo «cieco da 219 giri» non lo rimisura nessuno",
+      "causa_radice": "verifica-sensori.mjs scrive solo dove ha le chiavi. Da una sessione cloud segna `non_misurato_qui` e lascia lo stato vecchio. La sentinella M2-bis che se ne accorgerebbe vive in sentinella-dati, che non gira (vedi sopra). Il sito potrebbe essere tornato su da settimane senza che nessuno lo sappia, oppure no.",
+      "fix_proposto": "La visita della salute o il giro mostri l'età del registro dei sensori accanto ai loro stati. La card di AR-588 lo dice già («l'ultima misura è del 16/11»), ma serve un controllo che diventi rosso quando il registro è più vecchio della sua scadenza (180 minuti, SENSORI_STANTII_MIN).",
+      "dimensione": "sensori-e-verita",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1471",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/sensori.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il main di sentinella-fonti scrive su un percorso fisso: la parte «copertura / c'è rete?» non si può provare in una sabbiera",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia sensori",
+      "dove": "cervello/sentinella-fonti.mjs:28 (OUT fisso su cervello/fonti-salute.json)",
+      "descrizione": "Il main di sentinella-fonti scrive su un percorso fisso: la parte «copertura / c'è rete?» non si può provare in una sabbiera",
+      "causa_radice": "Il file di uscita non è deviabile, né con una variabile né con la casa della memoria, perché sta in cervello/ e non nel vault. La logica che decide è provata (valutaFonti, riassuntoFonti). Le due righe del main che decidono se scrivere (almenoUnaHaRisposto, copertura) no.",
+      "fix_proposto": "Rendere OUT puntabile con una variabile, come fa sensori-spenti-check, e provare il main con una rete finta: una prova dove tutte le non saltate rispondono 0 deve lasciare il file intatto.",
+      "dimensione": "sensori-e-verita",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1472",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/soldi-firme.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Un documento consegnato ha un comando da incollare con un percorso finto e un cd separato dal comando dopo",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia soldi-firme",
+      "dove": "consegne/sicurezza/2026-08-10-avvisi-permessi.md:32",
+      "descrizione": "Un documento consegnato ha un comando da incollare con un percorso finto e un cd separato dal comando dopo",
+      "causa_radice": "la regola di AR-329 era solo scritta a luglio: niente fermava la bozza, e il 10/8 lo stesso errore è uscito di nuovo",
+      "fix_proposto": "riscrivere la riga col percorso vero e && (oppure TUO_PERCORSO), poi node cervello/si-capisce.mjs sul file: ora il freno lo vede",
+      "dimensione": "freni-sicurezza",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1473",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/soldi-firme.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il guardiano del registro chiede ancora un KPI per ogni reparto, anche quando la riga dice «dormiente»",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia soldi-firme",
+      "dove": "cervello/agent-registry-check.mjs:924",
+      "descrizione": "Il guardiano del registro chiede ancora un KPI per ogni reparto, anche quando la riga dice «dormiente»",
+      "causa_radice": "il messaggio «agenti SENZA KPI in OKR-Squadra (ogni reparto possiede un KPI)» è nato quando ogni riga doveva avere un numero",
+      "fix_proposto": "dire «senza una riga in OKR-Squadra (attiva o dormiente)»; il controllo vero (nome presente) è già giusto",
+      "dimensione": "freni-sicurezza",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1474",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/soldi-firme.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "La rotazione dei turni fa girare anche i reparti dormienti",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia soldi-firme",
+      "dove": "cervello/turno-senior.mjs:353-364",
+      "descrizione": "La rotazione dei turni fa girare anche i reparti dormienti",
+      "causa_radice": "la rotazione ④ prende «chi possiede un numero in OKR-Squadra» e oggi ogni riga ne ha uno",
+      "fix_proposto": "saltare le righe con target che comincia con «nessuno finché»",
+      "dimensione": "freni-sicurezza",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1475",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/soldi-firme.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "freschezza-okr legge una data di partenza come scadenza",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia soldi-firme",
+      "dove": "cervello/freschezza-okr.mjs:51-63",
+      "descrizione": "freschezza-okr legge una data di partenza come scadenza",
+      "causa_radice": "prende la PRIMA data dd/mm della cella: «da 44 su 135 il 9/12/2026 a 70 entro il 31/1/2027» diventa scaduto il 10/12",
+      "fix_proposto": "leggere la data dopo «entro» quando c'è; rosso già prima di questo lotto",
+      "dimensione": "freni-sicurezza",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1476",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/soldi-firme.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Due commenti dicono ancora che l'id della card è idSezione in azioni-attesa.ts",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia soldi-firme",
+      "dove": "pannello/src/lib/firma-azione.ts:17 · pannello/src/lib/azioni-pronte.ts:38",
+      "descrizione": "Due commenti dicono ancora che l'id della card è idSezione in azioni-attesa.ts",
+      "causa_radice": "documentazione rimasta alla formula di prima",
+      "fix_proposto": "puntare a idCard in pannello/src/lib/identita-card.mjs",
+      "dimensione": "freni-sicurezza",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1477",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/soldi-firme.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il fatto northstar.consegnati è fermo al 7 luglio",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia soldi-firme",
+      "dove": "MyCity-Vault/90-Memoria-AI/registro-fatti.json (northstar.consegnati)",
+      "descrizione": "Il fatto northstar.consegnati è fermo al 7 luglio",
+      "causa_radice": "nessuno lo riaggiorna; ora i traguardi del piano non possono chiudersi da soli per questo",
+      "fix_proposto": "rileggere gli ordini consegnati dal database (REST o MCP) e registrare il fatto con coerenza-fatti.mjs registra",
+      "dimensione": "freni-sicurezza",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1478",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/vincoli-giro.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il controllo che dice se i workflow partono dava «parte» a un workflow che non compilava",
+      "gravita": "grave",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia vincoli-giro",
+      "dove": "cervello/workflow-partono.mjs:49",
+      "descrizione": "Il controllo che dice se i workflow partono dava «parte» a un workflow che non compilava",
+      "causa_radice": "partirebbe() guarda solo che la prima istruzione sia export const meta e che non ci siano nomi proibiti; non prova a compilare il file. auto-radiografia.js aveva tre «` }),» rimasti dal 23/8 ed era verde lì.",
+      "fix_proposto": "In guarda() compilare ogni script come fanno i test (new AsyncFunction con i globali del motore, sostituendo la riga che inizia con export const meta) e contare come rotto chi non compila.",
+      "dimensione": "worker-vincoli-hard",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1479",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/vincoli-giro.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il cancello macchina-contro-business resta spento per sempre: doveva accendersi a fine fase tecnica e nessuno l'ha acceso",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia vincoli-giro",
+      "dove": "cervello/allocazione-check.mjs:586 e :665",
+      "descrizione": "Il cancello macchina-contro-business resta spento per sempre: doveva accendersi a fine fase tecnica e nessuno l'ha acceso",
+      "causa_radice": "GATE_MACCHINA dipende solo da ALLOCAZIONE_GATE_MACCHINA=1, che nessuno ha scritto dopo il 1/9; il guardiano stampa ancora «fase tecnica dichiarata fino al 24/8-1/9» a dicembre. In più ALLOC_VINCOLO in giro.sh è un testo fisso che parla solo del silo.",
+      "fix_proposto": "GATE_MACCHINA = env \"1\" oppure (env diverso da \"0\" e faseDaFatto(...).fase === \"business\") usando cervello/fase-dichiarata.mjs; stampare la fase vera; in giro.sh riportare le righe ⛔ del guardiano. Non l'ho fatto: accenderlo cambia il verdetto di un guardiano usato da 9 test e, su una storia git troncata, lo fa uscire 2.",
+      "dimensione": "worker-vincoli-hard",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1480",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/vincoli-giro.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "La radiografia del sito in sessioni non passa dal freno della ricerca",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia vincoli-giro",
+      "dove": "cervello/radiografia-sessioni.mjs · .claude/skills/radiografia-sessioni",
+      "descrizione": "La radiografia del sito in sessioni non passa dal freno della ricerca",
+      "causa_radice": "AR-598 parlava dei workflow; la strada nuova (COMANDI: «radiografia» → skill radiografia-sessioni) è nata dopo e non consulta il freno.",
+      "fix_proposto": "Far chiamare decidiPorta di cervello/freno-ricerca.mjs alla preparazione (aggiungendo la porta al censimento), dopo che Nicola ha deciso se il tasso della macchina deve frenare anche il sito.",
+      "dimensione": "worker-vincoli-hard",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1481",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/frammenti/vincoli-giro.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "COMANDI.md dice ancora che la radiografia della macchina ha 12 dimensioni",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, corsia vincoli-giro",
+      "dove": "COMANDI.md:60",
+      "descrizione": "COMANDI.md dice ancora che la radiografia della macchina ha 12 dimensioni",
+      "causa_radice": "la lente sul Pannello (AR-133) porta le dimensioni a 13.",
+      "fix_proposto": "Scrivere 13 e nominare la superficie decisionale.",
+      "dimensione": "worker-vincoli-hard",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1482",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro1-lente-A.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "L'oggetto di una email presa dal titolo della voce esce senza il controllo d'onesta'",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, collaudo giro1-lente-A",
+      "dove": "cervello/publishers/index.mjs (esaminaTestoPubblico guarda subject e testo) · cervello/publishers/email.mjs:39 (subject = voce.subject || voce.titolo || ...)",
+      "descrizione": "L'oggetto di una email presa dal titolo della voce esce senza il controllo d'onesta'",
+      "causa_radice": "Il controllo guarda i campi che si aspetta, non quello che la mano manda davvero. L'email ripiega su titolo, che nel calendario c'e' sempre (6 voci su 6), mentre subject e' null in 5 su 6.",
+      "fix_proposto": "Giudicare l'oggetto effettivo: la stessa regola di email.mjs, in una funzione esportata e usata da tutti e due. Prova: una voce email senza subject, con [NOME] nel titolo, deve uscire bloccato-onesta.",
+      "dimensione": "prove-e-collaudo",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1483",
+      "nato_come": "regressione",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro1-lente-A.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Un intervallo a cavallo d'anno allunga la fase tecnica di quasi un anno",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, collaudo giro1-lente-A",
+      "dove": "cervello/fase-dichiarata.mjs (dateNelTesto: anno della prima data con anno che segue)",
+      "descrizione": "Un intervallo a cavallo d'anno allunga la fase tecnica di quasi un anno",
+      "causa_radice": "La data senza anno prende l'anno della data che la segue. In «dal 11 dicembre al 10 gennaio 2027» l'11 dicembre diventa 2027-12-11, e si prende la data piu' alta.",
+      "fix_proposto": "In un intervallo, se la data senza anno cade dopo quella con anno nello stesso anno, darle l'anno prima; oppure pretendere scade_il nel fatto quando ci sono date senza anno. Prova col caso a cavallo d'anno, letto il 2026-12-11.",
+      "dimensione": "prove-e-collaudo",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1484",
+      "nato_come": "regressione",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro1-lente-A.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Se le contestazioni carta diventano illeggibili, l'avviso suona una volta sola e poi tace per sempre",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, collaudo giro1-lente-A",
+      "dove": "cervello/dispute-stripe.mjs:147-155 (evento dispute_cieco: firma \"cieco\", dedupPersistente)",
+      "descrizione": "Se le contestazioni carta diventano illeggibili, l'avviso suona una volta sola e poi tace per sempre",
+      "causa_radice": "E' lo schema che AR-748 cura nello stesso lotto per la cassa: firma fissa piu' dedup persistente vuol dire che il silenzio dopo il primo avviso e' scritto nel codice.",
+      "fix_proposto": "Firma a soglie, con ripetizioni() di regole-sensori.mjs sui giri ciechi delle dispute, oppure firma col giorno: una contestazione ha una scadenza di giorni. Prova: tre giri ciechi di fila devono produrre di nuovo l'evento passata la soglia.",
+      "dimensione": "prove-e-collaudo",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1485",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro1-lente-A.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Un errore 5xx del canale vale come rifiuto netto, e un post forse pubblicato si rimanda al giro dopo",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, collaudo giro1-lente-A",
+      "dove": "cervello/publishers/_comune.mjs (postJSON: incerto solo su timeout o errore di rete) · cervello/autopilot.mjs (ramo errore)",
+      "descrizione": "Un errore 5xx del canale vale come rifiuto netto, e un post forse pubblicato si rimanda al giro dopo",
+      "causa_radice": "Un 502 o 504 di un gateway e un 500 di Meta possono arrivare dopo che il post e' stato pubblicato. La classe «puo' essere arrivato» copre solo le eccezioni di fetch.",
+      "fix_proposto": "Marcare incerto anche status >= 500 (e 408/429 dove serve), cosi' la voce va in da-verificare. Prova: un fetch finto che risponde 504 deve lasciare la voce da-verificare, non programmato.",
+      "dimensione": "prove-e-collaudo",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1486",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro1-lente-A.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il tipo di fonte «dichiarazione» fa passare un KPI senza misurare niente",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, collaudo giro1-lente-A",
+      "dove": "cervello/glossario-kpi-check.mjs (fontiDeiKpi: si misurano solo supabase e posthog) · cervello/kpi-registro.json (burn-stimato-sensore)",
+      "descrizione": "Il tipo di fonte «dichiarazione» fa passare un KPI senza misurare niente",
+      "causa_radice": "Per 5 tipi su 8 basta un tipo valido e un `dove` qualsiasi (scorciatoia A1). Il primo KPI nato con la regola nuova ha scelto proprio il tipo che non si controlla, e per un valore calcolato.",
+      "fix_proposto": "Per «dichiarazione», pretendere che il file del KPI legga davvero `dove` (process.env[dove] o una chiave di impostazioni); per un valore calcolato, introdurre un tipo «file» che il guardiano apre. Correggere burn-stimato-sensore.",
+      "dimensione": "prove-e-collaudo",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1487",
+      "nato_come": "regressione",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro1-lente-A.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "«Già in coda» si legge dal segno sulla voce, non dalla coda",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, collaudo giro1-lente-A",
+      "dove": "cervello/autopilot.mjs (giaAccodata)",
+      "descrizione": "«Già in coda» si legge dal segno sulla voce, non dalla coda",
+      "causa_radice": "Il segno «accodata» sulla voce resta anche quando la card e' stata archiviata. La voce non si ripropone piu', e il riepilogo dice «già in coda».",
+      "fix_proposto": "Verificare anche che in AZIONI-IN-ATTESA.md ci sia la card con la marca della voce; se manca, dirlo (archiviata o rifiutata) invece di «già in coda».",
+      "dimensione": "prove-e-collaudo",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1488",
+      "nato_come": "regressione",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro1-lente-B.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Lo Stop di ogni sessione ora carica il file delle chiavi del server, se c'è",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, collaudo giro1-lente-B",
+      "dove": "cervello/collaudo.mjs: import { gitEsegui } from ./git-github.mjs (importato da cervello/cancello-stop.mjs)",
+      "descrizione": "Lo Stop di ogni sessione ora carica il file delle chiavi del server, se c'è",
+      "causa_radice": "gitEsegui vive in un modulo con un effetto al caricamento (loadVpsEnv). Nelle sessioni il file non c'è, quindi oggi non succede niente.",
+      "fix_proposto": "Spostare gitEsegui in un modulo senza effetti al caricamento, o rendere la lettura del .env esplicita.",
+      "dimensione": "prove-e-collaudo",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1489",
+      "nato_come": "regressione",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro1-lente-B.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il primo giro in prova dell'autopilota mette nella coda 6 post di giugno con link finti",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, collaudo giro1-lente-B",
+      "dove": "cervello/calendario-editoriale.json (post-001..006, link mycity.example) + cervello/autopilot.mjs (scriviInCoda)",
+      "descrizione": "Il primo giro in prova dell'autopilota mette nella coda 6 post di giugno con link finti",
+      "causa_radice": "AR-386 fa accodare in prova; il calendario vero è ancora quello d'esempio e le voci scadute da mesi contano come «in scadenza». Il titolo della card mostra 🔴 e il corpo «(colore 🟡)».",
+      "fix_proposto": "Non accodare voci scadute da più di N giorni (dirlo nel riepilogo) e svuotare o archiviare il calendario d'esempio; un colore solo nella card.",
+      "dimensione": "prove-e-collaudo",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1490",
+      "nato_come": "regressione",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro1-lente-B.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il lock dell'autopilota rifiuta un lock col proprio pid, non scade mai e non è escluso da git",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, collaudo giro1-lente-B",
+      "dove": "cervello/autopilot.mjs: processoVivo / prendiLock; .gitignore",
+      "descrizione": "Il lock dell'autopilota rifiuta un lock col proprio pid, non scade mai e non è escluso da git",
+      "causa_radice": "Il morto si riconosce solo da kill(pid,0); in un container appena riavviato il pid può coincidere.",
+      "fix_proposto": "Trattare `chi.pid === process.pid` come lock morto, aggiungere un'età massima, mettere *.json.lock in .gitignore, uscire con codice diverso da 0 quando il lock ferma il giro.",
+      "dimensione": "prove-e-collaudo",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
+    },
+    {
+      "id": "AR-1491",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro1-lente-B.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "La sentinella delle fonti stampa un verde senza aver verificato nessuna fonte",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 12:58",
+      "origine": "cantiere della macchina dell'11/12/2026, collaudo giro1-lente-B",
+      "dove": "cervello/sentinella-fonti.mjs (riga di riepilogo)",
+      "descrizione": "La sentinella delle fonti stampa un verde senza aver verificato nessuna fonte",
+      "causa_radice": "Il simbolo segue «nessuna fonte importante morta» e non quante fonti sono state guardate.",
+      "fix_proposto": "Con 0 fonti verificate stampare ⚪, mai ✅.",
+      "dimensione": "prove-e-collaudo",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
+      }
     }
   ],
   "meta": {
