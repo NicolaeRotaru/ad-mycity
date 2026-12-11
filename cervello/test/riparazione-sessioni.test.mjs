@@ -19,7 +19,7 @@ import {
   fileDaCampoSito, fileDaSchedaMacchina, assegnaOnda, controllaOnda, giudicaPercorso, importDi, percorsiNominati,
   regoleReferto, regoleCollaudo, campioneDi, decidi, chiaviDoppie, classifica, CONDIVISI_MACCHINA, RE_SPENTA, contaAsserzioni,
   eccezioneFirmata, restringeIlSalto, primoNomeDopo, fasceDiNomi, nomiDellaFascia, ultimaMigrazioneFra, fileCheDecidono,
-  RISERVA_A_MANO, FASCIA_NOMI, radiceCampagna,
+  RISERVA_A_MANO, FASCIA_NOMI, radiceCampagna, fasceDeiFratelli, FINESTRA_FRATELLI_GIORNI,
 } from "../riparazione-sessioni.mjs";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
@@ -1547,7 +1547,7 @@ test("migrazioni col nome · due piani della stessa campagna divisi sulla stessa
     writeFileSync(join(radice, "delicati", "piano.json"), JSON.stringify(pianoD));
     const r = lancia("copertura-prima", "--cartella", join(radice, "normali"), "--repo", dir, "--onda", "1", "--registro", join(casa, "nessun-registro.json"));
     assert.equal(r.status, 1, r.stdout);
-    assert.match(r.stdout, /R01: la fascia 999zza-999zzc si sovrappone a quella di delicati, onda 1, R01 \(999zzb-999zzd\)/);
+    assert.match(r.stdout, /R01: la fascia 999zza-999zzc si sovrappone a quella di 2026-12-11-prova\/delicati, onda 1, R01 \(999zzb-999zzd\)/);
     // Un piano fratello che non si legge ferma la divisione: le sue fasce potrebbero scontrarsi.
     mkdirSync(join(radice, "gravi"));
     writeFileSync(join(radice, "gravi", "piano.json"), "{ a metà");
@@ -1572,4 +1572,43 @@ test("migrazioni col nome · fuori da consegne/riparazioni la campagna è la car
     const prima = JSON.parse(readFileSync(join(radice, "delicati", "piano.json"), "utf8")).onde[0].sessioni.R01.migrazioni;
     assert.deepEqual(prima, ["999zzg", "999zzi"]);
   } finally { rmSync(dir, { recursive: true, force: true }); rmSync(radice, { recursive: true, force: true }); }
+});
+
+test("migrazioni col nome · ogni onda nella sua cartella sorella (come il 26/11): le fasce non si ripetono", () => {
+  // «ogni onda ha la sua cartella»: 2026-11-26-tutti-onda1/ e -onda2/, divise sulla stessa base prima dell'unione.
+  const { dir, base } = depositoDelSito();
+  const casa = mkdtempSync(join(tmpdir(), "riparazione-sorelle-"));
+  const riparazioni = join(casa, "consegne", "riparazioni");
+  try {
+    for (const c of ["2026-12-11-prova-onda1", "2026-12-11-prova-onda2"]) {
+      mkdirSync(join(riparazioni, c), { recursive: true });
+      writeFileSync(join(riparazioni, c, "perimetro.json"), JSON.stringify({ casa: "sito", profilo: "tutto", lavorabili: [{ chiave: `${c}|a`, gravita: "minore", dimensione: "x", titolo: "a", file: [`lib/${c}.ts`] }] }));
+      const r = lancia("dividi", "--cartella", join(riparazioni, c), "--repo", dir, "--base", base);
+      assert.equal(r.status, 0, r.stdout + r.stderr);
+    }
+    const fascia = (c) => JSON.parse(readFileSync(join(riparazioni, c, "piano.json"), "utf8")).onde[0].sessioni.R01.migrazioni;
+    assert.deepEqual(fascia("2026-12-11-prova-onda1"), ["999zza", "999zzc"]);
+    assert.deepEqual(fascia("2026-12-11-prova-onda2"), ["999zzd", "999zzf"]);
+  } finally { rmSync(dir, { recursive: true, force: true }); rmSync(casa, { recursive: true, force: true }); }
+});
+
+test("migrazioni col nome · contano solo i fratelli del sito e recenti: la fascia di una campagna finita da mesi non spinge i nomi in alto", () => {
+  const casa = mkdtempSync(join(tmpdir(), "riparazione-finestra-"));
+  const riparazioni = join(casa, "consegne", "riparazioni");
+  const piano = (c, creata, extra = {}) => {
+    mkdirSync(join(riparazioni, c), { recursive: true });
+    writeFileSync(join(riparazioni, c, "piano.json"), JSON.stringify({ casa: "sito", onde: [{ onda: 1, creata, sessioni: { R01: { migrazioni: ["999zzza", "999zzzc"] } } }], ...extra }));
+  };
+  try {
+    mkdirSync(join(riparazioni, "io"), { recursive: true });
+    piano("vicina", "2026-12-08 09:00");
+    piano("finita", "2026-09-01 09:00");
+    piano("della-macchina", "2026-12-10 09:00", { casa: "macchina" });
+    const { fasce, illeggibili } = fasceDeiFratelli(join(riparazioni, "io"), "2026-12-11 10:00");
+    assert.equal(FINESTRA_FRATELLI_GIORNI, 14);
+    assert.deepEqual(illeggibili, []);
+    assert.deepEqual(fasce.map((x) => x.dove), ["vicina, onda 1, R01"], "la finita (oltre 14 giorni) e la casa della macchina non contano");
+    // Senza una data di riferimento si contano tutte quelle del sito, anche le vecchie: meglio largo che doppio.
+    assert.deepEqual(fasceDeiFratelli(join(riparazioni, "io")).fasce.map((x) => x.dove).sort(), ["finita, onda 1, R01", "vicina, onda 1, R01"]);
+  } finally { rmSync(casa, { recursive: true, force: true }); }
 });

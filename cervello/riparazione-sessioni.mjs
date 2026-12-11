@@ -753,24 +753,42 @@ export function radiceCampagna(cartella) {
   for (const d of [assoluta, dirname(assoluta)]) if (existsSync(join(d, "REGIA.md"))) return d;
   return assoluta;
 }
+// Quanto resta viva la fascia di un altro piano: le campagne durano da uno a pochi giorni. Senza un limite, le fasce
+// prenotate e mai usate dalle campagne finite spingerebbero in alto i nomi di tutte quelle dopo, una «z» ogni 26.
+export const FINESTRA_FRATELLI_GIORNI = 14;
+const istanteDi = (s) => { const t = Date.parse(String(s ?? "").replace(" ", "T")); return Number.isFinite(t) ? t : null; };
+/** Le cartelle dove possono stare i piani fratelli: tutte quelle di consegne/riparazioni (anche una sotto), o la campagna con REGIA.md. */
+function pianiVicini(cartella) {
+  const assoluta = resolve(cartella);
+  const m = assoluta.match(/^(.*\/consegne\/riparazioni)\/[^/]+(?:\/|$)/);
+  const base = m ? m[1] : radiceCampagna(cartella);
+  // Una cartella che non si legge non vuol dire «nessun fratello»: finisce fra le illeggibili, e chi divide si ferma.
+  const nonLette = [];
+  const sotto = (d) => { if (!existsSync(d)) return []; try { return readdirSync(d, { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => join(d, x.name)); } catch { nonLette.push(d); return []; } };
+  const cartelle = m ? sotto(base).flatMap((d) => [d, ...sotto(d)]) : [base, ...sotto(base)];
+  return { base, candidati: cartelle.map((d) => join(d, "piano.json")), nonLette };
+}
 /**
- * Le fasce di NOMI già date dagli altri piani del sito della stessa campagna (normali/, delicati/, gravi/…):
- * divisi sulla stessa base, prima prendevano gli stessi nomi (collaudo dell'11/12: due piani con 999zza-999zzc).
+ * Le fasce di NOMI già date dagli altri piani del sito: la stessa campagna in sottocartelle (normali/, delicati/,
+ * gravi/) o in cartelle sorelle (2026-11-26-tutti-onda1/, -onda2/, «ogni onda ha la sua cartella»). Divisi sulla
+ * stessa base, prima prendevano gli stessi nomi (collaudi dell'11/12). Contano i piani con un'onda divisa entro
+ * FINESTRA_FRATELLI_GIORNI da `riferimento` («AAAA-MM-GG HH:MM»; senza data si contano tutti).
  * Torna { fasce: [{ dove, fascia }], illeggibili: [percorso] }.
  */
-export function fasceDeiFratelli(cartella) {
-  const radice = radiceCampagna(cartella);
+export function fasceDeiFratelli(cartella, riferimento = null) {
+  const { base, candidati, nonLette } = pianiVicini(cartella);
   const vero = (q) => { try { return realpathSync(q); } catch { return resolve(q); } };
   const io = vero(join(resolve(cartella), "piano.json"));
-  const candidati = [join(radice, "piano.json")];
-  try { for (const d of readdirSync(radice, { withFileTypes: true })) if (d.isDirectory()) candidati.push(join(radice, d.name, "piano.json")); } catch { /* cartella che non si legge: nessun fratello */ }
-  const fasce = [], illeggibili = [];
+  const quando = istanteDi(riferimento);
+  const fasce = [], illeggibili = [...nonLette];
   for (const q of candidati) {
     if (!existsSync(q) || vero(q) === io) continue;
     let piano;
     try { piano = leggiJson(q); } catch { illeggibili.push(q); continue; }
     if (piano?.casa !== "sito") continue;
-    const nome = q.slice(radice.length + 1).replace(/\/?piano\.json$/, "") || basename(radice);
+    const date = (piano.onde ?? []).map((o) => istanteDi(o.creata)).filter((t) => t !== null);
+    if (quando !== null && date.length && !date.some((t) => Math.abs(t - quando) <= FINESTRA_FRATELLI_GIORNI * 86400000)) continue;
+    const nome = q.slice(base.length + 1).replace(/\/?piano\.json$/, "") || basename(base);
     for (const o of piano.onde ?? []) for (const [n, sess] of Object.entries(o.sessioni ?? {})) {
       if (eFasciaDiNomi(sess?.migrazioni)) fasce.push({ dove: `${nome}, onda ${o.onda}, ${n}`, fascia: sess.migrazioni });
     }
@@ -815,7 +833,7 @@ function dividi(opz) {
     const ultima = ultimaMigrazione(repo, base);
     if (ultima === null) return cieco("dividi", `non leggo le migrazioni a ${base}`, opz);
     // E sopra le fasce già date dagli altri piani della campagna (delicati/ diviso accanto a normali/).
-    const fratelli = fasceDeiFratelli(serveCartella(opz));
+    const fratelli = fasceDeiFratelli(serveCartella(opz), opz.quando ?? timbroOra());
     if (fratelli.illeggibili.length) return cieco("dividi", `non leggo il piano ${fratelli.illeggibili[0]} della stessa campagna: le sue fasce di migrazioni potrebbero scontrarsi`, opz);
     const finePrima = [...piano.onde.flatMap((o) => Object.values(o.sessioni).map((s) => s.migrazioni)), ...fratelli.fasce.map((x) => x.fascia)].filter(eFasciaDiNomi).map((f) => f[1]).reduce((a, b) => (b > a ? b : a), "");
     let dopo = ultima;
@@ -1006,7 +1024,7 @@ function coperturaPrima(opz) {
   const repo = repoDi(per.casa, opz);
   const maxMig = per.casa === "sito" ? massimaMigrazione(repo, o.base) : null;
   const ultimaMig = per.casa === "sito" ? ultimaMigrazione(repo, o.base) : null;
-  const fratelli = per.casa === "sito" ? fasceDeiFratelli(serveCartella(opz)) : { fasce: [], illeggibili: [] };
+  const fratelli = per.casa === "sito" ? fasceDeiFratelli(serveCartella(opz), o.creata) : { fasce: [], illeggibili: [] };
   let aperti = null;
   try {
     const reg = leggiRegistro(per.casa, opz);

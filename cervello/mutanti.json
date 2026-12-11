@@ -15016,6 +15016,39 @@
   "sostituisci": "",
   "test": "cervello/test/riparazione-sessioni.test.mjs",
   "perche_conta": "La campagna si riconosce da REGIA.md (skill riparazione): senza, due piani accanto non si vedono."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "le campagne in cartelle sorelle (un'onda per cartella) non si vedono più",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "  const base = m ? m[1] : radiceCampagna(cartella);",
+  "sostituisci": "  const base = radiceCampagna(cartella);",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "Ricollaudo dell'11/12: il 26/11 la regia ha messo «ogni onda nella sua cartella» (2026-11-26-tutti-onda1/, -onda2/) sulla stessa base; così prendevano gli stessi nomi."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "le fasce delle campagne finite da mesi tornano a spingere in alto i nomi",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "if (quando !== null && date.length && !date.some((t) => Math.abs(t - quando) <= FINESTRA_FRATELLI_GIORNI * 86400000)) continue;",
+  "sostituisci": "if (false) continue;",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "Le fasce prenotate e mai usate restano nei piani per sempre: contarle tutte allunga di una «z» ogni 26 nomi i nomi di ogni campagna dopo."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "i piani della macchina contano come fratelli del sito",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "    if (piano?.casa !== \"sito\") continue;",
+  "sostituisci": "",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "Ricollaudo dell'11/12, mutazione sopravvissuta: la macchina non ha migrazioni del sito, una sua fascia non deve spostare quelle del sito."
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",
