@@ -1,0 +1,244 @@
+{
+ "collaudatore": "K06",
+ "riparatori": [
+  "R12"
+ ],
+ "aggiornato": "2026-12-11 19:02",
+ "finita": true,
+ "voci": [
+  {
+   "id": "R12-001",
+   "chiave": "architettura|il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+   "verdetto": "parziale",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k06 --base ae1450d9de8dfd131066647bf0edf49dab5d9d7e^ --file lib/agenzia/analisi-dell-ordine-ad.ts --prove tests/unit/riparazione-r12-nome-del-locale-analisi.test.ts --json"
+   },
+   "nota": "Revisore qa A, copia alla testa 51c2b37, batteria di circa 100 coppie (nome del locale, frase) passata da analisi, sito e piano, sulla base e sulla testa. La parte fatta regge: senzaIlNomeDelLocale è identica nei tre file; nessuna frase lecita che la base teneva cade alla testa; tengono «L'Osteria», «L’Osteria», «Bar & Co.», «Caffè (centro)», «Pizza+», «Èlite», «CAFFÈ», «PERÙ», due spazi; prefissi e suffissi ora cadono («Ros» con «Mario Rossi», «Anna» con «Annalisa Rossi», «ario» con «Mario Rossi»), sulla base passavano. 12 prove esistenti sui tre file verdi (343 su 343); le tre prove di R12 sul codice della base cadono (10 su 38). Verdetto parziale e non regge pieno perché il cosa_resta non è completo: dice solo il caso del nome di battesimo («Mario Bianchi» col locale «Mario»), non il verso del cognome: col locale «Garetti» passa «Luigi Garetti ha aperto la bottega nel 1950 in centro.» (anche «La Rosa», «Dal Verme», «Verdi»), e il rimedio proposto (elenco di sigle e città) questo verso non lo chiude. Resta anche, dentro la voce, l'apostrofo: col locale «Sant» passa «Mario Sant'Elia». Scritti nei nuovi difetti. Righe: lib/agenzia/analisi-dell-ordine-ad.ts:197-202 e :222."
+  },
+  {
+   "id": "R12-003",
+   "chiave": "architettura|il nome del locale si toglie anche dentro altre parole nel piano dell'ad",
+   "verdetto": "parziale",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k06 --base b1d24160fe928348ade1d367a88ba285930869db^ --file lib/agenzia/piano-completo-ad.ts --prove tests/unit/riparazione-r12-nome-del-locale-piano.test.ts --json"
+   },
+   "nota": "Revisore qa A, copia alla testa 51c2b37, batteria di circa 100 coppie (nome del locale, frase) passata da analisi, sito e piano, sulla base e sulla testa. La parte fatta regge: senzaIlNomeDelLocale è identica nei tre file; nessuna frase lecita che la base teneva cade alla testa; tengono «L'Osteria», «L’Osteria», «Bar & Co.», «Caffè (centro)», «Pizza+», «Èlite», «CAFFÈ», «PERÙ», due spazi; prefissi e suffissi ora cadono («Ros» con «Mario Rossi», «Anna» con «Annalisa Rossi», «ario» con «Mario Rossi»), sulla base passavano. 12 prove esistenti sui tre file verdi (343 su 343); le tre prove di R12 sul codice della base cadono (10 su 38). Verdetto parziale e non regge pieno perché il cosa_resta non è completo: dice solo il caso del nome di battesimo («Mario Bianchi» col locale «Mario»), non il verso del cognome: col locale «Garetti» passa «Luigi Garetti ha aperto la bottega nel 1950 in centro.» (anche «La Rosa», «Dal Verme», «Verdi»), e il rimedio proposto (elenco di sigle e città) questo verso non lo chiude. Resta anche, dentro la voce, l'apostrofo: col locale «Sant» passa «Mario Sant'Elia». Scritti nei nuovi difetti. Nel piano in più: il controllo di gioco e tabacco (piano-completo-ad.ts:327) usa il testo senza il nome del locale, quindi col locale «Tabacchi» passa «Nuovi tabacchi da pipa in vetrina.» e col locale «Sisal» passa «Punto Sisal aperto ogni giorno in centro.»; il cosa_resta non lo nomina. Gli esempi di R12 tengono («Tab» con «tabacchi», «Sigar» con «Sigari cubani», «Tabula» con «tabula rasa» lecita). Righe: piano-completo-ad.ts:305-310, :339, :327. Il file alla testa differisce dalla base solo per questo commit: i revert di R12-002 e R12-004 lo riportano com'era."
+  },
+  {
+   "id": "R12-007",
+   "chiave": "architettura|il nome del locale si toglie anche dentro altre parole nella bozza del sito dell'ad",
+   "verdetto": "parziale",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k06 --base 101547dc6c7bd7db1e144da91695e7e5b8371d08^ --file lib/agenzia/sito-dell-ordine-ad.ts --prove tests/unit/riparazione-r12-nome-del-locale-sito.test.ts --json"
+   },
+   "nota": "Revisore qa A, copia alla testa 51c2b37, batteria di circa 100 coppie (nome del locale, frase) passata da analisi, sito e piano, sulla base e sulla testa. La parte fatta regge: senzaIlNomeDelLocale è identica nei tre file; nessuna frase lecita che la base teneva cade alla testa; tengono «L'Osteria», «L’Osteria», «Bar & Co.», «Caffè (centro)», «Pizza+», «Èlite», «CAFFÈ», «PERÙ», due spazi; prefissi e suffissi ora cadono («Ros» con «Mario Rossi», «Anna» con «Annalisa Rossi», «ario» con «Mario Rossi»), sulla base passavano. 12 prove esistenti sui tre file verdi (343 su 343); le tre prove di R12 sul codice della base cadono (10 su 38). Verdetto parziale e non regge pieno perché il cosa_resta non è completo: dice solo il caso del nome di battesimo («Mario Bianchi» col locale «Mario»), non il verso del cognome: col locale «Garetti» passa «Luigi Garetti ha aperto la bottega nel 1950 in centro.» (anche «La Rosa», «Dal Verme», «Verdi»), e il rimedio proposto (elenco di sigle e città) questo verso non lo chiude. Resta anche, dentro la voce, l'apostrofo: col locale «Sant» passa «Mario Sant'Elia». Scritti nei nuovi difetti. Anche qui l'analogo di gioco e tabacco (sito-dell-ordine-ad.ts:311): col locale «Tabacchi» o «Sisal» passano le stesse frasi del piano. Righe: sito-dell-ordine-ad.ts:271-276 e :293."
+  },
+  {
+   "id": "R12-009",
+   "chiave": "microcopy|in modalità demo il modulo prodotto dice «pubblica prodotto» e «come la vede il cliente», ma i clienti non vedono niente",
+   "verdetto": "parziale",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k06 --base e3da4efa9dc1fd51203fb487d90655e4ba64989d^ --file components/seller/ProductForm.tsx,app/seller/products/new/page.tsx --prove tests/unit/riparazione-r12-demo-le-parole-dicono-il-vero.test.tsx --json"
+   },
+   "nota": "Revisore qa B, copia alla testa 51c2b37: la parte fatta regge. Fuori demo identico (space-y-f1 vale 0.5rem come space-y-2, tailwind.config.ts:172); la pagina di modifica e quella dell'amministratore non passano vetrinaNonVisibile, quindi uguali a prima. Commit 51c2b37 scritto a mano: giusto. Dà nome all'errore di profiles e aggiunge `if (errProfilo) return false` (new/page.tsx:125), stesso comportamento (profilo non letto → parole di sempre); la prova di struttura tests/unit/il-negoziante-giudicato-da-una-lettura-fallita.test.ts è rossa al file di 51c2b37^ (segnala page.tsx:106), verde alla testa, e torna rossa togliendo la sola riga `if (errProfilo)`: passa per la ragione giusta; prova rimessa di 51c2b37 con quella prova uscita 0 (rimessa_51c2b37); nessun'altra lettura cieca nella pagina (la regola su app/seller è verde). Verdetto parziale e non regge pieno perché il cosa_resta non è completo: in demo un panificio senza allergeni che clicca «Salva il prodotto» legge «Prima di pubblicare devi compilare: Allergeni, Ingredienti.» (ProductForm.tsx:1040-1041, provato a schermo), la stessa parola della voce; il cosa_resta non lo nomina. Il cosa_resta cita il toast a new/page.tsx:365-371, alla testa è a 383-389. Tre difetti minori nati dalla correzione, nei nuovi difetti.",
+   "rimessa_51c2b37": {
+    "uscita": 0,
+    "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k06 --base 51c2b3737117b5594b9c153fc49e906653b8383b^ --file app/seller/products/new/page.tsx --prove tests/unit/il-negoziante-giudicato-da-una-lettura-fallita.test.ts --json"
+   }
+  },
+  {
+   "id": "R12-010",
+   "chiave": "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k06 --base e42d7d1a08ff66a5a7cf9cf1f9a193536b479a0b^ --file lib/stripe/webhook/fascia-al-pagamento.ts,lib/stripe/webhook/ordini.ts,app/api/returns/create/route.ts --prove tests/unit/riparazione-r12-titoli-senza-faccine.test.ts,tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts,tests/unit/riparazione-r05-fascia-persa-avvisa-admin.test.ts --json"
+   },
+   "nota": "Revisore qa B: scansione Unicode dei sei file della voce (cancel, reject, cod, fascia-al-pagamento, ordini, returns/create): nessun titolo di notifica con faccine; restano due oggetti di email «💶» (fascia-al-pagamento.ts:173 e :237), già nei nuovi difetti di R12. Nessun codice confronta le notifiche per titolo (i doppioni si evitano con una chiave, comune.ts:144); grep dei 5 titoli vecchi e nuovi su tutto il deposito. 102 file di prove sui tre file e sulle guardie delle faccine: 670 verdi. Prove comuni firmate tenute da R12: fra base e testa cambia una riga ciascuna, solo il titolo atteso dello stesso toEqual, nessun expect tolto, nessuno .skip (letto da me e dal revisore B); ognuna, da sola, torna rossa togliendo la correzione di fascia-al-pagamento.ts, l'unico file che prova (prove_comuni). Con --file dei tre file insieme e la sola prova comune, prova-rimessa dà 1 (non_morde) su ordini.ts e returns/create: atteso, quelle due prove non leggono quei titoli; li copre la prova nuova di R12, nella rimessa della voce.",
+   "prove_comuni": [
+    {
+     "prova": "tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts",
+     "uscita": 0,
+     "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k06 --base e42d7d1a08ff66a5a7cf9cf1f9a193536b479a0b^ --file lib/stripe/webhook/fascia-al-pagamento.ts --prove tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts --json"
+    },
+    {
+     "prova": "tests/unit/riparazione-r05-fascia-persa-avvisa-admin.test.ts",
+     "uscita": 0,
+     "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k06 --base e42d7d1a08ff66a5a7cf9cf1f9a193536b479a0b^ --file lib/stripe/webhook/fascia-al-pagamento.ts --prove tests/unit/riparazione-r05-fascia-persa-avvisa-admin.test.ts --json"
+    }
+   ]
+  },
+  {
+   "id": "R12-011",
+   "chiave": "qa-flussi|rimettere «in vendita» un prodotto esaurito sulla sola categoria «alimentari»: il modulo dice «sottocategoria (opzionale)», poi il server rifiuta",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k06 --base f463e9df48691c85997ffc742355d230dd6a463e^ --file components/seller/ProductForm.tsx --prove tests/unit/riparazione-r12-esaurito-torna-in-vendita.test.tsx --json"
+   },
+   "nota": "Revisore qa B: 9 casi suoi montati a schermo più i 4 di R12, confrontati con salvataggio-tracciato.ts:405-429 e recesso-per-categoria.ts:132 (da esaurito, da bozza, da uno stato sconosciuto verso in vendita; bozza↔esaurito; radice Alimentari con e senza figli; radice Abbigliamento; in vendita senza cambio di categoria; da Panificio alla radice; da Abbigliamento alla radice Alimentari): tutti come il server; sulla base 4 su 9 divergevano. Modulo e server leggono le categorie allo stesso modo. 81 file di prove su ProductForm, pagina nuova e pagina di modifica più la regola dell'area venditore: 448 verdi. Il modulo serve anche alla modifica dell'amministratore, la cui PATCH non ha la regola: lì il modulo ora chiede la sottocategoria che la rotta non chiederebbe; non è una rottura (la regola legale è quella voluta), il buco è della rotta, nei nuovi difetti."
+  },
+  {
+   "id": "R12-015",
+   "chiave": "stati-ui|il nuovo prodotto si scrive dal browser dritto nel database: i controlli del server (bozza se mancano foto o descrizione) non si applicano",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k06 --base 2cbdf6604ceecca6cfbef54c1b7416d6fd80585c^ --file app/seller/products/new/page.tsx --prove tests/unit/riparazione-r12-nuovo-prodotto-dal-server.test.tsx,tests/unit/riparazione-r01-pubblica-dopo-il-successo.test.tsx --json"
+   },
+   "nota": "Revisore qa C, copia alla testa 51c2b37, con una prova temporanea sulla PATCH vera (salvaProdottoTracciato, salvaProdottoDalBrowser, friendlyError) e un finto solo per il database: senza foto, descrizione di soli spazi, sola radice Alimentari, Pane senza allergeni, Gastronomia, un 23514, un 403 → sempre bozza col motivo a video; la scheda completa va in vendita con una sola PATCH e la traccia prima draft dopo available. Rimettendo `status: payload.status` nell'inserimento (page.tsx:357) 2 prove su 5 di R12 diventano rosse. Nella pagina un solo .from('products'), sempre bozza; niente scritture in ProductForm, BulkPhotoCreate, ImportFromUrlBox. Permessi: PATCH con withSellerAnchePending e supaUtente, controllo del proprietario e .eq('seller_id'); nessun service role in scrittura. Grilletti e vincoli letti nelle migrazioni (bozza ammessa dal CHECK 071:43 e dalla regola d'inserimento 709:434; auto_republish esclude le bozze 071:55; controllo alimenti anche sull'UPDATE 195/363); il registro attività scrive 2 righe invece di 1, innocuo. Doppio clic: una sola pubblicazione; «Salva come bozza» senza PATCH. Con R12-009 sulla stessa pagina non si pestano. 40 file di prove su pagina e salva-dal-browser: 227 verdi, 1 saltata non legata. Prova comune firmata: solo aggiunte (il finto di salva-dal-browser e un expect), nessun expect tolto né .skip; il finto non nasconde casi coperti prima (prima la PATCH non esisteva); da sola torna rossa togliendo la correzione (prove_comuni).",
+   "prove_comuni": [
+    {
+     "prova": "tests/unit/riparazione-r01-pubblica-dopo-il-successo.test.tsx",
+     "uscita": 0,
+     "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k06 --base 2cbdf6604ceecca6cfbef54c1b7416d6fd80585c^ --file app/seller/products/new/page.tsx --prove tests/unit/riparazione-r01-pubblica-dopo-il-successo.test.tsx --json"
+    }
+   ]
+  }
+ ],
+ "campione": {},
+ "nuovi_difetti_visti": [
+  {
+   "titolo": "Se il locale si chiama come il cognome di una persona, quel nome passa nei testi dell'AD",
+   "dimensione": "architettura",
+   "severita": "minore",
+   "file": "lib/agenzia/analisi-dell-ordine-ad.ts:197",
+   "descrizione": "Anche piano-completo-ad.ts:305 e sito-dell-ordine-ad.ts:271. La rimozione del nome del locale, ora a parola intera, nasconde il cognome al controllo dei nomi di persona: col locale «Garetti», «Luigi Garetti ha aperto la bottega nel 1950 in centro.» passa in tutti e tre i file; col locale «Caffè di Prova» la stessa frase cade. Anche «La Rosa» con «Mario La Rosa», «Dal Verme» con «Giulia Dal Verme». C'era già sulla base; il cosa_resta di R12-001/003/007 dice solo il verso del nome di battesimo. Visto dal revisore qa A del collaudo K06 alla testa 51c2b37."
+  },
+  {
+   "titolo": "Col locale che finisce prima di un apostrofo, un cognome apostrofato passa il controllo dei nomi",
+   "dimensione": "architettura",
+   "severita": "minore",
+   "file": "lib/agenzia/analisi-dell-ordine-ad.ts:197",
+   "descrizione": "Col locale «Sant» passa «Mario Sant'Elia»: il controllo dei nomi tiene l'apostrofo dentro il cognome, la rimozione del nome del locale lo tratta come confine fra parole. Stessa funzione nel piano e nel sito. Resto della voce «il nome del locale si toglie anche dentro altre parole», non dichiarato nel cosa_resta. Revisore qa A di K06, testa 51c2b37."
+  },
+  {
+   "titolo": "Se il locale si chiama come una parola del gioco o del tabacco, quelle frasi passano nel piano e nel sito dell'AD",
+   "dimensione": "architettura",
+   "severita": "minore",
+   "file": "lib/agenzia/piano-completo-ad.ts:327",
+   "descrizione": "Anche sito-dell-ordine-ad.ts:311: il controllo di gioco e tabacco lavora sul testo senza il nome del locale. Col locale «Tabacchi» passa «Nuovi tabacchi da pipa in vetrina.»; col locale «Sisal» passa «Punto Sisal aperto ogni giorno in centro.»; «Gratta e vinci alla cassa ogni giorno.» coi locali «Gratta» o «Vinci». C'era già sulla base. Revisore qa A di K06, testa 51c2b37."
+  },
+  {
+   "titolo": "Il piano dell'AD lascia passare Snai e Lottomatica, che la bozza del sito invece ferma",
+   "dimensione": "architettura",
+   "severita": "minore",
+   "file": "lib/agenzia/piano-completo-ad.ts:176",
+   "descrizione": "L'elenco delle parole del gioco nel piano non ha snai, lottomatica, eurobet, goldbet, che sito-dell-ordine-ad.ts:244 ha: col locale «Caffè di Prova», «Punto Snai aperto ogni giorno in centro.» e «Ricevitoria Lottomatica aperta ogni giorno in centro.» passano nel piano e cadono nel sito. In Italia la pubblicità del gioco è vietata: rischio legale se il testo esce senza un'altra revisione. C'era già sulla base. Revisore qa A di K06, testa 51c2b37."
+  },
+  {
+   "titolo": "Un nome di persona scritto in maiuscolo non viene riconosciuto dal controllo dei nomi",
+   "dimensione": "architettura",
+   "severita": "minore",
+   "file": "lib/agenzia/nomi-di-persona.ts:35",
+   "descrizione": "Il controllo distingue maiuscole e minuscole: col locale «Caffè di Prova», «BARBARA Rossi accoglie chi arriva la mattina presto.» passa in analisi, piano e sito. C'era già sulla base. Revisore qa A di K06, testa 51c2b37."
+  },
+  {
+   "titolo": "In demo, salvando un prodotto senza allergeni, il modulo dice ancora «Prima di pubblicare devi compilare»",
+   "dimensione": "microcopy",
+   "severita": "minore",
+   "file": "components/seller/ProductForm.tsx:1040",
+   "descrizione": "Resto della voce sulle parole della modalità demo, non dichiarato nel cosa_resta di R12-009: un panificio in demo senza allergeni clicca «Salva il prodotto» e legge «Prima di pubblicare devi compilare: Allergeni, Ingredienti.» (ProductForm.tsx:1040-1041), provato a schermo dal revisore qa B di K06 alla testa 51c2b37."
+  },
+  {
+   "titolo": "In demo i pulsanti «Salva il prodotto» e «Salva come bozza» sembrano uguali",
+   "dimensione": "microcopy",
+   "severita": "minore",
+   "file": "components/seller/ProductForm.tsx:1688",
+   "descrizione": "Nato con R12-009. Anche :1696. La differenza è che il primo va in vendita da solo quando la vetrina diventa visibile, la bozza no: si legge solo nel messaggio dopo il clic (app/seller/products/new/page.tsx:387). Revisore qa B di K06, testa 51c2b37."
+  },
+  {
+   "titolo": "In demo il salvataggio di un prodotto conta come «prodotto pubblicato» nelle misure",
+   "dimensione": "analytics",
+   "severita": "minore",
+   "file": "app/seller/products/new/page.tsx:382",
+   "descrizione": "Nato accanto a R12-009: trackProductPublished parte anche quando i clienti non vedono il prodotto (vetrina non visibile), quindi il numero dei pubblicati cresce con prodotti invisibili. Revisore qa B di K06, testa 51c2b37."
+  },
+  {
+   "titolo": "Il commento sulla spunta del recesso è finito sopra la lettura della modalità demo",
+   "dimensione": "architettura",
+   "severita": "minore",
+   "file": "app/seller/products/new/page.tsx:96",
+   "descrizione": "Nato con R12-009: il blocco di commento su non_recedibile (righe ~96-109) ora sta sopra la nuova lettura della demo (riga 115), staccato dalla sua lettura (riga 136). Revisore qa B di K06, testa 51c2b37."
+  },
+  {
+   "titolo": "La guardia delle faccine di tutto il sito salta ancora i resi e l'ordine fantasma, che ora sono puliti",
+   "dimensione": "qa-flussi",
+   "severita": "minore",
+   "file": "tests/unit/onda3-cucitura-r06-010-nessun-avviso-comincia-con-una-faccina.test.ts:32",
+   "descrizione": "Righe 32-36, più l'elenco fisso in tests/unit/onda3-cucitura-emoji-giro2-titoli-senza-faccine.test.ts:69. Svuotando l'elenco dei file in attesa la guardia diventa rossa solo per gli oggetti 💶 di fascia-al-pagamento.ts; returns/create e ordini.ts passano. Finché restano nell'elenco, una faccina rimessa in un titolo non nominato dalla prova di R12 (per esempio il secondo ramo di fascia-al-pagamento.ts:145) non la vede nessuno. Revisore qa B di K06, testa 51c2b37."
+  },
+  {
+   "titolo": "La rotta dell'amministratore rimette in vendita un esaurito sulla sola radice Alimentari",
+   "dimensione": "qa-flussi",
+   "severita": "minore",
+   "file": "app/api/admin/products/route.ts:317",
+   "descrizione": "La creazione (POST, righe 254-259) ha la regola della sottocategoria, la modifica (PATCH, righe 317-336) no: una chiamata diretta mette un pane sulla radice, dove si accetta il recesso. C'era già sulla base; ora il modulo, che è lo stesso, la chiede, la rotta no. Revisore qa B di K06, testa 51c2b37."
+  },
+  {
+   "titolo": "Il rifiuto di un prodotto appena creato dice «con questa modifica» e «manca: Nome» anche se il nome c'è",
+   "dimensione": "microcopy",
+   "severita": "minore",
+   "file": "lib/products/prontoPerLaVendita.ts:282",
+   "descrizione": "Righe 282-287, mostrato da app/seller/products/new/page.tsx:405 dopo R12-015: il negoziante che ha appena creato il prodotto legge «Il prodotto è salvato in bozza, ma non è in vendita: Con questa modifica non può stare in vendita, manca: …». Il modulo conta il nome prima di togliere gli spazi (lib/products/schema.ts:164, min 3), il salvataggio li toglie (schema.ts:277): «Tè » con lo spazio della tastiera del telefono passa il modulo e poi la rotta risponde «manca: … Nome …». Provato con la rotta vera dal revisore qa C di K06, testa 51c2b37."
+  },
+  {
+   "titolo": "Il database accetta ancora dal browser un prodotto nuovo già «in vendita»",
+   "dimensione": "architettura",
+   "severita": "minore",
+   "file": "migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql:434",
+   "descrizione": "Righe 434-441: la regola d'inserimento su products non guarda status. Dopo R12-015 la pagina scrive sempre bozza, ma una pagina rimasta aperta col codice vecchio dopo il rilascio, o qualunque chiamata con la sessione del venditore, scrive status 'available' senza i controlli della scheda. È lo stesso confine che salvataggio-tracciato.ts:26-34 descrive per l'UPDATE: una regola delle pagine, non del dato. C'era già sulla base. Letto nelle migrazioni dal revisore qa C di K06."
+  }
+ ],
+ "revert_delle_non_fatte": {
+  "voci": [
+   "R12-002",
+   "R12-004",
+   "R12-005",
+   "R12-006",
+   "R12-012"
+  ],
+  "esito": "tornano come sulla base",
+  "come": "git diff --quiet 6fee797 51c2b37 su lib/agenzia/rapporto.ts, lib/agenzia/indirizzo-certo.ts e sulle cinque prove riparazione-r12-{voti-senza-google,obiettivo-recensioni,canali-e-tono-listino,canali-e-tono-risposte,indirizzo-stesso-negozio}: uguali alla base. lib/agenzia/piano-completo-ad.ts differisce dalla base solo per le righe del commit b1d24160 (R12-003), confrontate riga per riga; ogni revert tocca solo il file della sua voce e la sua prova."
+ },
+ "costo": "usage.cost_usd non esposto da get_session senza id alle 18:50 e alle 19:00 (il campo usage manca): costo non letto; 3 subagenti qa per R12"
+}
