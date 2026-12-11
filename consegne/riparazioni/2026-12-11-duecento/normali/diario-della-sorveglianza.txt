@@ -249,3 +249,4 @@
 2026-12-11 20:00 · onda 2 · verify verde su de1deecb (3049 file, 19231 prove, 688 s) · ramo spinto · nessun .sql cambiato, prove SQL non servono · C02 aperto (session_015BmpnY1soYKQfaMnj4uord)
 2026-12-11 20:05 · regia nono · K07 e C02 WORKING, nessuna figlia BLOCKED · 283 mila token: passaggio 9
 2026-12-11 20:36 · regia nono riaperta · K07 verdetto 2d5cf8b copiato, valida-collaudo ✅ · R13-001 rompe_altro: revert 318cf56c sul ramo del sito (settings.json uguale alla base) · R13-004 parziale tenuto · R13-005 regge · C02 rimanda il referto
+2026-12-11 20:40 · C02 · referto in controlli/C02.json: 7 voci rosse su 46, 3 nati minori · revert sul ramo del sito di R13-006/015, R13-003, R12-015, R11-012, R11-001 (un commit per voce); R13-010 tiene 4c374142 · applica a vuoto: 82 si chiudono (7 dall'onda 2), 101 aperte, 140 nati · verify in corso su 1ec81c9b

@@ -300,7 +300,8 @@
    "aperto": "2026-12-11 19:45",
    "nota": "solo R13-001, R13-004, R13-005 (senza verdetto da K06); senza ultracode, tetto 15 $, al massimo 3 subagenti; verdetto 2d5cf8b: R13-001 rompe_altro (sito aperto da un collegamento: il freno blocca ogni aiutante), R13-004 parziale (giudizio pieno, non rompe), R13-005 regge; 2 nati minori; valida-collaudo verde alle 20:36",
    "verdetto": "2d5cf8b",
-   "finita": true
+   "finita": true,
+   "costo_usd": 5.08
   }
  },
  "regista_prima": "session_015BmpnWcFiA5P1NKPp9d4Ft",
@@ -338,7 +339,10 @@
    "onda": 2,
    "integrazione": "de1deecb1d74d37da629c6ee30b686c7947773a9",
    "aperto": "2026-12-11 20:00",
-   "nota": "senza ultracode, tetto 20 $, al massimo 4 subagenti; verify della regia non rilanciato"
+   "nota": "senza ultracode, tetto 20 $, al massimo 4 subagenti; verify della regia non rilanciato",
+   "costo_usd": 10.88,
+   "referto": "controlli/C02.json (ricevuto con send_message, 20:32)",
+   "esito": "7 voci rosse (R11-001, R11-012, R12-015, R13-003, R13-010 solo referto, R13-006 e R13-015 stesso commit), 3 nati minori, 41 file guardati su 54"
   }
  },
  "integrazione_onda_1": "da72c34805e73a52564f633d2bf60900a3223767",
@@ -356,5 +360,7 @@
  "regista_ottavo_costo_usd": 7.91,
  "regista_nono": "session_015BmpnWQS4xR9HDq3epqijM",
  "integrazione_onda_2": "de1deecb1d74d37da629c6ee30b686c7947773a9 (R11, R12, R13 uniti senza conflitti; revert 92b97c6a di 64dd777f e de1deecb di 31d2f562; verify verde: 3049 file, 19231 prove; spinta 20:00)",
- "regista_decimo": "session_015BmpnYfF74SoW4a1XXTvTv (aperta 20:05, add_repo del sito fermo su un permesso: non ha unito niente; la regia nono riaperta alle 20:31)"
+ "regista_decimo": "session_015BmpnYfF74SoW4a1XXTvTv (aperta 20:05, add_repo del sito fermo su un permesso: non ha unito niente; la regia nono riaperta alle 20:31)",
+ "regista_decimo_costo_usd": 0.37,
+ "integrazione_onda_2_dopo_i_revert": "1ec81c9b (revert 318cf56c R13-001; b4595539 R13-006 e R13-015; 637ec253 R13-003; de5e5dee R12-015; 8b0c9aaa R11-012; 1ec81c9b R11-001; R13-010 tiene 4c374142 perché C02 dice che il codice regge). Verify in corso"
 }
