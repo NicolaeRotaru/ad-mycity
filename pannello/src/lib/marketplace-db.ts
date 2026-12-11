@@ -2,6 +2,7 @@
 // memoria dell'assistente. Usa Supabase/PostgREST via fetch (solo richieste GET).
 
 import { demoAttivo, metricheDemo } from "@/lib/demo";
+import { classificaPayout, haIncasso, riepilogaPayout } from "./payout-stato";
 import { esitoErroreLettura, ultimoOrdinePerCliente, raggruppaPerCliente, ordiniConOraLeggibile, letturaTroncata, limiteDaQs, richiestaCarrelli, creaMemoriaRipiego, totaleDaContentRange } from "@/lib/metriche-cabina";
 
 const URL = process.env.MARKETPLACE_SUPABASE_URL;
@@ -662,81 +663,44 @@ export async function getMargineReale(costoConsegna = 0): Promise<{ connected: b
 /**
  * RICONCILIAZIONE PAYOUT (Ondata 0.3) — i soldi dei negozi: chi è stato pagato e
  * chi no. Dai campi reali degli ordini (`seller_payout_cents`, `payout_status`,
- * `payout_at`, `refunded_amount_cents`), SENZA Stripe MCP. Bucket generici (non
- * dipende da una lista chiusa di stati): completato se c'è `payout_at`/stato di
- * successo, fallito se lo stato è di errore, altrimenti in attesa.
+ * `delivery_status`, `refunded_amount_cents`), SENZA Stripe. La classificazione è in
+ * `payout-stato.ts` (funzione pura, con test): pagato SOLO se `payout_status` è
+ * TRANSFERRED o PAID_MANUALLY, confronto per uguaglianza. La vecchia regex contava
+ * AWAITING_REMITTANCE («remit») come pagato: 62,54 € finti nel riquadro dell'11/12.
  */
 export async function getRiconciliazionePayout(): Promise<{ connected: boolean; [k: string]: any }> {
   if (!marketplaceDbConnected()) return { connected: false };
   try {
     const orders = await selectRows(
       "orders",
-      "select=payment_status,payment_method,seller_payout_cents,payout_status,payout_at,refunded_amount_cents,cash_collected_cents,total_price,created_at&limit=10000"
+      "select=payment_status,payment_method,seller_payout_cents,payout_status,payout_at,delivery_status,stripe_transfer_id,refunded_amount_cents,cash_collected_cents,total_price,created_at&limit=10000"
     );
-    // Ordini che generano un payout DOVUTO al negozio: pagati a carta, o COD incassato, o con payout già tracciato.
-    const conIncasso = orders.filter(
-      (o) => o.payment_status === "PAID" || (Number(o.cash_collected_cents) || 0) > 0 || o.payout_status != null || (Number(o.seller_payout_cents) || 0) > 0
-    );
+    const riepilogo = riepilogaPayout(orders);
 
-    const isOk = (s: any) => typeof s === "string" && /paid|complet|transfer|remit|success|done|settl/i.test(s);
-    const isFail = (s: any) => typeof s === "string" && /fail|error|revers|cancel|declin/i.test(s);
-
-    let completati = 0,
-      falliti = 0,
-      inAttesa = 0,
-      euroInAttesa = 0,
-      euroCompletati = 0;
+    // Gli ordini da riconciliare: solo quelli che chiedono un'azione (in attesa o falliti).
     const righe: any[] = [];
-    for (const o of conIncasso) {
-      const payout = (Number(o.seller_payout_cents) || 0) / 100;
-      const completo = o.payout_at != null || isOk(o.payout_status);
-      const fallito = isFail(o.payout_status);
-      let stato: "completato" | "fallito" | "in_attesa";
-      if (fallito) {
-        stato = "fallito";
-        falliti++;
-      } else if (completo) {
-        stato = "completato";
-        completati++;
-        euroCompletati += payout;
-      } else {
-        stato = "in_attesa";
-        inAttesa++;
-        euroInAttesa += payout;
-      }
-      if (stato !== "completato") {
-        righe.push({
-          data: o.created_at,
-          payout_eur: Math.round(payout * 100) / 100,
-          stato,
-          payout_status: o.payout_status || "(vuoto)",
-          metodo: o.payment_method || "—",
-        });
-      }
+    for (const o of orders.filter(haIncasso)) {
+      const classe = classificaPayout(o);
+      if (classe !== "in_attesa" && classe !== "fallito") continue;
+      righe.push({
+        data: o.created_at,
+        payout_eur: (Number(o.seller_payout_cents) || 0) / 100,
+        stato: classe,
+        payout_status: o.payout_status || "(vuoto)",
+        metodo: o.payment_method || "—",
+      });
     }
 
-    const rimborsiArr = orders.filter((o) => (Number(o.refunded_amount_cents) || 0) > 0);
-    const rimborsiEuro = rimborsiArr.reduce((s, o) => s + (Number(o.refunded_amount_cents) || 0), 0) / 100;
-
     const anomalie: { livello: "rosso" | "giallo"; testo: string }[] = [];
-    if (falliti > 0) anomalie.push({ livello: "rosso", testo: `${falliti} payout FALLITI da rilavorare` });
-    if (inAttesa > 0) anomalie.push({ livello: "giallo", testo: `${inAttesa} payout in attesa — €${Math.round(euroInAttesa * 100) / 100} dovuti ai negozi` });
-    if (rimborsiArr.length > 0) anomalie.push({ livello: "giallo", testo: `${rimborsiArr.length} ordini con rimborso (€${Math.round(rimborsiEuro * 100) / 100})` });
+    if (riepilogo.falliti > 0) anomalie.push({ livello: "rosso", testo: `${riepilogo.falliti} payout FALLITI da rilavorare` });
+    if (riepilogo.in_attesa > 0) anomalie.push({ livello: "giallo", testo: `${riepilogo.in_attesa} payout in attesa — €${riepilogo.euro_in_attesa} dovuti ai negozi` });
+    if (riepilogo.rimborsi > 0) anomalie.push({ livello: "giallo", testo: `${riepilogo.rimborsi} ordini con rimborso (€${riepilogo.rimborsi_euro})` });
 
     righe.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getTime());
 
     return {
       connected: true,
-      riepilogo: {
-        ordini_con_incasso: conIncasso.length,
-        completati,
-        in_attesa: inAttesa,
-        falliti,
-        euro_in_attesa: Math.round(euroInAttesa * 100) / 100,
-        euro_completati: Math.round(euroCompletati * 100) / 100,
-        rimborsi: rimborsiArr.length,
-        rimborsi_euro: Math.round(rimborsiEuro * 100) / 100,
-      },
+      riepilogo,
       anomalie,
       righe: righe.slice(0, 20),
     };
