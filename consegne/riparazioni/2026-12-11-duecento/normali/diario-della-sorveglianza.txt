@@ -174,3 +174,8 @@
 2026-12-11 12:17 · regia · passa a session_015BmpnZcYfABA6mDDCMAE8c (Regia terzo) · avvisati Regia secondo, R03 R04 R08 R10 K02 secondo K03 K04
 2026-12-11 12:19 · R10 · finita · guardia ✅ · referto ✅ 12 voci (9 riparate, 3 file altrui) · dato a K04 dopo R06
 2026-12-11 12:19 · K03 · ha aperto K03 2.0 (session_015BmpnZRtTQZ5hbs7PM4YsE) per i ricollaudi di R03 e R04
+2026-12-11 12:24 · Regia secondo · girati i messaggi (R08, K02 secondo, R03) · archiviata (8,43 $)
+2026-12-11 12:24 · K03 · finito (23,38 $, 418 mila token) · verdetto 5d4f4c7 già in collaudi/K03.json · archiviato · ricollaudi a K03 2.0
+2026-12-11 12:24 · R03 · fermo al tetto dei 6 agenti · deciso C: 001 tolta con due revert (non_fatto), 004 parziale, 009 parziale con serve_file_altrui · niente tetto alzato, niente correzione a mano
+2026-12-11 12:24 · R10 · 21,79 $ · le modifiche di 002 004 009 (senza commit) salvate in serve-file-altrui/R10.md · chiesta la prova nuova intera di 002
+2026-12-11 12:24 · K04 · R06 a metà: 14 prove rimesse a 0, quattro revisori qa sulle 15 voci

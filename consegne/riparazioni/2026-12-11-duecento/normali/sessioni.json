@@ -34,7 +34,7 @@
    "testa": "300541fc8267a017f77f6992a99bc6335c9c8efe",
    "finita": true,
    "costo_usd": 23.34,
-   "giro_correzione": "dato 12:11 su 001 004 009; 002 tolta col revert (falla riservata)"
+   "giro_correzione": "12:24 strada C: 001 tolta con due revert (non_fatto), 004 parziale, 009 parziale con serve_file_altrui; ricollaudo dei revert a K03 2.0"
   },
   "R04": {
    "id": "session_015BmpnYqcC7VTxCH4ZT1JF1",
@@ -111,7 +111,9 @@
    "partenza": "2026-12-11 10:12",
    "punta": "b0fe93aafb08a0c6781e799d4cc88573c355787c",
    "testa": "665cd4bcf57ca2bbf0f751e191d052284b11d004",
-   "finita": true
+   "finita": true,
+   "costo_usd": 21.79,
+   "serve_file_altrui_diff": "normali/serve-file-altrui/R10.md"
   }
  },
  "collaudatori": {
@@ -154,8 +156,9 @@
    ],
    "titolo": "K03",
    "verdetto": "5d4f4c7ea3cd2eac441b25112354953dc64a4128",
-   "costo_usd": 20.7,
-   "nota": "resta aperto per il ricollaudo dei giri di R03 e R04"
+   "costo_usd": 23.38,
+   "nota": "verdetto nella cartella; archiviato 12:24, i ricollaudi vanno a K03 2.0",
+   "finita": true
   },
   "K02 secondo": {
    "id": "session_015BmpnY6x9oG1BBuff8yEjY",
@@ -195,5 +198,6 @@
  },
  "regista_prima": "session_015BmpnWcFiA5P1NKPp9d4Ft",
  "regista_prima_costo_usd": 47.11,
- "regista_secondo": "session_015BmpnWhEMyvKqnzMuUKM6y"
+ "regista_secondo": "session_015BmpnWhEMyvKqnzMuUKM6y",
+ "regista_secondo_costo_usd": 8.43
 }
