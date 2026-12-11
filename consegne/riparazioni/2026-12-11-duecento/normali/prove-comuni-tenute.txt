@@ -33,3 +33,4 @@ tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts · R12 (onda 
 tests/unit/onda3-r01-002-rilascio-dietro-interruttore.test.ts · R13 (onda 2) · comune · 17:20 regia quinto
 tests/unit/riparazione-r05-fascia-persa-avvisa-admin.test.ts · R12 (onda 2) · comune (importa fascia-al-pagamento.ts e webhook/ordini.ts, finge lib/email/client.ts di R11) · 17:30 regia sesto
 tests/unit/riparazione-r03-foto-solo-si-vero.test.ts · R11 (onda 2) · comune (importa la rotta di R11 e extract-product, senza padrone nell'onda 2) · 17:36 regia sesto
+tests/unit/riparazione-r01-pubblica-dopo-il-successo.test.tsx · R12 (onda 2) · comune (importa app/seller/products/new/page.tsx di R12, finge @/lib/products/salva-dal-browser senza padrone nell'onda) · 18:08 regia sesto
