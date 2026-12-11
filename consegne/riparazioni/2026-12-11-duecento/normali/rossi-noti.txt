@@ -36,3 +36,4 @@ ramo K03 2.0 claude/gallant-babbage-b7k53y-duecento-k03
 finita K02 secondo
 ferma K03 2.0 5d4f4c7
 finita K04
+finita K03 2.0
