@@ -1,35 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 00:20",
+  "aggiornato": "2026-12-11 10:06",
   "scansioni": [
-    {
-      "quando": "2026-11-05 00:05",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/quadro.mjs": "0907fce973cb"
-      }
-    },
-    {
-      "quando": "2026-11-05 07:31",
-      "casa": "pannello",
-      "dimensione": "coerenza-azioni",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "pannello/src/app/api/moduli/lista/route.ts": "8babafdba8a8"
-      }
-    },
     {
       "quando": "2026-11-05 07:31",
       "casa": "pannello",
@@ -7480,7 +7452,37 @@
       }
     },
     {
-      "quando": "2026-12-11 00:20",
+      "quando": "2026-12-11 00:16",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "0ade205c2005",
+        "pannello/src/lib/ufficio/chat.ts": "977c6d64b3c2"
+      }
+    },
+    {
+      "quando": "2026-12-11 00:19",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "riguardati di nuovo dopo l unione di main (#1323): dentro Ufficio.tsx main porta solo RiquadroSveglia, fuori dalla chat",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "1a02a154c8d1",
+        "pannello/src/lib/ufficio/chat.ts": "977c6d64b3c2"
+      }
+    },
+    {
+      "quando": "2026-12-11 10:06",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
       "repo": "ad",
@@ -7491,17 +7493,11 @@
       "nota": "",
       "file": {
         "cervello/battito-giorni.mjs": "3af09a9f5513",
-        "cervello/censimento-guardiani.mjs": "1cc9c4e33835",
-        "cervello/chiusura-loop.mjs": "867a57e884d9",
-        "cervello/coerenza-fatti.mjs": "b8799e17bfc6",
-        "cervello/colore-messaggi.mjs": "b70040326b33",
-        "cervello/notizia.mjs": "5095b0083621",
-        "cervello/pagella-squadra.mjs": "2e5368afb14a",
-        "cervello/sveglie-senior.mjs": "3d84c850c4a4"
+        "cervello/chiusura-loop.mjs": "867a57e884d9"
       }
     },
     {
-      "quando": "2026-12-11 00:20",
+      "quando": "2026-12-11 10:06",
       "casa": "pannello",
       "dimensione": "coerenza-azioni",
       "repo": "ad",
@@ -7514,13 +7510,11 @@
         "pannello/src/app/api/ufficio/compito/risposta/route.ts": "05ba3481384b",
         "pannello/src/app/api/ufficio/compito/route.ts": "2ef4ded018cf",
         "pannello/src/app/api/ufficio/meteo/route.ts": "053e83de15e0",
-        "pannello/src/app/api/ufficio/route.ts": "e1e9bd83f524",
-        "pannello/src/app/api/ufficio/sveglia/route.ts": "d985ddabd9d7",
-        "pannello/src/app/api/ufficio/sveglie/route.ts": "df28df8e7478"
+        "pannello/src/app/api/ufficio/route.ts": "e1e9bd83f524"
       }
     },
     {
-      "quando": "2026-12-11 00:20",
+      "quando": "2026-12-11 10:06",
       "casa": "pannello",
       "dimensione": "robustezza-errori",
       "repo": "ad",
@@ -7534,21 +7528,16 @@
         "pannello/src/components/ufficio/Meteo.tsx": "bf416e683c04",
         "pannello/src/components/ufficio/Microfono.tsx": "42ed25aa8924",
         "pannello/src/components/ufficio/Pianta.tsx": "6ae9b002b84a",
-        "pannello/src/components/ufficio/RiquadroSveglia.tsx": "a26e1c42238b",
         "pannello/src/components/ufficio/Scheda.tsx": "4de54f862853",
-        "pannello/src/components/ufficio/Ufficio.tsx": "d6e1fcb5ab29",
+        "pannello/src/components/ufficio/Ufficio.tsx": "05b9b698eaa4",
         "pannello/src/components/ufficio/disegno/disegna.ts": "090bd58dcf75",
-        "pannello/src/lib/serratura.ts": "12a9d0384871",
         "pannello/src/lib/store.ts": "3ada029f9f0f",
         "pannello/src/lib/ufficio/battito.ts": "9f53d0aa0330",
-        "pannello/src/lib/ufficio/caccia.ts": "a7be9100f2a8",
-        "pannello/src/lib/ufficio/chat.ts": "e0618ff3977a",
+        "pannello/src/lib/ufficio/chat.ts": "e1c5ab8f513b",
         "pannello/src/lib/ufficio/compito.ts": "c21b5c241c1b",
         "pannello/src/lib/ufficio/leggi-compiti.ts": "d49bf1c696ec",
         "pannello/src/lib/ufficio/meteo.ts": "797a5a5d7a8e",
-        "pannello/src/lib/ufficio/risposta.ts": "43d0a0bef4db",
-        "pannello/src/lib/ufficio/sveglia.ts": "24c293e30463",
-        "pannello/src/lib/ufficio/via-ad.ts": "f3a4a0f5b1cb"
+        "pannello/src/lib/ufficio/risposta.ts": "43d0a0bef4db"
       }
     }
   ]

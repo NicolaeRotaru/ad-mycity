@@ -378,3 +378,54 @@ test("collaudo del 10/12: con la scrivania di un senior, un errore dopo il piano
   const lunghissima = [riga("L", "2026-12-09T21:00:00Z", "piano enorme", "parole".repeat(4000) + "x".repeat(4000))];
   assert.match(contestoChat(lunghissima, CHAT, "n"), /La risposta continuava: 28\.000 caratteri in tutto/);
 });
+
+// Nicola, 10/12/2026 23:33, foto della tendina: «migliora la lista delle chat e falla diventare un menu che si apre con
+// l'icona delle 3 righe orizzontali». Le righe si dividono in titolo e dettaglio, le archiviate vanno in fondo a parte.
+import { dopoArchivia, menuDelleChat, partiChat } from "./ufficio/chat.ts";
+
+test("il menu delle chat: titolo in grande, chi e quando sotto, «senza risposta» a parte", () => {
+  const lavoro = { id: "t-592b39", titolo: "Chiedi al Caffè di Piacenza il regime fiscale. Poi il canone", perche: "Senza il regime non si fa la fattura." };
+  const l = elencoChat([
+    rigaCoda("a", compitoCaccia("finanza"), "2026-12-10T00:36:00Z", "errore"),
+    rigaCoda("b", rispostaPer(lavoro, "È un negozio di prova, non serve."), "2026-12-10T11:50:00Z"),
+    rigaCoda(C1, "Cosa potresti fare adesso", "2026-12-08T16:23:00Z"),
+    rigaCoda("x2", "E per Natale?", "2026-12-08T16:40:00Z", "fatto", C1),
+    rigaCoda("f", compitoTurno(4, []), "2026-12-07T06:43:00Z"),
+  ]);
+  const per = Object.fromEntries(l.map((c) => [c.id, partiChat(c, q)]));
+  assert.deepEqual(per.a, { titolo: "finanza", dettaglio: "12-10T00:36", senzaRisposta: true }, "la caccia: chi caccia, e il guasto come etichetta");
+  assert.deepEqual(per.b, { titolo: "Chiedi al Caffè di Piacenza il regime fiscale. Poi il canone", dettaglio: "finanza · 12-10T11:50", senzaRisposta: false });
+  assert.deepEqual(per[C1], { titolo: "Cosa potresti fare adesso", dettaglio: "finanza · 12-08T16:40 · 2 messaggi", senzaRisposta: false });
+  assert.equal(per.f.titolo, "Turno dei senior");
+  for (const p of Object.values(per)) assert.doesNotMatch(p.titolo, /senza risposta|—/, "il titolo resta pulito");
+});
+
+test("il menu delle chat: archiviate in fondo e solo lì, gruppi vuoti via, ricerca senza accenti e con tutte le parole", () => {
+  const l = elencoChat([
+    rigaCoda("a", compitoCaccia("finanza"), "2026-12-10T00:36:00Z"),
+    rigaCoda("b", "Perché il Tropico non vende?", "2026-12-10T11:50:00Z", "errore"),
+    rigaCoda("c", "Prepara il bilancio", "2026-12-09T18:44:00Z"),
+    rigaCoda("d", "Che tipo è il titolare", "2026-12-09T19:18:00Z"),
+  ]);
+  const m = (cerca?: string) => menuDelleChat(l, { archiviate: ["c", "sparita"], attiva: "c", cerca, quando: q });
+  assert.deepEqual(m().map((g) => [g.chiave, g.righe.map((r) => r.id)]), [["tua", ["b", "d"]], ["caccia", ["a"]], ["archiviate", ["c"]]], "le tue in alto, le archiviate in fondo, nessun gruppo vuoto");
+  assert.deepEqual(m().at(-1)?.righe[0], { id: "c", titolo: "Prepara il bilancio", dettaglio: "finanza · 12-09T18:44", senzaRisposta: false, archiviata: true, attiva: true }, "la chat aperta si riconosce anche tra le archiviate");
+  assert.deepEqual(m("perche TROPICO").flatMap((g) => g.righe.map((r) => r.id)), ["b"], "senza accenti e senza maiuscole");
+  assert.deepEqual(m("tropico bilancio").flatMap((g) => g.righe.map((r) => r.id)), [], "ogni parola scritta deve esserci");
+  assert.deepEqual(m("senza risposta").flatMap((g) => g.righe.map((r) => r.id)), ["b"], "si trovano le chat rimaste senza risposta");
+  assert.deepEqual(m("finanza bilancio").flatMap((g) => g.righe.map((r) => r.id)), ["c"], "conta anche chi ha risposto");
+  // Collaudo del 10/12: il nome del gruppo e la data dentro la ricerca trovavano tutto («lavoro» 49 cacce su 49).
+  assert.deepEqual(m("cacce").flatMap((g) => g.righe.map((r) => r.id)), [], "il nome del gruppo non conta");
+  assert.deepEqual(m("12-10").flatMap((g) => g.righe.map((r) => r.id)), [], "la data non conta");
+  assert.deepEqual(m("   ").length, 3, "solo spazi: nessun filtro");
+  assert.deepEqual(menuDelleChat([], { archiviate: [], attiva: null, quando: q }), [], "nessuna chat, nessun gruppo");
+});
+
+test("archiviare un'altra chat dal menu non chiude quella aperta; archiviare quella aperta sì", () => {
+  // Collaudo del 10/12/2026, il bloccante: dalla chat del Tropico, archiviare una caccia faceva partire la risposta in
+  // scrittura in una chat nuova, a un altro senior.
+  assert.deepEqual(dopoArchivia(["x"], "caccia", true, "tropico"), { archiviate: ["x", "caccia"], chiudiAperta: false });
+  assert.deepEqual(dopoArchivia(["x"], "tropico", true, "tropico"), { archiviate: ["x", "tropico"], chiudiAperta: true });
+  assert.deepEqual(dopoArchivia(["x", "tropico"], "tropico", false, "tropico"), { archiviate: ["x"], chiudiAperta: false }, "riportare non chiude");
+  assert.deepEqual(dopoArchivia(["x"], "x", true, null), { archiviate: ["x"], chiudiAperta: false }, "due volte non fa doppioni");
+});

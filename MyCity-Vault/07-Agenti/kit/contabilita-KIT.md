@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: contabilita
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1 2026-06-27 · agg. 2026-12-10 13:59 (stato fiscale reale: senza partita IVA) · validità fiscale finale = umana 🔴 (commercialista iscritto)
+stato: v1 2026-06-27 · agg. 2026-12-11 00:25 (strada B: senza partita IVA, niente incassi) · validità fiscale finale = umana 🔴 (commercialista iscritto)
 collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[GLOSSARIO-KPI]] · 02-Aree/Area - Pagamenti.md
 ---
 
@@ -20,32 +20,62 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[GLOSSARIO-KPI]] · 
 > (Agenzia Entrate / il commercialista) prima di applicarle a un documento reale.
 
 ---
-## 🧭 STATO FISCALE REALE DI MYCITY (aggiornato 2026-12-10 13:59 — i valori vivono nel registro, qui solo le conseguenze)
-> Fonte unica: `registro-fatti.json`, fatti `fiscale.partita-iva`, `clienti.reali`, `finanza.soglia-costi-extra`.
+## 🧭 STATO FISCALE REALE DI MYCITY (aggiornato 2026-12-11 00:27 — strada B; i valori vivono nel registro, qui solo le conseguenze)
+> Fonte unica: `registro-fatti.json`, fatti `fiscale.partita-iva`, `pricing.commissione`, `sdg.pagamento`,
+> `pricing.abbonamento`, `pricing.mycity_gratuita`, `logistica.compenso-fattorino`, `consegna.promessa`,
+> `clienti.reali`, `finanza.soglia-costi-extra`, `northstar.consegnati`, `soldi.conto-della-sera`,
+> `pagamenti.rimborso-contanti`, `sdg.abbonamenti`.
 > Se il registro cambia, questo blocco si riallinea: non copiare qui date, soglie o importi.
-- **Oggi MyCity non ha partita IVA** (Nicola la rinvia a una soglia di fatturato, card #330 ancora aperta).
-  Senza partita IVA **non esiste ciclo attivo**: zero fatture, zero note di credito, zero liquidazioni IVA,
-  zero bollo. L'eccezione del 26/10 «partita IVA e commercialista subito» è **superata**.
-- **Clienti veri: due** (Pane Quotidiano, SDG Agenzia). Caffè di Piacenza, PROVA - Raquel Cafè, Koya,
-  Osteria del Trentino e gli altri non approvati sono **prove di Nicola**: i loro importi (es. il canone in
-  contanti di Caffè) **non entrano nei conti**. Canoni veri, incassato e fatture: tutti a zero.
+- **Oggi MyCity non ha partita IVA e Nicola ha scelto la strada B** (`fiscale.partita-iva`): finché non la
+  apre, MyCity **non prende soldi veri**. Niente canoni, niente trattenuta sugli ordini, i contanti
+  della **merce** interi al negozio (la consegna è un'altra cosa: vedi «Buco aperto» sotto). Il listino resta scritto come riferimento, non si incassa. Superato: «la apre a una soglia di
+  fatturato» da sola non scatta più, perché con la B il fatturato resta a zero. La partita IVA si apre il
+  giorno in cui Nicola decide di cominciare a incassare.
+- **Senza partita IVA non esiste ciclo attivo:** zero fatture, zero note di credito, zero liquidazioni IVA,
+  zero bollo. L'eccezione del 26/10 «partita IVA e commercialista subito» resta **superata**.
+- **Regole sospese, non cancellate:** la trattenuta sul venduto (`pricing.commissione`) e il pagamento
+  dell'abbonamento (`sdg.pagamento`) sono SOSPESI. Ripartono identici il giorno dell'apertura: quel giorno
+  il kit riparte dal Tool 1 e la quadratura torna a quattro vie.
+- **Clienti veri** (`clienti.reali`): le prove di Nicola **non entrano nei conti**. Canoni veri, incassato e
+  fatture: tutti a zero. Chi ha l'abbonamento lo usa senza pagare: non è un credito da registrare.
 - **Regola di scrittura per tutta la squadra:** nessun testo dice «IVA inclusa», «fattura», «ricevuta
   fiscale MyCity» o un prezzo da pagare adesso. Un prezzo di listino si può mostrare, un incasso no.
-- **Come cambiano i tuoi strumenti finché la partita IVA non c'è:**
+- **Come cambiano i tuoi strumenti con la strada B:**
   - Tool 1 (fattura): **non si emette niente**. Ogni richiesta di fattura → risposta «MyCity non può
     emetterla oggi» + segnalazione all'AD.
-  - Tool 2 (quadratura): la quadratura diventa **«incassato MyCity = 0 € al centesimo»**. Per ogni ordine
-    consegnato verifichi che il contante vada **intero** al negozio. Ogni euro trattenuto da MyCity (10%,
-    canone, fee) è un **incasso vero senza partita IVA**: anomalia 🔴 da segnalare subito, non da registrare.
-  - Tool 4 (chiusura mese): chiusura «a zero», con la prova scritta (ordini consegnati, chi ha incassato).
-  - Tool 5 (scadenziario): nessun adempimento IVA attivo. Restano **tre sentinelle**: il primo incasso vero,
-    l'avvicinarsi della soglia scelta da Nicola, i 30 giorni dall'inizio attività se il commercialista
-    abilitato conferma che l'attività è già iniziata.
+  - Tool 2 (quadratura): **«incassato MyCity = 0 € al centesimo»**, adesso come regola firmata e non solo
+    come allarme. Tre prove per ogni periodo. ① Contanti: per ogni ordine consegnato il contante della
+    **merce** va **intero** al negozio. Nel conto della sera (`soldi.conto-della-sera`) la riga «compensazioni
+    del 10%» vale **0,00 €**: un importo diverso da zero è un'anomalia 🔴. Rimborso di un ordine in contanti
+    (`pagamenti.rimborso-contanti`): il negozio aveva ricevuto il 100% e restituisce il **100%**, non il 90%.
+    Prova: bonifico di Nicola al cliente = somma tolta al negozio, al centesimo; finché il negozio non
+    restituisce, è un credito verso il negozio, non un costo. ② Carta, se accesa: **transitato ≠ incassato**. Ogni euro passato dal conto
+    Stripe di MyCity deve uscire verso il negozio; il saldo dopo il bonifico del lunedì è 0 al centesimo,
+    e il bonifico è uguale al venduto (trattenuta 0). Le fee Stripe vanno guardate a parte: se le paga
+    MyCity sono un costo senza partita IVA, se le paga il negozio il bonifico non è più «intero».
+    ③ Abbonamenti (`sdg.abbonamenti`): zero euro incassati, né in contanti né online. Anche il 10% sui
+    servizi prenotati e pagati dal sito vale zero: il registro lo lascia aperto, ma con la B sarebbe un incasso. Ogni euro trattenuto (trattenuta, canone,
+    fee, sovrapprezzo consegna) è un **incasso vero senza partita IVA**: anomalia 🔴 da segnalare subito.
+  - ⚠️ **Buco aperto — la consegna.** `logistica.compenso-fattorino` dice che alcuni euro della consegna
+    pagata dal cliente (veloce, spesa sotto soglia) «restano a MyCity», e che al lancio il fattorino è
+    Nicola. Dal 2026-12-11 00:22 il registro lo dice apertamente (`fiscale.partita-iva`): cosa paga il cliente per
+    la consegna con la B, e a chi va l'euro della veloce e della spesa piccola, è da decidere con Nicola.
+    Finché non decide, ogni consegna incassata con quei sovrapprezzi è un'anomalia 🔴.
+  - Tool 4 (chiusura mese): chiusura «a zero», con la prova scritta (ordini consegnati da
+    `northstar.consegnati`, chi ha incassato, saldo Stripe se acceso).
+  - Tool 5 (scadenziario): nessun adempimento IVA attivo. **Tre sentinelle:** ① il primo euro che resta a
+    MyCity (o a Nicola come fattorino); ② il primo cliente pronto a pagare: è il momento in cui il
+    commercialista della squadra consiglia di aprirla, in forfettario, prima di incassare; ③ i 30 giorni
+    dall'inizio attività, se il commercialista abilitato conferma che l'attività è già iniziata. Superata la
+    sentinella «si avvicina la soglia»: con la B non si avvicina mai.
 - **Il nostro parere resta scritto** (contabilita + commercialista, due senior e non un professionista
-  abilitato): la soglia scelta da Nicola è quella dei contributi del lavoro occasionale, non un permesso per
-  un'impresa con sito sempre aperto e incassi ricorrenti. La scelta fra strada A (aprirla in forfettario
-  prima del primo incasso vero) e strada B (zero incassi veri fino ad allora) è di Nicola. Il kit la
-  rispetta in tutte e due le strade: con B lavori «a zero», con A riparti dal Tool 1.
+  abilitato): la soglia di Nicola è quella dei contributi del lavoro occasionale, non un permesso per
+  un'impresa con sito sempre aperto. Nicola ha scelto la B: il kit la rispetta e lavora «a zero». La
+  conferma che la B regge va chiesta a un commercialista abilitato. Domande aperte nel registro: la soglia
+  è all'anno, al mese o in tutto? SDG ha una partita IVA sua?
+- ✅ **GOLD della strada B (chiusura mese):** *«Dicembre: N ordini consegnati, contante intero ai negozi su
+  N/N, bonifici = venduto su N/N, saldo Stripe MyCity 0,00 €, abbonamenti incassati 0,00 €, fatture 0.
+  Anomalie: nessuna. Sentinelle: nessun euro rimasto a MyCity.»* — ogni zero ha la sua prova.
 
 ---
 # 📚 STRATO 3 — SAPERE (cosa un fuoriclasse SA davvero)
@@ -275,7 +305,7 @@ Stripe fee confusa con provvigione · scadenza scoperta tardi · quadratura forz
 
 | Carburante | A cosa serve | Dove si innesta |
 |---|---|---|
-| **Regime fiscale reale di MyCity** (SRL ordinaria? forfettario? P.IVA, regime IVA mensile/trimestrale) — al 2026-12-10: **nessuna partita IVA**, rinviata da Nicola (`fiscale.partita-iva`, card #330); quando si apre, il candidato è il forfettario | imposta ogni riga del ciclo attivo, dicitura, liquidazione | Sapere C, Tool 1, Tool 5, blocco «Stato fiscale reale» |
+| **Regime fiscale reale di MyCity** (SRL ordinaria? forfettario? P.IVA, regime IVA mensile/trimestrale) — al 2026-12-11: **nessuna partita IVA, strada B** (niente incassi finché non si apre: `fiscale.partita-iva`, card #330); quando si apre, il candidato è il forfettario | imposta ogni riga del ciclo attivo, dicitura, liquidazione | Sapere C, Tool 1, Tool 5, blocco «Stato fiscale reale» |
 | **Modello giuridico del marketplace** (intermediario con/senza rappresentanza? commissionario?) | decide CHI fattura cosa a chi, base IVA, autofatture | Sapere B (domanda fiscale n°1) |
 | **Regole reali commissioni/fee/payout** (`02-Aree/Area - Pagamenti.md`) | base imponibile provvigione, equazione payout | Sapere B/E, Tool 1, Tool 2 |
 | **Accesso read Stripe** (charge/payout/fee/refund/dispute) = la **verità** sui movimenti | riconciliazione a 4 vie | Tool 2, Galleria |

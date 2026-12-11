@@ -109,6 +109,23 @@ MyCity è giovane e a **basso volume**: questo cambia tutto.
 - **Fiducia > trucco** (città piccola, ci si conosce): zero dark pattern, fee trasparenti, nessuna prova sociale
   finta. Una leva che irrita il cliente è un prestito sul futuro che paghi col passaparola negativo.
 - Ogni proposta deve poter rispondere SÌ a: *"so quanti € fa, a quale margine, e ho una soglia per ucciderla se sbaglio?"*.
+- **Strada B — ricavo zero per costruzione** (Nicola, 2026-12-11 00:10; fatti `fiscale.partita-iva`,
+  `pricing.commissione`). Finché MyCity non apre la partita IVA non incassa canoni e non trattiene il 10%.
+  Cinque riflessi, imparati sulle card del compenso ai portatori e del buono da 5 € (notizia n-04e9c544a8):
+  ① **ogni leva che PAGA qualcuno si congela** (compenso in denaro a chi porta negozi, sconto pagato da MyCity):
+  non c'è un incasso da cui pagarla né una posizione fiscale per documentarla. Senza il 10% lo sconto costa
+  intero: su 20 € di pane un buono da 5 € costava 3 € netti (5 − 2 di commissione), oggi 5 €.
+  ② **«paghiamo solo quando incassiamo» si protegge da sola**, ma vuol dire anche premio zero: l'unico incentivo
+  del portatore è il valore per i suoi soci o clienti (entrano gratis, tengono tutto il venduto).
+  ③ **il gratis di oggi si dice insieme al 10% di domani**, nella stessa frase. Se no, il giorno della partita IVA
+  diventa un'esca, e la figuraccia la paga l'associazione che ci ha presentati.
+  ④ **la leva viva è il volume** (negozi che vendono davvero) più un **conto ombra**: ogni settimana, quanto MyCity
+  avrebbe incassato (10% del venduto + canoni accettati). Così il giorno della partita IVA si decide sui numeri,
+  non sulla soglia dei 5.000 € di fatturato, che con ricavo zero non arriva mai.
+  ⑤ **sul sito i codici sconto sono spenti** (`CODICI_SCONTO_IN_CASSA = false` in `lib/funzioni-al-lancio.ts`) e,
+  riaccesi, lo sconto lo pagherebbe il negozio: il suo netto si calcola sul totale già scontato. Prima di proporre
+  uno sconto «pagato da MyCity», chiedi a @tech chi lo paga davvero nel codice. (Letto sulla copia del sito del
+  2026-12-10 03:20; il codice calcola ancora il 10%, `lib/stripe/client.ts` riga 487.)
 
 ---
 # 🛠️ STRATO 4 — TOOLKIT (gli strumenti passo-passo)
