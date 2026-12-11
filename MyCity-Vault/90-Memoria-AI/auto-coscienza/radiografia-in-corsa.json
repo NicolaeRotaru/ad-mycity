@@ -3,65 +3,6 @@
   "aggiornato": "2026-12-11 18:05",
   "scansioni": [
     {
-      "quando": "2026-11-15 07:49",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "costruttore della restrizione #956",
-      "trovati": 0,
-      "schede": [],
-      "nota": "AR-962: il blocco del glossario gira a ogni giro dopo quello dei rischi. giro.sh non ha set -e, quindi un rc diverso da 0 non ferma il giro; esito_righe 6 tiene la riga del verdetto; rc=2 cambia il titolo del vincolo in «guardiano cieco»; il vincolo è consumato nel prompt. Nessun riferimento al sorvegliante uscito.",
-      "file": {
-        "cervello/giro.sh": "c5281bcb6759"
-      }
-    },
-    {
-      "quando": "2026-11-15 07:49",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "costruttore della restrizione #956",
-      "trovati": 0,
-      "schede": [],
-      "nota": "AR-962: glossario-kpi.mjs è puro, senza import. Il guardiano, prima di eseguire le vetrine, svuota l'ambiente (restano PATH, HOME, lingua e fuso) e chiude scrittura su disco (anche createWriteStream e open in scrittura), lancio di programmi, rete (http, https, http2, net, tls, dgram, dns, fetch, WebSocket) e lettura dei .env, anche via process.loadEnvFile. Limite dichiarato nel file: un modulo nativo o process.binding aggirerebbero la barriera; oggi le vetrine non ne usano. La prova distruttiva sul server finto la fa il collaudo.",
-      "file": {
-        "cervello/glossario-kpi-check.mjs": "81ae86052237",
-        "cervello/glossario-kpi.mjs": "8179525d1c94"
-      }
-    },
-    {
-      "quando": "2026-11-15 08:08",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "c06067f267c4",
-        "cervello/riparazione/freno-subagenti.mjs": "5ca09cfca18e"
-      }
-    },
-    {
-      "quando": "2026-11-15 10:16",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "854922c3e3c2",
-        "cervello/riparazione/freno-subagenti.mjs": "5ca09cfca18e"
-      }
-    },
-    {
       "quando": "2026-11-15 10:30",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
@@ -7495,6 +7436,81 @@
       "nota": "ritoccata solo l'ora nel commento della mappa (12:55 diventa 12:50): nessuna riga di codice cambiata",
       "file": {
         "cervello/allocazione-check.mjs": "26eae96e7189"
+      }
+    },
+    {
+      "quando": "2026-12-11 17:01",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/regia-ai/SKILL.md": "14d513181766",
+        ".claude/skills/video-virali/SKILL.md": "f56327c005e3"
+      }
+    },
+    {
+      "quando": "2026-12-11 17:01",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/ai-act.md": "1e8a47b8d999",
+        ".claude/agents/ai-designer.md": "549a75f78db8",
+        ".claude/agents/ai-video.md": "17b5b54d80fa",
+        ".claude/agents/brand-identity.md": "e1e80439f35d",
+        ".claude/agents/claim-pubblicitari.md": "dc922cef8f04",
+        ".claude/agents/content-social.md": "82221ee889c5",
+        ".claude/agents/copywriter-campagne.md": "60b82f5fb84f",
+        ".claude/agents/correttore-bozze.md": "3129b6c1bfb4",
+        ".claude/agents/direttore-creativo.md": "925045369772",
+        ".claude/agents/diritti-e-liberatorie.md": "56112a5875f6",
+        ".claude/agents/montatore-video.md": "7545628079f1",
+        ".claude/agents/motion-designer.md": "4c27f0441059",
+        ".claude/agents/qa-designer.md": "338d3fc48c23",
+        ".claude/agents/regista-virale.md": "0c6ec2709c88",
+        ".claude/agents/storyteller-botteghe.md": "96f749b84fa6",
+        ".claude/agents/tecnico-video-ai.md": "227da2dcd785"
+      }
+    },
+    {
+      "quando": "2026-12-11 17:01",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/battito-giorni.mjs": "3af09a9f5513",
+        "cervello/censimento-macchina.mjs": "f6e1c4a169df",
+        "cervello/chiusura-loop.mjs": "867a57e884d9"
+      }
+    },
+    {
+      "quando": "2026-12-11 17:24",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/regia-ai/SKILL.md": "8f2c798ac890",
+        ".claude/skills/video-virali/SKILL.md": "f56327c005e3"
       }
     },
     {
