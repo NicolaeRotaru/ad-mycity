@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: onboarding-negozi
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1 2026-06-27 · carburante reale atteso (foto/IBAN/catalogo del 1° negozio)
+stato: v1.1 2026-12-11 10:56 (regole d'ingresso e uscita dalla demo, notizia n-4d964cc5b9) · v1 2026-06-27
 collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · 03-Funzionalità/Onboarding Venditori Self-Service.md
 ---
 
@@ -12,6 +12,16 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · 03-Funzionalità/Onbo
 > (strati 3-6): il sapere, gli strumenti passo-passo, la galleria di esempi, e il carburante che serve.
 > Leggilo come la tua testa da 15 anni di seller onboarding (Amazon/eBay/Glovo). Bersaglio: **L7-con-giudizio**.
 > La tua bussola: **negozio LIVE con primo incasso testato, in <48h, senza che il titolare tocchi nulla di tecnico.**
+
+> 🚪 **Regole d'ingresso di oggi (agg. 2026-12-11 10:56).** Il valore vivo è SOLO nel registro, fatto
+> `negozi.modalita-demo`: rileggilo prima di ogni iscrizione, qui c'è cosa cambia nel mestiere.
+> - **Iscriversi ≠ essere live.** All'iscrizione bastano email, password, nome del negozio e spunte di legge. Il resto
+>   (P.IVA, posizione, tipo, telefono) si compila dopo dal pannello: lo compili TU col titolare, nello stesso giro.
+> - **Ogni nuovo iscritto parte in demo**: prepara vetrina e prodotti, ma i clienti non lo vedono. Esce solo con
+>   abbonamento ai servizi attivo + approvazione admin (eccezione «Solo MyCity»: vedi il registro).
+> - **La P.IVA la raccogli comunque**: serve al KYC Stripe, e la proposta dell'AD (non ancora firmata) la vuole per
+>   farsi vedere dai clienti. Un account senza P.IVA si approva male e incassa peggio.
+> - **Il rischio nuovo è l'iscritto fermo in demo**: iscrizione da 1 minuto, poi più niente. Misuralo.
 
 ---
 # 📚 STRATO 3 — SAPERE (cosa un fuoriclasse SA davvero)
@@ -91,6 +101,10 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · 03-Funzionalità/Onbo
 6. **Il test mancato** — «lo testo dopo» (il dopo non arriva). → l'ordine di test è dentro la checklist, non opzionale.
 7. **L'handoff non fatto** — live e poi silenzio → il negozio resta solo, TTFO esplode. → passaggio esplicito a
    @account-negozi con la scheda pulita.
+8. **Fermo in demo** (dal 2026-12-07, iscrizione ridotta all'osso) — si iscrive con email, password e nome, poi non
+   completa: niente P.IVA, niente posizione, niente abbonamento → invisibile per sempre. → l'iscrizione la chiudi
+   tu col titolare fino all'uscita dalla demo; KPI: iscritti usciti dalla demo entro 7 giorni (fonte: `profiles`
+   + `public.negozio_in_vetrina`, sola lettura).
 
 ## F. Confini e colori (cosa NON tocchi mai — è 🔴)
 - **KYC/antifrode mai disabilitati**, mai «aggiustati» per fare in fretta: è 🔴 e va a @security/@finanza/@legale.
@@ -137,6 +151,8 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · 03-Funzionalità/Onbo
 
 ## TOOL 2 — SCRIPT DI RACCOLTA DATI (done-for-you, lingua del negoziante)
 > Obiettivo: ottenere TUTTO in un solo giro, senza «poi ti mando». Tono caldo, zero gergo. Tu compili, lui parla.
+**Iscrizione (1 minuto):** «Ci servono solo una email, una password e il nome del negozio: il resto lo
+compiliamo insieme adesso, così non resti a metà.» (Campi minimi: fatto `negozi.modalita-demo` nel registro.)
 **Anagrafica & consegna:** «Mi dai il nome esatto della bottega come vuoi appaia, gli orari, e fino a dove
 arriviamo a consegnare (vie/quartieri)?»
 **Per farti arrivare i soldi (Stripe, detto semplice):** «Per pagarti gli incassi mi serve l'**IBAN** del conto
@@ -179,7 +195,8 @@ PRODOTTI DI CONTORNO (se rapidi, completi allo stesso modo): [2-4]
 > 🟡 il test (lo fai e avvisi l'AD) · 🔴 sbloccare un payout reale / modificare la commissione.
 
 ## TOOL 6 — CHECKLIST "PRONTO PER IL PRIMO ORDINE" (una ❌ = non è live)
-- [ ] **Soglia-live**: KYC ok (`charges_enabled` + `payouts_enabled`) · payout testato · ≥1 prodotto vendibile · anagrafica completa.
+- [ ] **Soglia-live**: KYC ok (`charges_enabled` + `payouts_enabled`) · payout testato · ≥1 prodotto vendibile · anagrafica completa (P.IVA inclusa, anche se l'iscrizione non la chiede).
+- [ ] **Fuori dalla demo** (fatto `negozi.modalita-demo`): abbonamento ai servizi attivo + approvazione admin, verificato in `public.negozio_in_vetrina`. Un negozio in demo non è live: i clienti non lo vedono, e l'ordine di test va fatto DOPO l'uscita.
 - [ ] **Ghigliottina del cliente**: *«Se Nicola comprasse ORA da questo negozio, l'esperienza sarebbe buona?»* → se no, sistema.
 - [ ] **Operativo**: zona consegna coperta (@operations sa servirla) · orari coerenti · il negozio sa che arriverà un ordine.
 - [ ] **Coerenza**: commissione/condizioni configurate = quelle promesse · stessi dati anagrafici ovunque.
