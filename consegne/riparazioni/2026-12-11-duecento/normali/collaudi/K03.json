@@ -5,7 +5,7 @@
     "R09",
     "R03"
   ],
-  "aggiornato": "2026-12-11 12:40",
+  "aggiornato": "2026-12-11 12:50",
   "finita": true,
   "parziale": true,
   "voci": [
@@ -278,36 +278,6 @@
       "nota": "Ricollaudo dopo il giro di correzione (eaa48f1). Le due prove comuni adattate reggono alla lettera: i-servizi-sono-tre-e-l-abbonamento-sta-in-dashboard (93 expect e 25 casi prima e dopo, solo il testo atteso «non è ancora visibile» → «non è sul marketplace», anche nel not.toContain) e riparazione-r07-demo-vetrina-gratis (12 expect e 4 casi prima e dopo); togliendo la correzione tornano rosse sul comportamento (uscita 0 tutte e due). I testi ora non promettono la vetrina a nessuno e i titoli non dicono più «ancora». Ma lo stato nuovo per chi ha scelto solo i servizi gira solo nella prova: nessun chiamante passa suMyCity (components/seller/RiquadroAbbonamento.tsx:69 chiama statoRiquadro(p.attivo, approvato ? inVetrina : null); app/seller/dashboard/page.tsx:287 chiama statoDelNegozio(approvato, …); app/api/seller/preventivo/route.ts e components/seller/preventivo-agenzia.ts non lo hanno), quindi i rami «fuori» e «solo_servizi» e i loro testi sono codice morto. Chi ha scelto solo i servizi legge il testo generico, come chi aspetta davvero la vetrina: la parte di K01 «statoRiquadro non distingue chi ha scelto solo i servizi» resta aperta sul sito."
     },
     {
-      "id": "R03-001",
-      "chiave": "api-backend|la decisione sulla segnalazione e lo stato vero della recensione possono dire due cose diverse",
-      "verdetto": "rompe_altro",
-      "giudizio": "pieno",
-      "lenti": [
-        "chiude_tutta",
-        "nata_rotta"
-      ],
-      "rimessa": {
-        "uscita": 0,
-        "comando": "git -C ../wt-a checkout --quiet --detach 300541fc8267a017f77f6992a99bc6335c9c8efe && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-a --base 9e9d1a0^ --file app/admin/segnalazioni/page.tsx,app/api/admin/segnalazioni/accogli/route.ts --prove tests/unit/riparazione-r03-decisione-e-recensione-allineate-rotta.test.ts,tests/unit/riparazione-r03-decisione-e-recensione-allineate-pagina.test.tsx --json"
-      },
-      "nota": "Rompe, riprodotto con una variante della prova pagina: una segnalazione «accolta» su una recensione poi cancellata (dall'autore in components/store-sections/ReviewsSection.tsx:132, o con la cancellazione dell'account, lib/account/cancellazione.ts:203-207) non si porta più a «Respinta» o «In esame»: la pagina chiama prima «rimetti» (app/admin/segnalazioni/page.tsx:229-238), la rotta risponde 404 «La recensione non c'è più» (app/api/admin/segnalazioni/accogli/route.ts:119) e la decisione non si scrive mai; alla base quel passaggio salvava la decisione. Il testo esce anche senza il punto fra le due frasi. Resta aperto, riprodotto con una variante della prova rotta: due segnalazioni sulla stessa recensione (S1 accolta, S2 in esame); «Rimetti visibile» dalla scheda di S2 rimette pubblica la recensione ma riporta a «in esame» solo la segnalazione passata (accogli/route.ts:88-92), quindi S1 resta «accolta», con l'esito «rimosso» già comunicato. Accanto: con la recensione rimessa e la segnalazione non aggiornata la rotta dà 500 (route.ts:93-96) e il pulsante in errore non rilegge (page.tsx:121); nel caso «accolta → Respinta» con salvataggio fallito la rilettura cambia la chiave della scheda (page.tsx:373 e :519) e la motivazione appena scritta si perde. 32 file di prove delle tre voci della pagina e delle due rotte verdi insieme (123)."
-    },
-    {
-      "id": "R03-002",
-      "chiave": "api-backend|lo staff accoglie un messaggio segnalato senza poterne leggere il testo nel pannello",
-      "verdetto": "rompe_altro",
-      "giudizio": "pieno",
-      "lenti": [
-        "chiude_tutta",
-        "nata_rotta"
-      ],
-      "rimessa": {
-        "uscita": 0,
-        "comando": "git -C ../wt-a checkout --quiet --detach 300541fc8267a017f77f6992a99bc6335c9c8efe && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-a --base 4c01d20^ --file app/api/segnalazioni/route.ts,app/admin/segnalazioni/page.tsx --prove tests/unit/riparazione-r03-messaggio-segnalato-rotta.test.ts,tests/unit/riparazione-r03-messaggio-segnalato-pagina.test.tsx --json"
-      },
-      "nota": "Lente chiude_tutta (revisore 4), parziale: il portiere regge (anonimo 401, venditore, cliente e fattorino 403, codice inventato niente, risposta con solo testo e data, messaggio di una conversazione estranea al segnalante non esce). Ma il testo mostrato può non essere quello segnalato: chi ha scritto il messaggio può riscriverlo dopo la segnalazione (permesso UPDATE in migrations/425:88, regola in migrations/115:96-99); il database tiene l'originale in body_original e la data in edited_at (migrations/119:346-367), mentre la rotta legge solo body (app/api/segnalazioni/route.ts:473 e :485): lo staff decide sul testo ripulito, senza segno «modificato». Lente nata_rotta: Lente nata_rotta (revisore 3): la rotta nuova sta dentro withAdminAuth (app/api/segnalazioni/route.ts:488); l'id passato è quello di una segnalazione, e il messaggio si legge solo se tipo è «messaggio», segnalante_id c'è e il segnalante è buyer_id o seller_id della conversazione di quel messaggio (:470-486); segnalante_id viene dall'autenticazione all'invio (:249), non dal corpo. Id di un messaggio non segnalato o di un'altra conversazione: 404. La risposta porta solo {messaggio:{testo, scritto}}: niente conversazione, autore o conversation_id. Ramo ?recensione= invariato; 29 file di prove verdi (118). Però la correzione apre anche un difetto riservato, scritto in nuovi_difetti_visti senza dettagli: i dettagli li ha solo la regia."
-    },
-    {
       "id": "R03-004",
       "chiave": "api-backend|se l'avviso all'autore della recensione nascosta non parte, lo staff legge solo «decisione registrata»",
       "verdetto": "parziale",
@@ -318,9 +288,9 @@
       ],
       "rimessa": {
         "uscita": 0,
-        "comando": "git -C ../wt-a checkout --quiet --detach 300541fc8267a017f77f6992a99bc6335c9c8efe && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-a --base 8d33b84^ --file app/admin/segnalazioni/page.tsx,app/api/admin/segnalazioni/accogli/route.ts --prove tests/unit/riparazione-r03-autore-non-avvisato.test.tsx,tests/unit/riparazione-r03-autore-non-avvisato-rotta.test.ts --json"
+        "comando": "git -C ../wt-r03 checkout --quiet --detach 8dba2b70cafff3af961c62388584210d04ba3d7a && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-r03 --base 8d33b844f229df34744fec78e5015c3e67dc530c^ --file app/admin/segnalazioni/page.tsx,app/api/admin/segnalazioni/accogli/route.ts --prove tests/unit/riparazione-r03-autore-non-avvisato.test.tsx,tests/unit/riparazione-r03-autore-non-avvisato-rotta.test.ts --json"
       },
-      "nota": "Il percorso principale regge, nascondendo e rimettendo; il valore null («non c'è un autore da avvisare») non fa scattare avvisi falsi; il canale autore dell'esito non tocca le recensioni (esito/comunica.ts:94). Resta un percorso, riprodotto: la recensione si nasconde, la notifica all'autore cade e poi il salvataggio della decisione fallisce. L'errore dice solo «già nascosta, ma la decisione non è stata registrata» e l'avviso sull'autore si perde (app/admin/segnalazioni/page.tsx:320-327); al secondo tentativo la rotta risponde «già nascosta» senza il campo sull'autore (app/api/admin/segnalazioni/accogli/route.ts:80-81) e lo staff legge solo «Decisione registrata»: l'autore non viene mai avvisato, cioè il sintomo della voce. Lo stesso nel caso «accolta → Respinta» col testo «di nuovo visibile». Non rompe altro: le prove delle tre voci della pagina, insieme, sono verdi."
+      "nota": "Ricollaudo del giro di R03 (testa 8dba2b7, punta 4e4e101). Resta parziale ed è dichiarata onesta: il cosa_resta del referto descrive il percorso riprodotto dal primo collaudo (recensione nascosta, notifica all'autore caduta, salvataggio della decisione fallito, errore che non lo dice). I revert di R03-001 hanno toccato gli stessi due file, ma la correzione di questa voce è rimasta intera: alla testa page.tsx e accogli/route.ts differiscono dalla base solo per il commit 8d33b84 (diff 8d33b84..8dba2b7 vuota su quei file). Prova rimessa alla testa nuova (base 8d33b84^): uscita 0, rossa sul comportamento su tutti e due i file. Fuori collaudo per la regola 3: voce parziale, resta aperta."
     },
     {
       "id": "R03-005",
@@ -407,7 +377,7 @@
         "uscita": 0,
         "comando": "git -C ../wt-b checkout --quiet --detach 300541fc8267a017f77f6992a99bc6335c9c8efe && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-b --base 225d4c7^ --file app/api/chat/conversations/route.ts --prove tests/unit/riparazione-r01-primo-messaggio-avvisa-senza-perdersi.test.ts --json"
       },
-      "nota": "Prova comune tests/unit/riparazione-r01-primo-messaggio-avvisa-senza-perdersi.test.ts (225d4c7): il caso «il freno risponde 429» esce dal ciclo dei casi in cui il messaggio si salvava (era il difetto) e diventa un caso suo che pretende 429, nessun messaggio salvato e nessun avviso; expect da 20 a 23, casi da 5 a 6, niente skip; togliendo la correzione torna rossa sul comportamento (uscita 0). Lente chiude_tutta (revisore 4), parziale: i ripieghi che salvano senza contare (seconda autenticazione 401/503, eccezione) dall'esterno non si provocano, ma c'è un'altra rotta della stessa classe: POST /api/support/conversation trova o crea la conversazione con l'Assistenza e salva il messaggio col client di servizio contando solo il suo freno support:start, 20 al minuto (app/api/support/conversation/route.ts:99-100, salvataggio a :163-168), mai chat:msg: su una conversazione già aperta sono 20 messaggi al minuto oltre il limite della chat. C'è poi una seconda strada, riservata: dettagli solo alla regia. Lente nata_rotta: Lente nata_rotta (revisore 3): il 429 della rotta dei messaggi torna con Retry-After (app/api/chat/conversations/route.ts:131-134); nessun conteggio doppio (chat:start: e chat:msg: sono chiavi diverse); la conversazione creata prima del 429 si riusa per la stessa coppia; l'unico client (components/ContactSellerButton.tsx:45-49) manda solo sellerId, quindi nessuno viene fermato a torto. 13 file di prove verdi (71)."
+      "nota": "Ricollaudo del giro di R03: ora il referto la dichiara parziale con serve_file_altrui. L'altra rotta della stessa classe, trovata dal primo collaudo, sta in un file che non è di R03. Fuori collaudo per la regola 3: resta aperta. Il file app/api/chat/conversations/route.ts non è cambiato col giro, e le sue prove alla testa nuova sono verdi. La seconda strada riservata resta alla regia."
     },
     {
       "id": "R03-010",
@@ -608,5 +578,5 @@
       "dimensione": "sicurezza"
     }
   ],
-  "note": "Collaudo parziale perché di R09 guardo solo le due voci rimandate da K01 (R09-005, R09-011): le altre nove le ha già giudicate K01. Di R04 e R03 sono elencate tutte le voci da collaudare. Voci parziali, scelte di Nicola e non_fatto fuori collaudo (regola 3 della campagna): le parziali compaiono col verdetto «parziale» e senza giudizio, restano aperte. Prove rimesse lanciate da me sulla testa del riparatore, base prima del primo commit della voce; per R04 anche su ogni commit di correzione."
+  "note": "Collaudo parziale perché di R09 guardo solo le due voci rimandate da K01 (R09-005, R09-011): le altre nove le ha già giudicate K01. Di R04 e R03 sono elencate tutte le voci da collaudare. Voci parziali, scelte di Nicola e non_fatto fuori collaudo (regola 3 della campagna): le parziali compaiono col verdetto «parziale» e senza giudizio, restano aperte. Prove rimesse lanciate da me sulla testa del riparatore, base prima del primo commit della voce; per R04 anche su ogni commit di correzione. Giro di R03 (punta 4e4e101, testa 8dba2b7): R03-001 e R03-002 sono state tolte con cinque revert ed escono non_fatto. Tolte dal collaudo, così i due rompe_altro spariscono con loro. Ho verificato che alla testa app/api/segnalazioni/route.ts è identico alla base. La pagina e la rotta accogli differiscono dalla base solo per R03-004. Le prove di R03-001 e R03-002 sono cancellate. Non resta nessuna migrazione né altro file di quelle due voci. Le voci che reggevano (007, 008, 010, 011, 013) e le due che aspettano la firma (006, 012) non sono state toccate: i revert cambiano solo i file di segnalazioni. Alla testa: le 13 prove del referto danno 39 verdi, e i 41 file di prove che nominano le segnalazioni danno 166 verdi."
 }
