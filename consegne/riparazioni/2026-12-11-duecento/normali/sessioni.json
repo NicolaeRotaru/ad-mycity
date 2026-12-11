@@ -30,7 +30,8 @@
    "partenza": "2026-12-11 10:12",
    "punta": "54e4b1be661ff41ffdb2ca03e16144c93449d8ec",
    "testa": "300541fc8267a017f77f6992a99bc6335c9c8efe",
-   "finita": true
+   "finita": true,
+   "costo_usd": 22.68
   },
   "R04": {
    "id": "session_015BmpnYqcC7VTxCH4ZT1JF1",
@@ -48,9 +49,11 @@
    "onda": 1,
    "titolo": "N05",
    "partenza": "2026-12-11 10:12",
-   "punta": "fbc3eee182e64baf12a01ae8e9e3eae129230d26",
-   "testa": "d13054355a3624e1d10c8b8afeab165b1acfb486",
-   "finita": true
+   "punta": "241966a4526cd065b72344d084ddf81e98ac27f7",
+   "testa": "901a0681448b1818b9cb488712b9aabfb8f1ee58",
+   "finita": true,
+   "costo_usd": 17.24,
+   "giro_correzione": "chiuso 11:54"
   },
   "R06": {
    "id": "session_015BmpnVuRo7rFvgv18LsuvS",
@@ -136,7 +139,20 @@
     "R03"
    ],
    "titolo": "K03"
+  },
+  "K02 secondo": {
+   "id": "session_015BmpnY6x9oG1BBuff8yEjY",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-k02",
+   "partenza": "c7272cd17412da5a74308c41fccb13777e851317",
+   "riparatori": [
+    "R05",
+    "R02",
+    "R08"
+   ],
+   "titolo": "K02 secondo",
+   "nota": "ricollaudo dei giri di correzione, riparte da collaudi/K02.json"
   }
  },
- "regista_prima": "session_015BmpnWcFiA5P1NKPp9d4Ft"
+ "regista_prima": "session_015BmpnWcFiA5P1NKPp9d4Ft",
+ "regista_prima_costo_usd": 47.11
 }

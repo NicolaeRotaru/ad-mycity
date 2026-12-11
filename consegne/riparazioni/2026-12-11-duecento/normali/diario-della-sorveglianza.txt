@@ -156,3 +156,7 @@
 2026-12-11 11:53 · K03 · ramo non ancora spinto · guardia – · collaudo – · nessuna
 2026-12-11 11:53 · onda 1 · prova-unione ✅
 2026-12-11 11:58 · regia · passa a session_015BmpnWhEMyvKqnzMuUKM6y (Regia secondo) · avvisati R02 R05 R06 R08 R10 K03 · giro: R03 finita (guardia ✅, referto ✅ 16 voci), R02 R05 R08 referto 🔴 atteso (giri di correzione), K03 database vero pulito
+2026-12-11 11:57 · regia 1 · girati i messaggi (R08, R02, R03, K03) e «finito» · archiviata (47,11 $)
+2026-12-11 11:57 · K03 · domanda prove comuni (R04-009, R03-012, R03-006 non mordono: allargano solo il finto) · risposto: cadono con la nota, stessa firma in sospeso di R05-004 e R02-009
+2026-12-11 11:58 · R05 · giro di correzione chiuso (17,24 $) · guardia ✅ · referto ✅ · ricollaudo di 012 e 009 a K02 secondo (aperto, session_015BmpnY6x9oG1BBuff8yEjY)
+2026-12-11 11:59 · AD · mandati: falla riservata di R03 (solo chat), firma prove comuni ora su 5 voci, costi
