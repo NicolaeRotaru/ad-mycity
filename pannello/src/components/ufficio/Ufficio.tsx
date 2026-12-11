@@ -656,13 +656,11 @@ export default function Ufficio() {
     return c;
   }, [statiTempo]);
 
-  const P = sel ? dp.P[sel] ?? null : null;
   const cielo = cieloScelto ?? (luce(oraPiacenza()) as "giorno" | "tramonto" | "notte");
   const tempo = useMeteo();
   void minuto;
   const opzioni: OpzioniPianta = {
     sel,
-    colleghi: P ? P.ri.slice(0, 3).map((x) => x[1]) : [],
     match,
     filtro,
     heat,

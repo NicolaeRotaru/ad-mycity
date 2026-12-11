@@ -181,3 +181,37 @@ test("lo strato vivo non si ferma se la sede è appena arrivata e i nomi non son
   assert.deepEqual(sede._cartellini, []);
   assert.equal(sede._scelto, null);
 });
+
+test("scegliendo un senior, la pianta non disegna fili verso i colleghi a cui passa il lavoro", () => {
+  // Nicola, 11/12/2026: i fili arancioni tratteggiati sembravano lavoro in corso fra due senior, ma erano solo la
+  // rubrica fissa del mansionario. Sono stati tolti dalla pianta: la rubrica resta, leggibile, nella scheda.
+  // La prova passa i colleghi anche se il guscio non li manda più, così torna rossa se qualcuno ridisegna i fili.
+  const chiamate: { k: string; a: number[] }[] = [];
+  const finto: Record<string, unknown> = { canvas: { width: 1200, height: 800 } };
+  const g = new Proxy(finto, {
+    get: (t, k: string) =>
+      k in t
+        ? t[k]
+        : k === "measureText"
+          ? () => ({ width: 40 })
+          : /^create.*Gradient$/.test(k)
+            ? () => ({ addColorStop() {} })
+            : (...a: number[]) => {
+                chiamate.push({ k, a });
+              },
+    set: (t, k: string, v) => ((t[k] = v), true),
+  });
+  const posti: Record<string, [number, number]> = { dpo: [10, 30], security: [50, 30], "legale-privacy": [30, 6] };
+  const sede: Record<string, unknown> = { w: 60, h: 40, p: posti, r: [] };
+  const o = { sel: "dpo", colleghi: ["security", "legale-privacy"], walkers: [], via: {}, posto: {}, extra: {} };
+  disegnaVivo(g, sede, o, { k: 13, ox: 0, oy: 0 }, 1, 0);
+  const vicino = (x: number, y: number, [px, py]: [number, number]) => Math.abs(x - px) < 0.01 && Math.abs(y - py) < 1;
+  for (const nome of ["security", "legale-privacy"]) {
+    const verso = chiamate.filter(
+      (c) => (c.k === "quadraticCurveTo" && vicino(c.a[2], c.a[3], posti[nome])) || (c.k === "arc" && vicino(c.a[0], c.a[1], posti[nome])),
+    );
+    assert.equal(verso.length, 0, `la pianta disegna ancora un filo o un anello su ${nome}`);
+  }
+  // La persona scelta resta segnata: l'anello attorno al dpo c'è ancora.
+  assert.ok(chiamate.some((c) => c.k === "arc" && vicino(c.a[0], c.a[1], posti.dpo)), "manca l'anello attorno al senior scelto");
+});

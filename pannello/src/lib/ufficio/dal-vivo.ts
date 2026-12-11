@@ -77,7 +77,9 @@ export function profiliDa(stanze: StanzaSquadra[]): Record<string, Omit<ProfiloC
         de: m.descrizione || "",
         sa: m.sa_fare || [],
         re: m.richieste || [],
-        ri: (m.rimanda || []).filter((r) => r.a).slice(0, 4).map((r) => [r.per || "", r.a as string]),
+        // Tutta la rubrica (fino a 8, il tetto di genera-squadra-ufficio): senza i fili sulla pianta non c'è più un
+        // disegno da tenere sgombro, e un collega che manca è un collega che Nicola non trova (11/12/2026).
+        ri: (m.rimanda || []).filter((r) => r.a).map((r) => [r.per || "", r.a as string]),
         mo: m.modello ?? null,
       };
   return P;
