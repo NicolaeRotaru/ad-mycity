@@ -3,62 +3,6 @@
   "aggiornato": "2026-12-11 12:22",
   "scansioni": [
     {
-      "quando": "2026-11-13 06:07",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "126b5d148bb5"
-      }
-    },
-    {
-      "quando": "2026-11-13 07:09",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "terza regista onda 2",
-      "trovati": 0,
-      "schede": [],
-      "nota": "Riguardato il diff di 7d9500f su riparazione-sessioni.mjs (scriviNatiSito, areaDelNato) con le lenti guardrail-semaforo e cadenza-esecuzione: scrive il registro solo dentro applica --scrivi, già sotto cancello; nessuna cadenza nuova. Due appunti minori, non schede: l'area di ripiego è la prima dell'elenco se manca qa-flussi; un nato con gravità fuori elenco alza findings ma nessun contatore per gravità. Collaudo indipendente del commit: wf_135d9675-e15, esito non ancora letto.",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "f1b5204786bd"
-      }
-    },
-    {
-      "quando": "2026-11-14 10:40",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "240ba3a809a7"
-      }
-    },
-    {
-      "quando": "2026-11-14 17:16",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "2894310f1226"
-      }
-    },
-    {
       "quando": "2026-11-15 04:01",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
@@ -7462,6 +7406,106 @@
       }
     },
     {
+      "quando": "2026-12-11 10:21",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/battito-giorni.mjs": "3af09a9f5513",
+        "cervello/chiusura-loop.mjs": "867a57e884d9"
+      }
+    },
+    {
+      "quando": "2026-12-11 10:21",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/compito/risposta/route.ts": "05ba3481384b",
+        "pannello/src/app/api/ufficio/compito/route.ts": "2ef4ded018cf",
+        "pannello/src/app/api/ufficio/meteo/route.ts": "053e83de15e0",
+        "pannello/src/app/api/ufficio/route.ts": "e1e9bd83f524"
+      }
+    },
+    {
+      "quando": "2026-12-11 10:21",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Lettore.tsx": "2ac45a0dad76",
+        "pannello/src/components/ufficio/Meteo.tsx": "bf416e683c04",
+        "pannello/src/components/ufficio/Microfono.tsx": "42ed25aa8924",
+        "pannello/src/components/ufficio/Pianta.tsx": "6ae9b002b84a",
+        "pannello/src/components/ufficio/Scheda.tsx": "4de54f862853",
+        "pannello/src/components/ufficio/Ufficio.tsx": "05b9b698eaa4",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "6600ce0dfb52",
+        "pannello/src/lib/store.ts": "3ada029f9f0f",
+        "pannello/src/lib/ufficio/battito.ts": "9f53d0aa0330",
+        "pannello/src/lib/ufficio/chat.ts": "e1c5ab8f513b",
+        "pannello/src/lib/ufficio/compito.ts": "c21b5c241c1b",
+        "pannello/src/lib/ufficio/leggi-compiti.ts": "d49bf1c696ec",
+        "pannello/src/lib/ufficio/meteo.ts": "797a5a5d7a8e",
+        "pannello/src/lib/ufficio/risposta.ts": "43d0a0bef4db"
+      }
+    },
+    {
+      "quando": "2026-12-11 10:53",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Lettore.tsx": "2ac45a0dad76",
+        "pannello/src/components/ufficio/Meteo.tsx": "bf416e683c04",
+        "pannello/src/components/ufficio/Microfono.tsx": "42ed25aa8924",
+        "pannello/src/components/ufficio/Pianta.tsx": "6ae9b002b84a",
+        "pannello/src/components/ufficio/Scheda.tsx": "4de54f862853",
+        "pannello/src/components/ufficio/Ufficio.tsx": "f937fe1aa97a",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "6600ce0dfb52",
+        "pannello/src/lib/store.ts": "3ada029f9f0f",
+        "pannello/src/lib/ufficio/battito.ts": "9f53d0aa0330",
+        "pannello/src/lib/ufficio/chat.ts": "e1c5ab8f513b",
+        "pannello/src/lib/ufficio/compito.ts": "c21b5c241c1b",
+        "pannello/src/lib/ufficio/leggi-compiti.ts": "d49bf1c696ec",
+        "pannello/src/lib/ufficio/meteo.ts": "797a5a5d7a8e",
+        "pannello/src/lib/ufficio/risposta.ts": "43d0a0bef4db"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:22",
+      "casa": "macchina",
+      "dimensione": "salute-sensori-dati",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/sensore-search-console.mjs": "57b5ebb7d05e"
+      }
+    },
+    {
       "quando": "2026-12-11 12:22",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
@@ -7472,6 +7516,8 @@
       "schede": [],
       "nota": "",
       "file": {
+        "cervello/battito-giorni.mjs": "3af09a9f5513",
+        "cervello/chiusura-loop.mjs": "867a57e884d9",
         "cervello/stato-sensori.mjs": "af20b7e6c88e"
       }
     },
@@ -7487,20 +7533,6 @@
       "nota": "",
       "file": {
         "cervello/giro.sh": "803c3bc9d7a6"
-      }
-    },
-    {
-      "quando": "2026-12-11 12:22",
-      "casa": "macchina",
-      "dimensione": "salute-sensori-dati",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/sensore-search-console.mjs": "57b5ebb7d05e"
       }
     }
   ]

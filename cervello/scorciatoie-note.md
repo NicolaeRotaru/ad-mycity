@@ -317,3 +317,9 @@ del sito (`cervello/prediagnosi.mjs`), dove un testo pubblicato per sbaglio non 
     chiuso col tetto di oggi: abbassato il tetto da 8 a 6, il giro di ieri con otto senior diventava rosso per
     sempre, e il verbale non si può riscrivere. *Cura: il verbale porta il metro con cui è stato scritto
     (`tetto_del_registro`), e si misura con quello.*
+51. **Il ripiego provato solo dove guardava la cura.** *(Aggiunta del 10/12, dal quinto collaudo dei fumetti dell'Ufficio.)*
+    Sul telefono la cura del fumetto cercava un posto libero vicino alla persona. Se non lo trovava, lo stringeva
+    dentro lo schermo. Il quarto collaudo ha provato i vicini di scrivania, non chi stava fuori dallo schermo: un
+    senior su tre, 70 su 202 a 375 punti. Il loro fumetto finiva sul bordo, sopra un'altra persona o un'altra stanza.
+    *Cura: un ripiego si prova anche nei casi che la ricerca normale non vede (chi è fuori dallo schermo, un ufficio
+    aperto, il bordo). Ogni «stringi dentro i bordi» va col controllo «la cosa è ancora accanto al suo padrone?».*
