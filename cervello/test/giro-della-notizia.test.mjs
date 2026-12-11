@@ -27,6 +27,7 @@ import {
   ErroreUso,
   INIZIO,
   REGOLA,
+  SOGLIA_LEGAME,
   argomenti,
   cambioMinore,
   compitoPer,
@@ -36,6 +37,7 @@ import {
   impronta,
   improntaEvento,
   leggiEvento,
+  paroleDelLegame,
   pianoDellaNotizia,
   puliziaParole,
   regolaAllOra,
@@ -1161,7 +1163,9 @@ test("la regola si legge dal testo del fatto: «senza limite» vuol dire legame 
 });
 
 test("col legame vero chi ha una card si sveglia sempre, anche oltre il tetto; chi è solo nel kit resta nel tetto", () => {
-  const carte = ["beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota", "kappa"].map((s, i) => ({ cartellino: String(i), reparto: s, azione: "partita IVA", testo: "partita IVA" }));
+  // Nove card sulla partita IVA in una coda di cinquanta, come nella coda vera (100 card l'11/12).
+  const altre = Array.from({ length: 41 }, (_, i) => ({ cartellino: String(100 + i), reparto: "omega", azione: "altro", testo: `un lavoro che non c'entra (${i})` }));
+  const carte = [...["beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota", "kappa"].map((s, i) => ({ cartellino: String(i), reparto: s, azione: "partita IVA", testo: "partita IVA" })), ...altre];
   const kit = new Map([["lambda", "la partita IVA"], ["mu", "partita IVA, ancora"]]);
   const p = pianoBase({ carte, kit, tetto: 1, regola: REGOLA.legame });
   assert.equal(p.regola, REGOLA.legame);
@@ -1225,6 +1229,63 @@ test("il gruppo scritto nel piano non si crede: una card che non c'è non svegli
     assert.equal(giro.regola, REGOLA.legame);
     const k = r.corri("controlla");
     assert.equal(k.status, 0, k.stdout);
+  } finally {
+    r.pulisci();
+  }
+});
+
+// ROSSA SUL CODICE DI PRIMA (2fd8c19): la prova a secco di builder-automazioni, 11/12 21:00, con --parole
+// "ordine fermo|ordini fermi|negozio": 17 senior per un ordine fermo, 9 «col legame vero» quasi tutti per la
+// sola parola «negozio» (32 card su 100). Una parola così non è un legame: è l'argomento di tutta la coda.
+test("una parola che pesca in troppe card non è un legame vero: sveglia solo chi ha la card sulla parola che distingue", () => {
+  const generiche = ["beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta"].map((s, i) => ({ cartellino: String(i), reparto: s, azione: `card ${i}`, testo: `Il negozio deve rispondere (${i}).` }));
+  const altre = Array.from({ length: 13 }, (_, i) => ({ cartellino: String(50 + i), reparto: "omega", azione: "altro", testo: `un lavoro che non c'entra (${i})` }));
+  const vera = { cartellino: "99", reparto: "iota", azione: "Chiama il negozio per gli ordini fermi", testo: "Chiama il negozio per gli ordini fermi da due ore." };
+  const carte = [...generiche, vera, ...altre];
+  const lavori = [{ senior: "kappa", titolo: "Il negozio non ha caricato le foto", perche: "manca il catalogo" }];
+  const { legame, comuni } = paroleDelLegame(["negozio", "ordini fermi"], carte, lavori);
+  assert.deepEqual(legame, ["ordini fermi"]);
+  assert.deepEqual(comuni, [{ parola: "negozio", card: 8, lavori: 1, letti: 22 }]);
+  // Sotto la soglia una parola resta un legame: cinque card non bastano a farla comune.
+  assert.deepEqual(paroleDelLegame(["negozio"], carte.slice(0, 5), []).legame, ["negozio"]);
+  assert.deepEqual(SOGLIA_LEGAME, { almeno: 5, quota: 0.2 });
+  const kit = new Map([["lambda", "il negozio sotto casa"]]);
+  const p = pianoBase({ carte, lavori, kit, parole: ["negozio", "ordini fermi"], tetto: 8, regola: REGOLA.legame });
+  const legati = p.svegliare.filter((c) => c.gruppo === "card" || c.gruppo === "lavoro-trovato").map((c) => c.senior);
+  assert.deepEqual(legati, ["iota"], "solo la card degli ordini fermi");
+  assert.ok(p.svegliare.some((c) => c.senior === "lambda" && c.gruppo === "kit"), "chi ha la parola nel kit resta fra i facoltativi");
+  assert.deepEqual(p.parole_comuni.map((c) => c.parola), ["negozio"]);
+  assert.ok(p.avvisi.some((a) => /«negozio» compare in 8 card e 1 lavori su 22: è troppo comune/.test(a)));
+  // Con la regola di prima non cambia niente: lì il tetto conta già tutti.
+  const vecchia = pianoBase({ carte, lavori, kit, parole: ["negozio", "ordini fermi"], tetto: 20 });
+  assert.equal(vecchia.svegliare.filter((c) => c.gruppo === "card").length, 8);
+  assert.equal(vecchia.parole_comuni, undefined);
+});
+
+test("al chiudi una card trovata solo con una parola comune non vale come legame", () => {
+  const r = repoFinto();
+  try {
+    conLegame(r, "2026-12-10 13:30");
+    const card = (n, rep, testo) => `### 🟡 #${n} — ${testo} · ⏳ accodata 2026-12-11 10:00 · @${rep}\n\n${testo}.\n`;
+    // Venti card: tre sulla partita IVA, otto col negozio (cinque solo con quello), dodici che non c'entrano.
+    const righe = ["beta", "gamma", "delta"].map((s, i) => card(900 + i, s, `Il negozio ${i} chiede la partita IVA`));
+    righe.push(...["epsilon", "zeta", "eta", "theta", "iota"].map((s, i) => card(950 + i, s, `Il negozio ${i} vuole sapere i turni`)));
+    righe.push(...Array.from({ length: 12 }, (_, i) => card(970 + i, "mu", `Un lavoro che non c'entra ${i}`)));
+    writeFileSync(join(r.mem, "AZIONI-IN-ATTESA.md"), `# coda\n\n${righe.join("\n")}`);
+    const piano = join(r.dir, "piano.json");
+    const p = r.corri("piano", "prova.fatto", "--parole", "negozio|partita IVA", "--salva", piano);
+    assert.equal(p.status, 0, p.stderr);
+    const dati = JSON.parse(readFileSync(piano, "utf8"));
+    assert.ok(!dati.svegliare.some((c) => c.senior === "iota"), "iota ha solo la parola comune");
+    assert.deepEqual(dati.svegliare.filter((c) => c.gruppo === "card").map((c) => c.senior).sort(), ["beta", "delta", "gamma"]);
+    assert.match(p.stdout, /«negozio» compare in 8 card/);
+    // Il piano ritoccato: iota messo fra le card.
+    dati.svegliare.push({ senior: "iota", gruppo: "card", motivi: [{ gruppo: "card", testo: "card #954" }], righe: 1 });
+    writeFileSync(join(r.dir, "finto.json"), JSON.stringify(dati));
+    const esiti = r.scrivi("e.json", dati.svegliare.map((c) => ({ senior: c.senior, esito: `Ho letto la notizia della partita IVA (${c.senior}).` })));
+    const no = r.corri("chiudi", "--piano", join(r.dir, "finto.json"), "--esiti", esiti);
+    assert.equal(no.status, 1, no.stdout);
+    assert.match(no.stderr, /«iota» nel piano ha una card sulla notizia, ma adesso nella coda non c'è/);
   } finally {
     r.pulisci();
   }

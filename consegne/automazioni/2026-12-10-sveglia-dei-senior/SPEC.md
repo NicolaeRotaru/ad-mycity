@@ -177,3 +177,24 @@ con `fonte ∈ sentinella|dati|passaggio|lavoro-trovato|promessa-scaduta|scritta
     B6 (503 con 200 righe), B8 (l'esenzione per prefisso senza «/»).
 Rotta (in `cervello/test/porte-n8n-dell-ufficio.test.mjs`, con database e n8n finti): senza segreto 401/403; prova non
 scrive; vero scrive UNA riga e chiama il 28 con `fonte:"sveglia"`; coda illeggibile → 503; `GET /api/ufficio/sveglie` senza login → rifiutato.
+
+## Aggiunta dell'11/12/2026 — l'ingresso unico (Nicola: «così è sicuro che ogni cosa che cambia viene subito notata»)
+- **Ogni sveglia è anche una notizia.** Il compito porta, per ogni lavoro, la riga «Il cambiamento per il giro della
+  notizia: {chiave, titolo, da, responsabili, perche}». L'AD la scrive con Write in un file e lancia
+  `node cervello/notizia.mjs piano --evento <file> --parole "a|b" --salva <file>`: oltre al padrone si svegliano i
+  senior col legame vero (card o lavoro aperto sull'argomento, senza limite) e fino a 8 facoltativi. Il padrone non è
+  frenato due volte dalla regola 3b. I passi stanno in `ISTRUZIONI_SVEGLIA`.
+- **Niente catene.** Una riga del registro dei lavori trovati o una PASSO-A scritte mentre un compito «sveglia» era
+  in corso portano il campo `durante` (caccia.ts, `finestraDelCompito`: da `creato` meno un minuto alla fine del
+  compito, al massimo 90 minuti, più 5 di margine) e non svegliano nessuno (`MOTIVO.scrittoInSveglia`). Ripara
+  AR-1443 e AR-1444. Limite: la caccia guarda gli ultimi 120 compiti.
+- **Due segnali nuovi.** `flusso-in-errore` (giallo, operatore-automazioni): il 28c legge con la chiave «n8n - API
+  (lettura)» le esecuzioni n8n in errore delle ultime 24 ore, senza prove a mano, senza sé stesso e senza il 28; la
+  firma è l'ultima esecuzione fallita di ogni flusso. `sito-cambiato` (giallo, release-manager, priorità 6): la porta
+  legge con il token GitHub del Pannello i commit su main del sito dall'ultima sveglia del sito o dalle ultime 48 ore;
+  la firma è il giorno di Roma, quindi al massimo una sveglia al giorno. Senza chiave o senza token nessun segnale.
+- **Pilota:** il gruppo di prova passa da 5 a 7 (più operatore-automazioni e release-manager).
+- **Costo:** il conto di 7 sveglie al giorno contava solo i padroni. Col giro della notizia ogni sveglia può svegliare
+  da 2 a 10 senior (prova a secco dell'11/12, con la parola comune esclusa). Il conto vero si rifà prima del «vero».
+- **Prove:** `pannello/src/lib/ufficio-sveglia.test.mts` (AR-1443, AR-1444, finestra, riga dell'evento letta da
+  `leggiEvento`, padrone non frenato due volte, sito cambiato, flusso in errore); N8N `flussi/test/28c-sveglia-senior.test.mjs`.

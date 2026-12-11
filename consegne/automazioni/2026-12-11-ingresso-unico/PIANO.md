@@ -15,13 +15,14 @@ Solo una parola nel kit, nel quaderno o nel mansionario, o un contributo scelto 
 ## I pezzi
 | # | Pezzo | Dove | Stato |
 |---|---|---|---|
-| P1 | Tetto nuovo: obbligatori senza limite, facoltativi fino a 8 | cervello/notizia.mjs + registro `squadra.tetto-notizia` | da fare |
-| P2 | Notizie senza fatto: `piano --evento <file.json>` | cervello/notizia.mjs | da fare |
-| P3 | La sveglia passa dalla notizia (il padrone è il responsabile dell'evento) | pannello/src/lib/ufficio/sveglia.ts | da fare |
-| P3b | Niente risvegli a catena: lavori e passaggi scritti durante una sveglia non svegliano (AR-1443, AR-1444) | caccia.ts + sveglia.ts | da fare |
-| P4 | n8n dalla stessa porta: il 28c legge i flussi falliti con la chiave «n8n - API (lettura)» | N8N/flussi/28c-sveglia-senior | da fare |
-| P5 | Il sito dalla stessa porta: le richieste unite su mycity diventano un segnale per release-manager | route sveglia + GitHub del Pannello | da fare |
-| T | Testo nuovo della routine «Compiti dell'Ufficio» | consegne/ad/2026-12-11-istruzioni-routine-compiti-ufficio.md | da fare |
+| P1 | Tetto nuovo: obbligatori senza limite, facoltativi fino a 8 | cervello/notizia.mjs + registro `squadra.tetto-notizia` | fatto 11/12 20:33 (fatto registrato, giro n-595fcae116 aperto) |
+| P2 | Notizie senza fatto: `piano --evento <file.json>` | cervello/notizia.mjs | fatto |
+| P3 | La sveglia passa dalla notizia (il padrone è il responsabile dell'evento) | pannello/src/lib/ufficio/sveglia.ts | fatto |
+| P3b | Niente risvegli a catena: lavori e passaggi scritti durante una sveglia non svegliano (AR-1443, AR-1444) | caccia.ts + sveglia.ts | fatto, mutazioni in cervello/mutanti.json |
+| P4 | n8n dalla stessa porta: il 28c legge i flussi falliti con la chiave «n8n - API (lettura)» | N8N/flussi/28c-sveglia-senior | fatto (N8N 2d0b74a) |
+| P5 | Il sito dalla stessa porta: le richieste unite su mycity diventano un segnale per release-manager | route sveglia + GitHub del Pannello | fatto |
+| P6 | Parola troppo comune: più di 5 card o lavori e più di uno su cinque → non fa legame (trovato a secco da builder-automazioni: «negozio» 32 card su 100, 17 senior per un ordine fermo) | cervello/notizia.mjs `paroleDelLegame` | fatto, dopo il primo collaudo |
+| T | Testo nuovo della routine «Compiti dell'Ufficio» | consegne/ad/2026-12-11-istruzioni-routine-compiti-ufficio.md | fatto, da incollare da Nicola |
 
 ## Scelte prese (non si rifanno)
 - L'evento arriva a notizia.mjs in un file JSON scritto con Write, mai in un comando: i titoli vengono dai dati
@@ -32,6 +33,11 @@ Solo una parola nel kit, nel quaderno o nel mansionario, o un contributo scelto 
   (scorciatoia 50). La regola si legge dal testo del fatto («senza limite» = legame vero).
 - Pilota della sveglia: + operatore-automazioni (P4) e release-manager (P5).
 - Tutto nasce spento: niente si carica su n8n senza la firma sulla card 338.
+- Le sveglie aprono il giro con la regola approvata (legame vero + fino a 8 facoltativi). Il costo sale da 1 a
+  circa 2-10 senior per sveglia: si dice a Nicola prima del «vero», con l'opzione di svegliare solo i legami veri
+  (`--solo-obbligatori`). In prova non si spende niente.
+- Il «senza limite» firmato da Nicola vale anche oltre la regola ⑱: niente permesso, ma preventivo nel messaggio e
+  ondate di 12.
 
 ## Comandi
 - prove notizia: `node --test cervello/test/giro-della-notizia.test.mjs`
@@ -41,4 +47,5 @@ Solo una parola nel kit, nel quaderno o nel mansionario, o un contributo scelto 
 - N8N: `node --test flussi/test/28c-sveglia-senior.test.mjs`
 
 ## Prossimo passo
-P1 e P2 in notizia.mjs, con le prove rosse prima della cura.
+Collaudo (lente A tech, lente B qa) sul commit 2fd8c19 e N8N 2d0b74a, poi ricollaudo del pezzo P6 nato dopo.
+Chiudere il giro n-595fcae116 con gli esiti (capo-del-personale e builder-automazioni già rientrati).

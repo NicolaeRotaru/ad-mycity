@@ -33116,10 +33116,10 @@
       "fix_proposto": "Regola semplice: un senior non viene mai svegliato per un lavoro trovato da lui stesso, da qualunque fonte (registro, riga TROVATO, Sala). Il lavoro resta nella casella. Riparazione in corso, collaudo nuovo dopo.",
       "dimensione": "robustezza-errori",
       "verifica": {
-        "tipo": "umano",
-        "nota": "Scenario A3 del ricollaudo: sveglia aperta per operations, riga del registro scritta da operations durante la sveglia, PR unita; al giro dopo la rotta non deve svegliare operations per quel lavoro, mentre un segnale giallo vero dopo deve passare. Quando la riparazione entra, la prova diventa il comando di test che la ripete."
+        "comando": "node --import ./cervello/test/hook-ts.mjs --test pannello/src/lib/ufficio-sveglia.test.mts"
       },
-      "impatto_crescita": "indiretto: token sprecati e un segnale vero che può restare fuori quando la sveglia sarà accesa davvero"
+      "impatto_crescita": "indiretto: token sprecati e un segnale vero che può restare fuori quando la sveglia sarà accesa davvero",
+      "nota_fix": "Riparato l'11/12/2026 20:30 (ramo claude/adoring-carson-1mads0). La caccia segna ogni riga del registro e ogni passaggio scritto mentre un compito dell'Ufficio era in corso (campo «durante», finestraDelCompito in pannello/src/lib/ufficio/caccia.ts), e la sveglia scarta i lavori scritti durante un compito «sveglia» (MOTIVO.scrittoInSveglia in sveglia.ts). Più largo del fix proposto: vale per chiunque abbia scritto, non solo per il senior svegliato. Prova: «AR-1443 · la riga del registro scritta durante la sveglia non risveglia nessuno, nemmeno il giorno dopo»; togliendo «...durante(s.quando)» dalle righe del registro diventa rossa (provato l'11/12 21:05). Limite dichiarato: la caccia guarda gli ultimi 120 compiti, una sveglia più vecchia perde il segno."
     },
     {
       "id": "AR-1444",
@@ -33137,10 +33137,10 @@
       "fix_proposto": "Lo stesso passaggio sveglia chi lo riceve al massimo una volta in 24 ore, oppure dichiararlo come limite.",
       "dimensione": "robustezza-errori",
       "verifica": {
-        "tipo": "umano",
-        "nota": "La prova della catena va aggiunta con la riparazione. Oggi le prove passano anche col difetto: non usarle per chiudere la scheda."
+        "comando": "node --import ./cervello/test/hook-ts.mjs --test pannello/src/lib/ufficio-sveglia.test.mts"
       },
-      "impatto_crescita": "nessuno diretto"
+      "impatto_crescita": "nessuno diretto",
+      "nota_fix": "Riparato l'11/12/2026 20:30 con lo stesso pezzo di AR-1443: una PASSO-A scritta nella Sala mentre un compito «sveglia» era in corso porta «durante» e non sveglia il collega; la stessa scritta prima sì. Il lavoro passato resta nella casella per il giro e per Nicola. Prova: «AR-1444 · la PASSO-A scritta durante la sveglia non sveglia il collega; la stessa scritta prima sì»; togliendo «...durante(p.quando)» dai passaggi diventa rossa (provato l'11/12 21:05)."
     },
     {
       "id": "AR-1445",

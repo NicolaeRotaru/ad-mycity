@@ -216,6 +216,8 @@ due, e nessun altro senior lo sapeva.
   pescato da una parola (kit, quaderno, mansionario) o aggiunto come contributo. Oltre gli 8 facoltativi chiedi a
   Nicola; col suo sì, scritto, `--tetto N --firma "…"`, o `--seguito --firma "…"` se gli 8 sono già svegli. Il
   programma non si fida del gruppo dichiarato: al `chiudi` rilegge card e lavori, e un «card» finto è rifiutato.
+  Una parola che compare in più di 5 card o lavori, e in più di uno su cinque, non fa legame: l'11/12 «negozio»
+  era in 32 card su 100 e da sola svegliava 17 senior per un ordine fermo. Le parole si separano con «|».
   Ogni giro si misura con la regola del suo giorno: i giri del 10/12 restano col tetto sul totale.
 - **Ogni cambiamento, non solo i fatti (l'ingresso unico, 11/12):** Nicola: «così è sicuro che ogni cosa che
   cambia viene subito notata». Un cambiamento che non è un fatto del registro (un flusso n8n in errore, un cambio

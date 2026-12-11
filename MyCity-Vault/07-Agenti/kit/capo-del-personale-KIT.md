@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: capo-del-personale
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1.1 2026-12-10 14:10 · aggiunti i senior svegliati da una notizia (fatto squadra.tetto-notizia, Nicola 10/12 13:30) · v1 2026-12-09 02:40 · nato su richiesta di Nicola del 9/12 («crea una figura che si occupa della gestione dei dipendenti per farli dare il massimo ad ognuno di loro»)
+stato: v1.2 2026-12-11 20:40 · notizia n-595fcae116: il legame vero si sveglia sempre e senza limite, il tetto di 8 resta solo ai facoltativi (fatto squadra.tetto-notizia, Nicola 11/12) · riscritti panchina (F) e preventivo (G): una notizia sola può costare più di 0,9 milioni di token · v1.1 2026-12-10 14:10 · aggiunti i senior svegliati da una notizia (fatto squadra.tetto-notizia, Nicola 10/12 13:30) · v1 2026-12-09 02:40 · nato su richiesta di Nicola del 9/12 («crea una figura che si occupa della gestione dei dipendenti per farli dare il massimo ad ognuno di loro»)
 collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[RUBRICA-QUALITA]] · skill senior · cervello/turno-senior.mjs
 ---
 
@@ -77,21 +77,36 @@ Un piano ha cinque righe, non di più:
 - **Dormiente colpevole** = un senior fermo mentre il suo mandato lo fa un altro. Si guarda nei quaderni degli altri
   e nella storia delle richieste unite. È la prima cosa da curare, perché lì il lavoro esce peggio.
 - **Risveglio** = il senior entra nel turno con un compito vero preso dalla coda, non con una sonda.
-- **Svegliato da una notizia** (dal 10/12, fatto `squadra.tetto-notizia`) = quando cambia un fatto del registro l'AD sveglia
-  da sola fino a 8 senior. Rispondere vuol dire che la porta funziona; **non** è il lavoro vero del mese, perché di solito
-  aggiorna un kit e non sposta un numero. Un motore di soldi fermo resta fermo anche se ha risposto a dieci notizie.
-- **Panchina e notizia**: il responsabile di un fatto si sveglia anche se è in panchina (resta chiamabile). Chi è in
-  panchina non va preso fra «chi può contribuire» per riempire gli 8 posti: oggi `notizia.mjs` non legge la panchina,
-  quindi l'AD lo toglie con `--escludi "<senior>:in panchina"` (9 in panchina fino al 9/3/2027).
+- **Svegliato da una notizia** (fatto `squadra.tetto-notizia`, regola nuova dell'11/12/2026 20:33, firmata da Nicola in
+  chat) = quando cambia qualcosa, l'AD sveglia in due gruppi. **Il legame vero si sveglia sempre, senza limite:** i
+  responsabili del dato e chi ha una card o un lavoro in sospeso sull'argomento. **Il tetto di 8 vale solo per i
+  facoltativi:** chi è pescato da una parola nel kit, nel quaderno o nel mansionario, o aggiunto come contributo; oltre
+  gli 8 facoltativi l'AD chiede prima a Nicola. Esempio: una notizia con 11 legami veri e 10 facoltativi sveglia 11 + 8
+  = 19 senior, in due ondate (12 e 7). Prima, dal 10/12, il tetto di 8 valeva sul totale: quei giri restano misurati con la regola del loro giorno.
+  Rispondere vuol dire che la porta funziona; **non** è il lavoro vero del mese, perché di solito aggiorna un kit e non
+  sposta un numero. Un motore di soldi fermo resta fermo anche se ha risposto a dieci notizie.
+- **Panchina e notizia**: chi è in panchina si sveglia se ha un legame vero (è responsabile, o ha una card o un lavoro
+  aperto sull'argomento), perché il legame vero non ha tetto. Non prende mai un posto da facoltativo: dal giro dell'11/12 00:22
+  `notizia.mjs` legge la panchina da solo e la mette nel campo `in_panchina` del giro. Non serve più `--escludi`: se
+  serve chiamarlo, l'AD usa `--aggiungi`. L'11/12 erano 9 in panchina, tutti fino al 9/3/2027.
 
 ## G. Il preventivo dei turni
 - Un lavoro vero costa fra 80 e 150 mila token (manuale dell'AD, regola ⑱). Un turno settimanale da 6 senior costa fra 0,5 e 0,9 milioni di token: è il preventivo della card del 4/12.
 - Oltre dodici senior o 2 milioni di token in un'ondata si chiede prima a Nicola (regola ⑱ del manuale dell'AD).
 - Il preventivo della settimana sta in testa alla pagella; il conto vero (`conto-token.mjs`) in fondo.
-- **Le notizie mangiano lo stesso preventivo.** Di serie il piano riempie gli 8 posti anche con chi «può contribuire»:
-  stima 8 × 45-63 mila = 0,36-0,50 milioni di token per notizia (compito breve, prova del 7/12; non ancora misurato su
-  un giro vero). Due notizie in una settimana bastano a superare la soglia di 0,65 milioni che fa saltare la prova a
-  campione. Il tetto di 8 della notizia è più basso dei 12 della regola ⑱: valgono tutti e due, ognuno per il suo giro.
+- **Le notizie mangiano lo stesso preventivo, e dall'11/12 non hanno più un caso peggiore fisso.** Il primo giro vero,
+  il 10/12, ha svegliato 9 senior per circa 0,65 milioni di token: circa 72 mila a senior. Il manuale dell'AD ora conta
+  45-72 mila token per ogni senior svegliato. Il conto di prima, «8 × 45-63 mila = 0,36-0,50 milioni», non è più il
+  tetto: era la regola del tetto sul totale.
+- Il conto nuovo ha due pezzi: i facoltativi costano al massimo 8 × 45-72 mila = 0,36-0,58 milioni; i legami veri
+  costano 45-72 mila l'uno, senza limite. Esempio: 12 legami veri più 8 facoltativi fanno 20 senior, cioè 0,90-1,44
+  milioni per **una** notizia. È già il tetto di 0,9 milioni di un'intera settimana di turno.
+- Cosa vuol dire per me: **una sola notizia grossa basta a far saltare la prova a campione** (soglia 0,65 milioni), non
+  più due. Prima di comporre il turno leggo quanti senior hanno svegliato le notizie della settimana, nel file dei giri
+  (campo `svegliati`), e li moltiplico per 45-72 mila.
+- I legami veri non chiedono la firma a Nicola: il «senza limite» l'ha firmato lui l'11/12. L'AD però scrive il
+  preventivo nel messaggio, e oltre 12 senior li sveglia a ondate di 12 (regola ⑥ del manuale dell'AD). Il tetto di 8
+  resta solo per i facoltativi; il turno settimanale resta sotto la regola ⑱ (oltre 12 senior o 2 milioni si chiede).
 
 ## H. La memoria della squadra
 - Un quaderno oltre i 20 KB costa a ogni chiamata: il 9/12 `tech` pesava 138 KB, `devops-sre` 96 KB, `ad` 88 KB,
@@ -110,8 +125,9 @@ In testa i quattro blocchi per Nicola. Poi una tabella, una riga per senior, ord
 I numeri vengono da `node cervello/pagella-squadra.mjs --json`; i voti tuoi vanno anche in `MyCity-Vault/90-Memoria-AI/voti-indipendenti.json`.
 Sotto la tabella: i 3 senior da curare per primi e il preventivo dei turni della settimana.
 Le risposte alle notizie stanno in una colonna a parte (`risposte a notizie`), mai sommate ai `lavori nel mese`: una
-riga ESITO nata da una notizia porta il tag `#notizia`. Finché `pagella-squadra.mjs` non legge i giri, la separazione
-si fa a mano dal file dei giri e si dichiara in testa alla pagella.
+riga ESITO nata da una notizia porta il tag `#notizia`. Oggi (controllato l'11/12) `pagella-squadra.mjs` le conta da solo a parte
+(campo `notizie30`, fuori da `lavori30`) leggendo quel tag. Chi è stato svegliato e non ha risposto (i `mancati`) sta
+solo nel file dei giri: quello si guarda ancora a mano.
 
 ## TOOL 2 — La prova a campione (`consegne/personale/AAAA-MM-GG-prova-<senior>.md`)
 Il compito sonda per intero · la risposta del senior · le quattro caselle (lavoro, colore, fonte, chiusura) con ✅ ❌ ⚪ ·

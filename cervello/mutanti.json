@@ -14758,6 +14758,26 @@
   "sostituisci": "className=\"absolute inset-0 h-full w-full rounded-[21px]\"",
   "test": "cervello/test/c2-schermo-sera.test.mjs",
   "perche_conta": "Verificato l'11/12/2026 verso le 17:35: col difetto messo apposta la prova è rossa, col codice vero è verde."
+ },
+ {
+  "lotto": "2026-12-11 l'ingresso unico",
+  "difetto": "AR-1443",
+  "nome": "le righe del registro dei lavori trovati smettono di portare il segno «scritto durante un compito»: il lavoro che il senior scrive mentre la sveglia gira lo risveglia al giro dopo",
+  "file": "pannello/src/lib/ufficio/caccia.ts",
+  "cerca": "for (const s of reg?.trovati ?? []) metti({ ...s, da: null, fonte: \"senior\", ...durante(s.quando) });",
+  "sostituisci": "for (const s of reg?.trovati ?? []) metti({ ...s, da: null, fonte: \"senior\" });",
+  "test": "pannello/src/lib/ufficio-sveglia.test.mts",
+  "perche_conta": "Verificato l'11/12/2026 verso le 21:05: col difetto messo apposta la prova AR-1443 è rossa, col codice vero è verde."
+ },
+ {
+  "lotto": "2026-12-11 l'ingresso unico",
+  "difetto": "AR-1444",
+  "nome": "i passaggi della Sala smettono di portare il segno «scritto durante un compito»: una PASSO-A scritta durante una sveglia sveglia il collega",
+  "file": "pannello/src/lib/ufficio/caccia.ts",
+  "cerca": "      quando: p.quando,\n      ...durante(p.quando),\n",
+  "sostituisci": "      quando: p.quando,\n",
+  "test": "pannello/src/lib/ufficio-sveglia.test.mts",
+  "perche_conta": "Verificato l'11/12/2026 verso le 21:05: col difetto messo apposta la prova AR-1444 è rossa, col codice vero è verde."
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",

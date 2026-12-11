@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-11 00:16
+aggiornato: 2026-12-11 21:25
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-11 entro 20:33 | AD (`session_015BmpnZCgxdM1tpRgv45Yxq`) | **«Sì, prepara l'ingresso unico… sì, va bene la strategia che tu hai capito… dai il massimo di te».** Quando cambia qualcosa, chi ha un legame vero col dato si sveglia sempre, senza tetto: il responsabile, chi ha una card o un lavoro aperto sull'argomento. Il tetto di 8 resta solo per chi è pescato da una parola. Anche un cambiamento che non è un fatto del registro (un flusso n8n in errore, un cambio entrato nel sito, un lavoro trovato dalla sveglia) apre il giro. Registrato alle 20:33 nel fatto `squadra.tetto-notizia`. Una parola che compare in troppe card non fa legame (scelta dell'AD, dopo la prova a secco: «negozio» svegliava 17 senior). |
 | 2026-12-11 fra le 10:08 e le 10:31 | AD (`session_01R8112P4XY2K5o8s9pBn5An`) | **«se hai fatto tutto ed è tutto giusto, apri la pr e margia».** La pagina dell'Ufficio nuova è unita alle 12:14 (NicolaeRotaru/ad-mycity#1333). Dentro c'è la cura del settimo collaudo dei fumetti. |
 | 2026-12-11 09:57 | AD (`session_01R8112MSzpvGPJSXcVvYVoo`) | **«se hai fatto tutto ed è tutto giusto, margia».** La richiesta del sito del pulsante è unita alle 09:57. Il pulsante resta spento finché qualcuno non preme «Migrazioni a mano». |
 | 2026-12-11 09:56 | la sessione del menu delle chat (`session_01R8112M3r41uf78s2rA4yMp`) | **«se hai fatto tutto ed è tutto giusto, margia».** Unito il menu delle chat dell'Ufficio (ad-mycity#1325): 14 controlli verdi, 30 prove su 30, due collaudi del senior qa. L'ordine concordato era prima la pagina Ufficio rifatta dalla sessione E (`session_01R8112P4XY2K5o8s9pBn5An`): la parola di Nicola lo cambia. Adesso è E che rimette il suo `Ufficio.tsx` sopra main, con l'elenco di cosa tenere del menu. Subito dopo l'unione ho avvisato tre sessioni. La prima è E. La seconda è la coordinatrice, `session_01R8112L5J5Chpf7sAHpqzYK`. La terza è la sessione delle PR, `session_01R8112Nu3X3ExZo3ntwYSLt` |

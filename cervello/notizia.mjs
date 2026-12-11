@@ -317,6 +317,30 @@ export function regolaAllOra(registro, quando) {
 const eObbligatorio = (gruppo) => GRUPPI[gruppo]?.obbligatorio === true;
 
 /**
+ * Una parola che pesca in troppe card non è un legame: è un argomento generico. Misurato l'11/12/2026 sulla coda
+ * vera (100 card in attesa): «negozio» in 32, «cliente» in 23, «Pane Quotidiano» in 22; «ordini fermi» in 1. Col
+ * legame vero senza tetto, una parola così sveglierebbe mezza squadra (la prova a secco di builder-automazioni:
+ * 17 senior per un ordine fermo). Comune = più di 5 fra card e lavori, e più di uno su cinque di quelli letti.
+ */
+export const SOGLIA_LEGAME = Object.freeze({ almeno: 5, quota: 0.2 });
+
+/** Le parole che possono fare un legame vero, e quelle troppo comuni (con quante card e lavori pescano). Pura. */
+export function paroleDelLegame(parole, carte, lavori, soglia = SOGLIA_LEGAME) {
+  const lc = Array.isArray(carte) ? carte : [];
+  const ll = Array.isArray(lavori) ? lavori : [];
+  const letti = lc.length + ll.length;
+  const legame = [];
+  const comuni = [];
+  for (const p of Array.isArray(parole) ? parole : []) {
+    const card = lc.filter((k) => righeCheCitano(k?.testo, [p]).righe).length;
+    const lav = ll.filter((x) => righeCheCitano(`${x?.titolo ?? ""}\n${x?.perche ?? ""}`, [p]).righe).length;
+    if (card + lav > soglia.almeno && card + lav > letti * soglia.quota) comuni.push({ parola: p, card, lavori: lav, letti });
+    else legame.push(p);
+  }
+  return { legame, comuni };
+}
+
+/**
  * Quanti senior di un elenco ({senior, gruppo}) contano per il tetto: con la regola di prima tutti, con quella
  * del legame vero solo i facoltativi.
  */
@@ -431,17 +455,22 @@ export function pianoDellaNotizia({ fatti = [], evento = null, senior, parole, k
     }
   }
 
+  // Col legame vero senza tetto, una parola generica non apre la porta a tutti: card e lavori si cercano solo con le
+  // parole che distinguono. Chi ha la parola comune nel kit o nel quaderno resta fra i facoltativi, nel tetto.
+  const { legame: paroleLegame, comuni: paroleComuni } = regola === REGOLA.legame ? paroleDelLegame(parole, carte, lavori) : { legame: parole, comuni: [] };
+  for (const c of paroleComuni)
+    avvisi.push(`«${c.parola}» compare in ${c.card} card e ${c.lavori} lavori su ${c.letti}: è troppo comune per un legame vero, quindi da sola non sveglia chi ha una card o un lavoro. Usa parole che distinguono il cambiamento; se uno di loro c'entra davvero, mettilo con --aggiungi`);
   if (carte == null) avvisi.push("la coda delle card non si è potuta leggere: chi ha una card in sospeso non è stato cercato");
   else
     for (const c of carte) {
-      const { righe } = righeCheCitano(c.testo, parole);
+      const { righe } = righeCheCitano(c.testo, paroleLegame);
       if (righe) metti(c.reparto, "card", `card #${c.cartellino} «${String(c.azione ?? "").slice(0, 90)}»`, righe);
     }
 
   if (lavori == null) avvisi.push("i lavori trovati non si sono potuti leggere: chi li ha in sospeso non è stato cercato");
   else
     for (const l of lavori) {
-      const { righe } = righeCheCitano(`${l.titolo ?? ""}\n${l.perche ?? ""}`, parole);
+      const { righe } = righeCheCitano(`${l.titolo ?? ""}\n${l.perche ?? ""}`, paroleLegame);
       if (righe) metti(l.senior, "lavoro-trovato", `lavoro trovato «${String(l.titolo ?? "").slice(0, 90)}»`, righe);
     }
 
@@ -503,6 +532,7 @@ export function pianoDellaNotizia({ fatti = [], evento = null, senior, parole, k
     regola,
     fatti: fatti.map((f) => ({ id: f.id, nome: f.nome || f.id, aggiornato: f.aggiornato, valore: f.valore, prima: f.storia?.length ? valoreDiPartenza(f, giri) ?? valorePrima(f) : null, fonte: f.fonte || "", impronta: impronta([f]) })),
     parole,
+    ...(paroleComuni.length ? { parole_comuni: paroleComuni } : {}),
     tetto,
     responsabili: [...responsabili].sort(),
     svegliare,
@@ -790,6 +820,9 @@ export async function comandoPiano(argv) {
   if (banco.motivo) piano.avvisi.push(`panchina: ${banco.motivo}`);
   piano.avvisi.push("i lavori trovati dai compiti dell'Ufficio e dalla caccia sui dati del marketplace da qui non si vedono: se la notizia nasce da uno di quelli, chi l'ha aperto va messo con --aggiungi");
   for (const s of scartate) piano.avvisi.push(`parola scartata «${s.parola}»: ${s.motivo}`);
+  // «ordine fermo negozio consegna» si cerca come una frase intera: quasi mai c'è, e si sveglia solo il padrone.
+  for (const w of String(flags.parole ?? "").split("|").map((x) => x.trim()))
+    if (w.split(/\s+/).length >= 4) piano.avvisi.push(`«${w}» si cerca come una frase intera: se sono parole diverse, separale con «|», per esempio --parole "ordini fermi|consegna in ritardo"`);
   if (flags.parole === undefined) piano.avvisi.push(evento ? 'nessuna --parole: per un evento ho cercato solo i padroni. Aggiungi le parole che descrivono il cambiamento, per esempio --parole "ordini fermi|consegna in ritardo" (il nome del negozio da solo pesca dappertutto)' : 'nessuna --parole: ho cercato solo l\'id del fatto e le frasi vecchie. Aggiungi le parole della notizia, per esempio --parole "partita IVA|Caffè di Piacenza"');
   for (const f of seguito ? [] : fatti) {
     const gia = giriDelFatto(giri, f).giri;
@@ -997,23 +1030,21 @@ async function legamiNonVeri(pianificati, piano) {
   const rifiuti = [];
   const conCard = new Set();
   const conLavoro = new Set();
-  if (sospetti.some(([, c]) => c.gruppo === "card")) {
-    const { carte } = await leggiCarte();
-    for (const k of carte || []) if (righeCheCitano(k.testo, parole).righe) conCard.add(nomeSenior(k.reparto));
-  }
-  if (sospetti.some(([, c]) => c.gruppo === "lavoro-trovato")) {
-    const { lavori } = await leggiLavoriTrovati();
-    let tutti = lavori || [];
-    if (piano.lavori_file != null) {
-      try {
-        tutti = [...tutti, ...leggiLavoriDaFile(String(piano.lavori_file))];
-      } catch (e) {
-        if (!(e instanceof ErroreUso)) throw e;
-        rifiuti.push(`il file dei lavori del piano non si rilegge (${e.message}): rifai il piano`);
-      }
+  // Card e lavori si rileggono tutti e due: servono anche per sapere quali parole sono troppo comuni per un legame.
+  const { carte } = await leggiCarte();
+  const { lavori } = await leggiLavoriTrovati();
+  let tutti = lavori || [];
+  if (piano.lavori_file != null) {
+    try {
+      tutti = [...tutti, ...leggiLavoriDaFile(String(piano.lavori_file))];
+    } catch (e) {
+      if (!(e instanceof ErroreUso)) throw e;
+      rifiuti.push(`il file dei lavori del piano non si rilegge (${e.message}): rifai il piano`);
     }
-    for (const l of tutti) if (righeCheCitano(`${l.titolo ?? ""}\n${l.perche ?? ""}`, parole).righe) conLavoro.add(nomeSenior(l.senior));
   }
+  const legame = paroleDelLegame(parole, carte, tutti).legame;
+  for (const k of carte || []) if (righeCheCitano(k.testo, legame).righe) conCard.add(nomeSenior(k.reparto));
+  for (const l of tutti) if (righeCheCitano(`${l.titolo ?? ""}\n${l.perche ?? ""}`, legame).righe) conLavoro.add(nomeSenior(l.senior));
   for (const [s, c] of sospetti) {
     if (c.gruppo === "card" && !conCard.has(s)) rifiuti.push(`«${s}» nel piano ha una card sulla notizia, ma adesso nella coda non c'è: rifai il piano (se la card s'è chiusa nel frattempo, conta nel tetto)`);
     if (c.gruppo === "lavoro-trovato" && !conLavoro.has(s)) rifiuti.push(`«${s}» nel piano ha un lavoro aperto sulla notizia, ma adesso non lo trovo: rifai il piano (se il lavoro s'è chiuso nel frattempo, conta nel tetto)`);
