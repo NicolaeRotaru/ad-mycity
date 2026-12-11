@@ -118,7 +118,10 @@
     "R08",
     "R02"
    ],
-   "titolo": "K02"
+   "titolo": "K02",
+   "finita": true,
+   "costo_usd": 14.43,
+   "token": 382000
   },
   "K03": {
    "id": "session_015BmpnWTHTd2s1hyYUEPYaC",
