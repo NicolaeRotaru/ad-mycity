@@ -31,7 +31,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #349 — Firma una volta le due mail che chiedono un gesto a tre alimentari iscritti · ⏳ accodata 2026-12-11 17:12 · @negoziatore
+### 🔴 #358 — Firma una volta le due mail che chiedono un gesto a tre alimentari iscritti · ⏳ accodata 2026-12-11 17:12 · @negoziatore
 
 Hai chiesto di conquistare i negozi «senza che io e nessuno debba fare niente». Questa è la firma che toglie il lavoro a te e agli agenti: dopo, i negozi li chiama il sito con una mail. Il titolare fa un gesto dal telefono, nessuno va in negozio.
 - **Mail A, solo a Frolla Couture:** fotografare i 5 dolci che vende di più e caricarli in «Manda le foto». La pagina per lei si apre già: è in verifica e ha mandato la richiesta il 3/12.
