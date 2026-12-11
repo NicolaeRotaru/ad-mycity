@@ -45,3 +45,5 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-11 12:18 · @seo · FATTO · t-seo-gbp fermato (non fatto): nota in consegne/seo/2026-12-11-chiusura-scheda-google-mycity.md
 - 2026-12-11 12:13 · @seo · FACCIO · prodotti del negozio scritti dal server nella pagina negozio (t-7cfd9d)
 - 2026-12-11 12:20 · @seo · FATTO · bozza mycity#441: prodotti della pagina negozio precaricati dal server, prova scritta ma non eseguita
+- 2026-12-11 12:13 · @seo · FACCIO · Togliere il negozio di prova di Piazza Duomo 23 dalla vetrina e dalla mappa del sito
+- 2026-12-11 12:18 · @seo · FATTO · Negozio di prova fuori da vetrina e mappa del sito: PR mycity#440, da unire
