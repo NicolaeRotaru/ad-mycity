@@ -18,12 +18,12 @@
    "onda": 1,
    "titolo": "N02",
    "partenza": "2026-12-11 10:12",
-   "punta": "ae5d667fe0a705321c62c3e649f1f8c44917503c",
-   "testa": "7778fe1e3298be18a2e6d9066f895be47ee42034",
+   "punta": "0d1daef6bd2d8dd0c0fc5121a215dfcfc1ca3413",
+   "testa": "e3b1cfb",
    "finita": true,
-   "costo_usd": 15.25,
+   "costo_usd": 16.63,
    "giro_correzione": "chiuso 12:05, ricollaudo a K02 secondo",
-   "all_unione": "12:37 chiesto a R02 di annullare lui i commit di 001 (rompe_altro al secondo collaudo)"
+   "all_unione": "12:53 001 annullata (3 revert), scheda.ts uguale alla base; la prova di 004 cambiata dopo il collaudo in e3b1cfb (solo la frase d esempio): la guardi il controllore"
   },
   "R03": {
    "id": "session_015BmpnYNotgF7HoEPvm4hcY",
