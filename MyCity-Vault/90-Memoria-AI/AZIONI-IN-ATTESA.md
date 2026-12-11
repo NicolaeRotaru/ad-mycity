@@ -2259,6 +2259,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 ## Rispondi alle domande sui difetti del sito (2026-12-05 08:40)
 - **Contenuto:** 32 voci in consegne/riparazioni/2026-12-04-duecento/per-nicola.md.
 - **Anche (5/12 23:50):** tre scelte per spendere meno, capitolo 6 di consegne/audit/2026-12-05-lezioni-duecento/analisi.md: «sì prove comuni», «sì migrazioni», «sì sessione unica».
+- **Aggiornamento 2026-12-11 10:35:** hai chiesto di risolvere 200 difetti. Le tre scelte decidono quanti: senza firme l'atteso è circa 175 chiusi, con «sì prove comuni» e «sì migrazioni» circa 200-210. «Sì sessione unica» è la tappa 1 della proposta. Analisi in consegne/riparazioni/2026-12-11-duecento/analisi-prima.md; la lista aggiornata è per-nicola.md nella stessa cartella, 138 voci.
 - **Cosa cambia:** le voci entrano in riparazione.
 - **Se va bene:** rispondi all'AD.
 
