@@ -1,72 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 00:07",
+  "aggiornato": "2026-12-11 02:22",
   "scansioni": [
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "La funzione che muore fra l'ordine e gli articoli lascia la merce riservata senza nessuno che la liberi",
-        "Ordine rimasto a metà: la cassa dice «ti aiutiamo noi» ma avvisa solo il registro, e il cliente resta fermo 12 ore su quel carrello"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/rider/orders/[id]/cliente-assente/route.ts": "71d3c3ae0852",
-        "app/api/orders/cod/route.ts": "e67e08ae12ef"
-      }
-    },
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 5,
-      "schede": [
-        "Ferie salvate prima del rilascio (domenica mai scritta): la cassa accetta ancora ordini e la scheda promette la consegna",
-        "Da controllare sui dati: un negozio che oggi ha salvato 7 giorni vuoti diventa chiuso sempre appena esce la modifica",
-        "Ferie salvate con l'editor di prima su 3 giorni o meno: il negozio resta aperto a qualunque ora",
-        "Il salvataggio delle varianti non è tutto-o-niente: cancellazioni e aggiornamenti già fatti restano se una riga dopo fallisce",
-        "I commenti rimandano a una «migrazione 169» che non esiste in nessun ramo"
-      ],
-      "nota": "",
-      "file": {
-        "lib/ordini/tentativo.ts": "e80087f661b4",
-        "lib/ritiro-in-negozio.ts": "73c995769c17",
-        "lib/constants.ts": "374a6474a75b",
-        "lib/database.types.ts": "4451738d5951",
-        "lib/legal/promessa-cliente-assente.ts": "436be212ac82",
-        "lib/ordini/annulla.ts": "4464c43411d7",
-        "lib/ordini/chiave-dopo-l-errore.ts": "971abe199d7a",
-        "lib/privacy/potature-ritenzione.ts": "3a106d917a8d",
-        "lib/products/persistVariantsServer.ts": "bc3e43cebee5",
-        "lib/products/salvataggio-tracciato.ts": "d426c76e7ec4",
-        "lib/promessa-consegna.ts": "7e922ad9f7be",
-        "lib/store-customization.ts": "90bb59224937",
-        "lib/store-hours.ts": "a4067bf90c58"
-      }
-    },
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "migrations/171_i_documenti_d_identita_scadono.sql": "eea152fe9458",
-        "migrations/183_il_registro_non_copia_i_nomi_legali.sql": "7772a4144c69"
-      }
-    },
     {
       "quando": "2026-10-31 15:08",
       "casa": "marketplace",
@@ -7593,6 +7528,74 @@
       "nota": "",
       "file": {
         "migrations/999zt_il_sito_dal_pulsante_del_negozio.sql": "eaa8aaf1d89d"
+      }
+    },
+    {
+      "quando": "2026-12-11 02:22",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/account/export/route.ts": "fcd73727c8d7",
+        "app/api/cron/siti-dei-clienti/route.ts": "529ef75bf8d6",
+        "app/api/seller/analisi-sito/route.ts": "2646beea66a3",
+        "app/api/seller/sito-generato/route.ts": "5b9cfdaea8b6"
+      }
+    },
+    {
+      "quando": "2026-12-11 02:22",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/preventivo/[codice]/(demo)/servizi/[servizio]/page.tsx": "569441264c93",
+        "app/seller/servizi/[servizio]/page.tsx": "6f9f45857fac",
+        "components/seller/AnalisiDelBusiness.tsx": "f07157755482",
+        "components/seller/AnteprimaServizio.tsx": "8a99f3c9e3cd",
+        "components/seller/GeneraIlSito.tsx": "35e8e350daed",
+        "components/seller/OffertaSuMisura.tsx": "ebb1bcc378c9",
+        "components/seller/RapportoImprenditore.tsx": "42724d4793f1",
+        "components/seller/usa-dodici-voci.ts": "b87e4acac7eb"
+      }
+    },
+    {
+      "quando": "2026-12-11 02:22",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/agenti/n8n.ts": "a7d260161a82",
+        "lib/agenzia/bozze-in-attesa.ts": "d04c7d18850e",
+        "lib/agenzia/contenuti-servizi.ts": "e0375eb9b94f",
+        "lib/agenzia/indirizzi-nostri.ts": "ffcab7702976",
+        "lib/agenzia/leggi-preventivo.ts": "7312e959d774",
+        "lib/agenzia/offerta-su-misura.ts": "d164de780385",
+        "lib/agenzia/preventivo.ts": "992b67411a94",
+        "lib/agenzia/rapporto.ts": "e2338d0f4073",
+        "lib/agenzia/sito-dal-pulsante-pagina.ts": "cd3965aa9322",
+        "lib/agenzia/sito-dal-pulsante.ts": "dc79701dbef9",
+        "lib/agenzia/sito-del-pulsante-conta.ts": "4e81f1b4e4c0",
+        "lib/agenzia/sito-dell-ordine-ad.ts": "11c030183714",
+        "lib/agenzia/sito-finito/dominio.ts": "35edb962bb24",
+        "lib/agenzia/sito-finito/leggi.ts": "995bb3a8f35b",
+        "lib/agenzia/sito-pagespeed.ts": "e86505d87fc8",
+        "lib/database.types.ts": "775e845b8a2c",
+        "lib/digitalizzazione/dodici-voci.ts": "3b88ab3d4e4f"
       }
     }
   ]
