@@ -227,36 +227,58 @@ export function conCarta(nome, testo) {
 export function estraiRichieste(testo, { da, parco, tetto }) {
   const valide = [];
   const scartate = [];
-  for (const riga of String(testo || "").split("\n")) {
+  const righe = String(testo || "").split("\n");
+  const VOCE = /^\s*(?:[-*+]|\d+[.)])\s+(.*)$/; // una voce d'elenco: «- …», «* …», «1. …», «2) …»
+  const nessuno = (t) => /^[(«]?\s*(?:nessun[oa]?|niente)\b/i.test(t) || /^[—–-]+$/.test(t);
+  const leggiPezzo = (pezzo, riga) => {
+    const sep = pezzo.includes("·") ? "·" : /\s[—–]\s/.test(pezzo) ? /\s[—–]\s/ : "·";
+    const parti = pezzo.split(sep).map((x) => x.trim());
+    const chi = /^@?([a-z0-9][a-z0-9-]*[a-z0-9])$/i.exec(parti[0] || "");
+    if (!chi) return scartate.push({ riga, motivo: "manca il collega nella forma @nome" });
+    const senior = chi[1].toLowerCase();
+    const cosa = parti[1] || "";
+    const consegna = parti.slice(2).join(" · ");
+    if (!parco.has(senior)) return scartate.push({ riga, motivo: `«${senior}» non è un senior (manca .claude/agents/${senior}.md)` });
+    if (senior === da) return scartate.push({ riga, motivo: "chiede a se stesso" });
+    if (!cosa) return scartate.push({ riga, motivo: "manca cosa serve" });
+    if (valide.some((v) => v.senior === senior)) return scartate.push({ riga, motivo: `«${senior}» è già chiesto in una riga sopra: una richiesta per collega` });
+    if (valide.length >= tetto) return scartate.push({ riga, motivo: `oltre il tetto di ${tetto} colleghi per lavoro: chiedi a Nicola` });
+    const prompt = [
+      `Il collega @${da} sta facendo un lavoro e ti chiede un pezzo del tuo mestiere.`,
+      `COSA SERVE: ${cosa}`,
+      `DOVE CONSEGNARLO: ${consegna || "rispondi qui, l'AD lo riporta al collega"}`,
+      "Fallo come dice il tuo mansionario e chiudi col suo formato.",
+    ].join("\n");
+    valide.push({ senior, cosa, consegna, prompt });
+  };
+  for (let i = 0; i < righe.length; i++) {
+    const riga = righe[i];
     if (!/CHIEDO\s+A\b/i.test(riga)) continue;
     const pulita = riga.replace(/\*\*|__/g, "");
+    // La prosa («chiedo a Nicola di firmare») non è una richiesta: lo è la riga col segno 🤝, o «CHIEDO A:» / «CHIEDO A @».
+    if (!/🤝/.test(pulita) && !/CHIEDO\s+A\s*[:@]/i.test(pulita)) continue;
     if (/@<collega>/.test(pulita)) continue; // la riga-modello del formato, non una richiesta
     if (/^\s*>/.test(pulita)) { scartate.push({ riga: riga.trim(), motivo: "è una citazione (riga che inizia con >): se è una richiesta vera, riscrivila senza >" }); continue; }
     const m = /^\s*(?:(?:[-*+]|\d+[.)])\s*)?(?:🤝\s*)?CHIEDO\s+A\s*:\s*(.*)$/i.exec(pulita);
     if (!m) { scartate.push({ riga: riga.trim(), motivo: "nomina «CHIEDO A» in una forma che non so leggere: scrivila «🤝 CHIEDO A: @collega · cosa serve · dove consegnarlo»" }); continue; }
     const corpo = m[1].trim();
-    if (!corpo || /^«?\s*(nessuno|niente)\b/i.test(corpo)) continue;
-    for (const pezzo of corpo.split(/;\s*(?=@)/)) {
-      const sep = pezzo.includes("·") ? "·" : /\s[—–]\s/.test(pezzo) ? /\s[—–]\s/ : "·";
-      const parti = pezzo.split(sep).map((x) => x.trim());
-      const chi = /^@?([a-z0-9][a-z0-9-]*[a-z0-9])$/i.exec(parti[0] || "");
-      if (!chi) { scartate.push({ riga: riga.trim(), motivo: "manca il collega nella forma @nome" }); continue; }
-      const senior = chi[1].toLowerCase();
-      const cosa = parti[1] || "";
-      const consegna = parti.slice(2).join(" · ");
-      if (!parco.has(senior)) { scartate.push({ riga: riga.trim(), motivo: `«${senior}» non è un senior (manca .claude/agents/${senior}.md)` }); continue; }
-      if (senior === da) { scartate.push({ riga: riga.trim(), motivo: "chiede a se stesso" }); continue; }
-      if (!cosa) { scartate.push({ riga: riga.trim(), motivo: "manca cosa serve" }); continue; }
-      if (valide.some((v) => v.senior === senior)) { scartate.push({ riga: riga.trim(), motivo: `«${senior}» è già chiesto in una riga sopra: una richiesta per collega` }); continue; }
-      if (valide.length >= tetto) { scartate.push({ riga: riga.trim(), motivo: `oltre il tetto di ${tetto} colleghi per lavoro: chiedi a Nicola` }); continue; }
-      const prompt = [
-        `Il collega @${da} sta facendo un lavoro e ti chiede un pezzo del tuo mestiere.`,
-        `COSA SERVE: ${cosa}`,
-        `DOVE CONSEGNARLO: ${consegna || "rispondi qui, l'AD lo riporta al collega"}`,
-        "Fallo come dice il tuo mansionario e chiudi col suo formato.",
-      ].join("\n");
-      valide.push({ senior, cosa, consegna, prompt });
+    if (corpo && nessuno(corpo)) continue;
+    if (corpo) {
+      for (const pezzo of corpo.split(/;\s*(?=@)/)) leggiPezzo(pezzo, riga.trim());
+      continue;
     }
+    // «🤝 CHIEDO A:» con l'elenco sotto: la forma di chi chiede a più colleghi (collaudo dell'11/12).
+    let voci = 0;
+    while (i + 1 < righe.length) {
+      const v = VOCE.exec(righe[i + 1].replace(/\*\*|__/g, ""));
+      if (!v) break;
+      i++;
+      voci++;
+      const t = v[1].trim();
+      if (nessuno(t)) continue;
+      for (const pezzo of t.split(/;\s*(?=@)/)) leggiPezzo(pezzo, righe[i].trim());
+    }
+    if (!voci) scartate.push({ riga: riga.trim(), motivo: "«CHIEDO A:» senza nessuno dopo e senza elenco sotto: scrivi i colleghi o «nessuno»" });
   }
   return { valide, scartate, tetto };
 }
@@ -435,20 +457,29 @@ function tettoDelRegistroONull() {
   try { return leggiTetto(); } catch { return null; }
 }
 
-const nega = (motivo) => console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: motivo } }));
+const RIFIUTO = (motivo) => JSON.stringify({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: motivo } });
+
+/**
+ * La risposta del freno a Claude Code, dato il testo che arriva sullo stdin: il rifiuto in JSON, o "" (via libera).
+ * Qualunque cosa si rompa qui dentro diventa un rifiuto, mai un via libera. `decidi` si cambia solo nelle prove.
+ */
+export function rispostaFreno(dati, { env, prendiPosto, tettoRegistro, decidi = decisioneFreno }) {
+  try {
+    let ingresso = {};
+    try { ingresso = JSON.parse(dati || "{}"); } catch { ingresso = {}; }
+    const d = decidi({ env, ingresso, prendiPosto, tettoRegistro });
+    return d.nega ? RIFIUTO(d.motivo) : "";
+  } catch (e) {
+    return RIFIUTO(`Il freno si è rotto (${e.message}): per sicurezza la chiamata non parte. Avvisa Nicola.`);
+  }
+}
 
 async function freno() {
   if (!process.env.MYCITY_CAPO) return 0;
-  try {
-    let dati = "";
-    for await (const pezzo of process.stdin) dati += pezzo;
-    let ingresso = {};
-    try { ingresso = JSON.parse(dati || "{}"); } catch { ingresso = {}; }
-    const d = decisioneFreno({ env: process.env, ingresso, prendiPosto: prendiPostoSuDisco, tettoRegistro: tettoDelRegistroONull() });
-    if (d.nega) nega(d.motivo);
-  } catch (e) {
-    nega(`Il freno si è rotto (${e.message}): per sicurezza la chiamata non parte. Avvisa Nicola.`);
-  }
+  let dati = "";
+  try { for await (const pezzo of process.stdin) dati += pezzo; } catch { dati = ""; }
+  const r = rispostaFreno(dati, { env: process.env, prendiPosto: prendiPostoSuDisco, tettoRegistro: tettoDelRegistroONull() });
+  if (r) console.log(r);
   return 0;
 }
 

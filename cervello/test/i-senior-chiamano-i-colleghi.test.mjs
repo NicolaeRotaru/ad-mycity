@@ -40,6 +40,9 @@ const prova = async (nome, fn) => {
   catch (e) { casi.push({ nome, ok: false, err: (e.message || String(e)).split("\n")[0] }); }
 };
 const sabbiera = mkdtempSync(join(tmpdir(), "colleghi-"));
+// La prova può girare da dentro un capo (MYCITY_CAPO, MYCITY_CORSA): non deve ereditarne il conto né la porta chiusa.
+const ENV = { ...process.env };
+for (const k of ["MYCITY_CAPO", "MYCITY_TETTO_COLLEGHI", "MYCITY_CORSA"]) delete ENV[k];
 
 const KIT = S.KIT_SOLA_LETTURA.join(", ");
 const senior = (nome, tools, corpo = "") => `---\nname: ${nome}\ndescription: prova\n${tools == null ? "" : `tools: ${tools}\n`}---\n\n## Da dove leggi (SOLA LETTURA)\n${corpo}\n`;
@@ -136,6 +139,24 @@ await prova("la riga «CHIEDO A» si legge nelle forme che i senior scrivono dav
   assert.ok(r.scartate.some((s) => /non so leggere/.test(s.motivo)), "una forma storta è scartata col motivo, non persa");
 });
 
+await prova("«CHIEDO A:» con i colleghi in elenco sotto si legge tutto; vuota e senza elenco è scartata; la prosa non conta", () => {
+  const testo = [
+    "🤝 **CHIEDO A:**",
+    "  1. @lettore · la grafica · creativi/",
+    "  2. **@scrittore** · collegare n8n · consegne/",
+    "- @libero — il logo — consegne/logo.md",
+    "",
+    "🤝 CHIEDO A:",
+    "🙋 SERVE DA NICOLA: chiedo a Nicola di firmare la card",
+    "🤝 CHIEDO A: (nessuno)",
+    "🤝 CHIEDO A: —",
+  ].join("\n");
+  const r = C.estraiRichieste(testo, { da: "capo", parco: parcoFinto, tetto: 5 });
+  assert.deepEqual(r.valide.map((v) => v.senior), ["lettore", "scrittore", "libero"], JSON.stringify(r));
+  assert.equal(r.scartate.length, 1, JSON.stringify(r.scartate));
+  assert.match(r.scartate[0].motivo, /senza nessuno dopo e senza elenco sotto/);
+});
+
 // ── il tetto ────────────────────────────────────────────────────────────────
 await prova("il tetto si legge solo nella forma «fino a N colleghi», fra 1 e 12", () => {
   const reg = (v) => ({ fatti: [{ id: C.TETTO_ID, valore: v }] });
@@ -154,13 +175,13 @@ const registroFinto = (testo) => {
 };
 
 await prova("senza il fatto nel registro il capo non parte (exit 2, nessun numero inventato)", () => {
-  const r = spawnSync("node", [SCRIPT, "capo", "designer", "prova", "--stampa"], { encoding: "utf8", env: { ...process.env, COERENZA_FATTI_REGISTRO: registroFinto(null) } });
+  const r = spawnSync("node", [SCRIPT, "capo", "designer", "prova", "--stampa"], { encoding: "utf8", env: { ...ENV, COERENZA_FATTI_REGISTRO: registroFinto(null) } });
   assert.equal(r.status, 2, r.stdout + r.stderr);
   assert.match(r.stderr, /tetto non si legge/);
 });
 
 await prova("il capo parte in cima col suo nome e il tetto del registro; --tetto più alto è rifiutato", () => {
-  const env = { ...process.env, COERENZA_FATTI_REGISTRO: registroFinto("fino a 3 colleghi per lavoro") };
+  const env = { ...ENV, COERENZA_FATTI_REGISTRO: registroFinto("fino a 3 colleghi per lavoro") };
   const r = spawnSync("node", [SCRIPT, "capo", "designer", "una locandina", "--stampa"], { encoding: "utf8", env });
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /MYCITY_CAPO=designer MYCITY_TETTO_COLLEGHI=3 claude --agent designer -p /);
@@ -187,7 +208,7 @@ await prova("il freno tace fuori da una sessione di capo, e non lascia chiamare 
 
 const chiamaFreno = (sessione, collega, tetto) =>
   new Promise((ok) => {
-    const p = spawn("node", [SCRIPT, "freno"], { env: { ...process.env, MYCITY_CAPO: "capo", MYCITY_TETTO_COLLEGHI: String(tetto) } });
+    const p = spawn("node", [SCRIPT, "freno"], { env: { ...ENV, MYCITY_CAPO: "capo", MYCITY_TETTO_COLLEGHI: String(tetto) } });
     let out = "";
     p.stdout.on("data", (d) => (out += d));
     p.on("close", () => ok(out.includes('"deny"')));
@@ -241,10 +262,10 @@ await prova("il freno non conta gli strumenti che non lanciano un collega, e da 
 await prova("dal vero: il freno col disco rotto nega invece di aprirsi, e un capo non parte da dentro un altro capo", () => {
   const finto = join(sabbiera, "non-una-cartella");
   writeFileSync(finto, "x");
-  const r = spawnSync("node", [SCRIPT, "freno"], { encoding: "utf8", input: JSON.stringify({ session_id: "s", tool_name: "Agent", tool_input: { subagent_type: "lettore" } }), env: { ...process.env, MYCITY_CAPO: "capo", MYCITY_TETTO_COLLEGHI: "2", TMPDIR: finto } });
+  const r = spawnSync("node", [SCRIPT, "freno"], { encoding: "utf8", input: JSON.stringify({ session_id: "s", tool_name: "Agent", tool_input: { subagent_type: "lettore" } }), env: { ...ENV, MYCITY_CAPO: "capo", MYCITY_TETTO_COLLEGHI: "2", TMPDIR: finto } });
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /"deny"/, `col disco rotto deve negare: ${r.stdout}${r.stderr}`);
-  const annidato = spawnSync("node", [SCRIPT, "capo", "designer", "x", "--stampa"], { encoding: "utf8", env: { ...process.env, MYCITY_CAPO: "qa", MYCITY_TETTO_COLLEGHI: "1" } });
+  const annidato = spawnSync("node", [SCRIPT, "capo", "designer", "x", "--stampa"], { encoding: "utf8", env: { ...ENV, MYCITY_CAPO: "qa", MYCITY_TETTO_COLLEGHI: "1" } });
   assert.equal(annidato.status, 2, annidato.stdout + annidato.stderr);
   assert.match(annidato.stderr, /già dentro il lavoro di @qa/);
 });
@@ -273,6 +294,17 @@ await prova("una squadra vuota, un collega con Agent nudo o con uno strumento sc
   assert.equal(S.dentroILimiti(senior("y", `${KIT}, Agent`)).ok, false, "un collega che può lanciare chiunque non è dentro i limiti");
   assert.equal(S.dentroILimiti(senior("y", `${KIT}, mcp__ignoto__frobnica`)).ok, false, "uno strumento collegato che non si sa classificare non è dentro i limiti");
   assert.equal(S.dentroILimiti(senior("y", KIT)).ok, true);
+});
+
+await prova("se il freno si rompe fuori dalla decisione, la risposta è un rifiuto, non il via libera", () => {
+  const r = C.rispostaFreno("{}", { env: capoEnv(), prendiPosto: () => true, tettoRegistro: 5, decidi: () => { throw new Error("guasto"); } });
+  assert.match(r, /"deny"/);
+  assert.equal(C.rispostaFreno('{"tool_name":"Bash","tool_input":{"command":"git status"}}', { env: capoEnv(), prendiPosto: () => true, tettoRegistro: 5 }), "");
+});
+
+await prova("un commento YAML nel campo tools: non nasconde lo strumento che ha prima", () => {
+  const v = S.verdettoAgente("x.md", `---\nname: x\ntools: ${KIT}, Agent  # per i colleghi\n---\n\n## Da dove leggi (SOLA LETTURA)\n`, parcoFinto);
+  assert.equal(v.ok, false, `«Agent» nudo col commento deve essere visto: ${v.tools?.slice(-1)}`);
 });
 
 // ── il riassunto di una corsa ───────────────────────────────────────────────
@@ -323,7 +355,7 @@ await prova("una riga nuova nel corpo di un mansionario non rende rossa la suite
   const finto = new Map([...parco, ["visual-merchandiser", vm]]);
   const v = S.verdettoAgente("visual-merchandiser.md", vm, finto);
   assert.equal(v.ok, true, v.guai.join(" | "));
-  const r = spawnSync("node", [SCRIPT, "squadre"], { encoding: "utf8" });
+  const r = spawnSync("node", [SCRIPT, "squadre"], { encoding: "utf8", env: ENV });
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /da riallineare/);
 });

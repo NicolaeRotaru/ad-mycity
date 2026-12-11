@@ -120,7 +120,8 @@ function spezzaFuoriParentesi(testo) {
  */
 export function campoTools(fm) {
   if (fm == null) return null;
-  const righe = fm.split("\n");
+  // Un commento YAML (« # …» dopo uno spazio) non è uno strumento, ma può nascondere quello prima: si toglie.
+  const righe = fm.split("\n").map((r) => r.replace(/\s+#.*$/, ""));
   const da = righe.findIndex((r) => /^tools\s*:/.test(r));
   if (da < 0) return null;
   let a = da;
