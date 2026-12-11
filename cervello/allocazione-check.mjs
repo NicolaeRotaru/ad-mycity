@@ -157,7 +157,7 @@ const DESTINAZIONE = [
   ["consegne/security/", "business"],
   ["consegne/marketplace/", "business"],
   ["consegne/video/", "business"],
-  // 2026-12-11 12:55 — tredici reparti hanno consegnato per la prima volta nello stesso giorno: la SEO del
+  // 2026-12-11 12:50 — tredici reparti hanno consegnato per la prima volta nello stesso giorno: la SEO del
   // sito che vende, i vecchi ordini di Pane Quotidiano (dispatch), la riservatezza della fila per gli
   // agenti di vendita (dpo). Tutto lavoro sul sito e sui negozi, quindi business. Senza queste righe la
   // zona cieca passava da 3 a 23 file contro il tetto di 13 (si mappa, il tetto non si alza).

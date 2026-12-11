@@ -1,7 +1,7 @@
 ---
 tipo: archivio-lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-11 12:48
+aggiornato: 2026-12-11 12:55
 ---
 
 # 🗄️ Archivio — le voci chiuse del lavoro aperto
@@ -21,6 +21,12 @@ Durante l'unione delle richieste della mattina dell'11/12 la pagina viva avrebbe
 - **La SEO del marketplace: secondo giro, otto senior (aperto 2026-12-11 12:07).** Nicola, Ufficio 12:07. Fatto alle 12:20: otto consegne nuove (riepilogo `consegne/seo/2026-12-11-secondo-giro-otto-senior.md`) e la card #347. Aperto: ① Nicola controlla Vercel (`NEXT_PUBLIC_APP_URL` col www) e dice «vai» sulla #347; ② una sessione con `npm ci` funzionante mette nel ramo del sito la patch frontend coi testi di ai-copywriter, le tre etichette di seo, le patch del mattino corrette da qa, e fa girare le prove (rosse senza, verdi con); ③ le 7 risposte di guide-e-aiuto entrano dopo la #325; ④ la vista degli ordini dai motori si riapre quando Search Console mostra clic veri.
 
 **La mappa dei clienti per i venditori: FATTO, piena dal 2026-12-01 17:55 (aperto 2026-11-29 15:43).** Nicola alle 17:48: «fai il giro». Il giro a mano del flusso 16 è riuscito. Sul sito ci sono 616 attività, tutte con la posizione sulla mappa. Di queste, 88 hanno l'analisi e 527 sono la fila. Questa voce e altre due di questa sezione sono state accorciate stasera: il testo intero è nell'archivio, sotto «Accorciate il 2026-12-10 alle 18:46».
+
+Alle 12:55 lo stesso giro ha portato qui altre tre voci della SEO dell'11/12, unite nella voce unica del lavoro aperto:
+
+- **Avviso automatico a Bing quando nasce una pagina (IndexNow), aperto il 2026-12-11 12:12.** Codice nella mycity#442, in bozza: le prove non hanno girato in sessione. Tocca a Nicola la card #353 (controlli verdi, unione, chiave `INDEXNOW_KEY` su Vercel). Manca l'aggancio sul prodotto creato dal negozio nel suo pannello, che oggi scrive dal browser. Senior: seo, lavoro t-6e2544, promesso entro il 2026-12-12.
+- **Il nome del sito per Google, aperto il 2026-12-11 12:30.** La home dice a Google che il sito si chiama «MyCity», con «MyCity Piacenza» come nome alternativo. PR del sito 443, da unire. Dopo il rilascio: Rich Results Test e reindicizzazione della home in Search Console. Consegna `consegne/seo/2026-12-11-nome-del-sito-per-google.md`.
+- **Consegna e reso veri nell'etichetta del prodotto per Google (aperto 2026-12-11 12:21).** Compito di Nicola dall'Ufficio, lavoro t-dae794 del seo. Codice pronto nella PR https://github.com/NicolaeRotaru/mycity/pull/444, prova 7 su 7 (girata con Node: npm è bloccato dalla rete della sessione). Resta: unirla (Nicola), provarla col Rich Results Test, e la card #354 per pudding, hummus e pesto, che oggi direbbero «reso 14 giorni».
 
 ## Spostate il 2026-12-07 alle 13:45
 

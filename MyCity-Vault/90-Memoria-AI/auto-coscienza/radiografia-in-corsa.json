@@ -1,21 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 12:50",
+  "aggiornato": "2026-12-11 12:54",
   "scansioni": [
-    {
-      "quando": "2026-11-15 06:24",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/documenti-di-governo.mjs": "7694d8fc5633"
-      }
-    },
     {
       "quando": "2026-11-15 06:24",
       "casa": "macchina",
@@ -7526,6 +7512,20 @@
       "nota": "solo 13 righe di mappa: controllati i file nuovi di ogni cartella (SEO del sito, ordini Pane Quotidiano, riservatezza fila agenti di vendita), tutti lavoro sul sito e sui negozi; il tetto 13 non cambia",
       "file": {
         "cervello/allocazione-check.mjs": "590eabb61d7a"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:54",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD (sessione revisione PR)",
+      "trovati": 0,
+      "schede": [],
+      "nota": "ritoccata solo l'ora nel commento della mappa (12:55 diventa 12:50): nessuna riga di codice cambiata",
+      "file": {
+        "cervello/allocazione-check.mjs": "26eae96e7189"
       }
     }
   ]

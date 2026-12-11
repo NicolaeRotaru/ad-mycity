@@ -22,6 +22,35 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ---
 
+### 🔴 #354 — Chiedi al fornaio se pudding, hummus e pesto vanno in frigo, e segnali come freschi · ⏳ accodata 2026-12-11 12:40 · @seo
+
+Da oggi la scheda di ogni prodotto dice a Google se si può restituire. Lo decide la stessa regola della pagina: spunta «non si restituisce», categoria di freschi o conservazione «Frigorifero». I due kefir di Pane Quotidiano sono già esclusi, perché hanno «Frigorifero». Pudding alla vaniglia, hummus e pesto no: stanno nella categoria generica «Alimentari», senza conservazione. Quindi direbbero a Google «reso entro 14 giorni». Se vanno in frigo, è falso: il sito scrive che i freschi sono esclusi.
+- Che vadano in frigo è un'ipotesi: lo sa solo il fornaio. Il pesto in vasetto potrebbe anche essere da dispensa.
+- Va chiesto insieme alle correzioni della #337: stesso messaggio, stessa visita. Non è una seconda richiesta.
+- Testo da mandare (WhatsApp, dopo il tuo sì): «Ciao! Il pudding alla vaniglia, l'hummus e il pesto vanno tenuti in frigo? Se sì, nella pagina di modifica del prodotto scegli "Frigorifero" alla voce Conservazione (o la sottocategoria giusta): così il sito sa che non hanno i 14 giorni di recesso, come dice la legge per i freschi.»
+- Nessuna scrittura nel database da parte nostra: la modifica la fa il negozio, o tu con lui.
+
+Cosa cambia: la scheda dell'hummus da 2,95 € smette di promettere a Google un reso che il negozio per legge non deve dare.
+Se va bene: le cinque schede alimentari dicono a Google la stessa cosa della pagina Resi.
+
+Dettagli: letto dal database alle 12:3x dell'11/12: 8 prodotti in vendita, 3 servizi e 5 alimenti. Kefir 418b20af… e 90386a8f… hanno `conservazione: Frigorifero`; pudding e6ba0473…, hummus faa5f3ac…, pesto 034d599d… stanno sulla radice `alimentari`, senza conservazione e con `non_recedibile = false`. Regola: `lib/ordini/recesso-per-categoria.ts`. Lavoro t-dae794, consegna `consegne/seo/2026-12-11-spedizione-e-resi-etichetta-prodotto.md`.
+
+---
+
+### 🔴 #353 — Metti su Vercel la chiave che fa avvisare Bing delle pagine nuove · ⏳ accodata 2026-12-11 12:24 · @seo
+
+Oggi Bing scopre un prodotto nuovo di MyCity solo quando ripassa la mappa del sito, e la mappa non dice quando una pagina è cambiata. Il codice che avvisa Bing appena nasce una pagina è pronto nella richiesta mycity#442, in bozza. Per accenderlo servono due cose, in quest'ordine.
+- Primo: guarda che i controlli di GitHub sulla mycity#442 siano verdi. Le prove non hanno potuto girare nella sessione che l'ha scritta. Se sono verdi, togli la bozza e unisci: finché manca la chiave non cambia niente.
+- Secondo: su Vercel, progetto mycity, Settings → Environment Variables, aggiungi `INDEXNOW_KEY`, solo Production. Il valore lo inventi tu: da 8 a 128 caratteri, solo lettere, cifre e trattino. Per esempio un codice lungo generato da un generatore di password, senza simboli. Poi rifai il deploy.
+- La chiave non è segreta come una password: la pagina `/indexnow-key.txt` la mostra a tutti apposta. Non va comunque scritta in chat.
+
+Cosa cambia: quando approvi una scheda dalle foto di Pane Quotidiano, l'indirizzo del prodotto parte verso Bing nello stesso minuto, invece di aspettare il suo prossimo passaggio sulla mappa.
+Se va bene: apri mycity-marketplace.com/indexnow-key.txt e vedi la chiave. Dopo la prima scheda approvata, in Bing Webmaster Tools alla voce IndexNow trovi l'indirizzo arrivato.
+
+Dettagli: https://github.com/NicolaeRotaru/mycity/pull/442 (ramo `claude/vibrant-planck-u1udnz`). Consegna `consegne/seo/2026-12-11-indexnow-avviso-automatico.md`. Lavoro t-6e2544. Agganci messi: POST `app/api/admin/products`, `app/api/admin/schede-dalle-foto`, `app/api/admin/users/[id]/moderate`. Mancano: il prodotto creato dal negozio nel suo pannello (scrive dal browser, nessuna rotta server), l'import a lotti, il PATCH verso `available`. Numero 348: su main la più alta è 339, e le richieste aperte usano già 340, 346 e 347.
+
+---
+
 ### 🟡 #352 — Decidi se tenere in sospeso o archiviare due idee ferme per Pane Quotidiano · ⏳ accodata 2026-12-11 12:22 · @builder-automazioni
 
 Ho smistato un file di mosse che il Pannello non mostrava: 39 voci scritte fra l'1 luglio e il 24 agosto. 36 su 39 erano superate o già passate da te. Restano due idee, mai arrivate su una tua card, tutte e due per Pane Quotidiano:
@@ -42,6 +71,7 @@ Il sito oggi si presenta con due nomi. Il titolo della home dice «MyCity Piacen
 - Esempio: la pagina «Come funziona» diventa «Come funziona · MyCity Piacenza».
 - La modifica è scritta e pronta, con una prova che oggi fallisce. Non è stata applicata e non è stata fatta girare.
 - Prima di aprire il ramo va sentito chi lavora già sullo stesso codice (due lavori aperti del senior SEO toccano già la mappa del sito e la pagina «Chi siamo»).
+- **Attenzione, proposta opposta:** la PR del sito 443, nata alle 12:30, dice a Google il contrario: nome «MyCity», con «MyCity Piacenza» come nome alternativo. Prima di unire una delle due va scelto il nome: o questa card o la 443.
 
 Cosa cambia: Google e i telefoni ricevono un nome solo, «MyCity Piacenza», in ogni pagina. Chi compra non vede differenze nelle pagine: cambiano i titoli nella scheda del browser e i dati che legge Google.
 Se va bene: la messa online la firmi tu a parte. Dopo, si chiede a Google di rileggere la home, e dopo 4 settimane si misura la ricerca «mycity piacenza» in Search Console (card #340).
@@ -66,6 +96,7 @@ Se va bene: il negozio ci aggiunge come gestori; l'AD prepara la scheda completa
 - **Colore:** 🔴 (messaggio a un negozio reale; la modifica della scheda Google vera e del suo indirizzo passa dal suo sì)
 - **Reparto:** seo
 - **Dettagli tecnici:** negozio `c0b240c0-2a86-4218-9d0f-5154f08ff929`, assente da `analisi_negozi`. Campo `profiles.store_address` = «Via Calzolai, 25, 29100 Piacenza PC» (SELECT dell'AD, 2026-12-11 12:18). Causa del canale Google vuoto: `mycity/lib/agenzia/analisi.ts:63-65`. Non duplica la card 265 (chiavi Google Places e DataForSEO): questa è il lavoro a mano sul solo negozio faro. Consegna: `consegne/seo/2026-12-11-schede-google-controllo-a-mano.md`. Lavoro trovato t-b2a5a7.
+- **Riga unica dell'indirizzo, dopo il sì del negozio:** «Via Calzolai, 25 – 29121 Piacenza (PC)», identica su marketplace, pagina MyCity e scheda Google. Il senior SEO l'ha preparata alle 12:25 con le fonti (due botteghe della stessa via, civici 6 e 14, usano 29121): `consegne/seo/2026-12-11-indirizzo-pane-quotidiano.md`. Era una card a parte, unita qui l'11/12 alle 12:55 perché chiedeva la stessa cosa allo stesso negozio.
 
 ---
 
@@ -246,29 +277,6 @@ Se va bene: lunedì 28/12 il primo cruscotto, e sapremo se Google conosce la pag
 Dettagli: passi completi in `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md` §«I passi di Search Console». Proprietà di tipo Dominio (copre www e senza www). Nessuna chiave API: quella resta una decisione separata. Origine: piano del 9/12 punto 4.8, `consegne/seo/2026-12-09-prima-pagina-google-dieci-senior.md`.
 
 Nota dell'AD, 2026-12-11 12:05. Dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca in generale, non Maps), questa card resta la prima mossa e vale per Google e per Bing insieme. Il senior seo aggiunge un passo: dopo l'importazione su Bing Webmaster, apri il riquadro «AI Performance». Dice quando Copilot e le risposte AI di Bing citano le nostre pagine. Piano: `consegne/seo/2026-12-11-seo-motori-di-ricerca-non-maps.md`, punto 2.d.
-### 🔴 #353 — Metti su Vercel la chiave che fa avvisare Bing delle pagine nuove · ⏳ accodata 2026-12-11 12:24 · @seo
-
-Oggi Bing scopre un prodotto nuovo di MyCity solo quando ripassa la mappa del sito, e la mappa non dice quando una pagina è cambiata. Il codice che avvisa Bing appena nasce una pagina è pronto nella richiesta mycity#442, in bozza. Per accenderlo servono due cose, in quest'ordine.
-- Primo: guarda che i controlli di GitHub sulla mycity#442 siano verdi. Le prove non hanno potuto girare nella sessione che l'ha scritta. Se sono verdi, togli la bozza e unisci: finché manca la chiave non cambia niente.
-- Secondo: su Vercel, progetto mycity, Settings → Environment Variables, aggiungi `INDEXNOW_KEY`, solo Production. Il valore lo inventi tu: da 8 a 128 caratteri, solo lettere, cifre e trattino. Per esempio un codice lungo generato da un generatore di password, senza simboli. Poi rifai il deploy.
-- La chiave non è segreta come una password: la pagina `/indexnow-key.txt` la mostra a tutti apposta. Non va comunque scritta in chat.
-
-Cosa cambia: quando approvi una scheda dalle foto di Pane Quotidiano, l'indirizzo del prodotto parte verso Bing nello stesso minuto, invece di aspettare il suo prossimo passaggio sulla mappa.
-Se va bene: apri mycity-marketplace.com/indexnow-key.txt e vedi la chiave. Dopo la prima scheda approvata, in Bing Webmaster Tools alla voce IndexNow trovi l'indirizzo arrivato.
-
-Dettagli: https://github.com/NicolaeRotaru/mycity/pull/442 (ramo `claude/vibrant-planck-u1udnz`). Consegna `consegne/seo/2026-12-11-indexnow-avviso-automatico.md`. Lavoro t-6e2544. Agganci messi: POST `app/api/admin/products`, `app/api/admin/schede-dalle-foto`, `app/api/admin/users/[id]/moderate`. Mancano: il prodotto creato dal negozio nel suo pannello (scrive dal browser, nessuna rotta server), l'import a lotti, il PATCH verso `available`. Numero 348: su main la più alta è 339, e le richieste aperte usano già 340, 346 e 347.
-### 🔴 #354 — Chiedi al fornaio se pudding, hummus e pesto vanno in frigo, e segnali come freschi · ⏳ accodata 2026-12-11 12:40 · @seo
-
-Da oggi la scheda di ogni prodotto dice a Google se si può restituire. Lo decide la stessa regola della pagina: spunta «non si restituisce», categoria di freschi o conservazione «Frigorifero». I due kefir di Pane Quotidiano sono già esclusi, perché hanno «Frigorifero». Pudding alla vaniglia, hummus e pesto no: stanno nella categoria generica «Alimentari», senza conservazione. Quindi direbbero a Google «reso entro 14 giorni». Se vanno in frigo, è falso: il sito scrive che i freschi sono esclusi.
-- Che vadano in frigo è un'ipotesi: lo sa solo il fornaio. Il pesto in vasetto potrebbe anche essere da dispensa.
-- Va chiesto insieme alle correzioni della #337: stesso messaggio, stessa visita. Non è una seconda richiesta.
-- Testo da mandare (WhatsApp, dopo il tuo sì): «Ciao! Il pudding alla vaniglia, l'hummus e il pesto vanno tenuti in frigo? Se sì, nella pagina di modifica del prodotto scegli "Frigorifero" alla voce Conservazione (o la sottocategoria giusta): così il sito sa che non hanno i 14 giorni di recesso, come dice la legge per i freschi.»
-- Nessuna scrittura nel database da parte nostra: la modifica la fa il negozio, o tu con lui.
-
-Cosa cambia: la scheda dell'hummus da 2,95 € smette di promettere a Google un reso che il negozio per legge non deve dare.
-Se va bene: le cinque schede alimentari dicono a Google la stessa cosa della pagina Resi.
-
-Dettagli: letto dal database alle 12:3x dell'11/12: 8 prodotti in vendita, 3 servizi e 5 alimenti. Kefir 418b20af… e 90386a8f… hanno `conservazione: Frigorifero`; pudding e6ba0473…, hummus faa5f3ac…, pesto 034d599d… stanno sulla radice `alimentari`, senza conservazione e con `non_recedibile = false`. Regola: `lib/ordini/recesso-per-categoria.ts`. Lavoro t-dae794, consegna `consegne/seo/2026-12-11-spedizione-e-resi-etichetta-prodotto.md`.
 
 ---
 
