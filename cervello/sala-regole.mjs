@@ -79,6 +79,36 @@ export function concentrazioneVoci(righe) {
 }
 
 /**
+ * AR-745 — IL NUMERO C'ERA, MANCAVA LA CONSEGUENZA.
+ *
+ * `concentrazioneVoci` misurava già il monologo (il 15/8: 174 righe del direttore su 191, il 91%) e
+ * finiva in chiusura-loop.json, dove nessuno lo trasformava in niente. Qui la soglia: da 4 righe su 5
+ * di una voce sola in su il canale è un diario, e il giro lo dice come vincolo.
+ *
+ * Il campione magro non giudica: sotto MINIMO_RIGHE_SALA righe nella finestra il rapporto è rumore (una
+ * settimana con tre righe tutte dell'AD non è un monologo, è un canale fermo) e l'esito è `piccolo`,
+ * senza vincolo — lo stesso patto del tasso di chiusura.
+ */
+export const SOGLIA_MONOLOGO = 0.8;
+export const MINIMO_RIGHE_SALA = 10;
+
+export function verdettoMonologo(voci, { soglia = SOGLIA_MONOLOGO, minimo = MINIMO_RIGHE_SALA } = {}) {
+  const totale = Number(voci?.totale) || 0;
+  if (totale < minimo) {
+    return { esito: "piccolo", detto: `${totale} righe in Sala nella finestra: sotto ${minimo} la quota di una voce sola non dice niente` };
+  }
+  const quota = Number(voci.quota);
+  const pc = Math.round(quota * 100);
+  if (quota >= soglia) {
+    return {
+      esito: "monologo",
+      detto: `${pc}% delle ${totale} righe della Sala sono di @${voci.dominante} (${voci.voci} voci in tutto, soglia ${Math.round(soglia * 100)}%): il canale di squadra è un diario, non un canale`,
+    };
+  }
+  return { esito: "ok", detto: `la voce più presente (@${voci.dominante}) scrive il ${pc}% delle ${totale} righe, sotto la soglia del ${Math.round(soglia * 100)}%` };
+}
+
+/**
  * AR-622 — UNA RICHIESTA DI REVISIONE SENZA RISPOSTA È UNA RICHIESTA NON FATTA.
  *
  * Una `RIVEDI @tizio` conta come risposta quando @tizio scrive in Sala DOPO quella richiesta. Non si

@@ -1,5 +1,8 @@
 # Regole di ogni corsia — cantiere macchina dell'11/12/2026
 
+**In parole semplici:** queste sono le istruzioni che ogni aiutante riceve prima di riparare un pezzo della macchina.
+**Cosa cambia per te:** niente da leggere: è il foglio di lavoro degli aiutanti, lo tengo qui perché si veda cosa gli è stato chiesto.
+
 Sei una corsia di un lotto di riparazione dei difetti della MACCHINA (repo /home/user/ad-mycity).
 La regista è la sessione che ti ha lanciato: lei ricuce, committa e collauda (con mani diverse dalle tue).
 
@@ -26,6 +29,15 @@ La regista è la sessione che ti ha lanciato: lei ricuce, committa e collauda (c
 - Se il fix richiede un file FUORI dal tuo territorio: fermati su quel difetto e scrivilo nel frammento
   (esito «aperto», nota «serve <file>, territorio di altri»). Non editare file altrui.
 - Difetti NUOVI visti mentre lavori: non entrano nel lotto, ma vanno nel frammento (campo `nati`).
+
+## Imparato dal primo giro (vale per tutti)
+- Prima di consegnare controlla che ogni voce di `cervello/mutanti.json` che punta ai file che hai toccato trovi ancora
+  il suo `cerca` (node -e: file + includes). Se l'hai spostato, aggiungi al frammento
+  `mutanti_da_aggiornare: [{difetto, cerca_vecchio, cerca_nuovo, sostituisci_nuovo, test}]` e prova a mano che rompendo
+  il pezzo nuovo il suo test diventa rosso. Se la difesa non esiste più, dillo: vuol dire che il tuo fix l'ha disfatta.
+- Mai una verifica a pattern con alternative («a|b»): la verifica nuova è sempre un comando.
+- Se un test GIÀ esistente diventa rosso per colpa del tuo cambio, sistemalo se è nel tuo territorio; se no scrivilo nel
+  frammento (campo `rossi_da_ricucire`) col perché.
 
 ## Divieti
 - Nessun `git commit`, `git stash`, `git checkout`, `git reset`, `git add`. Solo letture (`git diff`, `git log`, `git show`).

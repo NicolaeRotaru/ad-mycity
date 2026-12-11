@@ -1,0 +1,217 @@
+{
+  "corsia": "guardiani",
+  "file_toccati": [
+    "cervello/collaudo.mjs",
+    "cervello/cancello-stop.mjs",
+    "cervello/due-case.mjs",
+    "cervello/test/il-guardiano-agganciato-ferma-il-cancello.test.mjs",
+    "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+    "cervello/test/cancello-stop-solo-il-testo-aggiunto.test.mjs",
+    "cervello/test/due-case-agganciato.test.mjs"
+  ],
+  "file_non_toccati_nota": "cervello/cancello-lotto.mjs e cervello/puntatori-scollegati.mjs NON sono cambiati: sul cancello ho fatto solo mutazioni a mano di pochi secondi, sempre rimesse (git diff vuoto, verificato dopo ognuna).",
+  "difetti": [
+    {
+      "id": "AR-560",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node --test cervello/test/collaudo-base-che-si-sposta.test.mjs",
+        "nota": "Deposito finto vero: un commit mio, tre commit di main che vanno avanti, il ramo riportato sulla base nuova. Il collaudo deve contare 1 file (il mio), non 4, e dire «la base si è mossa»."
+      },
+      "nota_fix": "Cosa era rotto: il collaudo misurava il diff dal commit memorizzato al primo giro. Se il ramo veniva riportato su un main più nuovo, quel commit restava un antenato e il lavoro di main entrava come mio. Cosa ho cambiato: ogni strada verso la base del collaudo (punto memorizzato, ancora del turno, HEAD) passa da una funzione pura, ancoraAllaBaseVera. Se la base sta più indietro dell'antenato comune fra HEAD e origin/main, sale lì e il referto lo dice. Se sta più avanti (l'ancora di un turno), resta lei. Due differenze dalla scheda, volute. Primo: non ancoro SEMPRE all'antenato comune, perché rimetterebbe nel collaudo il lavoro dei turni passati dello stesso ramo (la malattia di AR-507). Lo uso come pavimento, ed è esattamente l'antenato comune nel caso del difetto. Secondo: niente fetch dentro l'hook, che ha 20 secondi e può non avere rete. L'antenato comune dipende da cosa contiene HEAD, e chi riporta il ramo su main ha appena aggiornato origin/main per farlo. Senza origin/main né main la base resta quella scelta, ma il limite si dichiara nel referto. Di passaggio, il git del collaudo ora passa dall'esecutore unico gitEsegui (malattia git-letto-senza-tetto, collaudo.mjs esce da file_noti). Resta fuori: lo stesso difetto sul perimetro di cancello-stop (vedi nati).",
+      "mutanti": [
+        {
+          "file": "cervello/collaudo.mjs",
+          "cerca": "  if (scelta === comune || !sceltaPrimaDelComune) return { base: scelta, nota: null };",
+          "sostituisci": "  return { base: scelta, nota: null };",
+          "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+          "nome": "la base congelata torna: il collaudo misura dal punto memorizzato anche dopo che il ramo è stato riportato su un main più nuovo",
+          "perche_conta": "è la riga che fa salire la base all'antenato comune: senza, sei giorni di commit del server tornano a essere «lavoro mio da ricontrollare»"
+        }
+      ],
+      "non_vacuita": "Mutazione qui sopra applicata a mano: «not ok 1 - AR-560 — ramo riportato su un main più nuovo…» (exit 1). Anche `const comune = null;` fa rossi i casi 1, 2 e 3. Rimesso: 8/8 verdi."
+    },
+    {
+      "id": "AR-1018",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node --test cervello/test/collaudo-base-che-si-sposta.test.mjs",
+        "nota": "Catena vera giro per giro fino al tetto. Dopo il tetto lo stesso pezzo tace e un pezzo nuovo riparte dal giro 1. Un giro interrotto non conta come rosso. Nel deposito vero il tetto ferma UNA volta con il messaggio per Nicola, poi tace."
+      },
+      "nota_fix": "Cosa era rotto: l'hook ripeteva il collaudo finché un giro usciva a mani vuote, senza tetto. Cosa ho cambiato: il registro conta i ROSSI, cioè i giri che hanno cambiato il lavoro. Un giro interrotto, con l'impronta uguale, non conta. Al terzo rosso (TETTO_GIRI_ROSSI = 3, come la skill cantiere) non parte un quarto giro. Il cancello ferma UNA volta con un ❌ breve: «la scelta passa a Nicola», cosa hanno corretto i giri, le voci gravi che il sorvegliante vede ancora. Poi tace su quel pezzo (registro «tetto»). Un pezzo nuovo, cioè con una base nuova, riparte dal giro 1. Il ❌ serve perché una nota a uscita 0 dell'hook non la legge nessuno. I registri scritti prima del tetto ripartono da zero rossi: il numero del giro non dice se un giro aveva corretto o era stato interrotto. Il prezzo è al massimo tre giri in più, una volta sola. PARZIALE perché la differenza grave/minore della skill («un minore nato non riapre il giro») l'hook non la può applicare: vede solo che il lavoro è cambiato, non la gravità di cosa ha trovato il giro. Oggi la gravità entra solo come informazione nel messaggio del tetto (le voci gravi del sorvegliante). Per farla diventare regola il giro dovrebbe lasciare una traccia misurata di cosa ha corretto, per esempio il sorvegliante lanciato sul solo delta del giro. Da progettare, non un'aggiunta da due righe.",
+      "mutanti": [
+        {
+          "file": "cervello/collaudo.mjs",
+          "cerca": "  if (rossi >= TETTO_GIRI_ROSSI) return { azione: \"tetto\", giro: registro.giro || rossi, rossi };",
+          "sostituisci": "  if (false) return { azione: \"tetto\", giro: registro.giro || rossi, rossi };",
+          "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+          "nome": "il tetto del terzo rosso sparisce: il collaudo torna a ripetersi senza fine",
+          "perche_conta": "è il tetto stesso: senza, il quarto, quinto, sesto giro ripartono da soli"
+        },
+        {
+          "file": "cervello/collaudo.mjs",
+          "cerca": "  if (fermo) return { azione: \"niente\" };",
+          "sostituisci": "  if (false) return { azione: \"niente\" };",
+          "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+          "nome": "dopo il tetto lo stesso pezzo riparte dal giro 1: il tetto diventa una pausa, non un tetto",
+          "perche_conta": "senza questa riga il registro «tetto» non ferma niente e il ciclo ricomincia al «fatto» dopo"
+        }
+      ],
+      "non_vacuita": "Prima mutazione: «not ok 5» e «not ok 8» (exit 1). Seconda: «not ok 6» e «not ok 8» (exit 1). Rimesse: 8/8 verdi, e collaudo.test.mjs 22/22 (30/30 coi due file insieme)."
+    },
+    {
+      "id": "AR-561",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node --test cervello/test/cancello-stop-solo-il-testo-aggiunto.test.mjs",
+        "nota": "Su 100 punti ereditati da main: una riga pulita passa, una riga difficile si ferma (e l'esempio accusato è la riga nuova). Una riga difficile più un punto vecchio sistemato si ferma lo stesso."
+      },
+      "nota_fix": "La scheda era in parte superata. Il tetto vecchio (446 per STATO) non esiste più: AR-755 aveva già messo come partenza il peggiore fra inizio turno e main. Ma il metro era ancora un TOTALE contro un TOTALE. Quel metro sbagliava in due modi. Una riga difficile scritta adesso passava, se nello stesso lavoro spariva un punto vecchio (saldo pari). E gli esempi sotto l'accusa erano i primi tre punti del file intero, cioè frasi scritte da altri mesi fa. Cosa ho cambiato: ogni punto difficile ha una firma (tipo + frase, cifre tolte, numero di riga escluso). È ereditato se la firma c'era già, tante volte quante, nella peggiore delle basi. Tutto il resto è nato adesso. Accusa e esempi riguardano solo i punti nati (funzioni pure firmaDelPunto e puntiNati). Coi due casi della scheda: 100 ereditati più una riga pulita passa, più una riga difficile si ferma con «nuovi: 1». PARZIALE perché la seconda metà, potare i file che si accumulano (STATO.md 31.905 parole al ricontrollo del 4/12, RITMO 22.289, la coda 30.668), è di un'altra corsia e resta aperta. Limite dichiarato: misura conta un punto per parola fuori glossario e per idea ripetuta in tutto il file. Riusare in una riga nuova una parola già segnalata altrove non aggiunge un punto, come prima.",
+      "mutanti": [
+        {
+          "file": "cervello/cancello-stop.mjs",
+          "cerca": "    if (!nati.length) continue;",
+          "sostituisci": "    if (m.problemi.length <= ereditati) continue;",
+          "test": "cervello/test/cancello-stop-solo-il-testo-aggiunto.test.mjs",
+          "nome": "si torna al metro dei totali: una riga difficile passa se intanto sparisce un punto vecchio",
+          "perche_conta": "è esattamente il metro di prima: col saldo pari il debito nuovo torna invisibile"
+        },
+        {
+          "file": "cervello/cancello-stop.mjs",
+          "cerca": "    if (n > (riferimento.get(firma) || 0)) nati.push(p);",
+          "sostituisci": "    nati.push(p);",
+          "test": "cervello/test/cancello-stop-solo-il-testo-aggiunto.test.mjs",
+          "nome": "ogni punto del file diventa «nato adesso»: chi tocca STATO.md paga di nuovo il debito di tutti",
+          "perche_conta": "è il confronto con le basi: senza, il debito ereditato si addebita a chi tocca il file"
+        }
+      ],
+      "non_vacuita": "Prima mutazione: «not ok 3 - ③ una riga difficile nuova + un punto vecchio sistemato…», l'unico caso che il metro vecchio sbagliava (exit 1). Seconda: rossi ①②③④ e il caso di puntiNati (exit 1). Rimesse: 7/7 verdi, e cancello-stop.test.mjs 103/103."
+    },
+    {
+      "id": "AR-797",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node --test cervello/test/due-case-agganciato.test.mjs",
+        "nota": "Il cancello VERO (cancello-lotto.mjs --veloce --json) su un deposito finto. Un lotto con un passo sano: il passo di due-case esce 0. Un lotto con un passo verde qui e rosso sul runner (legge un file ignorato da git): due-case esce 1 e il cancello è ok:false. Senza la riga dell'aggancio, rossi tutti e tre."
+      },
+      "nota_fix": "Cosa era rotto: il caso ⑥ leggeva il sorgente del cancello. Se la riga dell'aggancio mancava, ripiegava su «c'è una voce nel registro dei motivi» e restava verde: un freno che accettava la propria assenza. Il commento sopra l'aggancio citava cervello/test/due-case-agganciato.test.mjs, che non esisteva. Cosa ho cambiato: ho scritto quel file, così il commento ora dice il vero senza toccare il cancello. Fa girare il cancello vero e legge il passo dal suo verdetto: sa diventare verde, sa fermare la consegna, nomina il passo giusto. Il caso ⑥ ora chiede al cancello vero, senza vie di fuga. Resta fuori, già dichiarato in testa a due-case.mjs: AR-511, il verde di un passo che nella casa spoglia esce 0 avendo guardato zero cose.",
+      "mutanti": [
+        {
+          "file": "cervello/cancello-lotto.mjs",
+          "cerca": "    passi.push(esegui(\"passi nuovi che nascono rotti sul runner\", \"node\", [\"cervello/due-case.mjs\"]));",
+          "sostituisci": "",
+          "test": "cervello/test/due-case-agganciato.test.mjs",
+          "nome": "due-case sganciato dal cancello: un passo nuovo può tornare a nascere rotto sul runner senza che nessuno lo veda",
+          "perche_conta": "è l'aggancio stesso. La mutazione tocca il cancello, cioè l'atto, non lo script sorvegliato né i suoi import (scorciatoia B5)"
+        }
+      ],
+      "non_vacuita": "Riga dell'aggancio tolta a mano: due-case-agganciato.test.mjs ha rossi ①②③ (exit 1); il caso ⑥ di il-guardiano-agganciato-ferma-il-cancello.test.mjs è rosso (exit 1). Rimessa: git diff del cancello vuoto, tutto verde."
+    },
+    {
+      "id": "AR-798",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/il-guardiano-agganciato-ferma-il-cancello.test.mjs",
+        "nota": "Il cancello vero si ferma col puntatore staccato. Togliendo la riga che aggancia puntatori-scollegati.mjs al cancello, il caso diventa rosso."
+      },
+      "nota_fix": "Il codice è già a posto e il ricontrollo del 4/12 ha ragione. Il guardiano è agganciato. L'aggancio è protetto: togliendo la riga dal cancello, il caso ① diventa rosso, provato a mano oggi. I numeri che stampa li calcola, non li scrive a mano. In puntatori-scollegati.mjs non ho trovato codice da riparare e non l'ho toccato. Il buco col numero vero, misurato oggi con node cervello/puntatori-scollegati.mjs (uscita 0, 0,3 s): 46 puntatori scollegati su 733 controllati, pari al tetto (45 al ricontrollo del 4/12). Contro un'estrazione di codice: 687 prove ancorate, 35 viste con certezza (5%), al massimo 188 (27%), 499 cieche (73%), perché il nome sta nell'intestazione o nel comando. Perché non lo chiudo: i 46 si riparano riagganciando una prova per scheda (il comando in cantiere-difetti.json, o il caso nel file di prova giusto). È lavoro sul registro condiviso e su file di altri, scheda per scheda. Scrivere «// AR-nnn» nei file sarebbe la scorciatoia A7, l'ancoraggio che non ancora. Il 73% cieco non si cura con questo metro, che cerca un nome: serve un metro diverso, per esempio che la prova importi ancora il modulo dove vive il fix. La scheda va aggiornata dalla regista: la nota di verifica cita ancora 16 viste (3%) e 473 cieche (77%) del 31/8.",
+      "mutanti": [
+        {
+          "file": "cervello/cancello-lotto.mjs",
+          "cerca": "    passi.push(esegui(\"prove che non nominano il difetto che dimostrano (tetto)\", \"node\", [\"cervello/puntatori-scollegati.mjs\"]));",
+          "sostituisci": "",
+          "test": "cervello/test/il-guardiano-agganciato-ferma-il-cancello.test.mjs",
+          "nome": "puntatori-scollegati sganciato dal cancello: una prova che smette di guardare il suo difetto torna invisibile",
+          "perche_conta": "è l'aggancio: senza, il guardiano torna indistinguibile da un guardiano assente"
+        }
+      ],
+      "non_vacuita": "Riga dell'aggancio tolta a mano: «not ok 1 - ① col puntatore staccato il cancello VERO si ferma…» (exit 1). Rimessa: git diff del cancello vuoto."
+    },
+    {
+      "id": "AR-832",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node --test cervello/test/due-case-agganciato.test.mjs",
+        "nota": "Caso ③: un passo che chiede a git com'era il deposito a luglio esce 0 nella casa spoglia, dentro il cancello vero. Caso puro: con la storia intera, il 2 di chi chiede del passato è un'accusa. Il ⚪ resta solo con storia ricopiata a metà o sconosciuta."
+      },
+      "nota_fix": "La scheda era superata dal codice. La casa spoglia NON è più un git init con due commit. Da AR-1168 (#946) collega gli oggetti del repo (objects/info/alternates) e mette main e origin/main sul commit vero di partenza: la storia vera c'è già, senza fetch né commit-tree, e senza copiare la storia. Mancavano due cose. ① Nessuna prova del caso del difetto: ora il caso ③ lo mette in scena, con un commit del 1/7 e un passo che passa da storiaDelRepo. ② Il tampone valeva ancora per tutti. Ora vale solo dove la cura non arriva: storia ricopiata da un clone superficiale (storiaIntera false) o sconosciuta. Con la storia intera, il 2 di un passo che chiede del passato torna a essere «nasce rotto». Le due righe che le mutazioni registrate sorvegliano sono rimaste identiche: nessun aggiornamento di mutanti.json serve per AR-832. Costo misurato oggi su questo repo, tre corse: da 3,4 a 4,1 secondi, 7.883 commit nella casa, il commit del 14/7 raggiungibile. Era 2,5 s ad agosto, ma su 2.768 file contro i 6.443 di oggi: il tempo in più è la copia dei file, non la storia. Misura sul repo vero dopo il cambio: node cervello/due-case.mjs → exit 0 in 7,5 s, 33 passi censiti, nessun passo nuovo nasce rotto.",
+      "mutanti": [
+        {
+          "file": "cervello/due-case.mjs",
+          "cerca": "  const ramo = git(\"update-ref\", \"refs/heads/main\", preLotto);",
+          "sostituisci": "  preLotto = git(\"-c\", \"user.email=x@x\", \"-c\", \"user.name=x\", \"-c\", \"commit.gpgsign=false\", \"commit-tree\", `${preLotto}^{tree}`, \"-m\", \"nata ieri\").stdout.trim(); const ramo = git(\"update-ref\", \"refs/heads/main\", preLotto);",
+          "test": "cervello/test/due-case-agganciato.test.mjs",
+          "nome": "la casa spoglia torna a nascere ieri: il pre-lotto diventa un commit senza genitori e il passato sparisce",
+          "perche_conta": "è la cura: un passo che chiede di luglio torna a non trovare niente. Il caso è rosso sia col tampone vecchio (⚪) sia col nuovo (nasce rotto)"
+        },
+        {
+          "file": "cervello/due-case.mjs",
+          "cerca": "    if (!storiaVera) return {",
+          "sostituisci": "    return {",
+          "test": "cervello/test/due-case-agganciato.test.mjs",
+          "nome": "il tampone torna a valere per tutti: con la storia vera nella casa un passo cieco sul runner resta assolto",
+          "perche_conta": "senza questa condizione il ⚪ copre anche dove la cura c'è, e un 2 vero del runner non si accusa più"
+        }
+      ],
+      "non_vacuita": "Casa «nata ieri»: «not ok 3 - ③ AR-832…» (exit 1). Tampone per tutti: «not ok 4 - AR-832 — con la storia VERA…» (exit 1). Le due mutazioni già registrate per AR-832 (cerca invariata) mordono ancora: cecita-curabile.test.mjs «not ok 30» e «not ok 31». Rimesse: cecita-curabile 43/43, due-case-agganciato 4/4."
+    }
+  ],
+  "mutanti_da_aggiornare": [
+    {
+      "difetto": "AR-755",
+      "cerca_vecchio": "  const prima = Math.max(aInizioTurno ?? 0, suMain ?? 0);",
+      "cerca_nuovo": "    const { nati, ereditati } = puntiNati(m.problemi, puntiDi(t.contenutoPrima), puntiDi(t.contenutoSuMain));",
+      "sostituisci_nuovo": "    const { nati, ereditati } = puntiNati(m.problemi, puntiDi(t.contenutoPrima));",
+      "test": "cervello/test/cancello-stop.test.mjs",
+      "difesa": "il testo arrivato da main non è contato come mio: la difesa esiste ancora. La base di main ora entra nel confronto per firma invece che nel Math.max dei totali.",
+      "provato": "a mano: exit 1, «not ok 94 - il livello già pubblicato è il PEGGIORE fra inizio turno e main»",
+      "perche_non_nel_codice": "Tenere identica la riga vecchia vorrebbe dire lasciare un Math.max dei totali che non decide più niente: la mutazione morderebbe solo il numero stampato, non la difesa (scorciatoia B5). Per questo resta da aggiornare in mutanti.json."
+    }
+  ],
+  "nati": [
+    {
+      "titolo": "Il perimetro del turno di cancello-stop ha la stessa malattia di AR-560: un'ancora più vecchia dell'antenato comune fa entrare il lavoro di main come lavoro del turno",
+      "gravita": "medio",
+      "dove": "cervello/cancello-stop.mjs:345 (scegliPerimetro) e ~1366 (main: perimetro.da)",
+      "causa_radice": "ancoraDelTurno accetta qualunque ancora che sia antenata di HEAD. Dopo un reset o un rebase su un main più nuovo, l'ancora vecchia resta antenata. Allora righeAggiunteNelle(perimetro.da, 'consegne') e la coda nel perimetro contano consegne e card arrivate da main. I testi si salvano grazie all'intersezione di AR-657, gli allarmi no.",
+      "fix_proposto": "Passare l'ancora dalla stessa funzione pura ancoraAllaBaseVera (esportata da cervello/collaudo.mjs) prima di scegliPerimetro, con una prova sul deposito finto con la base che si sposta (la stessa forma di collaudo-base-che-si-sposta.test.mjs)."
+    },
+    {
+      "titolo": "La mutazione di AR-878 ha un `cerca` che compare due volte in puntatori-scollegati.mjs",
+      "gravita": "minore",
+      "dove": "cervello/mutanti.json (AR-878, file cervello/puntatori-scollegati.mjs)",
+      "causa_radice": "«  if (tetto === null || tetto === undefined) {» compare 2 volte nel file. Non so quale delle due rompe chi applica la mutazione. Non nasce da questo lotto: puntatori-scollegati.mjs non è stato toccato.",
+      "fix_proposto": "Allungare il cerca con la riga dopo, così compare una volta sola, e verificare che il test di AR-878 diventi rosso."
+    },
+    {
+      "titolo": "Il commento accanto all'aggancio di puntatori-scollegati nel cancello porta numeri vecchi di copertura",
+      "gravita": "minore",
+      "dove": "cervello/cancello-lotto.mjs:1155-1158",
+      "causa_radice": "Dice «10 schede di 600, al massimo 133, sulle altre 467». Oggi il guardiano stampa 35 di 687, al massimo 188, 499 cieche: è un numero scritto a mano che invecchia (scorciatoia C8).",
+      "fix_proposto": "Togliere i numeri e rimandare alla riga che il guardiano stampa sotto ogni verde (node cervello/puntatori-scollegati.mjs). Non l'ho fatto per non toccare il cancello senza necessità."
+    }
+  ],
+  "fuori_corsia_da_sapere": [
+    "Due rossi in prove che importano i miei moduli NON vengono da qui: guardiano-mai-messo-di-guardia.test.mjs (caso 222) e il caso ⑤ di il-guardiano-agganciato-ferma-il-cancello.test.mjs. Li accende cervello/freno-ricerca.mjs, un guardiano nuovo di un'altra corsia, non agganciato e non dichiarato in guardiani-motivi.json.",
+    "due-case.test.mjs: 34 verdi su 36. I due rossi (CURA ① e il banco con DUE_CASE_DENTRO) sono mutazioni-orfane.mjs lanciato nella casa del repo vero: esce 1 finché mutanti.json non è riallineato (AR-532 e AR-755 di questa corsia, AR-072 e AR-076 di autopilot.mjs di un'altra corsia).",
+    "La cartella scratchpad è condivisa fra le corsie: un mio script d'aiuto chiamato muta.mjs è stato sovrascritto da un'altra corsia con un esecutore di mutazioni diverso. Nessun danno, perché è fallito prima di toccare file. Le corsie dovrebbero usare sottocartelle col proprio nome."
+  ],
+  "malattie": "Tre forme, che possono tornare altrove. ① LA BASE CONGELATA: un punto di partenza salvato misura «il mio lavoro» senza un pavimento all'antenato comune con main. Quando il ramo viene riportato su un main più nuovo, il lavoro di main entra come mio. Curata nel collaudo, viva nel perimetro di cancello-stop (nati). Va cercata in ogni ancora salvata in `_tmp_`. ② IL SALDO CHE ASSOLVE: confrontare due totali invece di cose riconoscibili una per una. Un difetto nuovo si nasconde dietro un difetto vecchio sistemato nello stesso lavoro. Cura: confronto per firma, contro la peggiore delle basi. ③ IL FRENO CHE ACCETTA LA PROPRIA ASSENZA: la prova di un aggancio che, se l'aggancio manca, ripiega su una dichiarazione e resta verde. Cura: chiedere all'atto vero (lanciare il cancello e leggere i suoi passi), mai al sorgente o a un registro.",
+  "lezione": "2026-12-11 · cantiere macchina, corsia guardiani · le schede AR-561 e AR-832 erano già curate a metà nel codice: leggere il codice prima della scheda ha evitato di rifare la cura e ha mostrato dove stava il difetto vero (il metro a totali, il tampone per tutti) · 6 difetti: 3 riparati, 3 parziali · prima di riparare una scheda vecchia, misura com'è il codice oggi · #guardiani #cancello #mutanti",
+  "mutanti_invariati": [
+    {
+      "difetto": "AR-532",
+      "nota": "riga «  return { azione: \"chiedi\", giro: pendente ? (registro.giro || 0) + 1 : 1 };» tenuta IDENTICA (il conto dei rossi va in una riga prima). Provato: la mutazione registrata fa ancora rossi 5, 7, 11, 18, 20, 21 di collaudo.test.mjs."
+    },
+    {
+      "difetto": "AR-832",
+      "nota": "le due mutazioni registrate su «  if (spoglia === 2 && chiedeIlPassato === true) {» trovano la riga identica e mordono ancora (cecita-curabile «not ok 30» e «not ok 31»)."
+    }
+  ]
+}

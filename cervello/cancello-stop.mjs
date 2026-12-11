@@ -448,6 +448,56 @@ export const CARTELLE_DI_NICOLA = ["MyCity-Vault/90-Memoria-AI/", "consegne/"];
 // giorni. Riscriverlo sarebbe cambiare il passato, che è esattamente ciò che l'esenzione protegge.
 export const STORIA_ESENTE = /(Briefing\/|DECISIONI\.md|SALA-OPERATIVA\.md|[Aa]rchivio|quaderni\/)/;
 
+/**
+ * 🖋️ AR-561 — LA FIRMA DI UN PUNTO DIFFICILE: cosa lo rende «lo stesso punto» in due versioni del file.
+ *
+ * Il tipo più la frase che lo porta (i primi 60 caratteri, come li dà `misura`). Dove la frase non
+ * c'è, conta cosa è stato trovato, con le cifre tolte: «12 minuti di lettura» e «13 minuti di
+ * lettura» sono lo stesso riassunto che manca, non un punto nuovo nato da una riga aggiunta.
+ * Il numero di riga NON entra: una riga aggiunta sopra sposta tutte le altre, e il punto resta suo.
+ */
+export function firmaDelPunto(p = {}) {
+  const dove = p.frase != null ? String(p.frase) : String(p.trovato ?? "").replace(/\d+/g, "#");
+  return `${p.tipo}|${dove}`;
+}
+
+/**
+ * 🧾 AR-561 — I PUNTI NATI DA QUESTO LAVORO, e solo quelli.
+ *
+ * Prima si confrontavano due TOTALI: il file adesso contro il livello di partenza. Il difetto della
+ * scheda (il tetto fermo a prima della crescita) era già curato da AR-755, ma il metro restava un
+ * totale, e un totale fa due errori. Accusa chi non c'entra quando un punto ereditato cambia faccia
+ * senza cambiare sostanza. E soprattutto assolve chi c'entra: una riga difficile scritta adesso
+ * passava se nello stesso lavoro spariva un punto vecchio, perché il saldo restava pari.
+ *
+ * Qui si conta per firma. Un punto è ereditato se la sua firma c'era già, quante volte c'era, nella
+ * PEGGIORE delle basi (inizio turno o main: AR-755). Tutto il resto è nato adesso, ed è di chi scrive.
+ *
+ * @param ora i punti del file adesso
+ * @param basi i punti delle versioni di partenza (`null` = quella versione non esiste)
+ * @returns {{nati: object[], ereditati: number}}
+ */
+export function puntiNati(ora = [], ...basi) {
+  const riferimento = new Map();
+  for (const base of basi) {
+    if (!Array.isArray(base)) continue;
+    const conta = new Map();
+    for (const p of base) conta.set(firmaDelPunto(p), (conta.get(firmaDelPunto(p)) || 0) + 1);
+    for (const [firma, n] of conta) riferimento.set(firma, Math.max(riferimento.get(firma) || 0, n));
+  }
+  const visti = new Map();
+  const nati = [];
+  for (const p of ora) {
+    const firma = firmaDelPunto(p);
+    const n = (visti.get(firma) || 0) + 1;
+    visti.set(firma, n);
+    if (n > (riferimento.get(firma) || 0)) nati.push(p);
+  }
+  let ereditati = 0;
+  for (const n of riferimento.values()) ereditati += n;
+  return { nati, ereditati };
+}
+
 export function testiIlleggibili(testi = [], noteAGlossario = null) {
   const fuori = [];
   for (const t of testi) {
@@ -469,18 +519,19 @@ export function testiIlleggibili(testi = [], noteAGlossario = null) {
     // AR-755 — il livello «già pubblicato» è il peggiore fra inizio turno e main: dopo una fusione
     // le card nuove del worker sono entrate nel file senza che le abbia scritte io, e contarle come
     // mie vorrebbe dire chiedermi di riscrivere il testo di un altro per consegnare una riga.
-    const contaPunti = (testo) => (testo == null ? null : misura(testo, { noteAGlossario }).problemi.length);
-    const aInizioTurno = contaPunti(t.contenutoPrima);
-    const suMain = contaPunti(t.contenutoSuMain);
-    const prima = Math.max(aInizioTurno ?? 0, suMain ?? 0);
-    if (m.problemi.length <= prima) continue;
+    // AR-561 — e si confrontano i PUNTI, non i totali (il perché sta sopra `puntiNati`).
+    const puntiDi = (testo) => (testo == null ? null : misura(testo, { noteAGlossario }).problemi);
+    const { nati, ereditati } = puntiNati(m.problemi, puntiDi(t.contenutoPrima), puntiDi(t.contenutoSuMain));
+    if (!nati.length) continue;
 
     fuori.push({
       file: t.file,
       quanti: m.problemi.length,
-      prima,
-      nuovi: m.problemi.length - prima,
-      primi: m.problemi.slice(0, 3),
+      prima: ereditati,
+      nuovi: nati.length,
+      // Gli esempi sono i punti NATI: mostrare i primi tre del file intero metteva sotto l'accusa
+      // frasi scritte da altri mesi fa, come prova di ciò che avrei aggiunto io.
+      primi: nati.slice(0, 3),
       troncato: t.troncato === true,
     });
   }
@@ -686,7 +737,7 @@ export function verdetto({
     }
     accusa(
       `❌ ${t.file} lo leggerà Nicola e questo lavoro gli ha aggiunto ${t.nuovi} punti difficili` +
-        ` (era ${t.prima}, adesso ${t.quanti} — AR-478)` +
+        ` (era ${t.prima}, adesso ${t.quanti} — AR-478; contati solo quelli nati adesso, i ${t.prima} ereditati non sono tuoi — AR-561)` +
         t.primi.map((p) => `\n   → ${p.dico}${p.frase ? `\n     «${p.frase}»` : ` (riga ${p.riga})`}`).join("") +
         `\n   → node cervello/si-capisce.mjs ${t.file}` +
         `\n   → la sostanza NON si toglie: i termini tecnici e i ragionamenti restano, si spiegano dove servono.`,

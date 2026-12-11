@@ -29,6 +29,8 @@ import { MOTIVO, codiceUscita, laCardChiedeDi, motivoDi, quadroSpenti, serveNico
 import { prossimoNumero } from "./pausa-coda.mjs";
 import { testoArchivioDi } from "./coda-e-archivio.mjs";
 import { timbroOra } from "./ora-piacenza.mjs";
+// AR-588 — i ciechi da troppi giri senza card: la decisione è pura, in un modulo che la prova esegue.
+import { cecitaOrfane, guastoAVoce, marcaSensoreCieco } from "./regole-sensori.mjs";
 // AR-568 — anche una CARD è memoria: la coda delle approvazioni è il file che Nicola legge nel
 // Pannello. La penna passa dal writer condiviso, così una prova che esercita `--accoda` non gli
 // infila una domanda vera nella coda vera.
@@ -83,8 +85,14 @@ function main() {
     }
   }
 
+  // AR-588 — IL GUASTO NON È «DI QUALCUN ALTRO». Qui i ciechi si scartavano scrivendo «li vede la
+  // sentinella cecità», che guarda solo i sensori dati e quindi non li vedeva: il sito dei negozi in
+  // 503 da 103 giri non aveva un proprietario. Adesso un cieco da troppi giri senza una card che lo
+  // nomini è un buco di questo guardiano come uno spento senza motivo, e con --accoda la card la scrive lui.
+  const orfani = cecitaOrfane(sensori, testoCoda);
+
   const rapporto = {
-    ok: buchi.length === 0,
+    ok: buchi.length === 0 && orfani.length === 0,
     quando: timbroOra(),
     fonte: `${CECITA} + ${MOTIVI}`,
     accesi: quadro.accesi,
@@ -92,7 +100,8 @@ function main() {
     per_decisione: quadro.decisione,
     da_chiedere: quadro["da-chiedere"],
     per_inerzia: quadro.inerzia,
-    guasti_non_di_qui: quadro.guasti,
+    guasti: quadro.guasti,
+    guasti_senza_card: orfani,
     buchi,
   };
 
@@ -101,8 +110,10 @@ function main() {
   // quello tornerebbe buco perché la card non lo nomina più. Un'altalena, non un guardiano.
   const inAttesa = [...quadro.inerzia, ...quadro["da-chiedere"]];
   if (ACCODA && buchi.length) rapporto.accodata = accoda(testoCoda, buchi, inAttesa);
+  if (ACCODA && orfani.length) rapporto.accodati_guasti = accodaGuasti(orfani);
 
-  const rc = codiceUscita({ senzaMotivo: rapporto.accodata ? 0 : buchi.length });
+  const guastiRestanti = orfani.filter((o) => !(rapporto.accodati_guasti || []).includes(o.nome)).length;
+  const rc = codiceUscita({ senzaMotivo: (rapporto.accodata ? 0 : buchi.length) + guastiRestanti });
 
   if (JSON_MODE) {
     console.log(JSON.stringify(rapporto, null, 2));
@@ -113,13 +124,18 @@ function main() {
   console.log(`   ${quadro.accesi}/${quadro.totale} accesi\n`);
   if (quadro.decisione.length) console.log(`   ✅ spenti per SCELTA di Nicola: ${quadro.decisione.join(", ")}`);
   if (quadro["da-chiedere"].length) console.log(`   ⏳ glielo stiamo chiedendo: ${quadro["da-chiedere"].join(", ")}`);
-  if (quadro.guasti.length) console.log(`   🔴 ciechi (guasto, non configurazione — li vede la sentinella cecità): ${quadro.guasti.join(", ")}`);
+  if (quadro.guasti.length) console.log(`   🔴 ciechi (guasto, non configurazione): ${quadro.guasti.join(", ")}`);
+  if (orfani.length) {
+    console.log(`\n   🕳️  ${orfani.length} guasti da troppi giri e nessuna card in coda che ne parli:`);
+    for (const o of orfani) console.log(`      · ${o.nome} — cieco da ${o.giri} giri (ultimo ok ${o.ultimo_ok || "mai"}): ${o.dettaglio}`);
+    console.log(`\n   La card la scrive: node cervello/sensori-spenti-check.mjs --accoda`);
+  }
   if (buchi.length) {
     console.log(`\n   🕳️  ${buchi.length} spenti senza un perché dichiarato:`);
     for (const b of buchi) console.log(`      · ${b.sensore} — ${b.perche}`);
     console.log(`\n   Dichiarali in ${MOTIVI}, oppure: node cervello/sensori-spenti-check.mjs --accoda`);
-  } else {
-    console.log("\n   ✅ Ogni sensore spento dice PERCHÉ lo è.");
+  } else if (!orfani.length) {
+    console.log("\n   ✅ Ogni sensore spento dice PERCHÉ lo è, e nessun guasto vecchio è senza card.");
   }
   process.exit(rc);
 }
@@ -139,20 +155,13 @@ function accoda(testoCoda, buchi, inAttesa = buchi.map((b) => b.sensore)) {
   const marca = "<!-- sensori-spenti-senza-motivo -->";
   const elenco = [...new Set(inAttesa)].sort().map((s) => `\`${s}\``).join(", ");
   if (testoCoda.includes(marca)) return rinfresca(testoCoda, marca, buchi, elenco);
-  // Il numero della card nuova conta anche l'archivio: illeggibile, non si indovina (AR-322: cieco).
-  let testoArchivio;
-  try {
-    testoArchivio = testoArchivioDi(via(CODA));
-  } catch (e) {
-    console.error(`⚠️  GUARDIANO CIECO: l'archivio delle card non si legge (${e?.code ?? e?.message}) — non scelgo un numero che potrebbe essere già speso.`);
-    process.exit(2);
-  }
+  const numero = numeroNuovo(testoCoda);
   const adesso = new Date().toLocaleString("sv-SE", { timeZone: "Europe/Rome" }).slice(0, 16);
   const card = [
     "",
     marca,
     "",
-    `### 🟡 #${prossimoNumero(testoCoda, testoArchivio)} — Dimmi se questi occhi della macchina li vuoi accesi o no · ⏳ accodata ${adesso}`,
+    `### 🟡 #${numero} — Dimmi se questi occhi della macchina li vuoi accesi o no · ⏳ accodata ${adesso}`,
     "",
     `**Cosa cambia:** ci sono strumenti già costruiti che non stanno guardando niente: ${elenco}. Non sono rotti — non sono mai stati accesi, e non risulta che tu abbia deciso di lasciarli spenti: semplicemente nessuno te l'ha chiesto. È già successo: i controlli che dicono se il sito e il Pannello sono in piedi sono rimasti spenti per 163 giri di fila, e nessuna card te l'ha mai detto.`,
     "",
@@ -170,6 +179,65 @@ function accoda(testoCoda, buchi, inAttesa = buchi.map((b) => b.sensore)) {
   const nuovo = punto < 0 ? `${testoCoda}\n${card}` : `${testoCoda.slice(0, punto)}\n${card}${testoCoda.slice(punto)}`;
   scriviTestoAtomico(via(CODA), nuovo);
   return buchi.map((b) => b.sensore);
+}
+
+/**
+ * Il numero di una card nuova. Conta anche l'archivio: illeggibile, non si indovina (AR-322: cieco).
+ * Un posto solo per le due card di questo guardiano, così nessuna delle due può scegliere un numero
+ * già speso.
+ */
+function numeroNuovo(testoCoda) {
+  // Il numero della card nuova conta anche l'archivio: illeggibile, non si indovina (AR-322: cieco).
+  let testoArchivio;
+  try {
+    testoArchivio = testoArchivioDi(via(CODA));
+  } catch (e) {
+    console.error(`⚠️  GUARDIANO CIECO: l'archivio delle card non si legge (${e?.code ?? e?.message}) — non scelgo un numero che potrebbe essere già speso.`);
+    process.exit(2);
+  }
+  return prossimoNumero(testoCoda, testoArchivio);
+}
+
+/**
+ * AR-588 — una card per ogni occhio guasto da troppi giri, una volta sola: la marca
+ * `<!-- sensore-cieco:<nome> -->` è il segno che la card c'è, e finché c'è il guasto ha un padrone.
+ * Il testo dice anche da quando nessuno lo rimisura: una fotografia vecchia non passa per lo stato
+ * di adesso. Rilegge la coda a ogni card, così due guasti nello stesso giro non prendono lo stesso numero.
+ */
+function accodaGuasti(orfani) {
+  const scritti = [];
+  for (const o of orfani) {
+    const testoCoda = existsSync(via(CODA)) ? readFileSync(via(CODA), "utf8") : "";
+    if (testoCoda.includes(marcaSensoreCieco(o.nome))) continue;
+    const numero = numeroNuovo(testoCoda);
+    const adesso = new Date().toLocaleString("sv-SE", { timeZone: "Europe/Rome" }).slice(0, 16);
+    const vecchia = o.misura_vecchia
+      ? ` L'ultima misura è del ${o.misura_vecchia}: da allora nessuno l'ha rifatta, quindi oggi potrebbe anche essere tornato a posto.`
+      : "";
+    const card = [
+      "",
+      marcaSensoreCieco(o.nome),
+      "",
+      `### 🔴 #${numero} — ${guastoAVoce(o.nome)} da ${o.giri} giri · ⏳ accodata ${adesso}`,
+      "",
+      `**Cosa cambia:** il controllo \`${o.nome}\` riceve un errore da ${o.giri} giri di fila (${o.dettaglio}). L'ultima volta che ha risposto bene è stata il ${o.ultimo_ok || "mai"}.${vecchia} Finché è così, chi segue un link verso quel servizio trova un errore, e nessun guardiano te lo stava dicendo.`,
+      "",
+      `**Se va bene:** controlla tu con un clic (per il sito: apri mycity-marketplace.com dal telefono). Se funziona, dimmelo e rimetto in moto il controllo; se non funziona, il senior devops-sre cerca la causa e ti porta la riparazione da firmare.`,
+      "",
+      "**Nota tecnica:** difetto AR-588. La scrive `node cervello/sensori-spenti-check.mjs --accoda` quando un sensore è cieco da almeno 10 giri e nessuna card lo nomina; il dato viene da `MyCity-Vault/90-Memoria-AI/auto-coscienza/sensori-cecita.json`. Non si ripete: la marca in testa alla card dice che il guasto ha già un padrone.",
+      "- **Colore:** 🔴 (un servizio che deve incassare non risponde)",
+      "- **Reparto:** devops-sre",
+      "- **Origine:** `{origine:sensori-spenti-check, difetti:AR-588}`",
+      "",
+      "---",
+      "",
+    ].join("\n");
+    const punto = testoCoda.indexOf("\n### ");
+    const nuovo = punto < 0 ? `${testoCoda}\n${card}` : `${testoCoda.slice(0, punto)}\n${card}${testoCoda.slice(punto)}`;
+    if (scriviTestoAtomico(via(CODA), nuovo) === null) break; // memoria in sola lettura: non è accodata
+    scritti.push(o.nome);
+  }
+  return scritti;
 }
 
 /**

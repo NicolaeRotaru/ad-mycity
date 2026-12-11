@@ -63,6 +63,9 @@
 > | Salute architettura bassa | voto < 60 (`storico-salute.json`) | 🟡 | accoda: lancia l'auto-radiografia |
 > | Radiografia di sé vecchia | > 10 giorni (`auto-radiografia.json`) | 🟡 | accoda: rifà la radiografia di sé |
 > | Volano fermo | `tasso_applicazione` lezioni < 0.3 | 🟡 | accoda: capire perché il loop non applica |
+> | Occhio guasto senza card (AR-588, 11/12) | un sensore `cieco` da ≥ 10 giri (qualunque classe, anche l'uptime del sito) e nessuna card con la marca `sensore-cieco:<nome>` in coda | 🔴 | accoda a devops-sre; la card la scrive `sensori-spenti-check.mjs --accoda` (nel giro) |
+> | Referto del sito vecchio (AR-192, 11/12) | `radiografia-marketplace.json` oltre 14 giorni, o senza data leggibile | 🟡 | accoda: rilancia `.claude/workflows/radiografia.js` e chiudi riga per riga con `chiudi-sito.mjs` |
+> | Sensore-cassa cieco (AR-748, 11/12) | runway sconosciuto da ≥ 5 giri; l'evento torna con parole nuove a 5, 10, 25, 50, 100 e poi ogni 100 giri | 🟡 | accoda a finanza; `sensore-cassa.mjs` mette in coda la domanda sul burn con la stima pronta (AR-190) |
 >
 > | 💼 AZIONI (business/marketplace) | Soglia | Colore | Cosa fa |
 > |---|---|---|---|
@@ -71,6 +74,7 @@
 > | Recensione ≤2★ | nuova dall'ultimo giro (`reviews`+`store_reviews`) | 🟡 | accoda: bozza risposta + recupero cliente |
 > | Negozio LIVE fermo | seller approvato >14g, 0 ordini in 14g | 🟡 | accoda: check-in anti-churn |
 > | Carrello abbandonato | `recovered=false`, email non inviata, fermo >4h | 🟡 | accoda: prepara email di recupero |
+> | Contestazione carta (AR-128, 11/12) | una dispute Stripe in `needs_response` o `warning_needs_response` (si rilegge quando mancano ≤ 3 giorni) | 🔴 | accoda all'agente **dispute**: dossier prove + bozza di risposta, e card in coda per la firma. **Mai** risposta a Stripe da sola. Senza `STRIPE_SECRET_KEY` lo stato è «non configurato», mai «sano» (`cervello/dispute-stripe.mjs`) |
 >
 > Le altre righe della tabella qui sotto restano checklist del giro finché il sensore/mano non è
 > collegato. La **coda-falliti/orfani** è coperta dalla sentinella gemella `sentinella-lavori.mjs` (3 min).

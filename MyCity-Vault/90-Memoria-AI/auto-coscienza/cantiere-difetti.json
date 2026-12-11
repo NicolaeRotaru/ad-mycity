@@ -1328,12 +1328,19 @@
       "nato": "2026-07-16 23:58",
       "chiuso_il": "",
       "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/contestazioni-carta-sentinella.test.mjs",
+        "nota": "esegue la sentinella delle contestazioni su risposte Stripe finte: senza chiave dice «non configurato» e non chiama nessuno, con la chiave accoda all'agente dispute un lavoro di analisi (mai una risposta a Stripe), con Stripe muto dice «cieco»; e la catena da leggiStatoReale a valutaRegole, con fetch finto"
+      },
+      "origine": "auto-radiografia 2026-07-16 (performance, tempo 2)",
+      "nato_come": "scoperta",
+      "verifica_storica": {
         "file": "cervello/sentinelle.md",
         "pattern": "dispute|chargeback|contestazione carta",
         "presente": true
       },
-      "origine": "auto-radiografia 2026-07-16 (performance, tempo 2)",
-      "nato_come": "scoperta"
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Cosa era rotto: le contestazioni carta avevano l'agente che sa rispondere ma nessun occhio che lo svegliasse. La scheda chiedeva una riga in sentinelle.md, che non prova niente. Cosa ho cambiato: un modulo nuovo, cervello/dispute-stripe.mjs, legge da Stripe le contestazioni che aspettano una risposta (needs_response e warning_needs_response, con la data di scadenza). La sentinella dei dati lo chiama a ogni giro e accoda all'agente dispute un lavoro di analisi: dossier delle prove e bozza di risposta. Lo stesso evento scrive anche la card in coda, perché la coda dei lavori senza esecutore non arriva a Nicola. Senza chiave lo stato è «non configurato», mai «sano». Con la chiave ma Stripe muto lo stato è «cieco», ed è un evento. Quando mancano 3 giorni o meno l'avviso torna una volta. Cosa resta fuori: Stripe non è collegato, quindi oggi la sentinella dice «non configurato». E la sentinella dei dati gira solo se qualcuno la lancia con le chiavi della memoria: il server è spento (vedi `nati`). La riga della documentazione sta nella tabella delle sentinelle vive di sentinelle.md, non nella tabella principale, perché quella genera le sveglie dei senior (pannello/src/lib/ufficio/sveglie.json, territorio di altri).",
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-129",
@@ -1430,12 +1437,19 @@
       "nato": "2026-07-16 23:58",
       "chiuso_il": "",
       "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/radiografia-guarda-la-faccia.test.mjs",
+        "nota": "Esegue auto-radiografia vera in un motore finto: il file deve compilare, deve partire un revisore per la superficie decisionale con un senior che esiste, e il suo referto deve arrivare nel risultato."
+      },
+      "origine": "auto-radiografia 2026-07-16 (performance, tempo 2)",
+      "nato_come": "scoperta",
+      "verifica_storica": {
         "file": "cervello/giro.sh",
         "pattern": "verify-marge",
         "presente": true
       },
-      "origine": "auto-radiografia 2026-07-16 (performance, tempo 2)",
-      "nato_come": "scoperta"
+      "nota_fix": "[2026-12-11 cantiere macchina · parziale] (a) Fatto: auto-radiografia ha una 13ª lente, «superficie-decisionale», affidata al senior qa: chiede se i numeri del Pannello coincidono con la loro fonte, se un dato non letto compare come zero, se un'azione 🔴 arriva alla firma vestita da 🔴. Scoperta grave lungo la strada: auto-radiografia.js NON COMPILAVA su main (tre «` }),» rimasti dal taglio di promptSenior del 23/8): nessuna radiografia della macchina poteva partire. L'ho riparata, è nel mio territorio. Serve la riga nel registro delle dimensioni (campo registri). (b) La scheda era imprecisa: verify-marge.sh non verifica i margini mostrati, è un collaudo una tantum di quattro ritocchi grafici del Pannello (Playwright, Pannello acceso su 127.0.0.1:3000, esce sempre 0). Agganciarlo al giro sarebbe sbagliato. La cura giusta è archiviarlo (la radiografia del 4/12, M03-117, dice lo stesso): non l'ho spostato perché la cartella d'archivio sta fuori dal mio territorio e il censimento della macchina conta anche le sottocartelle di cervello/. (c) Cadenza: il server è spento per sempre e il giro non gira dal 1/9/2026, quindi un timer non esiste più; in più col freno della ricerca (AR-598) ogni radiografia oggi si ferma, perché il tasso di dicembre è 0,12. Dove far vivere la cadenza è una decisione di Nicola.",
+      "lotto_riparazione_2026_12_11": "parziale"
     },
     {
       "id": "AR-134",
@@ -1961,15 +1975,22 @@
       "nato": "2026-07-27",
       "origine": "auto-radiografia 2026-07-27 09:40 (24 dimensioni: macchina + Pannello + worker)",
       "verifica": {
-        "comando": "node cervello/prove-difetti.mjs --ar-158",
-        "nota": "Esegue il tratto vero di giro.sh (North Star) con un guardiano finto che dichiara la fase tecnica e pretende che NORTH_STAR_VINCOLO la riporti. Oggi rossa: al motore arriva l'ordine fisso «SOLO azioni che avvicinano il 1° ordine», cioè il contrario di quello che ha deciso Nicola. Ribaltamento provato in cervello/test/prove-a-due-versi.test.mjs."
+        "tipo": "comando",
+        "comando": "node cervello/test/north-star-segue-la-fase.test.mjs",
+        "nota": "Esegue il tratto vero di giro.sh col guardiano North Star vero su due registri dei fatti finti: con la fase tecnica aperta al motore arriva «fase tecnica, lavoro macchina ammesso», a fase chiusa l'ordine business; più la prova storica del cantiere."
       },
       "nota": "Dove: cervello/giro.sh:384-390 (vincolo hard NORTH_STAR_VINCOLO) · cervello/allocazione-check.mjs:314-325 (cancello macchina-vs-business spento) · MyCity-Vault/90-Memoria-AI/DECISIONI.md:991 (decisione opposta di Nicola) · Impatto: Due danni distinti. Il primo: un vincolo HARD che viene disatteso a ogni giro da un mese insegna alla macchina che i vincoli hard si possono disattendere — e sono lo stesso meccanismo che protegge cose serie (sensori ciechi, segreti esposti, coerenza dei fatti). Il secondo: la macchina non sa di essere fuori rotta, perché il numero che lo dimostra e la regola che lo vieta non si incontrano mai. Nessun briefing di luglio riporta la quota 76,7%. · RIAPERTO 2026-07-27 12:30: era stato chiuso in automatico 60 secondi dopo il merge della radiografia, ma fra la nascita del difetto (09:40) e la chiusura (12:15) su main non e atterrato NESSUN fix — i soli commit sul codice erano Update settings.json e due recuperi di memoria. La verifica descriveva la presenza del BUG invece della presenza del FIX, quindi risultava gia soddisfatta alla nascita; e stata invertita.",
       "chiuso_il": "",
       "chiuso_come": "",
       "nato_come": "scoperta",
       "prova_convertita_il": "2026-08-11 02:10",
-      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Il meccanismo è rotto come prima (frase fissa in giro.sh:892, north-star-check.mjs non legge la fase), ma il conflitto con Nicola è scaduto: dal 1/9 si lavora sul business. Tornerà alla prossima fase tecnica dichiarata. Prova: node cervello/prove-difetti.mjs --ar-158 · registro-fatti.json ripresa.lavoro-operativo → exit 1: il vincolo resta lo stesso in ogni fase; il registro dà la ripresa «dopo il 24 agosto - 1 settembre 2026»."
+      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Il meccanismo è rotto come prima (frase fissa in giro.sh:892, north-star-check.mjs non legge la fase), ma il conflitto con Nicola è scaduto: dal 1/9 si lavora sul business. Tornerà alla prossima fase tecnica dichiarata. Prova: node cervello/prove-difetti.mjs --ar-158 · registro-fatti.json ripresa.lavoro-operativo → exit 1: il vincolo resta lo stesso in ogni fase; il registro dà la ripresa «dopo il 24 agosto - 1 settembre 2026».",
+      "verifica_storica": {
+        "comando": "node cervello/prove-difetti.mjs --ar-158",
+        "nota": "Esegue il tratto vero di giro.sh (North Star) con un guardiano finto che dichiara la fase tecnica e pretende che NORTH_STAR_VINCOLO la riporti. Oggi rossa: al motore arriva l'ordine fisso «SOLO azioni che avvicinano il 1° ordine», cioè il contrario di quello che ha deciso Nicola. Ribaltamento provato in cervello/test/prove-a-due-versi.test.mjs."
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · parziale] Era rotto così: giro.sh dava al motore una frase fissa, «SOLO azioni che avvicinano il 1° ordine», in qualunque fase avesse dichiarato Nicola. Ho fatto un modulo nuovo, cervello/fase-dichiarata.mjs, che legge il fatto ripresa.lavoro-operativo dal registro dei fatti (prima un campo scade_il se c'è, poi l'ultima data scritta nel testo; se non trova una data dice «ignota», mai una fase). Il guardiano north-star-check.mjs ora scrive lui il vincolo, con tre testi diversi: fase tecnica (lavoro macchina ammesso, ma almeno 1 azione business per giro), fase business (l'ordine di prima), fase illeggibile. giro.sh riporta solo le sue righe ⛔. Oggi la fase è business (la tecnica è finita il 1/9/2026), quindi il testo di oggi resta l'ordine business, ma adesso perché lo dice il fatto. Clausola (c) fatta: la quota di sforzo macchina/business (oggi 54% contro 46%, ultimi 7 giorni, file toccati secondo git) viaggia nel vincolo ed entra nel prompt di ogni giro come riga a sé (NORTH_STAR_QUOTA). Clausola (b) NON fatta: confrontare a fine giro la quota col vincolo e scrivere atteso→reale in calibrazione.json vuol dire una scrittura nuova in memoria a ogni giro, e il giro non gira dal 1/9/2026 (server spento per sempre dal 24/11). La scheda citava NS-01, che non esiste da nessuna parte: non l'ho usato. Limite: tutto questo agisce solo quando un giro parte.",
+      "lotto_riparazione_2026_12_11": "parziale"
     },
     {
       "id": "AR-159",
@@ -2516,14 +2537,21 @@
       "nato": "2026-07-27",
       "origine": "auto-radiografia 2026-07-27 09:40 (24 dimensioni: macchina + Pannello + worker)",
       "verifica": {
-        "file": "cervello/giro.sh",
-        "pattern": "promuovi a .{1,2}principio.{1,2} 2-3 lezioni mature",
-        "presente": false
+        "tipo": "comando",
+        "comando": "node cervello/test/vincolo-apprendimento-dai-problemi.test.mjs",
+        "nota": "Tratto vero di giro.sh col guardiano vero su un archivio finto senza lezioni mature: il vincolo non parla di mature e ogni problema ha il suo comando; con 25 mature compare la cristallizzazione."
       },
       "nota": "Dove: cervello/giro.sh:404 · Impatto: Un vincolo hard permanentemente rosso con un rimedio ineseguibile insegna al motore che i vincoli hard si possono ignorare. I vincoli hard sono la principale forcing-function della macchina: svalutarne uno li svaluta tutti.",
       "chiuso_il": "",
       "chiuso_come": "",
-      "nato_come": "scoperta"
+      "nato_come": "scoperta",
+      "verifica_storica": {
+        "file": "cervello/giro.sh",
+        "pattern": "promuovi a .{1,2}principio.{1,2} 2-3 lezioni mature",
+        "presente": false
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · parziale] Era rotto così: il vincolo diceva sempre «promuovi 2-3 lezioni mature», una frase scritta a luglio. Oggi le mature sono 11, sotto la soglia di 20, quindi il guardiano non segnala nemmeno quel problema. Ho fatto nascere ogni problema del guardiano insieme al comando che lo chiude (problemi_azioni) e una modalità --vincolo che compone il testo da quella lista; giro.sh la riporta così com'è, e un archivio illeggibile dà «cieco». Oggi i problemi veri sono 3: tasso di applicazione 11% su soglia 30%, decadimento fermo da 14 giorni, errori ricorrenti senza freno. Per gli errori ricorrenti non esiste un comando che promuova UNA lezione scelta: il vincolo lo dice e dà i passi veri (lezione-nuova con --gate, gate-veri, cristallizza). Clausola (b) non fatta come chiesta (registrare a fine giro se ogni vincolo è stato soddisfatto, e farne un difetto del cantiere): esiste già il blocco AR-687 (cronicita-allarmi.mjs) che dice al motore da quanti giri un vincolo resta rosso, ma non apre un difetto.",
+      "lotto_riparazione_2026_12_11": "parziale"
     },
     {
       "id": "AR-185",
@@ -2648,9 +2676,9 @@
       "nato": "2026-07-27",
       "origine": "auto-radiografia 2026-07-27 09:40 (24 dimensioni: macchina + Pannello + worker)",
       "verifica": {
-        "file": "cervello/sensore-cassa.mjs",
-        "pattern": "burn_stimato|costo-ai",
-        "presente": true
+        "tipo": "comando",
+        "comando": "node cervello/test/burn-stimato-con-fonte.test.mjs",
+        "nota": "sui file veri: la stima somma solo le voci che il registro dei fatti conferma (302 euro, 5 voci), una voce esce da sola se il fatto cambia, nessuna cifra per token o senza fonte; dichiarato e stimato escono separati e la stima non entra mai nel runway; la domanda parte dopo 7 giorni; il sensore vero, lanciato senza chiavi in una sabbiera, mette in coda UNA domanda con la stima"
       },
       "nota": "Dove: MyCity-Vault/90-Memoria-AI/auto-coscienza/cassa-runway.json:10 · cervello/sensore-cassa.mjs:71 · Impatto: Il rischio dichiarato come esistenziale n.1 (B1 e B4 nel registro rischi) è l'unico che nessuno sta misurando davvero. La sentinella è verde per assenza di dati, non per salute: è il tipo di silenzio che ti accorgi solo quando è tardi. E ogni decisione di investimento (bando, rider, ads) viene presa senza sapere quanti mesi di ossigeno restano.",
       "chiuso_il": "",
@@ -2664,7 +2692,14 @@
         "alla_nascita": 256,
         "alla_nascita_fonte": "il titolo della scheda: «sconosciuto da 256 giri»",
         "cosa_misura": "per quanti giri di fila il runway è rimasto sconosciuto: scende a zero solo quando il burn arriva davvero"
-      }
+      },
+      "verifica_storica": {
+        "file": "cervello/sensore-cassa.mjs",
+        "pattern": "burn_stimato|costo-ai",
+        "presente": true
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · parziale] Cosa era rotto: il runway era «sconosciuto» da 436 giri perché il burn era un numero da scrivere a mano nel .env del server, mai arrivato. Il sensore sapeva solo «leggo il numero o mi taccio». Cosa ho cambiato in sensore-cassa.mjs, campo per campo. burn_mensile_eur resta il DICHIARATO, letto dalla variabile o dalla risposta di Nicola scritta in cervello/abbonamenti.json. burn_stimato_eur è la STIMA, con etichetta, voci e scartate, e non entra mai nel runway. burn_mancante_dal dice da quando manca il dichiarato, senza inventare una data più vecchia di quella provabile. domanda_burn dice se va fatta la domanda. Oltre 7 giorni senza dichiarato, il sensore stesso mette in coda la card «Dimmi se le spese fisse del mese sono circa 302 euro», anche dal giro, che lo lancia già con --json. L'elenco nuovo cervello/abbonamenti.json ha 5 voci: Claude 200, Vercel 30, Supabase 50, server 20, dominio 2, cioè 302 euro. Ogni voce cita il fatto finanza.costi_infrastruttura del registro dei fatti, e la voce esce da sola se il fatto non dice più la sua frase. La spesa per l'IA non ha una cifra a parte: costo-ai.json conta token e non euro, col piano Max c'è solo l'abbonamento. PERCHÉ PARZIALE: i 5 campi nuovi del documento della cassa rendono rosso glossario-kpi-check, con «fuori-registro», e cervello/test/glossario-kpi.test.mjs. Serve una voce in cervello/kpi-registro.json e una riga in MyCity-Vault/07-Agenti/GLOSSARIO-KPI.md, tutti e due territorio di altri: il testo esatto è in `serve_alla_regista`. Il numero vero del burn resta una risposta di Nicola. Il server è spento dal 24/11 ma il registro conta ancora 20 euro al mese per lui: la card glielo chiede.",
+      "lotto_riparazione_2026_12_11": "parziale"
     },
     {
       "id": "AR-191",
@@ -2703,9 +2738,9 @@
       "nato": "2026-07-27",
       "origine": "auto-radiografia 2026-07-27 09:40 (24 dimensioni: macchina + Pannello + worker)",
       "verifica": {
-        "file": "cervello/sentinelle.md",
-        "pattern": "radiografia del sito|radiografia marketplace",
-        "presente": true
+        "tipo": "comando",
+        "comando": "node cervello/test/referto-sito-scade.test.mjs",
+        "nota": "esegue la regola vera su verdetti di etaReferto con la data senza ora come nel referto vero: 20 e 15 giorni accodano il rilancio, 13 e 7 no, file assente o senza data accodano il «non so di quando è»; la regola sta dentro valutaRegole e leggiStatoReale legge il file vero"
       },
       "nota": "Dove: MyCity-Vault/90-Memoria-AI/auto-coscienza/radiografia-marketplace.json:3 · cervello/allinea-scan-cantiere.mjs:194-215 · Impatto: L'azienda si controlla addosso ogni 10 giorni e non controlla mai il prodotto che deve incassare. I bloccanti riguardano soldi e dati personali (esposizione di dati cliente via permessi rider, sovravendita, dispute vinte che non ripagano il venditore, rifiuto ordine che non rimborsa il cliente): se anche uno fosse ancora vivo, il primo cliente vero incontrerebbe il difetto — e il primo cliente vero è l'unica cosa che conta ora.",
       "chiuso_il": "",
@@ -2720,7 +2755,14 @@
         "alla_nascita_fonte": "il titolo della scheda: «fermi da tre settimane»",
         "cosa_misura": "da quanti giorni non si rifà la radiografia del sito: scende solo se il controllo riparte davvero"
       },
-      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Il sintomo non c'è più: referto fresco e chiusura riga per riga attiva (chiudi-sito.mjs). Manca ancora la sentinella che lo rilancia dopo 14 giorni, quindi può tornare a invecchiare. Prova: node -e sull'età di radiografia-marketplace.json e su contoMarketplace() · grep di cervello/sentinelle.md → referto vecchio di 1 giorno (3/12); 3.744 voci, 3.370 chiuse, 374 aperte (4 bloccanti, 86 gravi)."
+      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Il sintomo non c'è più: referto fresco e chiusura riga per riga attiva (chiudi-sito.mjs). Manca ancora la sentinella che lo rilancia dopo 14 giorni, quindi può tornare a invecchiare. Prova: node -e sull'età di radiografia-marketplace.json e su contoMarketplace() · grep di cervello/sentinelle.md → referto vecchio di 1 giorno (3/12); 3.744 voci, 3.370 chiuse, 374 aperte (4 bloccanti, 86 gravi).",
+      "verifica_storica": {
+        "file": "cervello/sentinelle.md",
+        "pattern": "radiografia del sito|radiografia marketplace",
+        "presente": true
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Cosa era rotto: la radiografia del sito partiva solo a comando, e la sentinella di freschezza esisteva solo per la radiografia della macchina. Il ricontrollo del 4/12 lo confermava: il referto era fresco, ma niente lo avrebbe rilanciato dopo 14 giorni. Cosa ho cambiato: la sentinella gemella M5b in sentinella-dati.mjs, con la decisione pura in cervello/regole-sensori.mjs. Legge l'età di radiografia-marketplace.json con etaReferto. Oltre 14 giorni accoda il rilancio di .claude/workflows/radiografia.js e la chiusura riga per riga con chiudi-sito.mjs. La firma è la data del referto, così lo stesso referto vecchio non si riaccoda. Se il file manca o non ha una data leggibile, la sentinella non tace. La parte (b) della scheda, la chiusura riga per riga del sito, esisteva già (chiudi-sito.mjs, lo dice il ricontrollo). Oggi il referto è del 4/12, cioè 7 giorni: la sentinella è zitta e scatterà dal 19/12. Stesso limite di AR-128: la sentinella dei dati gira solo se qualcuno la lancia.",
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-193",
@@ -2748,7 +2790,14 @@
       "dove_trovato": {
         "quando": "2026-11-29 02:50",
         "come": "cercato nel codice: i file citati esistono alla base"
-      }
+      },
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/kpi-fonte-del-dato.test.mjs",
+        "nota": "Esegue la regola della fonte e il guardiano vero: un KPI nuovo o rinominato senza fonte è rosso, una fonte dichiarata si misura sulla rotta vera del Pannello («orders» sì, una tabella inventata no), il tetto del debito scende; e lo scheduler vero salva il riferimento del post e chiude il ritorno con un lettore finto."
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · parziale] Com'era: il guardiano dei KPI controllava che ogni KPI avesse una riga nel glossario, non che qualcosa lo alimentasse. La parte sul ritorno dei contenuti (voce pubblicata senza riferimento o senza letture) c'era già dal 29/11; mancava la fonte del dato. Cosa ho cambiato in glossario-kpi-check.mjs: ogni KPI del registro può portare «fonte: { tipo, dove }» (o un elenco); i tipi ammessi sono in TIPI_DI_FONTE; una fonte che non si legge è rossa; una fonte misurabile (tabella del marketplace o della memoria, PostHog) si confronta con quello che la vetrina del cruscotto legge davvero dal database finto, e se la vetrina non l'ha letta è rossa. Rosso secco o tetto? Ho misurato: 42 KPI su 42 sono senza fonte. Un rosso secco avrebbe tenuto il guardiano rosso a ogni giro per un debito che il codice non può pagare da solo, e un guardiano sempre rosso si spegne. Ho scelto il tetto che scende: i 42 sono un elenco fisso nel codice (KPI_SENZA_FONTE_EREDITATI); un KPI nuovo senza fonte è rosso subito (anche se nasce da una rinomina); un KPI dell'elenco che riceve la fonte o esce dal registro è rosso finché non lo si toglie dall'elenco. Il debito si stampa a ogni giro col suo numero. Parte (b): il post uscito ora porta il riferimento che il canale restituisce (Meta, Resend, Google, Telegram), lo scheduler lo salva, e a ogni giro chiama il lettore dei risultati quando la regola del guardiano dice che è ora (24 ore, 7 giorni), scrivendo la lettura in «risultati». Il punto d'aggancio dei lettori è lettorePer in publishers/index.mjs, vuoto. Cosa resta aperto: i lettori veri per canale chiedono le chiavi dei canali social (decisione e collegamento di Nicola); e la fonte dei 42 KPI va scritta in cervello/kpi-registro.json, che è fuori dal mio territorio (le formule nel glossario dicono già da dove arriva ognuno). Avviso: il guardiano oggi esce rosso per cinque campi nuovi della vetrina della cassa (burn_stimato e simili, da cervello/sensore-cassa.mjs, toccato da un'altra corsia): non c'entra con la fonte, e la mia prova è scritta per non dipenderne.",
+      "lotto_riparazione_2026_12_11": "parziale"
     },
     {
       "id": "AR-194",
@@ -3124,7 +3173,7 @@
       "chiuso_il": "",
       "chiuso_come": "",
       "nato_come": "scoperta",
-      "nota_fix": "Anche questo vive in cervello/autopilot.mjs, fuori territorio. Verificato: `grep -n 'onesta' cervello/autopilot.mjs` non trova NIENTE — il controllo d'onestà non è chiamato da nessuna parte nell'autopilota, quindi la porta che pubblica verso il pubblico non ha la guardia che l'altra porta (i file di consegna) ha. La seconda clausola del fix — «tenere in un solo posto l'elenco delle porte verso il pubblico e le guardie che ognuna deve avere, con un controllo che fallisce se una porta ne è priva» — ha già una casa naturale in cervello/uscite-check.mjs + cervello/uscite-reali.json (girano a ogni giro e oggi passano), ma anche quelli sono fuori dal mio territorio. Diff proposto in patch_per_ad.",
+      "nota_fix": "Anche questo vive in cervello/autopilot.mjs, fuori territorio. Verificato: `grep -n 'onesta' cervello/autopilot.mjs` non trova NIENTE — il controllo d'onestà non è chiamato da nessuna parte nell'autopilota, quindi la porta che pubblica verso il pubblico non ha la guardia che l'altra porta (i file di consegna) ha. La seconda clausola del fix — «tenere in un solo posto l'elenco delle porte verso il pubblico e le guardie che ognuna deve avere, con un controllo che fallisce se una porta ne è priva» — ha già una casa naturale in cervello/uscite-check.mjs + cervello/uscite-reali.json (girano a ogni giro e oggi passano), ma anche quelli sono fuori dal mio territorio. Diff proposto in patch_per_ad.\n\n[2026-12-11 cantiere macchina · parziale] Cosa era rotto: l'autopilota pubblicava senza passare dal controllo d'onestà, e nessuno teneva l'elenco delle porte verso il pubblico con le loro guardie. La scheda è esatta sul codice: nessun richiamo all'onestà in autopilot.mjs né nei publisher. Cosa ho cambiato. (a) Il freno è una funzione sola, decidiVoce in autopilot.mjs, e l'onestà viene PRIMA del colore: se il testo viola, la voce non va alla mano (nemmeno in prova) e si accoda come «Correggere» col motivo e il pezzo di testo che viola. La stessa guardia sta anche sulla porta: PUBLISHERS in publishers/index.mjs avvolge ogni mano, così chi importa le porte senza passare dall'autopilota viene fermato lo stesso. (b) In publishers/index.mjs c'è l'elenco delle guardie che ogni porta deve avere (colore minimo, destinatario, onestà) e portePriveDiGuardie le misura eseguendole su una sonda disonesta in prova a secco; l'autopilota non usa una porta a cui ne manca una, e il comando di stato le stampa. Cosa resta fuori: l'elenco copre le porte dei publisher, non tutte le porte della macchina. cervello/esegui-azione.mjs (l'esecutore delle azioni firmate) NON chiama il controllo d'onestà, e l'elenco di tutte le uscite vive in cervello/uscite-reali.json + uscite-check.mjs, che oggi non ha un campo «guardie»: serve quel file, territorio di altri. Per questo «parziale». Limite noto: il metro dei post è «contenuto» (ogni numero vuole la fonte), quindi un post con «sconto del 10%» o un link con cifre viene fermato e accodato: fail-closed, si vede in coda, non esce. Le sei voci del calendario vero passano il controllo. onesta-check.mjs non è stato toccato: giudica era già esportata e pura.",
       "verifica_storica": {
         "file": "cervello/autopilot.mjs",
         "pattern": "onesta|esaminaOnesta|onesta-check",
@@ -3134,7 +3183,13 @@
       "dove_trovato": {
         "quando": "2026-11-29 02:50",
         "come": "cercato nel codice: i file citati esistono alla base"
-      }
+      },
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/autopilota-onesta-porte.test.mjs",
+        "nota": "Esegue lo scheduler vero con porte finte: un numero inventato su un canale verde in LIVE non arriva alla mano e finisce in coda «da correggere» col motivo; ogni porta dei publisher ha le sue guardie misurate eseguendole, e una porta nuda non si usa."
+      },
+      "lotto_riparazione_2026_12_11": "parziale"
     },
     {
       "id": "AR-211",
@@ -4692,9 +4747,9 @@
       "nato": "2026-07-27",
       "origine": "auto-radiografia 2026-07-27 09:40 (24 dimensioni: macchina + Pannello + worker)",
       "verifica": {
-        "file": "cervello/sentinella-fonti.mjs",
-        "pattern": "if \\(skipCheck\\) return \\{ viva: true",
-        "presente": false
+        "tipo": "comando",
+        "comando": "node cervello/test/fonte-saltata-non-e-viva.test.mjs",
+        "nota": "esegue la sentinella delle fonti sul radar VERO con una rete finta: le fonti con skip_check sono «non_verificata», escono dal conto delle vive (14 vive, 4 non verificate, non 18/18) e non vengono chiamate; il feed alternativo si controlla davvero e, morto da 3 controlli, entra nell'allarme; un redirect alla home non è una pagina viva"
       },
       "nota": "Dove: cervello/sentinella-fonti.mjs:56-57 (skip_check → viva:true), :88 (azzeramento dei falliti), :97 (morta solo con 3 fallimenti), :110 (conteggio delle vive); risultato in cervello/fonti-salute.json:5-8 · Impatto: Il verde 18/18 è un verde per definizione, non una misura: il 22% del radar è fuori sorveglianza e non può generare nessun allarme. La fonte di peso massimo è proprio quella dei bandi camerali, e in coda c'è il bando PI26 da 10.000 € a fondo perduto in scadenza il 30/7 (difetto AR-147 già aperto): se quella pagina cambiasse indirizzo, nessun canale se ne accorgerebbe e l'intelligence continuerebbe a spendere token su una fonte morta credendola viva. · RIAPERTO 2026-07-27 12:30: era stato chiuso in automatico 60 secondi dopo il merge della radiografia, ma fra la nascita del difetto (09:40) e la chiusura (12:15) su main non e atterrato NESSUN fix — i soli commit sul codice erano Update settings.json e due recuperi di memoria. La verifica descriveva la presenza del BUG invece della presenza del FIX, quindi risultava gia soddisfatta alla nascita; e stata invertita.",
       "chiuso_il": "",
@@ -4708,7 +4763,14 @@
         "alla_nascita": 4,
         "alla_nascita_fonte": "il titolo della scheda: «quattro fonti su diciotto»",
         "cosa_misura": "quante volte il codice della sentinella salta il controllo di una fonte. METRO DEBOLE: conta le righe, non le fonti realmente saltate — per quello servirebbe un contatore a runtime, ed è il difetto dentro il difetto"
-      }
+      },
+      "verifica_storica": {
+        "file": "cervello/sentinella-fonti.mjs",
+        "pattern": "if \\(skipCheck\\) return \\{ viva: true",
+        "presente": false
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Cosa era rotto: una fonte con skip_check veniva marcata viva senza essere guardata. Il verde «18 su 18 vive» era vero per definizione, e 4 fonti su 18 non potevano dare nessun allarme, compresa quella dei bandi camerali. Cosa ho cambiato in sentinella-fonti.mjs: tre stati, viva, morta e non_verificata. Una fonte saltata ha viva: null ed esce dal conto delle vive. I suoi fallimenti restano quelli di prima, né azzerati né aumentati. Il riassunto dice «18 fonti: 14 verificate vive, 4 non verificate». Per le non verificate c'è un controllo alternativo: il feed RSS si scarica davvero, e un feed morto da 3 controlli entra nell'allarme col suo «via: rss_feed». La ricerca web resta dichiarata «da fare in sessione», perché un motore di ricerca blocca i programmi. Una pagina che risponde 200 ma porta altrove non è più viva: http verso https e la barra finale non contano come spostamento. La copertura e il controllo «c'è rete?» non contano più le saltate. Ho rifatto i conti di fonti-salute.json dai campi già scritti il 28/8, senza nuove misure: erano 18 vive, oggi sono 14 vive e 4 non verificate. Il punto ④ della scheda è la regola «nessun guardiano conta fra i sani ciò che non ha misurato»: è descritta in `malattie`, perché il registro delle malattie lo ricuce la regista. Dove la scheda era imprecisa: dice che le 4 fonti hanno tutte una via alternativa. Nel radar vero solo cciaa-emilia-bandi ha un feed scaricabile. Le tre del Comune hanno solo la ricerca Google, che un programma non può fare.",
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-284",
@@ -7011,11 +7073,18 @@
       "nato": "2026-07-29 13:05",
       "nota": "Radiografia completa del 2026-07-29 (worker+Pannello+AD+senior+guardiani, 8 aree, 18 agenti). Dove: cervello/autopilot.mjs:200 (`if (LIVE && effettivo !== \"🟢\")`) contro l'intestazione dello stesso file, righe 7-8, che promette di accodare le azioni 🔴 · riepilogo a riga 250 («accodate(🔴): N»). Sintomo: VERIFICATO. L'intestazione dichiara che lo scheduler «ACCODA le azioni 🔴 (es. email a clienti) in AZIONI-IN-ATTESA.md». Nel codice l'accodamento è dentro un ramo che richiede LIVE: in modalità prova a vuoto — il default, e quindi la condizione normale finché le chiavi non sono collegate — una voce gialla o rossa non viene accodata affatto, cade nel ramo successivo e va al publisher che si limita a stampare. Il riepilogo scrive comunque «accodate(🔴): 0», che si legge come «non ce n'erano». Misurato: cervello/calendario-editoriale.json contiene 6 voci, tutte `programmato` e tutte scadute (24-30 giugno), 5 gialle e 1 rossa — cioè in dry-run oggi sparirebbero tutte e sei. Nell'altro verso, in LIVE l'accodamento avviene a ogni passaggio senza cambiare lo stato della voce, quindi lo stesso blocco viene riscritto in coda a ogni giro. Da notare che nessun processo ricorrente invoca autopilot.mjs, quindi oggi il danno è potenziale.",
       "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/autopilota-accoda-in-prova.test.mjs",
+        "nota": "Sul calendario vero, in prova a vuoto, le sei voci non verdi arrivano in coda e portano il segno «accodata»; al giro dopo la stessa card non si riscrive (anche in LIVE); il riepilogo dice «da accodare: nessuna» oppure «accodate ora: 0 su 1, coda non scrivibile: 1»."
+      },
+      "nato_come": "scoperta",
+      "verifica_storica": {
         "file": "cervello/autopilot.mjs",
         "pattern": "if \\(effettivo !== \"🟢\"\\)",
         "presente": true
       },
-      "nato_come": "scoperta"
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Cosa era rotto: l'accodamento stava dentro il ramo LIVE, quindi in prova a vuoto (la condizione normale finché le chiavi non ci sono) le voci gialle e rosse andavano al publisher che stampava una riga, e il riepilogo diceva «accodate: 0». In LIVE invece la stessa card si riscriveva a ogni giro. La scheda è esatta. Cosa ho cambiato: l'accodamento non dipende più da LIVE (proporre è verde); la voce accodata riceve il campo «accodata» con l'impronta di quello che è stato proposto (canale, data, testo, oggetto, media, destinatario, motivo), e al giro dopo non si riscrive; se il testo cambia, l'impronta cambia e la proposta si rifà. Una card che non si riesce a scrivere non marca la voce, così si riprova. Il riepilogo distingue «da accodare: nessuna» da «accodate ora: X su Y», con già in coda, da correggere e coda non scrivibile. Le card ora portano anche le righe «Cosa cambia» e «Se va bene» che il Pannello legge. Nota per la regista: in prova a vuoto il calendario viene scritto (solo il segno «accodata»): è un file locale, e nessun processo ricorrente lancia autopilot.mjs.",
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-387",
@@ -7229,7 +7298,7 @@
       "stato": "aperto",
       "nato": "2026-07-29 13:05",
       "nota": "Radiografia completa del 2026-07-29 (worker+Pannello+AD+senior+guardiani, 8 aree, 18 agenti). Dove: cervello/gate-pubblicazione.sh:138-144 (ramo_ammesso fuori dal ciclo) e :146-159 (ciclo fetch → rebase → push). Sintomo: VERIFICATO. Il commento della funzione (righe 128-130) dichiara: «ricontrollo del RAMO subito prima del push — il gate l'ha già guardato, ma tra il gate e il push passano un commit e un rebase». Nel codice `ramo_ammesso` è chiamato alla 140, cioè PRIMA del ciclo, quindi prima del fetch e del rebase; dentro il ciclo, fra il rebase (152) e il push (156), non c'è nessun controllo. In più il rebase è scritto `git rebase FETCH_HEAD >/dev/null 2>&1 || git rebase --abort >/dev/null 2>&1 || true`: se anche l'abort fallisce l'errore è ingoiato e si arriva al push con l'albero a metà rebase, cioè con HEAD staccato su un avanzamento parziale che dal remoto risulta fast-forward — e `git push url HEAD:main` lo pubblica, lasciando fuori i commit non ancora riapplicati. È la funzione usata da tutti e quattro i pubblicatori.",
-      "nota_fix": "Il CODICE era già giusto: in `pubblica_memoria` (cervello/gate-pubblicazione.sh) il ricontrollo del ramo sta DENTRO il ciclo, subito prima del `git push`, cioè al confine dell'atto. Il difetto restava aperto perché la prova non discriminava le due posizioni, e perché la prova che discriminava era in bats — e `bats` qui non è installato, quindi non la eseguiva nessuno. Portata a node senza cambiarne la scena: un `git` finto con un CONTATORE risponde `main` alla prima domanda sul ramo (il controllo pre-ciclo passa e si entra nel ciclo) e `HEAD` alla seconda (staccato dopo fetch e rebase). In quello scenario solo il controllo al confine dell'atto può fermare il push, e la prova non guarda il sorgente: guarda se il file push.log esiste. Tre casi, compreso quello di controllo in cui il push DEVE partire. ⚪ NON VERIFICATO DA QUI: con un repository git vero in conflitto di rebase — il banco usa un git finto, quindi prova la logica della funzione, non il comportamento di git.",
+      "nota_fix": "Il CODICE era già giusto: in `pubblica_memoria` (cervello/gate-pubblicazione.sh) il ricontrollo del ramo sta DENTRO il ciclo, subito prima del `git push`, cioè al confine dell'atto. Il difetto restava aperto perché la prova non discriminava le due posizioni, e perché la prova che discriminava era in bats — e `bats` qui non è installato, quindi non la eseguiva nessuno. Portata a node senza cambiarne la scena: un `git` finto con un CONTATORE risponde `main` alla prima domanda sul ramo (il controllo pre-ciclo passa e si entra nel ciclo) e `HEAD` alla seconda (staccato dopo fetch e rebase). In quello scenario solo il controllo al confine dell'atto può fermare il push, e la prova non guarda il sorgente: guarda se il file push.log esiste. Tre casi, compreso quello di controllo in cui il push DEVE partire. ⚪ NON VERIFICATO DA QUI: con un repository git vero in conflitto di rebase — il banco usa un git finto, quindi prova la logica della funzione, non il comportamento di git.\n\n[2026-12-11 cantiere macchina · riparato] Il codice era già giusto: il ricontrollo del ramo sta dentro il ciclo, subito prima del push. Era sbagliata la prova. Il git finto contava le domande: «main» alla prima, «HEAD» da lì in poi, anche se il rebase non era ancora avvenuto. Così un controllo spostato in testa al ciclo restava verde. Ho riscritto la prova su un git vero con un remoto vero. HEAD si stacca solo dopo un rebase riuscito, e solo perché il rebase è avvenuto. La prova guarda se main sul remoto si muove, non il sorgente. Ho controllato la differenza: con il controllo spostato in testa al ciclo la prova nuova diventa rossa, la vecchia restava verde (3 su 3). Resta vera la nota di prima: il caso in cui HEAD si stacca da solo dopo un rebase riuscito è messo in scena da un git che aggiunge solo quello stacco; tutto il resto è git vero.",
       "chiuso_il": "",
       "chiuso_come": "cervello/gate-pubblicazione.sh contiene /for \\(\\(i = 1[\\s\\S]*?ramo_ammesso[\\s\\S]*?git push/ → trovato",
       "corroborata": true,
@@ -7238,10 +7307,16 @@
       "nato_come": "scoperta",
       "verifica": {
         "tipo": "comando",
-        "comando": "node cervello/test/ramo-staccato-prima-del-push.test.mjs"
+        "comando": "node cervello/test/ramo-staccato-prima-del-push.test.mjs",
+        "nota": "Git vero e remoto vero: HEAD si stacca solo dopo un rebase riuscito; il push non deve partire e main sul remoto non deve muoversi. Diventa rosso se il ricontrollo del ramo si sposta in testa al ciclo."
       },
       "lotto_riparazione": 44,
-      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Chiusura smentita dal verificatore. Il codice di oggi è giusto (controllo dentro il ciclo, prima della spinta), ma la prova no: spostando il controllo in testa al ciclo, prima del riallineamento, i due test restano verdi (3/3 e 10/10), mentre con un git finto che stacca HEAD solo dopo un rebase la spinta parte col ramo staccato. Il finto git conta le domande invece di legare lo stacco al rebase. Prova: node --test cervello/test/ramo-staccato-prima-del-push.test.mjs (e cervello/test/push-albero-sporco.test.mjs) → oggi 1 verde su 1 (e 1 su 1)."
+      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Chiusura smentita dal verificatore. Il codice di oggi è giusto (controllo dentro il ciclo, prima della spinta), ma la prova no: spostando il controllo in testa al ciclo, prima del riallineamento, i due test restano verdi (3/3 e 10/10), mentre con un git finto che stacca HEAD solo dopo un rebase la spinta parte col ramo staccato. Il finto git conta le domande invece di legare lo stacco al rebase. Prova: node --test cervello/test/ramo-staccato-prima-del-push.test.mjs (e cervello/test/push-albero-sporco.test.mjs) → oggi 1 verde su 1 (e 1 su 1).",
+      "verifica_storica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/ramo-staccato-prima-del-push.test.mjs"
+      },
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-397",
@@ -7277,7 +7352,7 @@
       "nato": "2026-07-29 13:05",
       "nota": "Radiografia completa del 2026-07-29 (worker+Pannello+AD+senior+guardiani, 8 aree, 18 agenti). Dove: cervello/autopilot.mjs:232-247 (calendario riscritto solo a fine ciclo) e cervello/publishers/_comune.mjs:16-19 (fetch senza try/catch e senza timeout). Sintomo: VERIFICATO nel codice, ma OGGI LATENTE — correggo l'impatto dichiarato. Nel ciclo di pubblicazione ogni voce inviata viene marcata solo in memoria (`voce.stato = \"pubblicato\"`, righe 232-234); il calendario su disco viene riscritto una volta sola dopo il ciclo (240-247). Se il processo muore a metà le voci già uscite restano «programmato» e alla prossima esecuzione vengono rimandate. E può morire facilmente: `postJSON` (_comune.mjs:16-19) usa `fetch` senza try/catch e senza timeout, e nessuno dei cinque publisher lo avvolge, quindi un errore di rete propaga come eccezione fino a `giro()` e uccide il processo, mentre un server che non risponde lo tiene appeso. Non c'è nessun lock: due esecuzioni contemporanee pubblicano due volte. Correzione al difetto originale: `AUTOPILOT_LIVE` non è impostato in nessun file del repo e nessun timer/script lancia autopilot.mjs — quindi il doppio invio verso i clienti non può avvenire oggi, è un buco che si apre il giorno in cui l'autopilota viene acceso.",
       "nato_come": "scoperta",
-      "nota_fix": "Il fix vive tutto in cervello/autopilot.mjs, che è FUORI dal mio territorio. Verificato sul codice e la scheda è esatta: il calendario si salva UNA volta sola, in fondo alla funzione `giro` e solo `if (LIVE && pubblicate)` (riga ~274-281), quindi un'interruzione a metà perde lo stato «pubblicato» di tutte le voci già inviate e la volta dopo le rimanda; la chiamata al publisher (`await pub(voce, …)`, riga ~253) non è in try/catch, quindi un errore di rete uccide il processo invece di diventare un esito registrato; non c'è nessun lock all'avvio dello scheduler. Diff proposto in patch_per_ad.",
+      "nota_fix": "Il fix vive tutto in cervello/autopilot.mjs, che è FUORI dal mio territorio. Verificato sul codice e la scheda è esatta: il calendario si salva UNA volta sola, in fondo alla funzione `giro` e solo `if (LIVE && pubblicate)` (riga ~274-281), quindi un'interruzione a metà perde lo stato «pubblicato» di tutte le voci già inviate e la volta dopo le rimanda; la chiamata al publisher (`await pub(voce, …)`, riga ~253) non è in try/catch, quindi un errore di rete uccide il processo invece di diventare un esito registrato; non c'è nessun lock all'avvio dello scheduler. Diff proposto in patch_per_ad.\n\n[2026-12-11 cantiere macchina · riparato] Cosa era rotto: lo stato «pubblicato» viveva in memoria fino alla fine del giro e si salvava solo in LIVE e solo alla fine; il fetch condiviso non aveva tempo massimo né gestione degli errori; nessun lock. La scheda è esatta. Cosa ho cambiato, clausola per clausola: (1) salvaCalendario rilegge il file fresco, aggiorna solo i campi dello scheduler sulle voci toccate, scrive su un file temporaneo e lo sostituisce con un rename; si chiama dopo OGNI invio riuscito, e se non riesce a salvare il giro si ferma invece di rischiare un doppio invio. (2) La chiamata al publisher è in try/catch: un'eccezione diventa un esito «errore» registrato nel log e sulla voce, e il giro va avanti. (3) postJSON in publishers/_comune.mjs ha un tempo massimo (15 secondi; AUTOPILOT_FETCH_TIMEOUT_MS serve solo alle prove) e non lancia più: un server muto o un errore di rete diventano un esito con «incerto: true». In più, una cosa che la scheda non chiedeva ma che serve allo scopo: una chiamata incerta può essere arrivata, quindi la voce va in stato «da-verificare» e NON si rimanda da sola; un rifiuto netto del canale (per esempio 400) resta «programmato» e si riprova. Lo stato «da-verificare» è nuovo: oggi lo leggono solo autopilot.mjs e glossario-kpi-check.mjs, che lo ignorano entrambi come non pubblicato. (4) Lock di file accanto al calendario, creato in modo esclusivo; un lock lasciato da un processo morto si riconosce dal pid e si sostituisce. Nessuna chiamata di rete nelle prove: porte finte e fetch sostituito nel figlio.",
       "verifica_storica": {
         "file": "cervello/autopilot.mjs",
         "pattern": "salvaCalendario\\(",
@@ -7288,7 +7363,13 @@
         "quando": "2026-11-29 02:50",
         "come": "cercato nel codice: i file citati esistono alla base",
         "nota": "il calendario si scrive in cervello/autopilot.mjs (writeFileSync(CALENDARIO, …))"
-      }
+      },
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/autopilota-interruzione.test.mjs",
+        "nota": "Un figlio vero viene ucciso (SIGKILL) durante il secondo invio: la prima voce risulta pubblicata sul disco col suo riferimento, il lock del morto si sostituisce, e il giro dopo manda solo la seconda e la terza; più l'errore della mano, la chiamata senza risposta, due giri insieme e il tempo massimo del fetch."
+      },
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-399",
@@ -11350,14 +11431,15 @@
       "titolo": "La macchina lavora e non riesce a pubblicare: 4.006 commit fermi sul server e il Pannello mostra numeri di quattro giorni fa",
       "causa_radice": "① CORRETTO alle 03:20 con lo schermo del server sotto gli occhi. La prima diagnosi diceva «macchina ferma»: SBAGLIATA. Il giro gira — un giro pieno alle 22:26 del 3/8 — e si ferma all'ultimo passo: «PUSH ANNULLATO (AR-396): rebase rc=1, abort rc=128», poi «push della memoria fallito dopo 3 tentativi», poi exit 2 e systemd marca il servizio fallito. ② Da qui si vedeva solo l'effetto (nessuna traccia nuova nel repo da 112 ore) e l'ho scambiato per la causa. La lezione: cinque tracce ferme dicono «non pubblica», non «non lavora» — e le due chiedono rimedi opposti (riavviare il servizio, che era il mio consiglio, peggiora: ogni giro aggiunge commit). ③ La pila cresce: 3.942 commit locali alle 18:23, 4.006 alle 22:26. Sessantaquattro in quattro ore. AR-467 doveva impedire proprio questo («il recupero non committa se ci sono gia' commit non pubblicati») ed e' in main dal 31/7, verificato nel file. Quindi o il server non ha quel codice, o il caso non e' coperto. ④ Resta vero il difetto del CANALE: l'allarme del battito esterno ha aperto la issue #644 e l'ha aggiornata 47 volte in quattro giorni, e nessuno l'ha letta. Nicola l'ha scoperto chiedendo.",
       "fix_proposto": "DA FARE. (a) 🔴 sbloccare il push sul server: prima il perche' del rebase (comandi nella card), poi la decisione sui 4.006 commit locali. NON riavviare il servizio. (b) 🟡 il canale: il verdetto del battito esterno deve atterrare in coda e nella Cabina, non solo in una issue. (c) 🟡 da capire perche' AR-467 non tiene sul server. ↪ CAUSA VERA TROVATA il 4/8 04:02 nel journal: vedi AR-522 (l'indentazione di apprendimento.json). Lo sblocco a mano ha tolto l'albero sporco, ma il giro successivo lo risporcava subito riscrivendo quel file.",
-      "nota_fix": "PARZIALE 2026-08-22. La causa che teneva il server incapace di RICEVERE riparazioni e' riparata e provata (vedi AR-521 e AR-761). Restano fuori, dichiarati: (a) lo sblocco a mano dei commit fermi sul server, che e' rosso e sta nella carta #153; (b) il canale del verdetto del battito esterno verso la coda e la Cabina; (c) il perche' AR-467 non tiene sul server. Non ho toccato lo stato: questo difetto NON e' chiuso.",
+      "nota_fix": "PARZIALE 2026-08-22. La causa che teneva il server incapace di RICEVERE riparazioni e' riparata e provata (vedi AR-521 e AR-761). Restano fuori, dichiarati: (a) lo sblocco a mano dei commit fermi sul server, che e' rosso e sta nella carta #153; (b) il canale del verdetto del battito esterno verso la coda e la Cabina; (c) il perche' AR-467 non tiene sul server. Non ho toccato lo stato: questo difetto NON e' chiuso.\n\n[2026-12-11 cantiere macchina · non-codice] Ho guardato le tre parti aperte. (a) I commit mai pubblicati sul disco del server: è una decisione di Nicola, da qui non si vede cosa c'è. (b) Il verdetto del battito esterno che finisce solo in una issue: oggi il battito dice «La macchina è ferma da 609 ore» e chiede di riavviare il server, cioè il contrario della decisione del 24/11. Portarlo in coda o nella Cabina metterebbe davanti a Nicola un allarme falso e permanente. Cosa deve sorvegliare il battito ora che il server è spento è una scelta, non una riparazione: l'ho scritto fra i nati. (c) Perché AR-467 non teneva: il suo freno sta solo nel recupero di aggiorna-cervello.sh, mentre la pila cresceva per i commit di giro, ritmo, monitora e worker, che committano prima di provare a pubblicare (un freno su cinque committenti). In più apprendimento.json risporcava l'albero a ogni giro (AR-522). Con il server spento quei committenti non girano più: non c'è codice da riparare che abbia ancora senso. Su GitHub esiste un solo ramo di salvataggio, origin/vps/salvataggio-16-8. L'ultimo commit del server arrivato su main è dell'1/9/2026 alle 12:14.",
       "dove": "cervello/vps/aggiorna-cervello.sh · cervello/gate-pubblicazione.sh · cervello/esito-scrittura.mjs",
       "dove_trovato": {
         "quando": "2026-11-29 02:50",
         "come": "cercato nel codice: i file citati esistono alla base",
         "nota": "il blocco vero sta sul server: la parte 🔴 resta di Nicola"
       },
-      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Il server non lavora più per decisione firmata, quindi «lavora e non pubblica» non vale più. Resta da decidere che fine fanno i commit mai pubblicati sul disco del server spento: da qui non si vede, è una decisione di Nicola. Prova: node -e su registro-fatti.json (ad.uso-e-crediti) · git log --author=\"AD MyCity VPS\" → registro: «Il server dell'AD resta spento per sempre» (Nicola, 24/11 21:22); ultimo commit del server su main: 2026-09-01 12:14."
+      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Il server non lavora più per decisione firmata, quindi «lavora e non pubblica» non vale più. Resta da decidere che fine fanno i commit mai pubblicati sul disco del server spento: da qui non si vede, è una decisione di Nicola. Prova: node -e su registro-fatti.json (ad.uso-e-crediti) · git log --author=\"AD MyCity VPS\" → registro: «Il server dell'AD resta spento per sempre» (Nicola, 24/11 21:22); ultimo commit del server su main: 2026-09-01 12:14.",
+      "lotto_riparazione_2026_12_11": "non-codice"
     },
     {
       "id": "AR-519",
@@ -12176,13 +12258,20 @@
       "causa_radice": "① Il collaudo del turno ancora il diff al commit di partenza del turno (`git diff <base>`). ② Va bene finche il ramo resta fermo. ③ Ma quando il ramo viene riportato su main aggiornato — reset dopo un merge a squash, o rebase su una base piu recente — la base memorizzata resta quella vecchia, e tutto cio che main ha fatto nel frattempo entra nel diff come lavoro mio. ④ Qui: base del 4/8, main del 10/8, sei giorni di commit del server attribuiti a me. ⑤ Radice: la domanda giusta non e «cosa e cambiato dal commit da cui sono partito» ma «cosa ho scritto io rispetto alla base attuale del ramo» — cioe il confronto va fatto con l antenato comune con origin/main aggiornato (`git merge-base`), non con una base congelata a inizio turno. ⑥ AR-507 aveva gia curato la voce («non accusare in prima persona lavoro non tuo») ma sulla strada del primo scatto in sessione nuova, non su questa: la base che si sposta sotto i piedi.",
       "fix_proposto": "Ancorare il diff del collaudo a `git merge-base HEAD origin/main` (con fetch fresco) invece che al commit di partenza salvato, e quando i due differiscono dichiararlo nel referto: «la base si e mossa: misuro da <sha>». Prova comportamentale: un test che costruisce due commit — uno di lavoro proprio, uno che simula main andato avanti — resetta il ramo sulla base nuova e pretende che il conteggio dei file resti quello del solo lavoro proprio; poi la mutazione che rimette la base congelata deve farlo diventare rosso.",
       "verifica": {
-        "nota": "da scrivere col fix: il test deve simulare la base che si sposta, non solo un diff normale"
+        "tipo": "comando",
+        "comando": "node --test cervello/test/collaudo-base-che-si-sposta.test.mjs",
+        "nota": "Deposito finto vero: un commit mio, tre commit di main che vanno avanti, il ramo riportato sulla base nuova. Il collaudo deve contare 1 file (il mio), non 4, e dire «la base si è mossa»."
       },
       "dove": "cervello/collaudo.mjs",
       "dove_trovato": {
         "quando": "2026-11-29 02:50",
         "come": "cercato nel codice: i file citati esistono alla base"
-      }
+      },
+      "verifica_storica": {
+        "nota": "da scrivere col fix: il test deve simulare la base che si sposta, non solo un diff normale"
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Cosa era rotto: il collaudo misurava il diff dal commit memorizzato al primo giro. Se il ramo veniva riportato su un main più nuovo, quel commit restava un antenato e il lavoro di main entrava come mio. Cosa ho cambiato: ogni strada verso la base del collaudo (punto memorizzato, ancora del turno, HEAD) passa da una funzione pura, ancoraAllaBaseVera. Se la base sta più indietro dell'antenato comune fra HEAD e origin/main, sale lì e il referto lo dice. Se sta più avanti (l'ancora di un turno), resta lei. Due differenze dalla scheda, volute. Primo: non ancoro SEMPRE all'antenato comune, perché rimetterebbe nel collaudo il lavoro dei turni passati dello stesso ramo (la malattia di AR-507). Lo uso come pavimento, ed è esattamente l'antenato comune nel caso del difetto. Secondo: niente fetch dentro l'hook, che ha 20 secondi e può non avere rete. L'antenato comune dipende da cosa contiene HEAD, e chi riporta il ramo su main ha appena aggiornato origin/main per farlo. Senza origin/main né main la base resta quella scelta, ma il limite si dichiara nel referto. Di passaggio, il git del collaudo ora passa dall'esecutore unico gitEsegui (malattia git-letto-senza-tetto, collaudo.mjs esce da file_noti). Resta fuori: lo stesso difetto sul perimetro di cancello-stop (vedi nati).",
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-561",
@@ -12199,14 +12288,21 @@
       "causa_radice": "① Il guardiano confronta i punti difficili del file con un tetto salvato (446 per STATO, 169 per la coda). ② Il tetto e fermo a prima della crescita: il server scrive DIRETTAMENTE su main e non passa mai dal cancello, quindi il suo debito non viene mai né pagato né dichiarato. ③ Una richiesta di unione invece passa dal cancello: nel momento in cui TOCCA quel file, si prende addosso tutta la differenza fra il tetto vecchio e il totale di oggi, anche se ha aggiunto zero. ④ Quindi il freno non colpisce chi scrive male: colpisce chi passa dalla porta. ⑤ C e una seconda meta, indipendente: i punti sono per la maggior parte RIPETIZIONI fra voci storiche (la frase «e la pausa concordata, non un allarme» compare 6 volte, i sette numeri 4 volte). STATO.md e un registro che si accumula per costruzione — 21.125 parole, 117 minuti di lettura — e misurarlo con il metro della lettera lo condanna a essere rosso per sempre. Il metro giusto per un archivio e un altro: si misura la VOCE NUOVA, non tutto il quaderno.",
       "fix_proposto": "Due pezzi separabili. ① Il guardiano deve misurare SOLO il testo aggiunto dal lavoro in corso (il diff), non il totale del file: cosi accusa chi scrive male adesso e non chi apre una richiesta. Prova comportamentale: un file con 100 punti ereditati piu una riga pulita aggiunta deve passare; lo stesso file piu una riga difficile deve fallire. ② Per i file che si accumulano (STATO, RITMO, coda) serve la potatura periodica: le voci vecchie vanno nell archivio e restano consultabili, il file vivo torna leggibile. Oggi STATO.md sono 117 minuti di lettura e RITMO.md 110: nessuno li legge davvero, e un file che nessuno legge non e memoria, e un magazzino.",
       "verifica": {
-        "nota": "da scrivere col fix: il test deve avere sia il caso ereditato-che-passa sia il caso nuovo-che-fallisce, altrimenti si cura solo meta"
+        "tipo": "comando",
+        "comando": "node --test cervello/test/cancello-stop-solo-il-testo-aggiunto.test.mjs",
+        "nota": "Su 100 punti ereditati da main: una riga pulita passa, una riga difficile si ferma (e l'esempio accusato è la riga nuova). Una riga difficile più un punto vecchio sistemato si ferma lo stesso."
       },
       "dove": "cervello/cancello-stop.mjs",
       "dove_trovato": {
         "quando": "2026-11-29 02:50",
         "come": "cercato nel codice: i file citati esistono alla base"
       },
-      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Metà riparata e protetta: il debito di main non si addebita più a chi apre la PR. La potatura no: STATO.md è a 31.905 parole (21.125 alla nascita), RITMO 22.289, la coda 30.668. Prova: node --test cervello/test/cancello-stop.test.mjs → 103 verdi su 103; col difetto rimesso «not ok 94 - il livello già pubblicato è il PEGGIORE fra inizio turno e main»."
+      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Metà riparata e protetta: il debito di main non si addebita più a chi apre la PR. La potatura no: STATO.md è a 31.905 parole (21.125 alla nascita), RITMO 22.289, la coda 30.668. Prova: node --test cervello/test/cancello-stop.test.mjs → 103 verdi su 103; col difetto rimesso «not ok 94 - il livello già pubblicato è il PEGGIORE fra inizio turno e main».",
+      "verifica_storica": {
+        "nota": "da scrivere col fix: il test deve avere sia il caso ereditato-che-passa sia il caso nuovo-che-fallisce, altrimenti si cura solo meta"
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · parziale] La scheda era in parte superata. Il tetto vecchio (446 per STATO) non esiste più: AR-755 aveva già messo come partenza il peggiore fra inizio turno e main. Ma il metro era ancora un TOTALE contro un TOTALE. Quel metro sbagliava in due modi. Una riga difficile scritta adesso passava, se nello stesso lavoro spariva un punto vecchio (saldo pari). E gli esempi sotto l'accusa erano i primi tre punti del file intero, cioè frasi scritte da altri mesi fa. Cosa ho cambiato: ogni punto difficile ha una firma (tipo + frase, cifre tolte, numero di riga escluso). È ereditato se la firma c'era già, tante volte quante, nella peggiore delle basi. Tutto il resto è nato adesso. Accusa e esempi riguardano solo i punti nati (funzioni pure firmaDelPunto e puntiNati). Coi due casi della scheda: 100 ereditati più una riga pulita passa, più una riga difficile si ferma con «nuovi: 1». PARZIALE perché la seconda metà, potare i file che si accumulano (STATO.md 31.905 parole al ricontrollo del 4/12, RITMO 22.289, la coda 30.668), è di un'altra corsia e resta aperta. Limite dichiarato: misura conta un punto per parola fuori glossario e per idea ripetuta in tutto il file. Riusare in una riga nuova una parola già segnalata altrove non aggiunge un punto, come prima.",
+      "lotto_riparazione_2026_12_11": "parziale"
     },
     {
       "id": "AR-562",
@@ -12530,13 +12626,20 @@
       },
       "verifica": {
         "tipo": "comando",
+        "comando": "node cervello/test/trend-salute-calcolato.test.mjs",
+        "nota": "esegue il calcolo vero: 45 → 4 sulla stessa scala dà «↓ -41», mai «=»; due punti dello stesso giorno non si confrontano fra loro; scale diverse danno «scala cambiata»; un voto riportato da auto-fix non conta; il trend si calcola sulla serie CON il punto nuovo"
+      },
+      "vedi": "AR-096 e AR-046 (altre due crepe dello stesso termometro)",
+      "nato_come": "scoperta",
+      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Il salto 45→4 non è più nella serie (compattata dal 15/8) e salute-onesta dichiara il trend PIATTO, ma auto-radiografia.json (11/8) ha ancora trend '='. Il rischio di scale mischiate è ora marcato dai campi di copertura. Resta aperta. Prova: cd wt/L09 && node cervello/salute-onesta.mjs ; lettura storico-salute.json → voto ONESTO ultimo 0, trend PIATTO; la serie (90 punti) parte dal 15/8 con voto 4 e campi voto_copertura/voto_pieno.",
+      "verifica_storica": {
+        "tipo": "comando",
         "esito": "riprodotto",
         "quando": "2026-08-13",
         "nota": "2026-08-11=45 -> 2026-08-12=4 trend:="
       },
-      "vedi": "AR-096 e AR-046 (altre due crepe dello stesso termometro)",
-      "nato_come": "scoperta",
-      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Il salto 45→4 non è più nella serie (compattata dal 15/8) e salute-onesta dichiara il trend PIATTO, ma auto-radiografia.json (11/8) ha ancora trend '='. Il rischio di scale mischiate è ora marcato dai campi di copertura. Resta aperta. Prova: cd wt/L09 && node cervello/salute-onesta.mjs ; lettura storico-salute.json → voto ONESTO ultimo 0, trend PIATTO; la serie (90 punti) parte dal 15/8 con voto 4 e campi voto_copertura/voto_pieno."
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Cosa era rotto: il campo trend di auto-radiografia.json lo scriveva a mano la radiografia completa dell'11/8, e nessuno lo ricalcolava. Il Pannello mostrava un crollo da 45 a 4 con sopra scritto «=». In più lo storico ha due scrittori. sonda-volano scrive la scala del voto. auto-fix ricopia l'ultimo voto senza dire su che scala è. Cosa ho cambiato in sonda-volano.mjs: trendSalute() confronta l'ultimo giorno col giorno prima, usando solo i voti misurati. Su scale diverse dice «scala cambiata». Se un voto non dichiara la scala dice «scala non dichiarata». Il testo resta corto, come lo vuole la riga del Pannello. storicoETrend() calcola il trend sulla serie che contiene già il punto di oggi. La sonda scrive rad.trend e rad.trend_calcolato a ogni giro, anche quando lo storico non cambia. In auto-fix.mjs, l'altro scrittore, i punti nuovi portano voto_misurato e voto_copertura. Cosa resta: auto-radiografia.json dice ancora «=» finché la sonda non gira (non l'ho lanciata: quel file non è nel mio territorio). Sulla serie vera il trend esce «scala non dichiarata»: il punto del 4/11 di auto-fix non dichiara la scala. È la verità di quei dati, non un «=». Dove la scheda era imprecisa: il salto 45→4 non è più nella serie (compattata dal 15/8, lo dice il ricontrollo). Il test lo ricrea come banco.",
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-577",
@@ -12822,12 +12925,19 @@
       },
       "verifica": {
         "tipo": "comando",
+        "comando": "node cervello/test/occhio-guasto-senza-card.test.mjs",
+        "nota": "sul registro VERO dei sensori (sito_uptime cieco da 219 giri) e su una coda finta: il guardiano dei sensori spenti esce rosso e nomina il sito; con --accoda scrive UNA card con la marca sensore-cieco:sito_uptime e torna verde senza ripetersi; il nome scritto per caso in un'altra card non basta; la sentinella dei dati alza il rosso"
+      },
+      "vedi": "AR-067 (superata da questa: il sensore ora esiste — resta il buco dell escalation)",
+      "nato_come": "scoperta",
+      "verifica_storica": {
+        "tipo": "comando",
         "esito": "riprodotto",
         "quando": "2026-08-13",
         "nota": "ROSSO: sito_uptime rosso da 103 giri e nessuna card in coda ne parla"
       },
-      "vedi": "AR-067 (superata da questa: il sensore ora esiste — resta il buco dell escalation)",
-      "nato_come": "scoperta"
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Cosa era rotto: il sito dei negozi era in 503 da oltre cento giri (oggi il registro dice 219, ultima misura il 16/11) e nessuno lo portava in coda. La sentinella della cecità guardava solo i sensori «dati». Il guardiano dei sensori spenti scartava i ciechi scrivendo «li vede la sentinella cecità», che non li vedeva. Cosa ho cambiato: la decisione pura cecitaOrfane in cervello/regole-sensori.mjs. Un sensore cieco da almeno 10 giri, di qualunque classe, senza una card con la sua marca in coda, è un buco. sensori-spenti-check.mjs ora è rosso per quel buco. Con --accoda, che il giro gli passa già, scrive una card per guasto. La card dice anche la data dell'ultima misura: una fotografia vecchia non deve passare per lo stato di adesso. La frase falsa «li vede la sentinella cecità» è sparita. La sentinella dei dati ha la regola M2-ter, rossa, per lo stesso caso. La visita della salute vede il rosso attraverso il controllo sensori.spenti, che esegue quello stesso guardiano. Cosa resta fuori: la card vera non è ancora in AZIONI-IN-ATTESA.md. La scrive il primo giro, oppure `node cervello/sensori-spenti-check.mjs --accoda`, che io non ho lanciato sulla coda vera perché la coda non è nel mio territorio. Fino ad allora cervello/test/una-card-una-volta-sola.test.mjs (caso «sul mondo VERO il guardiano è verde») esce rosso per un motivo vero.",
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-589",
@@ -13054,11 +13164,18 @@
       },
       "verifica": {
         "tipo": "comando",
+        "comando": "node cervello/test/freno-su-ogni-porta.test.mjs",
+        "nota": "Esegue le cinque radiografie vere in un motore finto: col freno tirato non parte nessun agente di ricerca, col freno libero sì, se il passo del freno non risponde non parte; ogni workflow chiede il freno a nome suo; ogni workflow della cartella è censito come ricerca o non-ricerca; il comando dice lo stesso verdetto del freno del giro e non riscrive il referto."
+      },
+      "nato_come": "scoperta",
+      "verifica_storica": {
+        "tipo": "comando",
         "esito": "riprodotto",
         "quando": "2026-08-13",
         "nota": "/bin/sh: 1: Syntax error: \"(\" unexpected"
       },
-      "nato_come": "scoperta"
+      "nota_fix": "[2026-12-11 cantiere macchina · parziale] Era rotto così: il freno («sotto 1 niente radiografie», firmato da Nicola il 10/8) era solo nel giro. Ho fatto cervello/freno-ricerca.mjs: chiede il verdetto al freno vero (tasso-chiusura --gate --sola-lettura, lo stesso giudizio del giro, non una copia) e decide in una funzione pura, decidiPorta, cosa vuol dire per ogni porta. I cinque workflow di ricerca (radiografia-totale, radiografia, auto-radiografia, audit-design, audit-pannello) come primo passo fanno lanciare quel comando a un agente e si fermano se dice fermo, o se il passo non risponde. I workflow non possono importare niente e non leggono il disco: per questo il comando, non un import. Su richiesta della regista non è più un «guardiano» con codice d'uscita: esce sempre normale e il verdetto sta nel JSON (campo fermo), che legge il workflow; così guardiano-mai-messo-di-guardia e il caso 5 di il-guardiano-agganciato-ferma-il-cancello tornano verdi. Oggi il freno è tirato: dicembre 251 aperti contro 29 chiusi, 0,12. Resta fuori un'altra strada: la radiografia del sito in sessioni (cervello/radiografia-sessioni.mjs e la skill radiografia-sessioni) non passa dal freno, ed è territorio di altri. Domanda per Nicola: il tasso conta solo i difetti della macchina; frenare con quel numero anche le radiografie del sito è una sua scelta.",
+      "lotto_riparazione_2026_12_11": "parziale"
     },
     {
       "id": "AR-599",
@@ -15856,7 +15973,14 @@
       "nato_come": "scoperta",
       "nato_da": "lotto 44, corsia 1: trovato mentre si riparava un altro difetto",
       "lotto_scoperta": 44,
-      "dove": "cervello/sonda-volano.mjs:359"
+      "dove": "cervello/sonda-volano.mjs:359",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/sonda-conta-dalla-lista.test.mjs",
+        "nota": "Esegue la sonda del volano intera su un registro finto il cui meta mente (dice 2 aperti e 1 chiuso, la lista ne ha 5 da fare e 3 chiusi): nello storico devono finire 5 e 3."
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Preso su richiesta della regista. La sonda leggeva aperti e chiusi da cantiere.meta, un riassunto scritto da chi aveva toccato il file per ultimo. Ora chiama contaDifetti di stati-cantiere.mjs (sola lettura) tramite una funzione esportata, contiDelCantiere: da_fare per gli aperti, chiusi per i chiusi; una lista illeggibile dà null, non zero. Ho aggiunto SONDA_VOLANO_VAULT per eseguire la sonda intera su un banco senza scrivere nella radiografia vera. Attenzione: sonda-volano.mjs lo sta toccando anche la corsia di AR-576 (trend); le mie modifiche sono quattro sostituzioni puntuali fuori dalla sua zona, ma al ricucire va controllato che nessuna delle due abbia sovrascritto l'altra.",
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-727",
@@ -15886,7 +16010,14 @@
       "nato_come": "scoperta",
       "nato_da": "lotto 44, corsia 2: trovato mentre si riparava un altro difetto",
       "lotto_scoperta": 44,
-      "dove": "cervello/salute.mjs — i campi `detto` dei CONTROLLI (non il generatore del referto)"
+      "dove": "cervello/salute.mjs — i campi `detto` dei CONTROLLI (non il generatore del referto)",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/detti-della-visita-misurati.test.mjs",
+        "nota": "il misuratore vero (si-capisce.mjs, col glossario vero) gira su OGNI detto del referto vero salute.json (51 detti di due case) con un tetto di 7 che scende e non sale, prova di vedere davvero una frase difficile, e pretende zero debito dai detti dei controlli nati in questo lotto"
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Cosa era rotto: le frasi «detto» che ogni controllo della visita scrive per conto suo non passavano mai dal misuratore della leggibilità. Solo il generatore del referto era misurato (AR-504). Cosa ho cambiato: misuraDetti() e dettiDelReferto() in salute.mjs, pure. Il misuratore si passa da fuori. La prova le esegue su tutti i detti del referto vero, cioè le case claude e vps, 51 frasi. Oggi i punti difficili sono 7, tutti «incisi»: sono elenchi attaccati dopo i due punti (cervello.riti, cervello.freschezza, worker.servizi e altri). Il tetto è 7. Se il conto scende la prova chiede di abbassarlo, se sale la prova diventa rossa. Cosa resta: le 7 frasi da riscrivere una per una. Il tetto è una costante nella prova e non in cervello/tetti-lotto.json, che è un registro condiviso: la regista può spostarlo lì se vuole il cricchetto centrale. Dove la scheda era imprecisa: parlava di un punto «parola-mia» su «sensore». Sul referto vero di oggi quel punto non c'è più, restano solo incisi.",
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-729",
@@ -16033,9 +16164,16 @@
       "dove": "cervello/vps/aggiorna-cervello.sh:277",
       "verifica": {
         "tipo": "comando",
+        "comando": "node cervello/test/allineamento-push-a-meta-rebase.test.mjs",
+        "nota": "Fa girare il copione vero su un git vero con remoto vero e un abort che fallisce: main sul remoto non riceve metà pila, nessun push verso main con un rebase in corso, uscita 5; il caso di controllo pubblica davvero."
+      },
+      "nota_prova": "Nasce ROSSA, ed e il suo stato giusto: il difetto e aperto. Diventa verde quando qualcuno lo ripara davvero, non quando qualcuno scrive la parola giusta da qualche parte.",
+      "verifica_storica": {
+        "tipo": "comando",
         "comando": "node cervello/prove-difetti.mjs --ar-737"
       },
-      "nota_prova": "Nasce ROSSA, ed e il suo stato giusto: il difetto e aperto. Diventa verde quando qualcuno lo ripara davvero, non quando qualcuno scrive la parola giusta da qualche parte."
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Era rotto in due punti, non in uno. La catena «rebase, se fallisce abort, se fallisce pazienza» stava nel ciclo del push finale (quello della scheda) e anche nel ciclo dei commit pendenti, dove chiudeva i due rami del risolutore dei conflitti. Se l'abort falliva, l'albero restava a metà rebase e il push mandava su main un pezzo della pila, che per il remoto è un avanzamento regolare. Ho cambiato tre cose. Il ciclo finale ora è pubblica_memoria, lo stesso degli altri pubblicatori. Il ciclo dei pendenti tiene gli esiti di rebase e abort e, subito prima del push, chiede a un freno nuovo (pronto_per_il_push): l'abort ha ripulito? HEAD è sul ramo? Se no, si ferma ed esce 5. La classificazione sta in una funzione sola del cancello, rebase_ancora_pubblicabile, usata da pubblica_memoria e da aggiorna-cervello. Se il cancello manca, nessun push parte. La scheda era imprecisa: indicava solo il secondo ciclo, ma la prova di prove-difetti.mjs puntava già al primo (riga 319). Effetto collaterale: node cervello/prove-difetti.mjs --ar-737 oggi esce 0. Attenzione: il caso AR-737 di cervello/test/prove-a-due-versi.test.mjs ora è rosso perché pretende che il difetto ci sia ancora; va ritirato come è stato fatto per AR-743 (file non mio). Il server è spento: la cura è provata in laboratorio, non sul server.",
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-738",
@@ -16051,7 +16189,14 @@
       "nato_da": "lotto 44, corsia 6: trovato mentre si riparava un altro difetto",
       "lotto_scoperta": 44,
       "dove": "cervello/vps/aggiorna-cervello.sh:284",
-      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Il codice è come descritto (righe 561, 580-585), ma il server è spento dal 24/11: oggi il difetto non agisce. Prova: cervello/vps/aggiorna-cervello.sh:551-585 → Push fallito stampa solo su stderr, poi «Allineamento completato» e exit 0."
+      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Il codice è come descritto (righe 561, 580-585), ma il server è spento dal 24/11: oggi il difetto non agisce. Prova: cervello/vps/aggiorna-cervello.sh:551-585 → Push fallito stampa solo su stderr, poi «Allineamento completato» e exit 0.",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/allineamento-push-finale-che-fallisce.test.mjs",
+        "nota": "Remoto vero che rifiuta i push con un gancio pre-receive: il copione esce 5, non scrive «Allineamento completato» e lascia la causa dove watch-main la legge; col remoto che accetta esce 0 e il commit arriva su main."
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Se il push finale falliva, il copione stampava un avviso e poi «✓ Allineamento completato» con uscita 0. watch-main segnava lo SHA come fatto e non riprovava più, con la memoria rimasta sul server. Ora, se pubblica_memoria non riesce, il copione esce con il codice 5, lo stesso del ciclo di sopra (esito_allineamento 0 1 0). Scrive anche la causa in .git/mycity-allineamento-causa, così il motivo esce dalla macchina. Al giro dopo il ciclo dei commit pendenti riprova da solo. Il server è spento, quindi oggi il difetto non agisce.",
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-739",
@@ -16116,7 +16261,14 @@
       "nato_come": "scoperta",
       "nato_da": "lotto 44, corsia 7: trovato mentre si riparava un altro difetto",
       "lotto_scoperta": 44,
-      "dove": "cervello/cancelli-commit.mjs (NOME_REGISTRO, dentro il git-dir)"
+      "dove": "cervello/cancelli-commit.mjs (NOME_REGISTRO, dentro il git-dir)",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/forzature-nel-referto.test.mjs",
+        "nota": "esegue il controllo nuovo cervello.forzature con l'uscita di `cancelli-commit.mjs rapporto --json` iniettata: una forzatura recente è un rosso col numero, solo vecchie è verde col totale, registro illeggibile è ⚪; il numero entra nel riassunto di salute.json e nel suo storico"
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Cosa era rotto: il conto dei commit forzati viveva solo in .git/registro-cancelli.log. Non usciva dalla macchina che lo scrive e ripartiva da zero a ogni clone. Esisteva già uno «specchio» (rapporto --specchio), ma nessuno lo chiamava. Cosa ho cambiato in salute.mjs, senza toccare giro.sh come chiesto: il controllo nuovo cervello.forzature esegue `node cervello/cancelli-commit.mjs rapporto --json`. Dice sempre il totale. È rosso solo per le forzature degli ultimi 7 giorni, perché una forzatura di tre mesi fa resterebbe accesa per sempre. Il numero entra nel riassunto della visita come commit_forzati, con recenti, totale e visti, e quindi anche nello storico di salute.json, che viaggia con la memoria. cancelli-commit.mjs non è cambiato: il rapporto JSON esisteva già. Oggi questa copia ha 1 forzatura, del 2026-12-11 alle 09:15 (commit 57a2855fc).",
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-743",
@@ -16180,7 +16332,14 @@
       "nato_come": "scoperta",
       "nato_da": "lotto 44, corsia 8: trovato mentre si riparava un altro difetto",
       "lotto_scoperta": 44,
-      "dove": "MyCity-Vault/90-Memoria-AI/SALA-OPERATIVA.md — misurato con node -e su cervello/sala-regole.mjs"
+      "dove": "MyCity-Vault/90-Memoria-AI/SALA-OPERATIVA.md — misurato con node -e su cervello/sala-regole.mjs",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/sala-monologo-diventa-vincolo.test.mjs",
+        "nota": "Una Sala finta con 18 righe dell'AD su 20 passa dal guardiano e dal tratto vero di giro.sh fino al prompt del motore: il vincolo c'è col numero; con un coro non c'è; con poche righe non giudica; senza Sala è cieco."
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Il numero c'era (quota della voce più presente) ma non aveva conseguenza. Ho messo la soglia in sala-regole.mjs (verdettoMonologo: da 80% in su è monologo, sotto 10 righe nella finestra non giudica), un guardiano piccolo, cervello/sala-voce-check.mjs, che legge la Sala adesso con le stesse funzioni che producono il numero in chiusura-loop.json, e un vincolo nel giro che arriva al motore col testo del guardiano. Il vincolo chiede di pretendere la riga in Sala firmata dal senior delegato, e di dire nel briefing se un senior non la scrive perché il mansionario non glielo chiede. Ho guardato: il mansionario che ho in mano lo chiede già («Aggiorna la Sala (FATTO / PASSO-A) quando finisci»), quindi la causa del silenzio non è lì; resta da capire. Oggi la Sala ha 0 righe negli ultimi 7 giorni: niente vincolo. Limite: scatta solo quando un giro parte.",
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-746",
@@ -16225,7 +16384,14 @@
       "nato_come": "scoperta",
       "nato_da": "lotto 44, corsia 9: trovato mentre si riparava un altro difetto",
       "lotto_scoperta": 44,
-      "dove": "MyCity-Vault/90-Memoria-AI/auto-coscienza/cassa-runway.json, campo giri_sconosciuto: 406"
+      "dove": "MyCity-Vault/90-Memoria-AI/auto-coscienza/cassa-runway.json, campo giri_sconosciuto: 406",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/domanda-che-cambia-parole.test.mjs",
+        "nota": "coi numeri della scheda: da 256 a 406 giri la sentinella della cassa produce un evento nuovo con parole nuove, fra 256 e 299 tace; il tono passa da «prima» a «cronica»; la card della domanda si riscrive solo quando passa una soglia, con lo stesso numero e senza mangiare le card vicine"
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Cosa era rotto: la sentinella della cassa cieca aveva la firma fissa «cieco», con dedup persistente. Così il contatore è passato da 256 a 406 giri, oggi 436, senza un solo evento, e il testo era lo stesso al giro 5 e al giro 400. Cosa ho cambiato: ripetizioni() in cervello/regole-sensori.mjs dà soglie a 5, 10, 25, 50, 100 giri, poi una ogni 100. La firma della regola M6b è la soglia: fra due soglie il dedup tace, passata una soglia l'evento torna. Dopo 100 giri il titolo e il testo propongono la scorciatoia, cioè confermare la stima del burn (AR-190). La card della domanda nella coda segue le stesse soglie: si riscrive dentro sé stessa, con lo stesso numero, solo quando la soglia cambia. La frase dice da quanti giri manca il dato e mai «te l'ho chiesto N volte». Quante card siano davvero arrivate a Nicola il codice non lo sa, e quel numero sarebbe inventato.",
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-749",
@@ -17329,12 +17495,18 @@
       "dove": "cervello/cancello-lotto.mjs (i passi nuovi non vengono provati nelle condizioni del runner)",
       "verifica": {
         "tipo": "comando",
-        "comando": "node cervello/test/due-case.test.mjs"
+        "comando": "node --test cervello/test/due-case-agganciato.test.mjs",
+        "nota": "Il cancello VERO (cancello-lotto.mjs --veloce --json) su un deposito finto. Un lotto con un passo sano: il passo di due-case esce 0. Un lotto con un passo verde qui e rosso sul runner (legge un file ignorato da git): due-case esce 1 e il cancello è ok:false. Senza la riga dell'aggancio, rossi tutti e tre."
       },
       "chiusura": "bloccata",
       "chiusura_motivo": "La prova passa perché misura il MOTORE del guardiano, e la sua stessa nota lo dichiara: «finché il guardiano non è agganciato al cancello la prova copre il motore, non il comportamento del cancello». Verificato il 26/8 dopo il merge del lotto 63: `due-case` compare in cancello-lotto.mjs soltanto dentro un commento, non come passo eseguito. Finché nessuno lo lancia, un controllo nuovo del cancello può ancora nascere rotto sul runner senza che se ne accorga nessuno.",
-      "nota_fix": "Il guardiano era costruito e non agganciato, cioe indistinguibile da un guardiano assente. I due gesti dichiarati sono stati fatti: il passo «prove del Pannello» riscritto in una forma che il censimento sa leggere (comportamento identico, esegui() da gia cwd AD_ROOT), e il tetto dei mai-provabili da 4 a 5 con il perche scritto e la data per ricontrollarlo. Censimento da 33 su 34 a 35 su 35, uscita da 2 a 0. Adesso e un passo del cancello.",
-      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Il motivo del blocco è superato: oggi il guardiano è un passo eseguito. Ma la prova dichiarata (due-case.test.mjs) copre ancora solo il motore, il test citato a :1194 non esiste, e uno sgancio passerebbe muto. Prova: cervello/cancello-lotto.mjs:1202 · node --test --test-name-pattern=\"⑥\" cervello/test/il-guardiano-agganciato-ferma-il-cancello.test.mjs, con e senza la riga 1202 → due-case è montato (33 passi del cancello, montato true); il caso ⑥ resta verde anche togliendo la riga 1202."
+      "nota_fix": "Il guardiano era costruito e non agganciato, cioe indistinguibile da un guardiano assente. I due gesti dichiarati sono stati fatti: il passo «prove del Pannello» riscritto in una forma che il censimento sa leggere (comportamento identico, esegui() da gia cwd AD_ROOT), e il tetto dei mai-provabili da 4 a 5 con il perche scritto e la data per ricontrollarlo. Censimento da 33 su 34 a 35 su 35, uscita da 2 a 0. Adesso e un passo del cancello.\n\n[2026-12-11 cantiere macchina · riparato] Cosa era rotto: il caso ⑥ leggeva il sorgente del cancello. Se la riga dell'aggancio mancava, ripiegava su «c'è una voce nel registro dei motivi» e restava verde: un freno che accettava la propria assenza. Il commento sopra l'aggancio citava cervello/test/due-case-agganciato.test.mjs, che non esisteva. Cosa ho cambiato: ho scritto quel file, così il commento ora dice il vero senza toccare il cancello. Fa girare il cancello vero e legge il passo dal suo verdetto: sa diventare verde, sa fermare la consegna, nomina il passo giusto. Il caso ⑥ ora chiede al cancello vero, senza vie di fuga. Resta fuori, già dichiarato in testa a due-case.mjs: AR-511, il verde di un passo che nella casa spoglia esce 0 avendo guardato zero cose.",
+      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Il motivo del blocco è superato: oggi il guardiano è un passo eseguito. Ma la prova dichiarata (due-case.test.mjs) copre ancora solo il motore, il test citato a :1194 non esiste, e uno sgancio passerebbe muto. Prova: cervello/cancello-lotto.mjs:1202 · node --test --test-name-pattern=\"⑥\" cervello/test/il-guardiano-agganciato-ferma-il-cancello.test.mjs, con e senza la riga 1202 → due-case è montato (33 passi del cancello, montato true); il caso ⑥ resta verde anche togliendo la riga 1202.",
+      "verifica_storica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/due-case.test.mjs"
+      },
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-798",
@@ -17352,12 +17524,18 @@
       "verifica": {
         "tipo": "comando",
         "comando": "node cervello/test/il-guardiano-agganciato-ferma-il-cancello.test.mjs",
-        "nota": "Il collaudo indipendente del 28/8 ha chiesto questo cambio, e aveva ragione: la verifica puntava al banco del MOTORE (puntatori-scollegati.test.mjs, 34 casi) e la nota diceva ancora «copre il motore, non ancora il comportamento del cancello» — falsa dal momento in cui il guardiano e stato agganciato. Adesso punta al banco che prova l ATTO: il cancello VERO lanciato su alberi finti, che deve fermarsi quando un puntatore si stacca (uscita 1), restare verde su un albero sano (uscita 0) e dire ⚪ quando non puo guardare (uscita 2). Il banco del motore continua a girare nella suite. ⚠️ COPERTURA DICHIARATA, ricalcolata dal collaudo in modo indipendente: 466 su 598 alla misura del 29/8 poggiano solo su una riga di intestazione, e su quelli lo spostamento del codice resta invisibile — il 78%, che e il numero che il guardiano stampa di se sotto ogni verde. Non e copertura: e una sentinella con un tetto che non si allarga. ⚠️ NUMERI RIMISURATI IL 31/8, dopo che un collaudo indipendente li ha ricontati: rimisurato con lo strumento stesso: 618 ancorate su una popolazione di 664, e la copertura VERA contro l'estrazione e' 16 viste (3%) · 129 grigie (21%) · 473 cieche (77%). Il rapporto non e' cambiato di sostanza — resta una sentinella con un tetto, non una copertura — ma il numero scritto era vecchio di due lotti. sorvegliante: ok difesa-rimossa fino al 2026-12-31 — il puntatore non e' sparito, e' STATO SPOSTATO: dal banco del MOTORE (cervello/test/puntatori-scollegati.test.mjs) a quello dell'ATTO (il cancello vero che si ferma quando un puntatore si stacca), su richiesta del collaudo indipendente del 28/8, e il perche' e' scritto qui sopra. Il banco del motore NON e' stato spento: il file esiste e gira dentro la suite del cervello — 34 casi, tutti verdi, misurati il 4/9. Quindi la domanda del sorvegliante («l'hai spostato, o adesso non lo esegue piu' nessuno?») ha la prima risposta, e si controlla lanciando quel file."
+        "nota": "Il cancello vero si ferma col puntatore staccato. Togliendo la riga che aggancia puntatori-scollegati.mjs al cancello, il caso diventa rosso."
       },
       "chiusura": "bloccata",
       "chiusura_motivo": "La prova passa perché misura il MOTORE, e il fix_proposto della scheda lo dice a chiare lettere: «Lavoro in corso in cervello/puntatori-scollegati.mjs: bocciato dal collaudo, NON agganciato al cancello». Verificato il 26/8: zero occorrenze in cancello-lotto.mjs. Un guardiano che nessuno esegue non impedisce a una prova di smettere di guardare.",
-      "nota_fix": "Il guardiano c'era ma non era collegato a niente, e un guardiano scollegato è indistinguibile da un guardiano assente: stampa verde uguale. Adesso è un passo del cancello. Il verde dichiara cosa copre invece di prometterlo tutto: 221 ancoraggi su 546 poggiano solo su una riga di commento, e su quelli lo spostamento del codice resta invisibile — è un buco contato, non sperato.",
-      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Il guardiano ora è agganciato al cancello (cancello-lotto.mjs:1165), quindi la nota «zero occorrenze» è superata. Resta debito: 45 puntatori scollegati, e vede con certezza solo 31 su 687 contro un'estrazione (5%). Prova: node cervello/test/il-guardiano-agganciato-ferma-il-cancello.test.mjs; node cervello/puntatori-scollegati.mjs → test exit 0 (6 pass); guardiano exit 0 con 45 scollegati."
+      "nota_fix": "Il guardiano c'era ma non era collegato a niente, e un guardiano scollegato è indistinguibile da un guardiano assente: stampa verde uguale. Adesso è un passo del cancello. Il verde dichiara cosa copre invece di prometterlo tutto: 221 ancoraggi su 546 poggiano solo su una riga di commento, e su quelli lo spostamento del codice resta invisibile — è un buco contato, non sperato.\n\n[2026-12-11 cantiere macchina · parziale] Il codice è già a posto e il ricontrollo del 4/12 ha ragione. Il guardiano è agganciato. L'aggancio è protetto: togliendo la riga dal cancello, il caso ① diventa rosso, provato a mano oggi. I numeri che stampa li calcola, non li scrive a mano. In puntatori-scollegati.mjs non ho trovato codice da riparare e non l'ho toccato. Il buco col numero vero, misurato oggi con node cervello/puntatori-scollegati.mjs (uscita 0, 0,3 s): 46 puntatori scollegati su 733 controllati, pari al tetto (45 al ricontrollo del 4/12). Contro un'estrazione di codice: 687 prove ancorate, 35 viste con certezza (5%), al massimo 188 (27%), 499 cieche (73%), perché il nome sta nell'intestazione o nel comando. Perché non lo chiudo: i 46 si riparano riagganciando una prova per scheda (il comando in cantiere-difetti.json, o il caso nel file di prova giusto). È lavoro sul registro condiviso e su file di altri, scheda per scheda. Scrivere «// AR-nnn» nei file sarebbe la scorciatoia A7, l'ancoraggio che non ancora. Il 73% cieco non si cura con questo metro, che cerca un nome: serve un metro diverso, per esempio che la prova importi ancora il modulo dove vive il fix. La scheda va aggiornata dalla regista: la nota di verifica cita ancora 16 viste (3%) e 473 cieche (77%) del 31/8.",
+      "ricontrollo_2026_12_04": "Ancora vero, ma cambiato (ricontrollo del 4/12): Il guardiano ora è agganciato al cancello (cancello-lotto.mjs:1165), quindi la nota «zero occorrenze» è superata. Resta debito: 45 puntatori scollegati, e vede con certezza solo 31 su 687 contro un'estrazione (5%). Prova: node cervello/test/il-guardiano-agganciato-ferma-il-cancello.test.mjs; node cervello/puntatori-scollegati.mjs → test exit 0 (6 pass); guardiano exit 0 con 45 scollegati.",
+      "verifica_storica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/il-guardiano-agganciato-ferma-il-cancello.test.mjs",
+        "nota": "Il collaudo indipendente del 28/8 ha chiesto questo cambio, e aveva ragione: la verifica puntava al banco del MOTORE (puntatori-scollegati.test.mjs, 34 casi) e la nota diceva ancora «copre il motore, non ancora il comportamento del cancello» — falsa dal momento in cui il guardiano e stato agganciato. Adesso punta al banco che prova l ATTO: il cancello VERO lanciato su alberi finti, che deve fermarsi quando un puntatore si stacca (uscita 1), restare verde su un albero sano (uscita 0) e dire ⚪ quando non puo guardare (uscita 2). Il banco del motore continua a girare nella suite. ⚠️ COPERTURA DICHIARATA, ricalcolata dal collaudo in modo indipendente: 466 su 598 alla misura del 29/8 poggiano solo su una riga di intestazione, e su quelli lo spostamento del codice resta invisibile — il 78%, che e il numero che il guardiano stampa di se sotto ogni verde. Non e copertura: e una sentinella con un tetto che non si allarga. ⚠️ NUMERI RIMISURATI IL 31/8, dopo che un collaudo indipendente li ha ricontati: rimisurato con lo strumento stesso: 618 ancorate su una popolazione di 664, e la copertura VERA contro l'estrazione e' 16 viste (3%) · 129 grigie (21%) · 473 cieche (77%). Il rapporto non e' cambiato di sostanza — resta una sentinella con un tetto, non una copertura — ma il numero scritto era vecchio di due lotti. sorvegliante: ok difesa-rimossa fino al 2026-12-31 — il puntatore non e' sparito, e' STATO SPOSTATO: dal banco del MOTORE (cervello/test/puntatori-scollegati.test.mjs) a quello dell'ATTO (il cancello vero che si ferma quando un puntatore si stacca), su richiesta del collaudo indipendente del 28/8, e il perche' e' scritto qui sopra. Il banco del motore NON e' stato spento: il file esiste e gira dentro la suite del cervello — 34 casi, tutti verdi, misurati il 4/9. Quindi la domanda del sorvegliante («l'hai spostato, o adesso non lo esegue piu' nessuno?») ha la prima risposta, e si controlla lanciando quel file."
+      },
+      "lotto_riparazione_2026_12_11": "parziale"
     },
     {
       "id": "AR-799",
@@ -18183,13 +18361,20 @@
       "nato": "2026-08-26 11:00",
       "verifica": {
         "tipo": "comando",
-        "comando": "node --test cervello/test/cecita-curabile.test.mjs",
-        "nota": "Quattro casi: il 2 di chi chiede del passato è ⚪ · il 2 di chi non lo chiede resta «nasce rotto» · l'1 resta rosso per tutti · e il riconoscimento si deriva dal codice. ⚠️ La scheda resta APERTA lo stesso: questo è il tampone, non la cura. La cura è la casa spoglia che si porta la storia vera, e finché non c'è quei due passi nella casa del runner non li vede nessuno."
+        "comando": "node --test cervello/test/due-case-agganciato.test.mjs",
+        "nota": "Caso ③: un passo che chiede a git com'era il deposito a luglio esce 0 nella casa spoglia, dentro il cancello vero. Caso puro: con la storia intera, il 2 di chi chiede del passato è un'accusa. Il ⚪ resta solo con storia ricopiata a metà o sconosciuta."
       },
       "origine": "lotto 63 · trovato collaudando la cura di AR-800",
       "nato_come": "scoperta",
       "chiusura": "bloccata",
-      "chiusura_motivo": "La prova passa perché misura il TAMPONE, e la sua stessa nota lo dichiara: «La scheda resta APERTA lo stesso: questo è il tampone, non la cura». Il tampone impedisce al freno di accusare due passi innocenti; la cura è far portare alla casa spoglia la storia vera, e finché non c'è quei due passi nella casa del runner non li guarda nessuno."
+      "chiusura_motivo": "La prova passa perché misura il TAMPONE, e la sua stessa nota lo dichiara: «La scheda resta APERTA lo stesso: questo è il tampone, non la cura». Il tampone impedisce al freno di accusare due passi innocenti; la cura è far portare alla casa spoglia la storia vera, e finché non c'è quei due passi nella casa del runner non li guarda nessuno.",
+      "verifica_storica": {
+        "tipo": "comando",
+        "comando": "node --test cervello/test/cecita-curabile.test.mjs",
+        "nota": "Quattro casi: il 2 di chi chiede del passato è ⚪ · il 2 di chi non lo chiede resta «nasce rotto» · l'1 resta rosso per tutti · e il riconoscimento si deriva dal codice. ⚠️ La scheda resta APERTA lo stesso: questo è il tampone, non la cura. La cura è la casa spoglia che si porta la storia vera, e finché non c'è quei due passi nella casa del runner non li vede nessuno."
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] La scheda era superata dal codice. La casa spoglia NON è più un git init con due commit. Da AR-1168 (#946) collega gli oggetti del repo (objects/info/alternates) e mette main e origin/main sul commit vero di partenza: la storia vera c'è già, senza fetch né commit-tree, e senza copiare la storia. Mancavano due cose. ① Nessuna prova del caso del difetto: ora il caso ③ lo mette in scena, con un commit del 1/7 e un passo che passa da storiaDelRepo. ② Il tampone valeva ancora per tutti. Ora vale solo dove la cura non arriva: storia ricopiata da un clone superficiale (storiaIntera false) o sconosciuta. Con la storia intera, il 2 di un passo che chiede del passato torna a essere «nasce rotto». Le due righe che le mutazioni registrate sorvegliano sono rimaste identiche: nessun aggiornamento di mutanti.json serve per AR-832. Costo misurato oggi su questo repo, tre corse: da 3,4 a 4,1 secondi, 7.883 commit nella casa, il commit del 14/7 raggiungibile. Era 2,5 s ad agosto, ma su 2.768 file contro i 6.443 di oggi: il tempo in più è la copia dei file, non la storia. Misura sul repo vero dopo il cambio: node cervello/due-case.mjs → exit 0 in 7,5 s, 33 passi censiti, nessun passo nuovo nasce rotto.",
+      "lotto_riparazione_2026_12_11": "riparato"
     },
     {
       "id": "AR-835",
@@ -22617,7 +22802,14 @@
       "nato_come": "scoperta",
       "nato_da": "riesame del perimetro del lotto del consumo di token (lenti cadenza-esecuzione e rischio-sicurezza-se)",
       "origine": "radiografia-in-corsa",
-      "fonte": "lotto 25/10/2026 — il consumo di token, riesame del perimetro"
+      "fonte": "lotto 25/10/2026 — il consumo di token, riesame del perimetro",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node --test cervello/test/collaudo-base-che-si-sposta.test.mjs",
+        "nota": "Catena vera giro per giro fino al tetto. Dopo il tetto lo stesso pezzo tace e un pezzo nuovo riparte dal giro 1. Un giro interrotto non conta come rosso. Nel deposito vero il tetto ferma UNA volta con il messaggio per Nicola, poi tace."
+      },
+      "nota_fix": "[2026-12-11 cantiere macchina · parziale] Cosa era rotto: l'hook ripeteva il collaudo finché un giro usciva a mani vuote, senza tetto. Cosa ho cambiato: il registro conta i ROSSI, cioè i giri che hanno cambiato il lavoro. Un giro interrotto, con l'impronta uguale, non conta. Al terzo rosso (TETTO_GIRI_ROSSI = 3, come la skill cantiere) non parte un quarto giro. Il cancello ferma UNA volta con un ❌ breve: «la scelta passa a Nicola», cosa hanno corretto i giri, le voci gravi che il sorvegliante vede ancora. Poi tace su quel pezzo (registro «tetto»). Un pezzo nuovo, cioè con una base nuova, riparte dal giro 1. Il ❌ serve perché una nota a uscita 0 dell'hook non la legge nessuno. I registri scritti prima del tetto ripartono da zero rossi: il numero del giro non dice se un giro aveva corretto o era stato interrotto. Il prezzo è al massimo tre giri in più, una volta sola. PARZIALE perché la differenza grave/minore della skill («un minore nato non riapre il giro») l'hook non la può applicare: vede solo che il lavoro è cambiato, non la gravità di cosa ha trovato il giro. Oggi la gravità entra solo come informazione nel messaggio del tetto (le voci gravi del sorvegliante). Per farla diventare regola il giro dovrebbe lasciare una traccia misurata di cosa ha corretto, per esempio il sorvegliante lanciato sul solo delta del giro. Da progettare, non un'aggiunta da due righe.",
+      "lotto_riparazione_2026_12_11": "parziale"
     },
     {
       "id": "AR-1019",

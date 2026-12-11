@@ -31,11 +31,14 @@ import { lezioniVive } from "./misura-parziale.mjs";
 import { oreDaTimbro } from "./ora-piacenza.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const APPR = join(ROOT, "MyCity-Vault", "90-Memoria-AI", "auto-coscienza", "apprendimento.json");
+// Deviabile per le prove (AR-184): il banco del vincolo deve poter mettere in scena un archivio con
+// e senza lezioni mature, invece di dipendere da come sta l'archivio vero oggi.
+const APPR = process.env.APPRENDIMENTO_FILE || join(ROOT, "MyCity-Vault", "90-Memoria-AI", "auto-coscienza", "apprendimento.json");
 
 const args = process.argv.slice(2);
 const MODE_MEMORIA = args.includes("--memoria");
 const MODE_JSON = args.includes("--json");
+const MODE_VINCOLO = args.includes("--vincolo"); // AR-184: il testo del vincolo, composto dai problemi
 
 // --- soglie di salute (tarate sui dati reali di luglio 2026: 470 lezioni, 3 principi, applic. 0.17) ---
 const SOGLIE = {
@@ -172,20 +175,30 @@ export function analizza(dati, { adesso = null } = {}) {
       daNicola: ls.filter((l) => l.caso_studio_nicola).length,
       cristallizzato: ls.some((l) => l.stato === "principio"),
       esempio: tronca(ls.slice().sort((a, b) => (Number(b.evidenze) || 0) - (Number(a.evidenze) || 0))[0]?.testo, 150),
+      piu_forte: ls.slice().sort((a, b) => (Number(b.evidenze) || 0) - (Number(a.evidenze) || 0))[0]?.id || null,
     }))
     .filter((c) => !c.cristallizzato && (c.lezioni >= SOGLIE.clusterMinLezioni || c.evidenze >= SOGLIE.clusterMinEvidenze))
     // «dolore» = quante volte è tornato, con peso doppio alle correzioni di Nicola
     .sort((a, b) => b.evidenze + b.lezioni + b.daNicola - (a.evidenze + a.lezioni + a.daNicola));
 
   // --- verdetti di salute ---
-  const problemi = [];
+  // AR-184 — ogni problema nasce INSIEME al comando che lo chiude. Prima il giro scriveva un rimedio
+  // fisso («promuovi 2-3 lezioni mature») guardando lo stato di un giorno di luglio: le mature sono
+  // finite e il vincolo è rimasto, rosso per sempre e ineseguibile. Qui il testo e il rimedio sono la
+  // stessa riga, quindi un problema che sparisce si porta via anche il suo ordine.
+  const azioni = [];
+  const problema = (tipo, testo, comando) => azioni.push({ tipo, testo, comando });
   if (tasso < SOGLIE.tassoApplicazioneMin)
-    problemi.push(
+    problema(
+      "tasso",
       `tasso di applicazione ${(tasso * 100).toFixed(0)}% < ${SOGLIE.tassoApplicazioneMin * 100}% — le lezioni NON cambiano le decisioni (sono note, non comportamento).`,
+      `per OGNI lezione che hai davvero usato in questo giro: node cervello/tasso-lezioni.mjs applica <id-lezione> "<dove l'hai usata>"`,
     );
   if (mature.length > SOGLIE.arretratoCristallizzazioneMax)
-    problemi.push(
+    problema(
+      "mature",
       `${mature.length} lezioni MATURE (conf≥${SOGLIE.confPrincipio} & evidenze≥${SOGLIE.evidenzePrincipio}) mai promosse a principio — la cristallizzazione è ferma (solo ${principi.length} principi su ${vive.length} lezioni).`,
+      `node cervello/cristallizza-apprendimento.mjs --applica (promuove le più provate, 5 per volta; senza --applica mostra quali)`,
     );
   if (vive.length > SOGLIE.totaleLezioniMax && decadute === 0) {
     // AR-766: «0 decadute» NON vuol dire «il decadimento non gira». Il motore toglie 0,15 di
@@ -193,11 +206,18 @@ export function analizza(dati, { adesso = null } = {}) {
     // morte. Giudicare il motore dal conto dei morti è come dire che una pentola non scalda perché
     // l'acqua non bolle ancora. Qui si guarda il MOTORE — i passi fatti — e non solo il risultato.
     const p = passiDecadimento(vive, adesso);
-    problemi.push(
-      p.fermo
-        ? `${vive.length} lezioni vive, 0 decadute e nessun passo di decadimento negli ultimi ${GIORNI_PASSO_RECENTE} giorni — il decadimento è FERMO davvero: l'archivio è un cimitero. Va potato.`
-        : `${vive.length} lezioni vive e 0 decadute, ma il decadimento GIRA: ${p.passiRecenti} passi negli ultimi ${GIORNI_PASSO_RECENTE} giorni, la più vicina alla soglia è a confidenza ${p.minConfidenza} (muore sotto 0,3). Non è fermo, è lento — l'archivio è troppo grande e le prime morti devono ancora arrivare.`,
-    );
+    if (p.fermo)
+      problema(
+        "decadimento-fermo",
+        `${vive.length} lezioni vive, 0 decadute e nessun passo di decadimento negli ultimi ${GIORNI_PASSO_RECENTE} giorni — il decadimento è FERMO davvero: l'archivio è un cimitero. Va potato.`,
+        `node cervello/cristallizza-apprendimento.mjs --applica (è lui che fa i passi di decadimento: se non gira da ${GIORNI_PASSO_RECENTE} giorni, non l'ha lanciato nessuno)`,
+      );
+    else
+      problema(
+        "archivio-grande",
+        `${vive.length} lezioni vive e 0 decadute, ma il decadimento GIRA: ${p.passiRecenti} passi negli ultimi ${GIORNI_PASSO_RECENTE} giorni, la più vicina alla soglia è a confidenza ${p.minConfidenza} (muore sotto 0,3). Non è fermo, è lento — l'archivio è troppo grande e le prime morti devono ancora arrivare.`,
+        `node cervello/pota-apprendimento.mjs (mostra cosa toglierebbe), poi node cervello/pota-apprendimento.mjs --applica`,
+      );
   }
   const ricorrentiGravi = clusters.filter((c) => c.evidenze >= 8 || c.daNicola >= 5);
   if (ricorrentiGravi.length) {
@@ -205,10 +225,18 @@ export function analizza(dati, { adesso = null } = {}) {
       .slice(0, 3)
       .map((c) => `«${c.tag}» (${c.lezioni} lezioni, ${c.evidenze} ripetizioni, ${c.daNicola} da Nicola)`)
       .join("; ");
-    problemi.push(
+    problema(
+      "ricorrenti",
       `errori che si RIPETONO senza mai diventare un gate — i 3 peggiori: ${peggiori}. Ognuno va cristallizzato alla radice, non riloggato.`,
+      // Non esiste un comando che promuova UNA lezione scelta: lo dico invece di inventarlo. Si chiude
+      // quando una lezione di quell'area diventa principio, e il principio vale se ha un freno vero.
+      `per ciascuna area — ${ricorrentiGravi
+        .slice(0, 3)
+        .map((c) => `«${c.tag}» (lezione più provata: ${c.piu_forte || "—"})`)
+        .join(", ")} — scrivi il freno con node cervello/lezione-nuova.mjs --fonte "…" --testo "…" --regola "…" --gate "<comando che diventa rosso se l'errore torna>" e provalo con node cervello/gate-veri.mjs; poi node cervello/cristallizza-apprendimento.mjs --applica porta a principio la lezione, se è matura`,
     );
   }
+  const problemi = azioni.map((a) => a.testo);
 
   return {
     tutte,
@@ -225,8 +253,27 @@ export function analizza(dati, { adesso = null } = {}) {
     decadute,
     clusters,
     problemi,
+    problemi_azioni: azioni, // AR-184: ogni problema col comando che lo chiude
     sano: problemi.length === 0,
   };
+}
+
+/**
+ * AR-184 — IL VINCOLO SI COMPONE DAI PROBLEMI CHE CI SONO, NON DA QUELLI CHE C'ERANO A LUGLIO.
+ *
+ * Un problema, una riga, il suo comando accanto. Archivio sano → "" (nessun vincolo). La porta delle
+ * lezioni nuove (AR-651) resta in coda perché vale per tutti i problemi: non si chiude niente
+ * scrivendo l'ennesima lezione uguale a mano.
+ */
+export function vincoloApprendimento(analisi) {
+  const azioni = Array.isArray(analisi?.problemi_azioni) ? analisi.problemi_azioni : [];
+  if (!azioni.length) return "";
+  const righe = azioni.map((a, i) => `${i + 1}. ${a.testo}\n   → si chiude così: ${a.comando}`);
+  return (
+    `⛔ APPRENDIMENTO FERMO — ${azioni.length} ${azioni.length === 1 ? "problema misurato" : "problemi misurati"} adesso dal guardiano, ognuno col comando che lo chiude:\n` +
+    righe.join("\n") +
+    `\nNON loggare l'ennesima lezione uguale: una lezione nuova si scrive SOLO dalla porta (AR-651), \`node cervello/lezione-nuova.mjs\` — il numero lo conia lei.`
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -236,6 +283,21 @@ if (!isMain) {
   // importato da un altro modulo (es. contesto-lezioni.mjs): esporta le funzioni e basta, niente CLI.
 } else {
 const dati = leggiAppr();
+
+// --- modalità VINCOLO (AR-184): il testo per il giro. Contratto AR-322: 0 sano · 1 malato · 2 cieco ---
+if (MODE_VINCOLO) {
+  if (!dati) {
+    console.log(`⚪ apprendimento.json assente o illeggibile (${APPR}): non ho potuto misurare.`);
+    process.exit(2);
+  }
+  const r = analizza(dati);
+  if (r.sano) {
+    console.log("✅ Apprendimento sano: nessun vincolo.");
+    process.exit(0);
+  }
+  console.log(vincoloApprendimento(r));
+  process.exit(1);
+}
 
 if (!dati) {
   if (MODE_JSON) process.stdout.write(JSON.stringify({ esito: "assente" }));

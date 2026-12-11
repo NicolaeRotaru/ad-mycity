@@ -66,6 +66,10 @@ import {
   verdettoBattito,
   verdettoSquadra,
 } from "./eta-referto.mjs";
+// Cantiere dell'11/12 — i sensori che non arrivavano a Nicola: contestazioni carta (AR-128), referto
+// del sito che invecchia (AR-192), occhio guasto senza card (AR-588), contatore che sale muto (AR-748).
+import { eventiDispute, leggiDisputeStripe, statoDispute } from "./dispute-stripe.mjs";
+import { cecitaOrfane, eventoCecitaOrfana, eventoRefertoSito, REFERTO_SITO_MAX_GG, ripetizioni } from "./regole-sensori.mjs";
 
 const LIVE = process.argv.includes("--live") || process.env.SENTINELLA_DATI_LIVE === "1";
 const JSON_MODE = process.argv.includes("--json");
@@ -111,6 +115,7 @@ const STATE_PATH = process.env.SENTINELLA_DATI_STATE_FILE || join(VAULT, "sentin
 const CECITA_PATH = join(VAULT, "sensori-cecita.json");
 const STORICO_PATH = join(VAULT, "storico-salute.json");
 const RADIOGRAFIA_PATH = join(VAULT, "auto-radiografia.json");
+const RADIOGRAFIA_SITO_PATH = join(VAULT, "radiografia-marketplace.json"); // AR-192: il referto del PRODOTTO
 const APPRENDIMENTO_PATH = join(VAULT, "apprendimento.json");
 const CASSA_RUNWAY_PATH = join(VAULT, "cassa-runway.json"); // AR-035: la sentinella M6 LEGGE il file del sensore-cassa
 const FONTI_SALUTE_PATH = join(AD_ROOT, "cervello/fonti-salute.json"); // AR-036: consumatore fonti web
@@ -225,6 +230,9 @@ export async function leggiStatoReale(state) {
     // AR-036: fonti web (sentinella-fonti.mjs → fonti-salute.json)
     fonti_allerta_critico: null,
     fonti_cieco: null, // AR-860: il sensore delle fonti non ha potuto guardare (⚪, non «tutto bene»)
+    dispute: null, // AR-128: le contestazioni carta — non_configurato | sano | allerta | cieco
+    referto_sito: null, // AR-192: età del referto del sito (radiografia del marketplace)
+    occhi_guasti_orfani: [], // AR-588: sensori ciechi da tanti giri senza nessuna card in coda
   };
 
   // ===== BUSINESS (marketplace, sola lettura) =====
@@ -283,6 +291,10 @@ export async function leggiStatoReale(state) {
     s.ordini_slot_scaduto = await conta(MK_URL, MK_KEY, queryOrdiniInRitardo(new Date().toISOString()));
   }
 
+  // AR-128 — le contestazioni carta. Fuori dal blocco del marketplace di proposito: dipendono dalla
+  // chiave Stripe, non da quella del database. Senza chiave lo stato è «non_configurato», mai «sano».
+  s.dispute = statoDispute(await leggiDisputeStripe({ chiave: process.env.STRIPE_SECRET_KEY }));
+
   // ===== MACCHINA (auto-coscienza: sola lettura di ciò che il cervello già scrive) =====
   // worker morto: battito worker:ultimo troppo vecchio E nessun lavoro in_corso (se ne ha uno, è vivo ma occupato).
   s.worker_ultimo = await leggiImpostazione("worker:ultimo");
@@ -311,6 +323,15 @@ export async function leggiStatoReale(state) {
   // (nessun sensore ha mai scritto), e M2-bis non deve accusare una macchina appena nata.
   s.sensori_eta_min = cecita.aggiornato ? misuraScaduta(cecita.aggiornato, SENSORI_STANTII_MIN).eta_min : null;
   s.sensori_stantii = Boolean(cecita.aggiornato) && misuraScaduta(cecita.aggiornato, SENSORI_STANTII_MIN).stantia;
+  // AR-588 — gli occhi guasti da tanti giri che nessuna card in coda nomina. M2 qui sopra guarda solo
+  // i sensori «dati» (l'uptime del sito per classe non c'entra), e il guardiano dei sensori spenti li
+  // scartava dicendo «li vede la sentinella cecità»: così il sito in 503 da 103 giri non lo vedeva nessuno.
+  {
+    const relCoda = "MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md";
+    const pCoda = fileMemoriaDaLeggere(relCoda, { env: process.env, esiste: existsSync });
+    const testoCoda = existsSync(pCoda) ? readFileSync(pCoda, "utf8") : "";
+    s.occhi_guasti_orfani = cecitaOrfane(cecita.sensori || {}, testoCoda);
+  }
 
   const storico = readJson(STORICO_PATH, {});
   const serie = Array.isArray(storico.serie) ? storico.serie : [];
@@ -319,6 +340,13 @@ export async function leggiStatoReale(state) {
 
   const rad = readJson(RADIOGRAFIA_PATH, {});
   s.radiografia_ore = rad.data ? oreDa(rad.data) : null;
+  // AR-192 — la gemella sul prodotto: il referto del sito ha la sua scadenza (14 giorni).
+  s.referto_sito = etaReferto({
+    dato: readJson(RADIOGRAFIA_SITO_PATH, null),
+    scadenzaOre: REFERTO_SITO_MAX_GG * 24,
+    adessoMs: Date.now(),
+    nome: "Il referto del sito",
+  });
 
   const sonda = rad.sonda || {};
   // Firma dello stato DECIDIBILE (ID dei difetti 'aperti-davvero', scritta dalla sonda): serve
@@ -505,6 +533,14 @@ export function valutaRegole(s, state) {
     });
   }
 
+  // M2-ter — AR-588: un occhio GUASTO (cieco, non spento) da tanti giri e nessuna card che ne parli.
+  // Non conta la classe del sensore: il sito dei negozi in 503 non è un sensore «dati», e proprio per
+  // questo M2 non lo vedeva. La decisione sta in regole-sensori.mjs, dove una prova la esegue.
+  {
+    const ev = eventoCecitaOrfana(s.occhi_guasti_orfani);
+    if (ev) eventi.push(ev);
+  }
+
   // M3 — Salute architettura bassa (voto < 60). Dedup su firma di STATO DECIDIBILE per curare
   //      l'alert-fatigue: la sonda distingue i difetti (a) aperti-davvero da (b) chiusi-in-codice-
   //      in-attesa-di-merge e (c) bloccanti umani già in AZIONI-IN-ATTESA. Se resta bassa SOLO per
@@ -550,6 +586,13 @@ export function valutaRegole(s, state) {
     });
   }
 
+  // M5b — AR-192: la gemella di M5 sul PRODOTTO. Il referto del sito oltre 14 giorni (o illeggibile)
+  // accoda il rilancio della radiografia del marketplace, invece di restare una fotografia che invecchia.
+  {
+    const ev = eventoRefertoSito(s.referto_sito);
+    if (ev) eventi.push(ev);
+  }
+
   // M6 — Cassa/runway critico (AR-035): rischio esistenziale n.1. Legge cassa-runway.json (sensore-cassa).
   //      🔴 finanza quando lo stato è "critico" (runway < soglia di allerta) → soldi, esistenza dell'azienda.
   if (s.runway_stato === "critico" && typeof s.runway_mesi === "number") {
@@ -571,12 +614,21 @@ export function valutaRegole(s, state) {
     && typeof s.giri_sconosciuto === "number"
     && s.giri_sconosciuto >= CASSA_SCONOSCIUTO_GIRI
   ) {
+    // AR-748 — con la firma fissa «cieco» il contatore è passato da 256 a 406 giri senza un solo
+    // evento: un numero che sale non lo legge nessuno. Adesso la firma è la SOGLIA di ripetizione
+    // (5, 10, 25, 50, 100, poi ogni cento): fra due soglie il dedup tace, passata una soglia l'evento
+    // torna con parole diverse. Mai a ogni giro (sarebbe rumore), mai una volta sola a vita.
+    const rip = ripetizioni(s.giri_sconosciuto);
     eventi.push({
       ambito: "macchina", chiave: "cassa_sconosciuta", colore: "🟡", reparto: "finanza", cooldownOre: 24,
       dedupPersistente: true,
-      titolo: `Sensore-cassa cieco da ${s.giri_sconosciuto} giri (runway sconosciuto)`,
-      firma: "cieco",
-      prompt: `Sentinella macchina 🧠 — SENSORE-CASSA CIECO: runway 'sconosciuto' da ${s.giri_sconosciuto} giri (cassa-runway.json). Verifica: Stripe spesso GIÀ ok (cassa letta); blocco tipico = BURN_MENSILE_EUR mancante nel .env VPS. Prepara diagnosi per Nicola (consegne/finanza/) — NON muovere denaro da solo.`,
+      titolo: rip.tono === "cronica"
+        ? `Il conto dei mesi di cassa manca da ${s.giri_sconosciuto} giri: proponi a Nicola la stima da confermare`
+        : `Sensore-cassa cieco da ${s.giri_sconosciuto} giri (runway sconosciuto)`,
+      firma: `cieco:${rip.soglia}`,
+      prompt: `Sentinella macchina 🧠 — SENSORE-CASSA CIECO: runway 'sconosciuto' da ${s.giri_sconosciuto} giri (cassa-runway.json). ${rip.frase} ${rip.tono === "cronica"
+        ? "Non ripetere la stessa diagnosi: sensore-cassa.mjs calcola già il burn stimato da voci con fonte (burn_stimato in cassa-runway.json) e accoda a Nicola la domanda con la stima pronta — controlla che la card sia in coda e che la stima sia giusta."
+        : "Verifica: Stripe spesso GIÀ ok (cassa letta); blocco tipico = burn mensile mai dichiarato."} Prepara diagnosi per Nicola (consegne/finanza/) — NON muovere denaro da solo.`,
     });
   }
 
@@ -712,6 +764,11 @@ export function valutaRegole(s, state) {
       prompt: `Sentinella azioni 💼 — PAYOUT FERMO: ci sono ${s.pagati_senza_payout} ordini pagati con carta (payment_status=PAID) senza payout al negozio da oltre 24h (payout_at nullo). Verifica su Stripe/DB quali negozi e importi. Prepara la proposta di payout (negozio, importo, riferimento) e accodala in AZIONI-IN-ATTESA per la firma di Nicola. NON eseguire il pagamento.`,
     });
   }
+
+  // A1b — AR-128: contestazioni carta (dispute Stripe) che aspettano una risposta. Va all'agente
+  // `dispute` come lavoro di analisi (dossier prove + bozza di risposta), mai come azione: rispondere
+  // a Stripe lo firma Nicola. Senza chiave lo stato è «non_configurato» e nessun evento finge salute.
+  for (const ev of eventiDispute(s.dispute)) eventi.push(ev);
 
   // A2 — Calo ordini −30% vs media 7g (con guardia anti-falso-positivo allo start-up).
   if (s.ordini_24h !== null && s.ordini_prev7d !== null) {
@@ -1012,6 +1069,13 @@ async function main() {
       state.accodati_giorno = g.giorno === oggi ? { giorno: oggi, n: g.n + 1 } : { giorno: oggi, n: 1 };
       state.accodati_ts = [...(state.accodati_ts || []), nowIso].slice(-50);
       accodati.push({ ...ev, job: jobId });
+      // AR-128 — la coda dei lavori la legge solo il worker, e un worker spento non la legge. Per gli
+      // eventi con una scadenza vera (le contestazioni carta) la card in coda è il canale che arriva
+      // a Nicola: si scrive anche quella, con la stessa ricevuta degli avvisi.
+      if (ev.ancheCard) {
+        const esito = await consegnaAllerta(ev, canaliAllerta());
+        console.log(refertoConsegna(ev, esito));
+      }
     } catch (e) {
       saltati.push({ chiave: ev.chiave, motivo: `accodamento fallito: ${(e.message || e).toString().slice(0, 120)}` });
     }
@@ -1116,6 +1180,7 @@ async function main() {
   } else {
     console.log(`\n👁️  SENTINELLA DATI — ${quando} ${LIVE ? "(LIVE)" : "(DRY-RUN)"}`);
     console.log(`   🧠 macchina: worker ${s.worker_eta_min ?? "?"}min · sensori ciechi ${s.sensori_max_ciechi} · salute ${s.salute_voto ?? "?"} · radiografia ${s.radiografia_ore != null ? Math.round(s.radiografia_ore / 24) + "gg" : "?"} · volano ${s.volano_tasso ?? "?"}`);
+    console.log(`   💳 contestazioni carta: ${s.dispute?.stato ?? "?"} — ${s.dispute?.perche ?? ""}`);
     console.log(`   💼 azioni: ${s.dati_leggibili ? `ordini ${s.ordini_tot} · payout-fermi ${s.pagati_senza_payout} · rec≤2★ ${s.recensioni_basse} · negozi-fermi ${(s.negozi_fermi || []).length} · carrelli ${s.carrelli_da_recuperare}` : "⛔ dati non leggibili (REST cieco)"}`);
     if (!eventi.length) console.log(`   ✅ Nessun evento oltre soglia. Cervello a riposo (0 token).`);
     for (const a of accodati) console.log(`   ${a.colore} ${a.ambito === "macchina" ? "🧠" : "💼"} ACCODATO [${a.reparto}] ${a.titolo} → job ${a.job}`);

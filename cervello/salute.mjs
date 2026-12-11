@@ -226,6 +226,76 @@ export function daGuardiano(r, { comando, rossoSe, dettoOk, dettoRotto, ciecoSe 
 // e perché la prova si possa rompere apposta per vedere che diventa rossa.
 // L'orario si passa da fuori (`adesso`): una decisione che legge l'orologio da sé non è provabile.
 
+/**
+ * AR-742 — IL CONTO DEI COMMIT FORZATI ESCE DA .git.
+ *
+ * Il registro delle forzature vive in `.git/registro-cancelli.log`: giusto (non è contenuto del
+ * progetto), ma così il numero non usciva dalla macchina che lo scrive e ripartiva da zero a ogni
+ * clone. Qui entra nel referto della visita, che viaggia con la memoria: una riga che Nicola vede.
+ *
+ * PURA: entra l'uscita di `cancelli-commit.mjs rapporto --json`, esce l'esito. Rosso solo per le
+ * forzature RECENTI: una forzatura di tre mesi fa resterebbe accesa per sempre e si imparerebbe a
+ * ignorarla. Il totale è sempre detto. Un registro che non si legge è ⚪: il conto non è zero, non c'è.
+ */
+export const FORZATURE_FINESTRA_GIORNI = 7;
+export function giudicaForzature(r, { adessoMs = Date.now(), finestraGiorni = FORZATURE_FINESTRA_GIORNI } = {}) {
+  if (!r?.partito) return guasto(r?.motivo || "il rapporto dei cancelli non è partito");
+  let c = null;
+  try {
+    c = JSON.parse(String(r.out || "").trim());
+  } catch {
+    c = null;
+  }
+  if (!c || c.letto !== true) {
+    return nonVisto("il registro dei commit forzati non si legge: il conto non è zero, semplicemente non c'è", { letto: false });
+  }
+  const limite = adessoMs - finestraGiorni * 86_400_000;
+  const quandoMs = (b) => Date.parse(`${String(b?.quando || "").replace(" ", "T")}:00Z`);
+  const recenti = (Array.isArray(c.tutti_bypass) ? c.tutti_bypass : []).filter((b) => quandoMs(b) >= limite);
+  const ultimo = recenti[recenti.length - 1] || null;
+  const dati = { letto: true, visti: c.totale ?? 0, forzati: c.bypass ?? 0, recenti: recenti.length };
+  if (recenti.length) {
+    return rotto(
+      `${recenti.length} commit degli ultimi ${finestraGiorni} giorni hanno saltato i controlli prima di entrare. L'ultimo è ${ultimo.sha} del ${ultimo.quando}. In tutto i forzati sono ${dati.forzati} su ${dati.visti} commit visti da questa copia.`,
+      dati,
+    );
+  }
+  return ok(`nessun commit degli ultimi ${finestraGiorni} giorni ha saltato i controlli. In tutto i forzati sono ${dati.forzati} su ${dati.visti} commit visti da questa copia.`, dati);
+}
+
+/**
+ * AR-728 — LE FRASI DEI CONTROLLI PASSANO DAL MISURATORE.
+ *
+ * Il referto è fatto per metà del testo del generatore (misurato da AR-504) e per metà del campo
+ * `detto` che ogni controllo scrive per conto suo. Quelle frasi non le misurava nessuno: ogni
+ * controllo nuovo poteva rimettere debito nel file che legge Nicola. PURA: il misuratore si passa
+ * da fuori (`misura` di si-capisce.mjs), così la prova lo esegue sui detti veri del referto.
+ *
+ * @param {Array<{id?: string, detto?: string}>} controlli
+ * @returns {{ misurati: number, problemi: Array<{id: string, tipo: string, trovato: string}> }}
+ */
+export function misuraDetti(controlli, { misura, opzioni = {} } = {}) {
+  if (typeof misura !== "function") throw new Error("misuraDetti: serve il misuratore (misura di si-capisce.mjs)");
+  const problemi = [];
+  let misurati = 0;
+  for (const c of Array.isArray(controlli) ? controlli : []) {
+    const detto = String(c?.detto ?? "").trim();
+    if (!detto) continue;
+    misurati++;
+    for (const p of misura(detto, opzioni).problemi || []) problemi.push({ id: String(c?.id || "?"), tipo: p.tipo, trovato: String(p.trovato ?? "") });
+  }
+  return { misurati, problemi };
+}
+
+/** Tutti i detti di un documento della salute, da ogni casa che l'ha scritto. */
+export function dettiDelReferto(doc) {
+  const voci = [];
+  for (const [casa, v] of Object.entries(doc?.ultime || {})) {
+    for (const c of Array.isArray(v?.controlli) ? v.controlli : []) voci.push({ id: `${casa}:${c.id}`, detto: c.detto });
+  }
+  return voci;
+}
+
 /** Il referto del VPS letto da Claude: fresco, scaduto, o mai arrivato. */
 export function giudicaPonte(precedenteVps, adesso = Date.now(), soglie = SOGLIE) {
   if (!precedenteVps) return nonVisto("il VPS non ha mai pubblicato un referto: il ponte non è ancora attivo");
@@ -1327,6 +1397,21 @@ export const CONTROLLI = [
     },
   },
 
+  {
+    // AR-742 — il conto dei commit forzati esce da .git e arriva nel referto. `esegui` si inietta:
+    // senza, la prova dovrebbe forzare un commit vero per vedere il rosso.
+    id: "cervello.forzature",
+    organo: "cervello",
+    titolo: "Nessun commit salta i controlli prima di entrare",
+    impatto: 4,
+    async prova({ esegui = eseguiNode, adessoMs = Date.now() } = {}) {
+      return {
+        ...giudicaForzature(esegui("cancelli-commit.mjs", ["rapporto", "--json"], 30_000), { adessoMs }),
+        prova: "node cervello/cancelli-commit.mjs rapporto --json",
+      };
+    },
+  },
+
   // ══ SENSORI — gli occhi. Ciechi senza saperlo è la condizione peggiore di tutte.
   {
     id: "sensori.vista",
@@ -1358,8 +1443,10 @@ export const CONTROLLI = [
       const r = eseguiNode("sensori-spenti-check.mjs", [], 60_000);
       return daGuardiano(r, {
         comando: "node cervello/sensori-spenti-check.mjs",
-        dettoOk: "ogni sensore spento dice perché è spento",
-        dettoRotto: "un sensore è spento e nessuno sa perché (buco, non decisione)",
+        dettoOk: "ogni sensore spento dice perché è spento, e nessun guasto vecchio è senza card",
+        // AR-588: lo stesso guardiano adesso è rosso anche per un occhio GUASTO da troppi giri senza
+        // una card in coda (il sito in 503 da 103 giri, che prima qui risultava verde).
+        dettoRotto: "un sensore è spento senza un perché, o è guasto da troppi giri e nessuna card lo dice",
       });
     },
   },
@@ -1746,6 +1833,12 @@ export function documentoSalute(v, { casa = CASA, modo = MODO, quando = ts(), is
     nonvisti: v.nonVisti.length,
     copertura: Number(v.copertura.toFixed(2)),
   };
+  // AR-742 — il numero dei commit forzati entra nel riassunto (e quindi nello storico): non resta
+  // una frase dentro un controllo, è un numero che si confronta da una visita all'altra.
+  const forzature = v.risultati.find((r) => r.id === "cervello.forzature");
+  if (forzature?.dati?.letto) {
+    riassunto.commit_forzati = { recenti: forzature.dati.recenti, totale: forzature.dati.forzati, visti: forzature.dati.visti };
+  }
   const doc = {
     aggiornato: quando,
     timbro: timbraReferto({

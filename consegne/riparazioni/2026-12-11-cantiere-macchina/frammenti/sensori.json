@@ -1,0 +1,396 @@
+{
+  "corsia": "sensori",
+  "file_toccati": [
+    "cervello/sentinelle.md",
+    "cervello/sentinella-dati.mjs",
+    "cervello/sentinella-fonti.mjs",
+    "cervello/fonti-salute.json",
+    "cervello/sensore-cassa.mjs",
+    "cervello/sensori-spenti-check.mjs",
+    "cervello/salute.mjs",
+    "cervello/sonda-volano.mjs",
+    "cervello/auto-fix.mjs",
+    "cervello/abbonamenti.json",
+    "cervello/dispute-stripe.mjs",
+    "cervello/regole-sensori.mjs",
+    "cervello/test/contestazioni-carta-sentinella.test.mjs",
+    "cervello/test/referto-sito-scade.test.mjs",
+    "cervello/test/fonte-saltata-non-e-viva.test.mjs",
+    "cervello/test/occhio-guasto-senza-card.test.mjs",
+    "cervello/test/burn-stimato-con-fonte.test.mjs",
+    "cervello/test/domanda-che-cambia-parole.test.mjs",
+    "cervello/test/trend-salute-calcolato.test.mjs",
+    "cervello/test/detti-della-visita-misurati.test.mjs",
+    "cervello/test/forzature-nel-referto.test.mjs",
+    "memoria-squadra/builder-automazioni.md"
+  ],
+  "difetti": [
+    {
+      "id": "AR-128",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/contestazioni-carta-sentinella.test.mjs",
+        "nota": "esegue la sentinella delle contestazioni su risposte Stripe finte: senza chiave dice «non configurato» e non chiama nessuno, con la chiave accoda all'agente dispute un lavoro di analisi (mai una risposta a Stripe), con Stripe muto dice «cieco»; e la catena da leggiStatoReale a valutaRegole, con fetch finto"
+      },
+      "nota_fix": "Cosa era rotto: le contestazioni carta avevano l'agente che sa rispondere ma nessun occhio che lo svegliasse. La scheda chiedeva una riga in sentinelle.md, che non prova niente. Cosa ho cambiato: un modulo nuovo, cervello/dispute-stripe.mjs, legge da Stripe le contestazioni che aspettano una risposta (needs_response e warning_needs_response, con la data di scadenza). La sentinella dei dati lo chiama a ogni giro e accoda all'agente dispute un lavoro di analisi: dossier delle prove e bozza di risposta. Lo stesso evento scrive anche la card in coda, perché la coda dei lavori senza esecutore non arriva a Nicola. Senza chiave lo stato è «non configurato», mai «sano». Con la chiave ma Stripe muto lo stato è «cieco», ed è un evento. Quando mancano 3 giorni o meno l'avviso torna una volta. Cosa resta fuori: Stripe non è collegato, quindi oggi la sentinella dice «non configurato». E la sentinella dei dati gira solo se qualcuno la lancia con le chiavi della memoria: il server è spento (vedi `nati`). La riga della documentazione sta nella tabella delle sentinelle vive di sentinelle.md, non nella tabella principale, perché quella genera le sveglie dei senior (pannello/src/lib/ufficio/sveglie.json, territorio di altri).",
+      "mutanti": [
+        {
+          "file": "cervello/dispute-stripe.mjs",
+          "cerca": "      stato: STATO_DISPUTE.NON_CONFIGURATO,",
+          "sostituisci": "      stato: STATO_DISPUTE.SANO,",
+          "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+          "nome": "senza chiave la sentinella delle contestazioni torna a dirsi sana",
+          "perche_conta": "è la malattia del lotto: un sensore che non ha guardato contato come sano"
+        },
+        {
+          "file": "cervello/sentinella-dati.mjs",
+          "cerca": "  for (const ev of eventiDispute(s.dispute)) eventi.push(ev);",
+          "sostituisci": "  void eventiDispute;",
+          "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+          "nome": "la sentinella dei dati smette di accodare le contestazioni all'agente dispute",
+          "perche_conta": "il codice delle dispute esisterebbe ma nessun evento arriverebbe all'agente: la riga in sentinelle.md tornerebbe l'unica difesa"
+        },
+        {
+          "file": "cervello/dispute-stripe.mjs",
+          "cerca": ".filter((d) => STATI_DA_RISPONDERE.has(String(d?.status)))",
+          "sostituisci": ".filter(() => false)",
+          "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+          "nome": "le contestazioni da rispondere non vengono più riconosciute",
+          "perche_conta": "la scadenza passerebbe con la sentinella verde"
+        }
+      ],
+      "non_vacuita": "provate a mano tutte e tre: (1) lo stato senza chiave rimesso a «sano»; (2) la riga che porta eventiDispute dentro valutaRegole tolta; (3) il filtro sulle dispute da rispondere spento. Ogni volta il test è uscito 1, rimesso il codice è tornato 0."
+    },
+    {
+      "id": "AR-192",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/referto-sito-scade.test.mjs",
+        "nota": "esegue la regola vera su verdetti di etaReferto con la data senza ora come nel referto vero: 20 e 15 giorni accodano il rilancio, 13 e 7 no, file assente o senza data accodano il «non so di quando è»; la regola sta dentro valutaRegole e leggiStatoReale legge il file vero"
+      },
+      "nota_fix": "Cosa era rotto: la radiografia del sito partiva solo a comando, e la sentinella di freschezza esisteva solo per la radiografia della macchina. Il ricontrollo del 4/12 lo confermava: il referto era fresco, ma niente lo avrebbe rilanciato dopo 14 giorni. Cosa ho cambiato: la sentinella gemella M5b in sentinella-dati.mjs, con la decisione pura in cervello/regole-sensori.mjs. Legge l'età di radiografia-marketplace.json con etaReferto. Oltre 14 giorni accoda il rilancio di .claude/workflows/radiografia.js e la chiusura riga per riga con chiudi-sito.mjs. La firma è la data del referto, così lo stesso referto vecchio non si riaccoda. Se il file manca o non ha una data leggibile, la sentinella non tace. La parte (b) della scheda, la chiusura riga per riga del sito, esisteva già (chiudi-sito.mjs, lo dice il ricontrollo). Oggi il referto è del 4/12, cioè 7 giorni: la sentinella è zitta e scatterà dal 19/12. Stesso limite di AR-128: la sentinella dei dati gira solo se qualcuno la lancia.",
+      "mutanti": [
+        {
+          "file": "cervello/regole-sensori.mjs",
+          "cerca": "  if (verdetto.stato === STANTIO) {",
+          "sostituisci": "  if (false) {",
+          "test": "cervello/test/referto-sito-scade.test.mjs",
+          "nome": "il referto del sito oltre 14 giorni non accoda più il rilancio",
+          "perche_conta": "il prodotto torna una fotografia che invecchia senza limite"
+        },
+        {
+          "file": "cervello/sentinella-dati.mjs",
+          "cerca": "    const ev = eventoRefertoSito(s.referto_sito);",
+          "sostituisci": "    const ev = null;",
+          "test": "cervello/test/referto-sito-scade.test.mjs",
+          "nome": "la sentinella dei dati smette di guardare l'età del referto del sito",
+          "perche_conta": "la regola pura esisterebbe ma nessuno la chiamerebbe"
+        }
+      ],
+      "non_vacuita": "provate a mano: il ramo STANTIO spento in regole-sensori.mjs, e la chiamata eventoRefertoSito tolta da sentinella-dati.mjs. Test 1 tutte e due le volte, 0 rimesso il codice."
+    },
+    {
+      "id": "AR-283",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/fonte-saltata-non-e-viva.test.mjs",
+        "nota": "esegue la sentinella delle fonti sul radar VERO con una rete finta: le fonti con skip_check sono «non_verificata», escono dal conto delle vive (14 vive, 4 non verificate, non 18/18) e non vengono chiamate; il feed alternativo si controlla davvero e, morto da 3 controlli, entra nell'allarme; un redirect alla home non è una pagina viva"
+      },
+      "nota_fix": "Cosa era rotto: una fonte con skip_check veniva marcata viva senza essere guardata. Il verde «18 su 18 vive» era vero per definizione, e 4 fonti su 18 non potevano dare nessun allarme, compresa quella dei bandi camerali. Cosa ho cambiato in sentinella-fonti.mjs: tre stati, viva, morta e non_verificata. Una fonte saltata ha viva: null ed esce dal conto delle vive. I suoi fallimenti restano quelli di prima, né azzerati né aumentati. Il riassunto dice «18 fonti: 14 verificate vive, 4 non verificate». Per le non verificate c'è un controllo alternativo: il feed RSS si scarica davvero, e un feed morto da 3 controlli entra nell'allarme col suo «via: rss_feed». La ricerca web resta dichiarata «da fare in sessione», perché un motore di ricerca blocca i programmi. Una pagina che risponde 200 ma porta altrove non è più viva: http verso https e la barra finale non contano come spostamento. La copertura e il controllo «c'è rete?» non contano più le saltate. Ho rifatto i conti di fonti-salute.json dai campi già scritti il 28/8, senza nuove misure: erano 18 vive, oggi sono 14 vive e 4 non verificate. Il punto ④ della scheda è la regola «nessun guardiano conta fra i sani ciò che non ha misurato»: è descritta in `malattie`, perché il registro delle malattie lo ricuce la regista. Dove la scheda era imprecisa: dice che le 4 fonti hanno tutte una via alternativa. Nel radar vero solo cciaa-emilia-bandi ha un feed scaricabile. Le tre del Comune hanno solo la ricerca Google, che un programma non può fare.",
+      "mutanti": [
+        {
+          "file": "cervello/sentinella-fonti.mjs",
+          "cerca": "  const vive = risultati.filter((x) => x.stato === STATO_FONTE.VIVA);",
+          "sostituisci": "  const vive = risultati.filter((x) => x.stato !== STATO_FONTE.MORTA);",
+          "test": "cervello/test/fonte-saltata-non-e-viva.test.mjs",
+          "nome": "le fonti non verificate tornano a contare fra le vive",
+          "perche_conta": "è il 18/18 per definizione che il difetto denunciava"
+        },
+        {
+          "file": "cervello/sentinella-fonti.mjs",
+          "cerca": "      stato: STATO_FONTE.NON_VERIFICATA,\n      viva: null,",
+          "sostituisci": "      stato: STATO_FONTE.VIVA,\n      viva: true,",
+          "test": "cervello/test/fonte-saltata-non-e-viva.test.mjs",
+          "nome": "una fonte saltata torna a essere marcata viva",
+          "perche_conta": "la forma originale del difetto: skip_check → viva:true"
+        }
+      ],
+      "non_vacuita": "provate a mano: il conto delle vive allargato a «tutto ciò che non è morta» (la forma del difetto), e la fonte saltata rimessa viva:true. Test 1 tutte e due le volte."
+    },
+    {
+      "id": "AR-588",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/occhio-guasto-senza-card.test.mjs",
+        "nota": "sul registro VERO dei sensori (sito_uptime cieco da 219 giri) e su una coda finta: il guardiano dei sensori spenti esce rosso e nomina il sito; con --accoda scrive UNA card con la marca sensore-cieco:sito_uptime e torna verde senza ripetersi; il nome scritto per caso in un'altra card non basta; la sentinella dei dati alza il rosso"
+      },
+      "nota_fix": "Cosa era rotto: il sito dei negozi era in 503 da oltre cento giri (oggi il registro dice 219, ultima misura il 16/11) e nessuno lo portava in coda. La sentinella della cecità guardava solo i sensori «dati». Il guardiano dei sensori spenti scartava i ciechi scrivendo «li vede la sentinella cecità», che non li vedeva. Cosa ho cambiato: la decisione pura cecitaOrfane in cervello/regole-sensori.mjs. Un sensore cieco da almeno 10 giri, di qualunque classe, senza una card con la sua marca in coda, è un buco. sensori-spenti-check.mjs ora è rosso per quel buco. Con --accoda, che il giro gli passa già, scrive una card per guasto. La card dice anche la data dell'ultima misura: una fotografia vecchia non deve passare per lo stato di adesso. La frase falsa «li vede la sentinella cecità» è sparita. La sentinella dei dati ha la regola M2-ter, rossa, per lo stesso caso. La visita della salute vede il rosso attraverso il controllo sensori.spenti, che esegue quello stesso guardiano. Cosa resta fuori: la card vera non è ancora in AZIONI-IN-ATTESA.md. La scrive il primo giro, oppure `node cervello/sensori-spenti-check.mjs --accoda`, che io non ho lanciato sulla coda vera perché la coda non è nel mio territorio. Fino ad allora cervello/test/una-card-una-volta-sola.test.mjs (caso «sul mondo VERO il guardiano è verde») esce rosso per un motivo vero.",
+      "mutanti": [
+        {
+          "file": "cervello/regole-sensori.mjs",
+          "cerca": "    if (String(testoCoda || \"\").includes(marcaSensoreCieco(nome))) continue;",
+          "sostituisci": "    if (String(testoCoda || \"\").includes(nome)) continue;",
+          "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
+          "nome": "basta nominare il sensore in una card qualunque per spegnere il guasto",
+          "perche_conta": "la parola invece della card: un rosso senza padrone tornerebbe muto"
+        },
+        {
+          "file": "cervello/sensori-spenti-check.mjs",
+          "cerca": "  const orfani = cecitaOrfane(sensori, testoCoda);",
+          "sostituisci": "  const orfani = [];",
+          "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
+          "nome": "il guardiano dei sensori spenti torna a scartare i guasti",
+          "perche_conta": "è il guardiano chiamato dal giro con --accoda: senza, la card del sito giù non nasce"
+        },
+        {
+          "file": "cervello/sentinella-dati.mjs",
+          "cerca": "    const ev = eventoCecitaOrfana(s.occhi_guasti_orfani);",
+          "sostituisci": "    const ev = null;",
+          "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
+          "nome": "la sentinella dei dati torna a non vedere l'occhio guasto senza card",
+          "perche_conta": "M2 guarda solo i sensori dati: l'uptime del sito tornerebbe invisibile"
+        }
+      ],
+      "non_vacuita": "provate a mano: la marca della card sostituita dal nome nudo (la parola invece della card), gli orfani azzerati in sensori-spenti-check.mjs, la regola M2-ter spenta in sentinella-dati.mjs. Test 1 tutte e tre le volte."
+    },
+    {
+      "id": "AR-190",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/burn-stimato-con-fonte.test.mjs",
+        "nota": "sui file veri: la stima somma solo le voci che il registro dei fatti conferma (302 euro, 5 voci), una voce esce da sola se il fatto cambia, nessuna cifra per token o senza fonte; dichiarato e stimato escono separati e la stima non entra mai nel runway; la domanda parte dopo 7 giorni; il sensore vero, lanciato senza chiavi in una sabbiera, mette in coda UNA domanda con la stima"
+      },
+      "nota_fix": "Cosa era rotto: il runway era «sconosciuto» da 436 giri perché il burn era un numero da scrivere a mano nel .env del server, mai arrivato. Il sensore sapeva solo «leggo il numero o mi taccio». Cosa ho cambiato in sensore-cassa.mjs, campo per campo. burn_mensile_eur resta il DICHIARATO, letto dalla variabile o dalla risposta di Nicola scritta in cervello/abbonamenti.json. burn_stimato_eur è la STIMA, con etichetta, voci e scartate, e non entra mai nel runway. burn_mancante_dal dice da quando manca il dichiarato, senza inventare una data più vecchia di quella provabile. domanda_burn dice se va fatta la domanda. Oltre 7 giorni senza dichiarato, il sensore stesso mette in coda la card «Dimmi se le spese fisse del mese sono circa 302 euro», anche dal giro, che lo lancia già con --json. L'elenco nuovo cervello/abbonamenti.json ha 5 voci: Claude 200, Vercel 30, Supabase 50, server 20, dominio 2, cioè 302 euro. Ogni voce cita il fatto finanza.costi_infrastruttura del registro dei fatti, e la voce esce da sola se il fatto non dice più la sua frase. La spesa per l'IA non ha una cifra a parte: costo-ai.json conta token e non euro, col piano Max c'è solo l'abbonamento. PERCHÉ PARZIALE: i 5 campi nuovi del documento della cassa rendono rosso glossario-kpi-check, con «fuori-registro», e cervello/test/glossario-kpi.test.mjs. Serve una voce in cervello/kpi-registro.json e una riga in MyCity-Vault/07-Agenti/GLOSSARIO-KPI.md, tutti e due territorio di altri: il testo esatto è in `serve_alla_regista`. Il numero vero del burn resta una risposta di Nicola. Il server è spento dal 24/11 ma il registro conta ancora 20 euro al mese per lui: la card glielo chiede.",
+      "mutanti": [
+        {
+          "file": "cervello/sensore-cassa.mjs",
+          "cerca": "    burn_stimato_eur: stima?.eur_mese ?? null,",
+          "sostituisci": "    burn_stimato_eur: null,",
+          "test": "cervello/test/burn-stimato-con-fonte.test.mjs",
+          "nome": "il burn stimato non viene più pubblicato",
+          "perche_conta": "il runway torna a dipendere solo dal numero scritto a mano"
+        },
+        {
+          "file": "cervello/sensore-cassa.mjs",
+          "cerca": "else if (!fatti.get(String(f.fatto)).includes(String(f.cita)))",
+          "sostituisci": "else if (false)",
+          "test": "cervello/test/burn-stimato-con-fonte.test.mjs",
+          "nome": "una voce resta nella stima anche quando la sua fonte non la conferma più",
+          "perche_conta": "una cifra senza fonte entrerebbe nel numero mostrato a Nicola"
+        },
+        {
+          "file": "cervello/sensore-cassa.mjs",
+          "cerca": "  const burnEur = burnMensile(burnRaw);",
+          "sostituisci": "  const burnEur = burnMensile(burnRaw) ?? stima?.eur_mese ?? null;",
+          "test": "cervello/test/burn-stimato-con-fonte.test.mjs",
+          "nome": "la stima entra nel runway al posto del dichiarato",
+          "perche_conta": "un rosso di cassa potrebbe nascere da un numero mai confermato"
+        },
+        {
+          "file": "cervello/sensore-cassa.mjs",
+          "cerca": "  return g >= giorni",
+          "sostituisci": "  return false",
+          "test": "cervello/test/burn-stimato-con-fonte.test.mjs",
+          "nome": "la domanda a Nicola non parte più dopo 7 giorni",
+          "perche_conta": "la macchina tornerebbe a ripetere «non calcolabile» invece di chiedere con la stima in mano"
+        }
+      ],
+      "non_vacuita": "provate a mano tutte e quattro: burn_stimato_eur azzerato, la verifica della frase citata spenta, la stima infilata nel runway al posto del dichiarato, la soglia dei 7 giorni spenta. Test 1 ogni volta. Il test ha anche trovato un difetto vero mentre lo scrivevo: rinfrescando la card mangiava la card successiva della coda; corretto (la card si taglia alla sua riga «---»)."
+    },
+    {
+      "id": "AR-748",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/domanda-che-cambia-parole.test.mjs",
+        "nota": "coi numeri della scheda: da 256 a 406 giri la sentinella della cassa produce un evento nuovo con parole nuove, fra 256 e 299 tace; il tono passa da «prima» a «cronica»; la card della domanda si riscrive solo quando passa una soglia, con lo stesso numero e senza mangiare le card vicine"
+      },
+      "nota_fix": "Cosa era rotto: la sentinella della cassa cieca aveva la firma fissa «cieco», con dedup persistente. Così il contatore è passato da 256 a 406 giri, oggi 436, senza un solo evento, e il testo era lo stesso al giro 5 e al giro 400. Cosa ho cambiato: ripetizioni() in cervello/regole-sensori.mjs dà soglie a 5, 10, 25, 50, 100 giri, poi una ogni 100. La firma della regola M6b è la soglia: fra due soglie il dedup tace, passata una soglia l'evento torna. Dopo 100 giri il titolo e il testo propongono la scorciatoia, cioè confermare la stima del burn (AR-190). La card della domanda nella coda segue le stesse soglie: si riscrive dentro sé stessa, con lo stesso numero, solo quando la soglia cambia. La frase dice da quanti giri manca il dato e mai «te l'ho chiesto N volte». Quante card siano davvero arrivate a Nicola il codice non lo sa, e quel numero sarebbe inventato.",
+      "mutanti": [
+        {
+          "file": "cervello/sentinella-dati.mjs",
+          "cerca": "      firma: `cieco:${rip.soglia}`,",
+          "sostituisci": "      firma: \"cieco\",",
+          "test": "cervello/test/domanda-che-cambia-parole.test.mjs",
+          "nome": "la firma della cassa cieca torna fissa",
+          "perche_conta": "il contatore passerebbe di nuovo da 256 a 406 senza un evento"
+        },
+        {
+          "file": "cervello/sensore-cassa.mjs",
+          "cerca": "  if (blocco.includes(marcaSoglia(soglia))) return { testo: coda, azione: \"invariata\" };",
+          "sostituisci": "  return { testo: coda, azione: \"invariata\" };",
+          "test": "cervello/test/domanda-che-cambia-parole.test.mjs",
+          "nome": "la card della domanda non cambia più testo con le ripetizioni",
+          "perche_conta": "«manca da 400 giri» resterebbe scritto «manca da 5 giri»"
+        }
+      ],
+      "non_vacuita": "provate a mano: la firma rimessa fissa a «cieco» in sentinella-dati.mjs, e la card che non si rinfresca più in sensore-cassa.mjs. Test 1 tutte e due le volte."
+    },
+    {
+      "id": "AR-576",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/trend-salute-calcolato.test.mjs",
+        "nota": "esegue il calcolo vero: 45 → 4 sulla stessa scala dà «↓ -41», mai «=»; due punti dello stesso giorno non si confrontano fra loro; scale diverse danno «scala cambiata»; un voto riportato da auto-fix non conta; il trend si calcola sulla serie CON il punto nuovo"
+      },
+      "nota_fix": "Cosa era rotto: il campo trend di auto-radiografia.json lo scriveva a mano la radiografia completa dell'11/8, e nessuno lo ricalcolava. Il Pannello mostrava un crollo da 45 a 4 con sopra scritto «=». In più lo storico ha due scrittori. sonda-volano scrive la scala del voto. auto-fix ricopia l'ultimo voto senza dire su che scala è. Cosa ho cambiato in sonda-volano.mjs: trendSalute() confronta l'ultimo giorno col giorno prima, usando solo i voti misurati. Su scale diverse dice «scala cambiata». Se un voto non dichiara la scala dice «scala non dichiarata». Il testo resta corto, come lo vuole la riga del Pannello. storicoETrend() calcola il trend sulla serie che contiene già il punto di oggi. La sonda scrive rad.trend e rad.trend_calcolato a ogni giro, anche quando lo storico non cambia. In auto-fix.mjs, l'altro scrittore, i punti nuovi portano voto_misurato e voto_copertura. Cosa resta: auto-radiografia.json dice ancora «=» finché la sonda non gira (non l'ho lanciata: quel file non è nel mio territorio). Sulla serie vera il trend esce «scala non dichiarata»: il punto del 4/11 di auto-fix non dichiara la scala. È la verità di quei dati, non un «=». Dove la scheda era imprecisa: il salto 45→4 non è più nella serie (compattata dal 15/8, lo dice il ricontrollo). Il test lo ricrea come banco.",
+      "mutanti": [
+        {
+          "file": "cervello/sonda-volano.mjs",
+          "cerca": "  if (Math.abs(delta) < soglia) return { trend: \"=\",",
+          "sostituisci": "  if (true) return { trend: \"=\",",
+          "test": "cervello/test/trend-salute-calcolato.test.mjs",
+          "nome": "il trend torna a dire «=» qualunque sia il salto",
+          "perche_conta": "il precipizio da 45 a 4 con sopra scritto stabile"
+        },
+        {
+          "file": "cervello/sonda-volano.mjs",
+          "cerca": "  return { serie: nuova, scriviStorico: cambia, trend: trendSalute(nuova) };",
+          "sostituisci": "  return { serie: nuova, scriviStorico: cambia, trend: trendSalute(serie) };",
+          "test": "cervello/test/trend-salute-calcolato.test.mjs",
+          "nome": "il trend si calcola sulla serie di prima, senza il punto di oggi",
+          "perche_conta": "il trend arriverebbe sempre un giorno in ritardo, cioè proprio il giorno del crollo"
+        },
+        {
+          "file": "cervello/sonda-volano.mjs",
+          "cerca": "  if (sa !== sb) {",
+          "sostituisci": "  if (false) {",
+          "test": "cervello/test/trend-salute-calcolato.test.mjs",
+          "nome": "due scale diverse tornano a confrontarsi",
+          "perche_conta": "la serie che mischia due metri senza dirlo"
+        },
+        {
+          "file": "cervello/sonda-volano.mjs",
+          "cerca": "  const misurato = (p) => p.voto_riportato !== true && p.voto_misurato !== false;",
+          "sostituisci": "  const misurato = () => true;",
+          "test": "cervello/test/trend-salute-calcolato.test.mjs",
+          "nome": "un voto riportato da auto-fix torna a contare come osservazione",
+          "perche_conta": "un punto copiato coprirebbe il crollo con un «=» finto"
+        }
+      ],
+      "non_vacuita": "provate a mano tutte e quattro: il ramo «=» reso sempre vero, il trend calcolato sulla serie di prima, il controllo delle scale spento, i voti riportati contati come misure. Test 1 ogni volta."
+    },
+    {
+      "id": "AR-728",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/detti-della-visita-misurati.test.mjs",
+        "nota": "il misuratore vero (si-capisce.mjs, col glossario vero) gira su OGNI detto del referto vero salute.json (51 detti di due case) con un tetto di 7 che scende e non sale, prova di vedere davvero una frase difficile, e pretende zero debito dai detti dei controlli nati in questo lotto"
+      },
+      "nota_fix": "Cosa era rotto: le frasi «detto» che ogni controllo della visita scrive per conto suo non passavano mai dal misuratore della leggibilità. Solo il generatore del referto era misurato (AR-504). Cosa ho cambiato: misuraDetti() e dettiDelReferto() in salute.mjs, pure. Il misuratore si passa da fuori. La prova le esegue su tutti i detti del referto vero, cioè le case claude e vps, 51 frasi. Oggi i punti difficili sono 7, tutti «incisi»: sono elenchi attaccati dopo i due punti (cervello.riti, cervello.freschezza, worker.servizi e altri). Il tetto è 7. Se il conto scende la prova chiede di abbassarlo, se sale la prova diventa rossa. Cosa resta: le 7 frasi da riscrivere una per una. Il tetto è una costante nella prova e non in cervello/tetti-lotto.json, che è un registro condiviso: la regista può spostarlo lì se vuole il cricchetto centrale. Dove la scheda era imprecisa: parlava di un punto «parola-mia» su «sensore». Sul referto vero di oggi quel punto non c'è più, restano solo incisi.",
+      "mutanti": [
+        {
+          "file": "cervello/salute.mjs",
+          "cerca": "    for (const p of misura(detto, opzioni).problemi || []) problemi.push(",
+          "sostituisci": "    for (const p of []) problemi.push(",
+          "test": "cervello/test/detti-della-visita-misurati.test.mjs",
+          "nome": "i detti dei controlli smettono di passare dal misuratore",
+          "perche_conta": "il tetto resterebbe verde senza misurare niente"
+        }
+      ],
+      "non_vacuita": "provata a mano: il ciclo che raccoglie i problemi del misuratore svuotato in misuraDetti. Il test è uscito 1, sul caso della frase difficile che il misuratore deve vedere."
+    },
+    {
+      "id": "AR-742",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/forzature-nel-referto.test.mjs",
+        "nota": "esegue il controllo nuovo cervello.forzature con l'uscita di `cancelli-commit.mjs rapporto --json` iniettata: una forzatura recente è un rosso col numero, solo vecchie è verde col totale, registro illeggibile è ⚪; il numero entra nel riassunto di salute.json e nel suo storico"
+      },
+      "nota_fix": "Cosa era rotto: il conto dei commit forzati viveva solo in .git/registro-cancelli.log. Non usciva dalla macchina che lo scrive e ripartiva da zero a ogni clone. Esisteva già uno «specchio» (rapporto --specchio), ma nessuno lo chiamava. Cosa ho cambiato in salute.mjs, senza toccare giro.sh come chiesto: il controllo nuovo cervello.forzature esegue `node cervello/cancelli-commit.mjs rapporto --json`. Dice sempre il totale. È rosso solo per le forzature degli ultimi 7 giorni, perché una forzatura di tre mesi fa resterebbe accesa per sempre. Il numero entra nel riassunto della visita come commit_forzati, con recenti, totale e visti, e quindi anche nello storico di salute.json, che viaggia con la memoria. cancelli-commit.mjs non è cambiato: il rapporto JSON esisteva già. Oggi questa copia ha 1 forzatura, del 2026-12-11 alle 09:15 (commit 57a2855fc).",
+      "mutanti": [
+        {
+          "file": "cervello/salute.mjs",
+          "cerca": "  if (forzature?.dati?.letto) {",
+          "sostituisci": "  if (false) {",
+          "test": "cervello/test/forzature-nel-referto.test.mjs",
+          "nome": "il numero dei commit forzati non entra più nel referto",
+          "perche_conta": "il conto tornerebbe a vivere solo dentro .git"
+        },
+        {
+          "file": "cervello/salute.mjs",
+          "cerca": "  if (recenti.length) {\n    return rotto(",
+          "sostituisci": "  if (false) {\n    return rotto(",
+          "test": "cervello/test/forzature-nel-referto.test.mjs",
+          "nome": "una forzatura recente non è più un rosso nel referto",
+          "perche_conta": "la forzatura resterebbe una riga che nessuno nota"
+        }
+      ],
+      "non_vacuita": "provate a mano: il numero tolto dal riassunto del referto, e il ramo rosso delle forzature recenti spento. Test 1 tutte e due le volte."
+    }
+  ],
+  "mutanti_da_aggiornare": [],
+  "mutanti_controllati": "37 voci di cervello/mutanti.json puntano ai file che ho toccato (sentinella-dati, sensore-cassa, sensori-spenti-check, salute, sonda-volano, auto-fix, cancelli-commit): tutte e 37 trovano ancora il loro `cerca`, una volta sola. In sensori-spenti-check.mjs ho spostato il calcolo del numero della card in una funzione numeroNuovo() lasciando identiche, e uniche, le due righe che i mutanti di AR-751/AR-779 cercano.",
+  "serve_alla_regista": {
+    "AR-190 — kpi-registro.json (territorio di altri), in `kpi`": {
+      "id": "burn-stimato-sensore",
+      "nome": "Burn mensile stimato (sensore del giro)",
+      "glossario": "burn mensile stimato (sensore del giro)",
+      "file": "cervello/sensore-cassa.mjs",
+      "funzione": "burnStimato",
+      "esposizioni": [
+        "cassa-runway"
+      ],
+      "campi": [
+        "burn_stimato_eur"
+      ]
+    },
+    "AR-190 — kpi-registro.json, esposizione «cassa-runway», da aggiungere a `non_kpi`": [
+      {
+        "campo": "burn_dichiarato_fonte",
+        "natura": "testo",
+        "perche": "da dove viene il burn dichiarato (variabile BURN_MENSILE_EUR o risposta di Nicola in cervello/abbonamenti.json)"
+      },
+      {
+        "campo": "burn_stimato",
+        "natura": "struttura",
+        "perche": "le voci con fonte che fanno la stima, quelle scartate e perché: il numero che conta è burn_stimato_eur"
+      },
+      {
+        "campo": "burn_mancante_dal",
+        "natura": "testo",
+        "perche": "da quando manca il burn dichiarato (AR-190)"
+      },
+      {
+        "campo": "domanda_burn",
+        "natura": "struttura",
+        "perche": "se la domanda sul burn va fatta a Nicola, da quanti giorni, e cosa è successo alla card"
+      }
+    ],
+    "AR-190 — MyCity-Vault/07-Agenti/GLOSSARIO-KPI.md (territorio di altri), riga da mettere dopo «burn mensile (sensore del giro)»": "| **burn mensile stimato (sensore del giro)** | la somma delle voci di `cervello/abbonamenti.json` che il registro dei fatti conferma ancora (la frase citata, con il suo importo, deve comparire nel fatto); più la spesa per l'IA in euro solo se `costo-ai.json` la porta. Non entra mai nel runway (`cervello/sensore-cassa.mjs` → `burnStimato`) | una stima con fonte, non una dichiarazione: serve a fare la domanda a Nicola | aggiunta il 2026-12-11, da confermare da Nicola |",
+    "AR-588 — dopo aver ricucito": "lancia una volta `node cervello/sensori-spenti-check.mjs --accoda` (lo fa anche il primo giro): scrive in AZIONI-IN-ATTESA.md la card del sito che non risponde. Finché non c'è, cervello/test/una-card-una-volta-sola.test.mjs (caso «sul mondo VERO il guardiano è verde») è rosso per un motivo vero.",
+    "rossi visti nei test esistenti che NON sono di questa corsia": "freni-senza-fonte, guardiani-in-bacheca (giro.sh modificato da un'altra corsia), guardiano-mai-messo-di-guardia (freno-ricerca.mjs, file nuovo di un'altra corsia), prove-a-due-versi caso AR-158 (riparato da un'altra corsia: la prova «a due versi» si aspetta ancora il difetto)."
+  },
+  "nati": [
+    {
+      "titolo": "La sentinella dei dati accoda i suoi lavori in una coda che nessuno esegue più, e lei stessa non la lancia nessuno",
+      "gravita": "grave",
+      "dove": "cervello/sentinella-dati.mjs:897 (accodaLavoro → tabella `lavori`) e :990 (esce senza chiavi della memoria)",
+      "causa_radice": "Il server dell'AD è spento per sempre dal 24/11 (fatto ad.uso-e-crediti). La tabella `lavori` la leggeva solo il worker di quel server, e la sentinella stessa girava da un suo timer. Oggi ogni evento che non è «solo avviso» finisce in una coda morta: payout fermo, recensione bassa, referto vecchio, occhio guasto. E la sentinella non parte se nessuno la lancia con le chiavi della memoria. Il flusso 21 di n8n la sostituisce solo in parte: manda avvisi su Telegram e non accoda lavori.",
+      "fix_proposto": "Ogni evento che oggi va in `lavori` passi anche da un canale vivo: la card in AZIONI-IN-ATTESA, come fanno già i «solo avviso» e, da questo lotto, le contestazioni carta (ancheCard). Oppure le regole pure di valutaRegole si portino nel flusso 21 di n8n o nel giro, che una sessione lancia. Più una prova che diventa rossa se una regola accoda solo verso un esecutore spento."
+    },
+    {
+      "titolo": "Il registro dei sensori è fermo al 16/11 e il suo «cieco da 219 giri» non lo rimisura nessuno",
+      "gravita": "medio",
+      "dove": "MyCity-Vault/90-Memoria-AI/auto-coscienza/sensori-cecita.json (aggiornato 2026-11-16 01:35)",
+      "causa_radice": "verifica-sensori.mjs scrive solo dove ha le chiavi. Da una sessione cloud segna `non_misurato_qui` e lascia lo stato vecchio. La sentinella M2-bis che se ne accorgerebbe vive in sentinella-dati, che non gira (vedi sopra). Il sito potrebbe essere tornato su da settimane senza che nessuno lo sappia, oppure no.",
+      "fix_proposto": "La visita della salute o il giro mostri l'età del registro dei sensori accanto ai loro stati. La card di AR-588 lo dice già («l'ultima misura è del 16/11»), ma serve un controllo che diventi rosso quando il registro è più vecchio della sua scadenza (180 minuti, SENSORI_STANTII_MIN)."
+    },
+    {
+      "titolo": "Il main di sentinella-fonti scrive su un percorso fisso: la parte «copertura / c'è rete?» non si può provare in una sabbiera",
+      "gravita": "minore",
+      "dove": "cervello/sentinella-fonti.mjs:28 (OUT fisso su cervello/fonti-salute.json)",
+      "causa_radice": "Il file di uscita non è deviabile, né con una variabile né con la casa della memoria, perché sta in cervello/ e non nel vault. La logica che decide è provata (valutaFonti, riassuntoFonti). Le due righe del main che decidono se scrivere (almenoUnaHaRisposto, copertura) no.",
+      "fix_proposto": "Rendere OUT puntabile con una variabile, come fa sensori-spenti-check, e provare il main con una rete finta: una prova dove tutte le non saltate rispondono 0 deve lasciare il file intatto."
+    }
+  ],
+  "malattie": "«Il non misurato contato come sano, il rosso che non diventa evento». Questo lotto l'ha trovata in sei forme diverse. ① Una fonte saltata marcata viva. ② Una chiave assente letta come «nessuna contestazione». ③ Un guasto passato al vicino per dichiarazione: «li vede la sentinella cecità», che non lo vedeva. ④ Un contatore che sale con la firma fissa, quindi senza eventi. ⑤ Un campo «trend» scritto una volta e mai ricalcolato. ⑥ Un voto copiato da un altro scrittore senza dire su che scala è. La cura è la stessa ogni volta. Tre stati invece di due (misurato bene, misurato male, non misurato), e il terzo non entra mai nel conto dei sani. La firma degli eventi a soglie, non fissa e non al giro. Il padrone di un rosso è una card con la sua marca, non una frase che rimanda a un altro guardiano. Un campo derivato si ricalcola da chi possiede i dati a ogni giro. Si può cercare altrove con due domande. Dove un guardiano trasforma «non so» in un valore che il lettore legge come verde? Dove un commento dice «lo vede X» senza una prova che X lo veda?"
+}

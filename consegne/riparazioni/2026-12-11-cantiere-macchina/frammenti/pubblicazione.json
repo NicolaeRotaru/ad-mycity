@@ -1,0 +1,154 @@
+{
+  "corsia": "pubblicazione",
+  "file_toccati": [
+    "cervello/vps/aggiorna-cervello.sh",
+    "cervello/gate-pubblicazione.sh",
+    "cervello/test/ramo-staccato-prima-del-push.test.mjs",
+    "cervello/test/allineamento-push-a-meta-rebase.test.mjs",
+    "cervello/test/allineamento-push-finale-che-fallisce.test.mjs",
+    "cervello/test/banco-pubblicazione-git-vero.mjs"
+  ],
+  "file_letti_non_toccati": [
+    ".github/workflows/battito-esterno.yml",
+    "cervello/battito-esterno.mjs",
+    "cervello/esito-scrittura.mjs",
+    "cervello/prove-difetti.mjs"
+  ],
+  "difetti": [
+    {
+      "id": "AR-737",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/allineamento-push-a-meta-rebase.test.mjs",
+        "nota": "Fa girare il copione vero su un git vero con remoto vero e un abort che fallisce: main sul remoto non riceve metà pila, nessun push verso main con un rebase in corso, uscita 5; il caso di controllo pubblica davvero."
+      },
+      "nota_fix": "Era rotto in due punti, non in uno. La catena «rebase, se fallisce abort, se fallisce pazienza» stava nel ciclo del push finale (quello della scheda) e anche nel ciclo dei commit pendenti, dove chiudeva i due rami del risolutore dei conflitti. Se l'abort falliva, l'albero restava a metà rebase e il push mandava su main un pezzo della pila, che per il remoto è un avanzamento regolare. Ho cambiato tre cose. Il ciclo finale ora è pubblica_memoria, lo stesso degli altri pubblicatori. Il ciclo dei pendenti tiene gli esiti di rebase e abort e, subito prima del push, chiede a un freno nuovo (pronto_per_il_push): l'abort ha ripulito? HEAD è sul ramo? Se no, si ferma ed esce 5. La classificazione sta in una funzione sola del cancello, rebase_ancora_pubblicabile, usata da pubblica_memoria e da aggiorna-cervello. Se il cancello manca, nessun push parte. La scheda era imprecisa: indicava solo il secondo ciclo, ma la prova di prove-difetti.mjs puntava già al primo (riga 319). Effetto collaterale: node cervello/prove-difetti.mjs --ar-737 oggi esce 0. Attenzione: il caso AR-737 di cervello/test/prove-a-due-versi.test.mjs ora è rosso perché pretende che il difetto ci sia ancora; va ritirato come è stato fatto per AR-743 (file non mio). Il server è spento: la cura è provata in laboratorio, non sul server.",
+      "mutanti": [
+        {
+          "file": "cervello/vps/aggiorna-cervello.sh",
+          "cerca": "  if _tentativo=\"$(SCRIPT_DIR=\"$REPO/cervello\" pubblica_memoria \"$url\" \"$branch\" 3)\"; then",
+          "sostituisci": "  if git fetch \"$url\" \"$branch\" 2>/dev/null && { git \"${GIT_ID[@]}\" rebase FETCH_HEAD 2>/dev/null || git rebase --abort 2>/dev/null || true; } && git push \"$url\" \"HEAD:${branch}\" 2>/dev/null; then",
+          "test": "cervello/test/allineamento-push-a-meta-rebase.test.mjs",
+          "nome": "AR-737: il push finale torna alla catena rebase || abort || true",
+          "perche_conta": "È il punto della scheda: con la catena vecchia il push parte a metà rebase e il copione scrive «pubblicati»; il caso ② diventa rosso."
+        },
+        {
+          "file": "cervello/vps/aggiorna-cervello.sh",
+          "cerca": "      if ! pronto_per_il_push \"$_rb_rc\" \"$_rb_abort\"; then",
+          "sostituisci": "      if false; then",
+          "test": "cervello/test/allineamento-push-a-meta-rebase.test.mjs",
+          "nome": "AR-737: il ciclo dei commit pendenti scavalca il freno al confine dell'atto",
+          "perche_conta": "È l'altra strada verso main: senza freno un abort fallito pubblica il primo commit della pila da solo; il caso ① diventa rosso."
+        },
+        {
+          "file": "cervello/gate-pubblicazione.sh",
+          "cerca": "  if [ -n \"$dec\" ] && printf '%s' \"$dec\" | grep -q '\"puoiPushare\":true'; then",
+          "sostituisci": "  if true; then",
+          "test": "cervello/test/push-albero-sporco.test.mjs",
+          "nome": "AR-737: la classificazione del rebase dice sempre «si può pubblicare»",
+          "perche_conta": "È la casa unica della decisione usata da tutti e due i cicli; la prova col git che risponde sempre «main» la vede da sola (8/10)."
+        }
+      ],
+      "non_vacuita": "Provate a mano tutte e tre, con copia di riserva e ripristino verificato: catena vecchia nel push finale → caso ② rosso (1 fallito su 3); freno dei pendenti scavalcato → caso ① rosso (1 su 3); classificazione sempre verde → push-albero-sporco 8/10, uscita 1."
+    },
+    {
+      "id": "AR-738",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/allineamento-push-finale-che-fallisce.test.mjs",
+        "nota": "Remoto vero che rifiuta i push con un gancio pre-receive: il copione esce 5, non scrive «Allineamento completato» e lascia la causa dove watch-main la legge; col remoto che accetta esce 0 e il commit arriva su main."
+      },
+      "nota_fix": "Se il push finale falliva, il copione stampava un avviso e poi «✓ Allineamento completato» con uscita 0. watch-main segnava lo SHA come fatto e non riprovava più, con la memoria rimasta sul server. Ora, se pubblica_memoria non riesce, il copione esce con il codice 5, lo stesso del ciclo di sopra (esito_allineamento 0 1 0). Scrive anche la causa in .git/mycity-allineamento-causa, così il motivo esce dalla macchina. Al giro dopo il ciclo dei commit pendenti riprova da solo. Il server è spento, quindi oggi il difetto non agisce.",
+      "mutanti": [
+        {
+          "file": "cervello/vps/aggiorna-cervello.sh",
+          "cerca": "    exit \"$_rc_finale\"",
+          "sostituisci": "    : \"$_rc_finale\"",
+          "test": "cervello/test/allineamento-push-finale-che-fallisce.test.mjs",
+          "nome": "AR-738: il push finale fallito torna a non uscire",
+          "perche_conta": "È il cuore del fix: senza l'uscita con 5 il copione arriva a «completato» ed esce 0, e watch-main segna lo SHA."
+        }
+      ],
+      "non_vacuita": "Tolto exit \"$_rc_finale\" (sostituito con un no-op): il caso ① diventa rosso, uscita 0 e «Allineamento completato» con il remoto che ha rifiutato. Rimesso: verde."
+    },
+    {
+      "id": "AR-396",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/ramo-staccato-prima-del-push.test.mjs",
+        "nota": "Git vero e remoto vero: HEAD si stacca solo dopo un rebase riuscito; il push non deve partire e main sul remoto non deve muoversi. Diventa rosso se il ricontrollo del ramo si sposta in testa al ciclo."
+      },
+      "nota_fix": "Il codice era già giusto: il ricontrollo del ramo sta dentro il ciclo, subito prima del push. Era sbagliata la prova. Il git finto contava le domande: «main» alla prima, «HEAD» da lì in poi, anche se il rebase non era ancora avvenuto. Così un controllo spostato in testa al ciclo restava verde. Ho riscritto la prova su un git vero con un remoto vero. HEAD si stacca solo dopo un rebase riuscito, e solo perché il rebase è avvenuto. La prova guarda se main sul remoto si muove, non il sorgente. Ho controllato la differenza: con il controllo spostato in testa al ciclo la prova nuova diventa rossa, la vecchia restava verde (3 su 3). Resta vera la nota di prima: il caso in cui HEAD si stacca da solo dopo un rebase riuscito è messo in scena da un git che aggiunge solo quello stacco; tutto il resto è git vero.",
+      "mutanti": [
+        {
+          "file": "cervello/gate-pubblicazione.sh",
+          "cerca": "    if \"${T[@]}\" git fetch \"$url\" \"$branch\" >/dev/null 2>&1; then\n      # AR-396/AR-737 — tre esiti del rebase, letti tutti: li classifica `rebase_ancora_pubblicabile`\n      # (qui sopra), la stessa funzione che usa il ciclo dei commit pendenti di aggiorna-cervello.sh.\n      local _rb_rc=0 _rb_abort=\"\"\n      git ${GIT_ID[@]+\"${GIT_ID[@]}\"} rebase FETCH_HEAD >/dev/null 2>&1 || _rb_rc=$?\n      if [ \"$_rb_rc\" -ne 0 ]; then\n        _rb_abort=0\n        git rebase --abort >/dev/null 2>&1 || _rb_abort=$?\n        rebase_ancora_pubblicabile \"$_rb_rc\" \"$_rb_abort\" || return 1\n      fi\n    else\n      echo \"[$_ts] WARN: fetch non riuscito o oltre ${gt}s (tentativo $i) — provo comunque il push.\" >&2\n    fi\n    # AR-396 — il ricontrollo del RAMO al CONFINE DELL'ATTO. Il commento di questa funzione lo\n    # dichiarava da sempre («subito prima del push, perché fra il gate e il push passano un commit e\n    # un rebase») ma la chiamata stava FUORI dal ciclo, cioè prima del fetch e del rebase: la prova\n    # che ha chiuso AR-297/AR-315 cercava la presenza del controllo, non la sua posizione.\n    ramo=\"$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)\"\n    if ! ramo_ammesso \"$ramo\" \"$branch\"; then\n      echo \"[$_ts] ⛔ PUSH ANNULLATO: dopo il rebase HEAD è su «${ramo:-?}», non su «$branch» (AR-396).\" >&2\n      return 1\n    fi\n",
+          "sostituisci": "    # AR-396 — il ricontrollo del RAMO al CONFINE DELL'ATTO. Il commento di questa funzione lo\n    # dichiarava da sempre («subito prima del push, perché fra il gate e il push passano un commit e\n    # un rebase») ma la chiamata stava FUORI dal ciclo, cioè prima del fetch e del rebase: la prova\n    # che ha chiuso AR-297/AR-315 cercava la presenza del controllo, non la sua posizione.\n    ramo=\"$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)\"\n    if ! ramo_ammesso \"$ramo\" \"$branch\"; then\n      echo \"[$_ts] ⛔ PUSH ANNULLATO: dopo il rebase HEAD è su «${ramo:-?}», non su «$branch» (AR-396).\" >&2\n      return 1\n    fi\n    if \"${T[@]}\" git fetch \"$url\" \"$branch\" >/dev/null 2>&1; then\n      # AR-396/AR-737 — tre esiti del rebase, letti tutti: li classifica `rebase_ancora_pubblicabile`\n      # (qui sopra), la stessa funzione che usa il ciclo dei commit pendenti di aggiorna-cervello.sh.\n      local _rb_rc=0 _rb_abort=\"\"\n      git ${GIT_ID[@]+\"${GIT_ID[@]}\"} rebase FETCH_HEAD >/dev/null 2>&1 || _rb_rc=$?\n      if [ \"$_rb_rc\" -ne 0 ]; then\n        _rb_abort=0\n        git rebase --abort >/dev/null 2>&1 || _rb_abort=$?\n        rebase_ancora_pubblicabile \"$_rb_rc\" \"$_rb_abort\" || return 1\n      fi\n    else\n      echo \"[$_ts] WARN: fetch non riuscito o oltre ${gt}s (tentativo $i) — provo comunque il push.\" >&2\n    fi\n",
+          "test": "cervello/test/ramo-staccato-prima-del-push.test.mjs",
+          "nome": "AR-396: il ricontrollo del ramo spostato in testa al ciclo, prima del fetch e del rebase",
+          "perche_conta": "È esattamente la mutazione con cui il verificatore del 4/12 ha smentito la chiusura: la prova vecchia restava verde, questa diventa rossa (il push parte da HEAD staccato e main avanza)."
+        }
+      ],
+      "non_vacuita": "Spostato il blocco del ricontrollo prima del fetch/rebase: caso ① rosso (push da HEAD staccato, main mosso). La stessa mutazione sulla prova vecchia (git HEAD): 3 su 3 verdi, cioè la cecità descritta dal ricontrollo. Anche il mutante già censito del lotto 44 (ramo=\"$branch\") rende rosso il caso ①."
+    },
+    {
+      "id": "AR-518",
+      "esito": "non-codice",
+      "nota_fix": "Ho guardato le tre parti aperte. (a) I commit mai pubblicati sul disco del server: è una decisione di Nicola, da qui non si vede cosa c'è. (b) Il verdetto del battito esterno che finisce solo in una issue: oggi il battito dice «La macchina è ferma da 609 ore» e chiede di riavviare il server, cioè il contrario della decisione del 24/11. Portarlo in coda o nella Cabina metterebbe davanti a Nicola un allarme falso e permanente. Cosa deve sorvegliare il battito ora che il server è spento è una scelta, non una riparazione: l'ho scritto fra i nati. (c) Perché AR-467 non teneva: il suo freno sta solo nel recupero di aggiorna-cervello.sh, mentre la pila cresceva per i commit di giro, ritmo, monitora e worker, che committano prima di provare a pubblicare (un freno su cinque committenti). In più apprendimento.json risporcava l'albero a ogni giro (AR-522). Con il server spento quei committenti non girano più: non c'è codice da riparare che abbia ancora senso. Su GitHub esiste un solo ramo di salvataggio, origin/vps/salvataggio-16-8. L'ultimo commit del server arrivato su main è dell'1/9/2026 alle 12:14.",
+      "frase_per_nicola": "Sul disco del server spento ci possono essere commit di memoria mai arrivati su GitHub: il 4/8 erano 4.006, e l'ultimo commit del server arrivato su main è dell'1/9 alle 12:14. Da qui non vedo cosa contengono. Ti propongo di lasciarli lì: la memoria viva riparte da main, e quel periodo è già raccontato da briefing e decisioni. In alternativa puoi scaricare una copia del disco dal pannello del fornitore, senza riaccendere il servizio, e la guardiamo con calma.",
+      "mutanti": [],
+      "non_vacuita": "Nessuna modifica di codice per questo difetto: niente da mutare."
+    }
+  ],
+  "mutanti_da_aggiornare": [
+    {
+      "difetto": "AR-396",
+      "cerca_vecchio": "      echo \"[$_ts] ⛔ PUSH ANNULLATO: dopo il rebase HEAD è su «${ramo:-?}», non su «$branch» (AR-396).\" >&2\n      return 1",
+      "cerca_nuovo": "      echo \"[$_ts] ⛔ PUSH ANNULLATO: dopo il rebase HEAD è su «${ramo:-?}», non su «$branch» (AR-396).\" >&2\n      return 1",
+      "sostituisci_nuovo": "      echo \"[$_ts] (mutante) ignoro il ramo staccato\" >&2",
+      "test": "cervello/test/ramo-staccato-prima-del-push.test.mjs",
+      "nota": "Il cerca trova ancora il suo pezzo (1 volta). Cambia solo il test: punta a cervello/test/ramo-staccato-dopo-il-controllo.bats, ma bats qui non è installato e il file non lo esegue nessuno. Provato a mano: con questo mutante la prova node nuova diventa rossa (caso ①, push con head=HEAD)."
+    }
+  ],
+  "nati": [
+    {
+      "titolo": "Il salvataggio del lavoro intrappolato salva solo metà pila se l'albero è rimasto a metà rebase",
+      "gravita": "medio",
+      "dove": "cervello/vps/aggiorna-cervello.sh:salva_il_lavoro_intrappolato (testa=\"$(git rev-parse HEAD)\")",
+      "causa_radice": "Dopo un abort fallito HEAD sta su un avanzamento parziale. Il salvataggio spinge HEAD sul ramo vps/salvataggio-<data> e scrive «I N commit sono al sicuro», ma ci sono solo i commit già riapplicati. Visto nel banco: push in_corso=1 verso il ramo di salvataggio.",
+      "fix_proposto": "Se c'è un rebase in corso, salvare la punta originale (.git/rebase-merge/orig-head) invece di HEAD, e dirlo nel messaggio. Prova: lo stesso banco di allineamento-push-a-meta-rebase.test.mjs, controllando cosa arriva sul ramo di salvataggio."
+    },
+    {
+      "titolo": "Un albero lasciato a metà rebase viene buttato dal giro di allineamento successivo",
+      "gravita": "grave",
+      "dove": "cervello/vps/aggiorna-cervello.sh (il ciclo dei commit pendenti parte solo se HEAD è sul ramo; poi checkout -f -B)",
+      "causa_radice": "Dopo un abort fallito HEAD resta staccato. Al giro dopo il ciclo dei commit pendenti non parte, perché guarda solo il caso «HEAD sul ramo», e il checkout -f -B main riporta tutto a main: i commit non ancora riapplicati restano solo nel reflog. Dormiente: il server è spento.",
+      "fix_proposto": "All'inizio, se rebase_in_corso, non allineare: salvare orig-head sul ramo di salvataggio e uscire con 5, con la causa scritta per watch-main."
+    },
+    {
+      "titolo": "Il freno «una cadenza sta scrivendo» dell'allineamento è spento da quando il copione gira da una copia di sé",
+      "gravita": "grave",
+      "dove": "cervello/vps/aggiorna-cervello.sh: SCRIPT_DIR_CERVELLO=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")/..\" && pwd)\"",
+      "causa_radice": "Dal 22/8 il copione si esegue da una copia in /tmp. BASH_SOURCE[0] è la copia, quindi la cartella diventa «/» e lib-cadenza.sh non si trova: il controllo AR-317 viene saltato in silenzio e il checkout -f può strappare il lavoro di una cadenza in corso. Dormiente: il server è spento.",
+      "fix_proposto": "Calcolare la cartella da $REPO/cervello, come il resto del copione; prova: il copione lanciato dalla copia con un marcatore di scrittura fresco deve uscire 3."
+    },
+    {
+      "titolo": "La classificazione del rebase chiama «albero a metà» anche il rebase che non è mai partito",
+      "gravita": "minore",
+      "dove": "cervello/esito-scrittura.mjs:decidiRebase",
+      "causa_radice": "Con rebase rc=1, abort rc=128 e nessuna cartella di rebase (il rebase si è rifiutato di partire per modifiche non salvate), il messaggio dice «non pubblico un avanzamento parziale». È la riga che il server ha stampato per giorni ad agosto mentre la causa vera era l'albero sporco (AR-522): manda a cercare nel posto sbagliato.",
+      "fix_proposto": "Un quarto esito «non-partito» (abort≠0 e nessun rebase in corso): resta non pubblicabile, ma il motivo dice che il rebase non è partito e perché."
+    },
+    {
+      "titolo": "Il battito esterno sorveglia un server spento per decisione e chiede ogni ora di riavviarlo",
+      "gravita": "medio",
+      "dove": "cervello/battito-esterno.mjs:decidiAzione · .github/workflows/battito-esterno.yml",
+      "causa_radice": "Il battito legge tracce che scrivevano solo i processi del server. Dal 16/11 non ne arriva nessuna, e oggi decide «apri: La macchina è ferma da 609 ore» con l'istruzione di riavviare il VPS: il contrario della decisione di Nicola del 24/11. Un allarme permanente che si impara a ignorare.",
+      "fix_proposto": "Decisione di Nicola: archiviare il workflow (non cancellarlo) oppure puntarlo su ciò che è vivo oggi (la guardia del Pannello ogni 5 minuti, n8n), e allora il verdetto va negli Avvisi del Pannello e non solo in una issue."
+    }
+  ],
+  "malattie": "Il passo che ripara con l'esito ingoiato, e la cura su una copia sola. Una catena «operazione || recupero || true» compra il verde anche quando il RECUPERO fallisce (abort, pop, reset), e l'atto dopo (il push) parte proprio sullo stato che il recupero doveva ripulire. La cura era già in pubblica_memoria dal lotto 35, ma due cicli di push nello stesso servizio non la usavano. Seconda forma, nelle prove: un finto che conta le domande invece di legare lo stato all'evento che lo produce. Così la prova non distingue la posizione giusta di un controllo da quella sbagliata. Cura: git vero con remoto vero, e lo stato finto legato all'evento (lo stacco dopo il rebase)."
+}

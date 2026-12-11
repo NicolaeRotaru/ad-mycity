@@ -319,6 +319,10 @@ function bumpSalute(chiusiOra, note) {
     data: nowPiacenza().slice(0, 10),
     voto_salute: voto,
     voto_riportato: !misurato, // true = non ri-misurato qui, ereditato dall'ultima misura vera
+    // AR-576 — la SCALA del voto viaggia col voto, come nei punti della sonda: senza, chi calcola la
+    // tendenza non sa se confronta due misure sullo stesso metro. Misurato = la radiografia completa.
+    voto_misurato: misurato,
+    voto_copertura: misurato ? "radiografia" : null,
     // AR-684 — «quanti ne restano» è tutto ciò che non è chiuso, non le sole schede etichettate
     // `aperto`: questa serie disegna il grafico dell'andamento nella Cabina, e per mesi ha lasciato
     // fuori le 56 `da-riverificare`, cioè ha fatto sembrare il cantiere più corto di quanto fosse.
