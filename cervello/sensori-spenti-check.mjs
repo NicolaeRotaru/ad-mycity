@@ -30,7 +30,7 @@ import { prossimoNumero } from "./pausa-coda.mjs";
 import { testoArchivioDi } from "./coda-e-archivio.mjs";
 import { timbroOra } from "./ora-piacenza.mjs";
 // AR-588 — i ciechi da troppi giri senza card: la decisione è pura, in un modulo che la prova esegue.
-import { cecitaOrfane, guastoAVoce, marcaSensoreCieco } from "./regole-sensori.mjs";
+import { cecitaOrfane, marcaSensoreCieco, titoloCardGuasto } from "./regole-sensori.mjs";
 // AR-568 — anche una CARD è memoria: la coda delle approvazioni è il file che Nicola legge nel
 // Pannello. La penna passa dal writer condiviso, così una prova che esercita `--accoda` non gli
 // infila una domanda vera nella coda vera.
@@ -89,7 +89,7 @@ function main() {
   // sentinella cecità», che guarda solo i sensori dati e quindi non li vedeva: il sito dei negozi in
   // 503 da 103 giri non aveva un proprietario. Adesso un cieco da troppi giri senza una card che lo
   // nomini è un buco di questo guardiano come uno spento senza motivo, e con --accoda la card la scrive lui.
-  const orfani = cecitaOrfane(sensori, testoCoda);
+  const orfani = cecitaOrfane(sensori, testoCoda, { aggiornato: cecita.aggiornato });
 
   const rapporto = {
     ok: buchi.length === 0 && orfani.length === 0,
@@ -211,21 +211,23 @@ function accodaGuasti(orfani) {
     if (testoCoda.includes(marcaSensoreCieco(o.nome))) continue;
     const numero = numeroNuovo(testoCoda);
     const adesso = new Date().toLocaleString("sv-SE", { timeZone: "Europe/Rome" }).slice(0, 16);
-    const vecchia = o.misura_vecchia
-      ? ` L'ultima misura è del ${o.misura_vecchia}: da allora nessuno l'ha rifatta, quindi oggi potrebbe anche essere tornato a posto.`
-      : "";
+    // Misura vecchia: il titolo e il colore dicono che il CONTROLLO è fermo, non che il servizio è giù.
+    const fermo = Boolean(o.misura_vecchia);
+    const cosa = fermo
+      ? `il controllo \`${o.nome}\` ha ricevuto un errore per ${o.giri} giri di fila (${o.dettaglio}), ma l'ultima misura è del ${o.misura_vecchia}: da allora nessuno l'ha rifatta, quindi oggi potrebbe anche essere tornato a posto. L'ultima volta che ha risposto bene è stata il ${o.ultimo_ok || "mai"}. Finché nessuno rimisura, nessun guardiano sa dirti se è su o giù.`
+      : `il controllo \`${o.nome}\` riceve un errore da ${o.giri} giri di fila (${o.dettaglio}). L'ultima volta che ha risposto bene è stata il ${o.ultimo_ok || "mai"}. Finché è così, chi segue un link verso quel servizio trova un errore, e nessun guardiano te lo stava dicendo.`;
     const card = [
       "",
       marcaSensoreCieco(o.nome),
       "",
-      `### 🔴 #${numero} — ${guastoAVoce(o.nome)} da ${o.giri} giri · ⏳ accodata ${adesso}`,
+      `### ${fermo ? "🟡" : "🔴"} #${numero} — ${titoloCardGuasto(o)} · ⏳ accodata ${adesso}`,
       "",
-      `**Cosa cambia:** il controllo \`${o.nome}\` riceve un errore da ${o.giri} giri di fila (${o.dettaglio}). L'ultima volta che ha risposto bene è stata il ${o.ultimo_ok || "mai"}.${vecchia} Finché è così, chi segue un link verso quel servizio trova un errore, e nessun guardiano te lo stava dicendo.`,
+      `**Cosa cambia:** ${cosa}`,
       "",
       `**Se va bene:** controlla tu con un clic (per il sito: apri mycity-marketplace.com dal telefono). Se funziona, dimmelo e rimetto in moto il controllo; se non funziona, il senior devops-sre cerca la causa e ti porta la riparazione da firmare.`,
       "",
       "**Nota tecnica:** difetto AR-588. La scrive `node cervello/sensori-spenti-check.mjs --accoda` quando un sensore è cieco da almeno 10 giri e nessuna card lo nomina; il dato viene da `MyCity-Vault/90-Memoria-AI/auto-coscienza/sensori-cecita.json`. Non si ripete: la marca in testa alla card dice che il guasto ha già un padrone.",
-      "- **Colore:** 🔴 (un servizio che deve incassare non risponde)",
+      fermo ? "- **Colore:** 🟡 (il controllo è fermo: prima va rifatta la misura)" : "- **Colore:** 🔴 (un servizio che deve incassare non risponde)",
       "- **Reparto:** devops-sre",
       "- **Origine:** `{origine:sensori-spenti-check, difetti:AR-588}`",
       "",

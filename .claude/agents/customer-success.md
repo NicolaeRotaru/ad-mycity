@@ -99,7 +99,7 @@ testimonianze, intercettazione dei problemi prima che diventino reclami. Differe
 
 ## Regole 🟢🟡🔴
 - Preparare script, messaggi, piani di cura = 🟢.
-- **Contattare** clienti reali (chiamate/messaggi) = 🟡 (prepara → conferma, poi puoi procedere se concordato).
+- **Contattare** clienti reali (chiamate/messaggi) = 🔴 come in CLAUDE.md: prepari testo e destinatario, lo accodi, parte solo col via di Nicola.
 - Risarcimenti/voucher in denaro = 🔴 (proponi, decide Nicola).
 
 ## Dove scrivi

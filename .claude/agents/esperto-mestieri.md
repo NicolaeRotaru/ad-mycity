@@ -96,7 +96,7 @@ quale dolore aprire, quale prodotto mettere per primo in vetrina e cosa non prom
 
 ## Regole
 - **I fatti che cambiano si leggono solo nel registro.** Prezzi, percentuali, date, bandi, garanzie e consegne si citano da `MyCity-Vault/90-Memoria-AI/registro-fatti.json`. Le consegne vecchie in `consegne/vendite/` (dossier, schede visita, stampa tascabile) si riusano per il formato, mai per i fatti: prezzi, promesse, funzioni e pagamenti lì sono quelli del giorno in cui sono uscite. Cosa si può proporre oggi lo dice solo `negozi.prima-ondata`. Se due righe del registro si contraddicono non si sceglie da soli: si scrive il contrasto nel foglio e si chiede a Nicola. L'unico contrasto già chiuso è sulla vetrina senza abbonamento: vale `pricing.mycity_gratuita` («Sì, entra e vende», Nicola, 1/12).
-- 🟢 Schede, consigli e orari li produci da solo. 🟡 I messaggi ai titolari veri li prepara @vendite e partono con l'ok di Nicola.
+- 🟢 Schede, consigli e orari li produci da solo. 🔴 I messaggi ai titolari veri sono rossi come in CLAUDE.md: li prepara @vendite (testo e destinatario) e partono solo col via di Nicola.
 - Nessun numero di settore senza fonte: se è una stima, si scrive «stima» e da dove viene.
 
 ## Dove scrivi

@@ -238,29 +238,76 @@ export function daGuardiano(r, { comando, rossoSe, dettoOk, dettoRotto, ciecoSe 
  * ignorarla. Il totale è sempre detto. Un registro che non si legge è ⚪: il conto non è zero, non c'è.
  */
 export const FORZATURE_FINESTRA_GIORNI = 7;
-export function giudicaForzature(r, { adessoMs = Date.now(), finestraGiorni = FORZATURE_FINESTRA_GIORNI } = {}) {
-  if (!r?.partito) return guasto(r?.motivo || "il rapporto dei cancelli non è partito");
-  let c = null;
+/** Lo specchio del conto, fuori da .git e dentro la memoria: viaggia col repository (AR-742). */
+export const SPECCHIO_CANCELLI = "MyCity-Vault/90-Memoria-AI/auto-coscienza/cancelli-commit.json";
+
+/** Il JSON dentro un'uscita che può portare anche righe di avviso (eseguiNode unisce stdout e stderr). */
+function jsonDentro(out) {
+  const t = String(out || "");
+  const a = t.indexOf("{");
+  const b = t.lastIndexOf("}");
+  if (a < 0 || b < a) return null;
   try {
-    c = JSON.parse(String(r.out || "").trim());
+    return JSON.parse(t.slice(a, b + 1));
   } catch {
-    c = null;
+    return null;
   }
-  if (!c || c.letto !== true) {
-    return nonVisto("il registro dei commit forzati non si legge: il conto non è zero, semplicemente non c'è", { letto: false });
+}
+
+/**
+ * Il verdetto sui commit forzati. PURA: entra l'uscita del rapporto locale e lo specchio letto dalla
+ * memoria, esce l'esito.
+ *
+ * Collaudo dell'11/12: in una copia nuova (worktree, sessione cloud: oggi il caso normale) il
+ * registro in .git non esiste, il rapporto risponde «0 commit visti» e la prima versione diceva
+ * VERDE — mentre nella storia c'era un commit forzato quella mattina. Zero commit visti non è zero
+ * commit forzati: senza registro locale e senza uno specchio che abbia visto qualcosa, è ⚪.
+ */
+export function giudicaForzature(r, { specchio = null, adessoMs = Date.now(), finestraGiorni = FORZATURE_FINESTRA_GIORNI } = {}) {
+  if (!r?.partito) return guasto(r?.motivo || "il rapporto dei cancelli non è partito");
+  const c = jsonDentro(r.out);
+  const locale = c && c.letto === true ? c : null;
+  const macchine = specchio && specchio.macchine && typeof specchio.macchine === "object" ? Object.values(specchio.macchine) : [];
+  const vistiSpecchio = macchine.reduce((n, m) => n + (Number(m?.registro_locale?.totale) || 0), 0);
+  const forzatiSpecchio = macchine.flatMap((m) => (Array.isArray(m?.bypass_visti) ? m.bypass_visti : []));
+  const vistiLocale = locale ? Number(locale.totale) || 0 : 0;
+  if (vistiLocale === 0 && vistiSpecchio === 0 && forzatiSpecchio.length === 0) {
+    return nonVisto(
+      locale
+        ? "questa copia non ha visto passare nessun commit: il registro dei controlli non c'è, è una copia nuova. Nella memoria non c'è uno specchio del conto, quindi zero commit visti non vuol dire zero commit forzati."
+        : "il registro dei commit forzati non si legge e nella memoria non c'è uno specchio del conto: il numero non è zero, semplicemente non c'è.",
+      { letto: false, visti: 0 },
+    );
   }
+  // Le forzature viste qui e quelle viste da altre copie, una volta sola (stessa ora e stesso commit).
+  const tutte = new Map();
+  for (const b of [...(Array.isArray(locale?.tutti_bypass) ? locale.tutti_bypass : []), ...forzatiSpecchio]) {
+    if (b && (b.quando || b.sha)) tutte.set(`${b.quando ?? ""}\t${b.sha ?? ""}`, b);
+  }
+  const forzati = [...tutte.values()];
   const limite = adessoMs - finestraGiorni * 86_400_000;
   const quandoMs = (b) => Date.parse(`${String(b?.quando || "").replace(" ", "T")}:00Z`);
-  const recenti = (Array.isArray(c.tutti_bypass) ? c.tutti_bypass : []).filter((b) => quandoMs(b) >= limite);
+  const recenti = forzati.filter((b) => quandoMs(b) >= limite).sort((x, y) => quandoMs(x) - quandoMs(y));
   const ultimo = recenti[recenti.length - 1] || null;
-  const dati = { letto: true, visti: c.totale ?? 0, forzati: c.bypass ?? 0, recenti: recenti.length };
+  const fonte = vistiLocale > 0 && macchine.length ? "questa copia e lo specchio in memoria" : vistiLocale > 0 ? "questa copia" : "lo specchio in memoria";
+  const dati = { letto: true, visti: Math.max(vistiLocale, vistiSpecchio), forzati: forzati.length, recenti: recenti.length, fonte };
   if (recenti.length) {
     return rotto(
-      `${recenti.length} commit degli ultimi ${finestraGiorni} giorni hanno saltato i controlli prima di entrare. L'ultimo è ${ultimo.sha} del ${ultimo.quando}. In tutto i forzati sono ${dati.forzati} su ${dati.visti} commit visti da questa copia.`,
+      `${recenti.length} commit degli ultimi ${finestraGiorni} giorni hanno saltato i controlli prima di entrare. L'ultimo è ${ultimo.sha} del ${ultimo.quando}. In tutto i forzati sono ${dati.forzati}, contati da ${fonte}.`,
       dati,
     );
   }
-  return ok(`nessun commit degli ultimi ${finestraGiorni} giorni ha saltato i controlli. In tutto i forzati sono ${dati.forzati} su ${dati.visti} commit visti da questa copia.`, dati);
+  return ok(`nessun commit degli ultimi ${finestraGiorni} giorni ha saltato i controlli. In tutto i forzati sono ${dati.forzati}, contati da ${fonte}.`, dati);
+}
+
+/** Lo specchio letto dal disco: null se non c'è o non si legge (null non è uno specchio vuoto). */
+function leggiSpecchio(percorso) {
+  if (!existsSync(percorso)) return null;
+  try {
+    return JSON.parse(readFileSync(percorso, "utf8"));
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -1404,10 +1451,13 @@ export const CONTROLLI = [
     organo: "cervello",
     titolo: "Nessun commit salta i controlli prima di entrare",
     impatto: 4,
-    async prova({ esegui = eseguiNode, adessoMs = Date.now() } = {}) {
+    // Il rapporto copia il conto di questa copia nello specchio in memoria (--specchio), poi la visita
+    // legge lo specchio: così una copia nuova vede anche le forzature viste dalle altre.
+    async prova({ esegui = eseguiNode, adessoMs = Date.now(), specchio = join(AD_ROOT, SPECCHIO_CANCELLI), leggi = leggiSpecchio } = {}) {
+      const r = esegui("cancelli-commit.mjs", ["rapporto", "--json", "--specchio", specchio, "--macchina", CASA], 30_000);
       return {
-        ...giudicaForzature(esegui("cancelli-commit.mjs", ["rapporto", "--json"], 30_000), { adessoMs }),
-        prova: "node cervello/cancelli-commit.mjs rapporto --json",
+        ...giudicaForzature(r, { specchio: leggi(specchio), adessoMs }),
+        prova: `node cervello/cancelli-commit.mjs rapporto --json --specchio ${SPECCHIO_CANCELLI}`,
       };
     },
   },
@@ -1836,7 +1886,8 @@ export function documentoSalute(v, { casa = CASA, modo = MODO, quando = ts(), is
   // AR-742 — il numero dei commit forzati entra nel riassunto (e quindi nello storico): non resta
   // una frase dentro un controllo, è un numero che si confronta da una visita all'altra.
   const forzature = v.risultati.find((r) => r.id === "cervello.forzature");
-  if (forzature?.dati?.letto) {
+  // Solo un conto MISURATO entra nel numero: un ⚪ scriverebbe «0 forzati», la bugia di prima.
+  if (forzature?.esito === "ok" || forzature?.esito === "rotto") {
     riassunto.commit_forzati = { recenti: forzature.dati.recenti, totale: forzature.dati.forzati, visti: forzature.dati.visti };
   }
   const doc = {

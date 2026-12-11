@@ -13,6 +13,12 @@
 // sito sa eseguire — e nessuna prova può toccarlo. (È la convenzione già seguita da nav.ts,
 // salto-azione.ts, freschezza-intelligence.ts.)
 import { comeTesto } from "./format.ts";
+// AR-411 — l'identità della card (id stabile, codice pronunciabile, lettura dell'intestazione) vive in
+// UN modulo solo, lo stesso che importa l'esecutore in cervello/consenso-azione.mjs. Prima erano due
+// copie tenute uguali a mano, e l'id nasceva dal testo del titolo: un ritocco e la card diventava
+// un'altra, con la firma di Nicola rimasta appesa al vecchio id.
+import { DATA_RE, cartelliniDoppi, celleCard, codiceAzione, idCard, parseHeading } from "./identita-card.mjs";
+export { codiceAzione };
 
 export type AzioneAttesa = {
   numero: string;
@@ -68,8 +74,9 @@ function senzaOrigine(s: string): string {
 // TITOLO le sigle interne (AR-004, #59/#16.2), gli ID tecnici (phc_…, chiavi Stripe, numeri-ordine
 // lunghi), i path di file (…​.mjs/.env) e i numeri-comando (SQL 107). NON tocca: prezzi, %, telefoni,
 // date, nomi, né il codice-casella #A42 (lettera+cifre, che il Pannello mostra apposta). È SOLO per
-// la visualizzazione: il titolo grezzo resta la fonte del codice-casella (idSezione) e il "Contenuto"
-// coi dettagli tecnici precisi resta intatto per chi esegue.
+// la visualizzazione: l'identità della card la decide `idCard` (identita-card.mjs) — dal numero fisso
+// per le card nuove, dal titolo grezzo per quelle nate prima — e il "Contenuto" coi dettagli tecnici
+// precisi resta intatto per chi esegue.
 // Slug interni accodati dal worker (#ritiro-pq-vp17-checkin, #burn-mensile-runway…).
 // NON tocca i codici-casella del Pannello (#A42 = lettera maiuscola + 2 cifre).
 const SLUG_INTERNO_RE = /#(?=[a-z])[a-z0-9-]+\b/gi;
@@ -130,37 +137,6 @@ export function anteprimaAzione(opts: { perche?: unknown; cambia?: unknown; segu
   return frase.length > 280 ? frase.slice(0, 277) + "…" : frase;
 }
 
-const DATA_RE = /\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2})?/;
-
-// Id STABILE per le sezioni: derivato dal contenuto (data|reparto|titolo), non dalla posizione.
-// Così la chiave `azione:<id>` resta agganciata all'azione giusta anche se cambia l'ordine dei blocchi.
-function idSezione(data: string, reparto: string, titolo: string): string {
-  const s = `${data}|${reparto}|${titolo}`;
-  let h = 0;
-  for (let i = 0; i < s.length; i++) h = (Math.imul(31, h) + s.charCodeAt(i)) | 0;
-  return "S" + (h >>> 0).toString(36);
-}
-
-// 🔖 Codice STABILE e PRONUNCIABILE mostrato sulla card ("#A42"), così Nicola e l'AD parlano
-// della STESSA casella (in chat, a voce). È una funzione PURA dell'id stabile `S<hash>`: finché
-// il contenuto dell'azione non cambia, il codice resta identico da un giro all'altro — NON è un
-// indice posizionale che si rinumera (era la lamentela di Nicola: «nessuna casella è numerata»).
-// Formato: prefisso "#" + 1 lettera A-Z + 2 cifre 00-99 → spazio di 2.600 codici (il "#A3" chiesto
-// da Nicola è la FORMA; qui 2 cifre allargano lo spazio e riducono le collisioni). Con una coda
-// tipica di <20 azioni la probabilità di collisione (compleanno) è <1%; e anche in caso di
-// collisione il codice è solo un'etichetta parlata: il vero handle interno resta l'id completo
-// `S<hash>` (i pulsanti Approva/Rifiuta usano quello), quindi nessun rischio funzionale.
-export function codiceAzione(id: string): string {
-  // Rehash dell'id stabile per spargere bene lettera e cifre anche su id molto simili.
-  let h = 0;
-  const s = id || "";
-  for (let i = 0; i < s.length; i++) h = (Math.imul(131, h) + s.charCodeAt(i)) | 0;
-  const u = h >>> 0;
-  const lettera = String.fromCharCode(65 + (u % 26)); // A-Z
-  const numero = Math.floor(u / 26) % 100; // 00-99
-  return `#${lettera}${String(numero).padStart(2, "0")}`;
-}
-
 // Etichetta completa «#codice — nome» richiesta da Nicola: codice e nome SEMPRE insieme, mai il
 // solo codice. Usala dove serve una stringa unica (es. testo parlato, tooltip); nella UI le due
 // parti si stilizzano separate ma restano sulla stessa riga.
@@ -217,49 +193,6 @@ function inAttesaSezione(blocco: string): boolean {
   return !fatta;
 }
 
-// Dal titolo di una sezione "AAAA-MM-GG · @reparto · titolo" (o varianti) estrae i campi.
-function parseHeading(heading: string): { data: string; reparto: string; titolo: string; cartellino: string } {
-  // togli i marcatori # iniziali
-  const h = heading.replace(/^#{2,3}\s+/, "").trim();
-  const parti = h.split("·").map((p) => p.trim());
-  let data = "";
-  let reparto = "";
-  const resto: string[] = [];
-  for (const p of parti) {
-    if (!data && DATA_RE.test(p) && /^\d{4}-\d{2}-\d{2}/.test(p)) {
-      data = (p.match(DATA_RE) || [""])[0];
-    } else if (!data && /(?:accodat|refresh)/i.test(p) && DATA_RE.test(p)) {
-      // «⏳ accodata 2026-08-13 00:15» — la data di nascita vive in un pezzo etichettato,
-      // non in testa: prima veniva scartata col meta e la card restava senza data.
-      data = (p.match(DATA_RE) || [""])[0];
-      resto.push(p);
-    } else if (!reparto && p.startsWith("@")) {
-      reparto = p.replace(/^@/, "");
-    } else {
-      resto.push(p);
-    }
-  }
-  // se il reparto non era una cella "·", provalo a pescare da un @parola nel titolo
-  let titolo = resto.join(" · ").trim();
-  if (!reparto) {
-    // @reparto in qualunque punto del titolo, oppure uno slug-reparto tra parentesi (minuscolo+trattino,
-    // es. "(content-social)"): evita falsi positivi tipo "(C4)" o "(DRY-RUN)".
-    const m = titolo.match(/@([a-z0-9-]+)/i) || titolo.match(/\(@?([a-z]+-[a-z]+)\)/);
-    if (m) reparto = m[1];
-  }
-  // Ripulisci il titolo dalle emoji-semaforo iniziali.
-  // Il flag `u` NON è decorativo: senza, una classe di caratteri conta unità UTF-16 e non caratteri.
-  // 🟡 è U+1F7E1, cioè la coppia 🟡: la classe ne toglieva solo la prima metà e lasciava la
-  // seconda orfana in testa al titolo. Ogni card a sezione arrivava in Cabina come «▯ — Dimmi quali
-  // piani riscrivo», con un carattere rotto e un trattino appeso al nulla. La riga gemella in
-  // `pulisciTitolo` il flag ce l'ha da sempre, ed è per questo che lì lo stesso titolo usciva pulito.
-  titolo = titolo.replace(/^[🟢🟡🔴⚠️✅❌️]+\s*/u, "").trim();
-  // Il numero fisso della card («#41 — …»): si LEGGE senza toglierlo dal titolo grezzo,
-  // così l'id stabile non dipende da questa estrazione. Al display ci pensa pulisciTitolo.
-  const mNum = titolo.match(/^#(\d+)\s*[—–-]\s/);
-  return { data, reparto, titolo, cartellino: mNum ? mNum[1] : "" };
-}
-
 // Estrae da un blocco-sezione il valore di un campo etichettato (es. "Cosa cambia: ...").
 // Accetta le righe anche con prefissi markdown (- , >, **) e si ferma alla prima riga utile.
 function campo(blocco: string, etichette: string[]): string {
@@ -274,15 +207,14 @@ function campo(blocco: string, etichette: string[]): string {
 }
 
 // Le righe-tabella: 8 colonne obbligatorie + 2 OPZIONALI (Cosa cambia · Se va bene).
-function parseTabella(md: string): AzioneAttesa[] {
+function parseTabella(md: string, doppi: Set<string>): AzioneAttesa[] {
   const out: AzioneAttesa[] = [];
   for (const raw of md.split("\n")) {
     const line = raw.trim();
-    if (!line.startsWith("|")) continue;
-    const cells = line.split("|").slice(1, -1).map((c) => c.trim());
-    if (cells.length < 8) continue;
+    // Stessa regola del modulo d'identità: 8 celle e un numero in testa (salta intestazione e separatori).
+    const cells = celleCard(line);
+    if (!cells) continue;
     const rigaNum = cells[0];
-    if (!/^\d+$/.test(rigaNum)) continue; // salta intestazione e separatori
     const stato = cells[7];
     const origine = estraiOrigine(line);
     const data = cells[1];
@@ -291,9 +223,10 @@ function parseTabella(md: string): AzioneAttesa[] {
     // BUG #6 (radiografia 2026-07-03): la chiave decisione `azione:<id>` deve agganciarsi al
     // CONTENUTO, non al numero di riga posizionale (che il giro rinumera). Usa lo stesso id STABILE
     // delle sezioni così un'azione nuova non eredita lo stato «fatta/rifiutata» di una vecchia.
-    // L'id resta sul titolo GREZZO (così il codice-casella non cambia); il display è ripulito.
+    // AR-411: l'id lo decide `idCard` — dal numero della prima colonna per le card nuove, dal titolo
+    // GREZZO per quelle nate prima del ponte; il display è ripulito.
     out.push({
-      numero: idSezione(data, reparto, azioneRaw),
+      numero: idCard({ data, reparto, titolo: azioneRaw, cartellino: rigaNum }, doppi),
       // La prima colonna È il numero della card, nello stesso spazio dei blocchi `###`:
       // due card diverse non possono portare lo stesso numero, o «ok 20» diventa ambiguo.
       cartellino: rigaNum,
@@ -315,7 +248,7 @@ function parseTabella(md: string): AzioneAttesa[] {
 }
 
 // I blocchi sezione ## / ### (formato libero dei senior).
-function parseSezioni(md: string): AzioneAttesa[] {
+function parseSezioni(md: string, doppi: Set<string>): AzioneAttesa[] {
   const out: AzioneAttesa[] = [];
   const righe = md.split("\n");
   let cur: { heading: string; corpo: string[] } | null = null;
@@ -327,7 +260,7 @@ function parseSezioni(md: string): AzioneAttesa[] {
       const colore = /🔴/.test(blocco) ? "🔴" : "🟡";
       const origine = estraiOrigine(blocco) || campo(blocco, ["origine", "nato da"]);
       out.push({
-        numero: idSezione(data, reparto, titolo),
+        numero: idCard({ data, reparto, titolo, cartellino }, doppi),
         cartellino,
         data,
         reparto,
@@ -365,7 +298,10 @@ function parseSezioni(md: string): AzioneAttesa[] {
 export function parseAzioniAttesa(md: string): AzioneAttesa[] {
   // Via i commenti HTML (contengono righe-esempio che non sono azioni vere).
   const pulito = md.replace(/<!--[\s\S]*?-->/g, "");
-  const tabella = parseTabella(pulito);
-  const sezioni = parseSezioni(pulito);
+  // I numeri doppi si contano sul file INTERO (card chiuse comprese), come fa l'esecutore: così le
+  // due metà arrivano allo stesso id anche se non scartano le stesse card.
+  const doppi = cartelliniDoppi(md);
+  const tabella = parseTabella(pulito, doppi);
+  const sezioni = parseSezioni(pulito, doppi);
   return [...tabella, ...sezioni];
 }

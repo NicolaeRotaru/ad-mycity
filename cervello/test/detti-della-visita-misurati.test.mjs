@@ -49,8 +49,9 @@ test("i controlli nati in questo lotto nascono senza debito", () => {
     giudicaForzature(out({ letto: true, totale: 40, bypass: 1, tutti_bypass: [{ quando: "2026-12-11 09:15", sha: "57a2855fc", esito: "bypass" }] }), { adessoMs: adesso }),
     giudicaForzature(out({ letto: true, totale: 40, bypass: 0, tutti_bypass: [] }), { adessoMs: adesso }),
     giudicaForzature(out({ letto: false }), { adessoMs: adesso }),
+    giudicaForzature(out({ letto: true, totale: 0, bypass: 0, tutti_bypass: [] }), { adessoMs: adesso }),
   ].map((e, i) => ({ id: `forzature-${i}`, detto: e.detto }));
   const r = misuraDetti(casi, { misura, opzioni: OPZIONI });
-  assert.equal(r.misurati, 3);
+  assert.equal(r.misurati, 4);
   assert.deepEqual(r.problemi, [], `i detti nuovi portano debito: ${JSON.stringify(r.problemi)}`);
 });

@@ -354,6 +354,34 @@ Il metro: **il titolo dice cosa è cambiato per l'azienda, non come l'ho costrui
 
 ---
 
+## Comandi da incollare: niente percorsi finti, e in sequenza con && (AR-329)
+Un comando che Nicola incollerà davvero è un'istruzione, non un'illustrazione.
+
+**Cosa è successo.** Il 27/7 verso le 11:20 gli ho scritto `cd` su un percorso inventato (la forma era
+«barra, percorso, di, ad-mycity»), seguito da `nano .claude/settings.json`. Lui l'ha incollato dal
+telefono. Il `cd` è fallito senza un messaggio visibile e la shell è rimasta nella sua cartella di casa.
+Così `nano` ha aperto `~/.claude/settings.json`: la configurazione del suo terminale, un file con lo
+stesso nome che con MyCity non c'entra. Era a un tasto dal modificare il file sbagliato. Il percorso
+vero era scritto in `cervello/vps/SETUP-VPS.md`, e non l'avevo controllato.
+
+Le regole:
+1. **Il percorso è vero, e verificato nel repo prima di scriverlo.** Si scrive per intero.
+2. **Se un pezzo non lo so, il segnaposto deve essere impossibile da incollare per sbaglio:** tutto
+   MAIUSCOLO (`TUO_PERCORSO`) o fra parentesi angolari (`<cartella>`), che la shell rifiuta ad alta
+   voce. Mai un segnaposto con la forma di un percorso vero, tipo «barra percorso barra di» o
+   «barra path barra to»: quello fallisce in silenzio, oppure apre un file omonimo.
+3. **I comandi in sequenza si legano con `&&` sulla stessa riga.** Un `cd` da solo su una riga, e il
+   comando dopo sulla riga sotto, è proprio il caso del 27/7. Se il `cd` fallisce, il secondo parte lo
+   stesso nella cartella sbagliata. Con `&&` il secondo non parte.
+
+Il freno è in `node cervello/si-capisce.mjs <file>`: ferma la bozza con un comando che contiene un
+percorso finto, o con un `cd` da solo seguito da altri comandi. La prova è
+`node cervello/test/comandi-che-ingannano.test.mjs`. L'11/12 il freno ha trovato lo stesso errore in
+un documento già consegnato (`consegne/sicurezza/2026-08-10-avvisi-permessi.md`, riga 32): la regola
+scritta a luglio non era bastata.
+
+---
+
 ## Segreti e chiavi (mai il valore, solo il nome)
 Quando citi un token, una chiave API o una password — in audit, DECISIONI, consegne, chat:
 - **Scrivi solo il nome della variabile** («la chiave GitHub del Pannello», «OBSIDIAN_TOKEN»), **mai** la stringa che inizia con `github_pat_`, `sk_live_`, `phc_`, ecc.

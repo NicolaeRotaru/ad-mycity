@@ -15,6 +15,7 @@
 // Nessuna dipendenza da rete o disco: entrano dati, escono decisioni.
 
 import { FRESCO, NON_VISTO, STANTIO } from "./eta-referto.mjs";
+import { msDaTimbro } from "./ora-piacenza.mjs";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // AR-748 — LE RIPETIZIONI CAMBIANO IL TESTO
@@ -91,6 +92,41 @@ export function guastoAVoce(nome) {
   return GUASTO_A_VOCE[nome] || `Un occhio della macchina («${nome}») è guasto`;
 }
 
+/** Che cosa guarda ogni occhio, detto a voce: serve al titolo quando il controllo è fermo. */
+const OGGETTO_A_VOCE = {
+  sito_uptime: "il sito dei negozi",
+  pannello_uptime: "il Pannello",
+  supabase_rest: "il database del sito",
+  supabase_memoria: "la memoria della macchina",
+  stripe_api: "Stripe",
+  resend_api: "il servizio delle email",
+  n8n_health: "il motore delle automazioni",
+  telegram_bot: "il bot degli avvisi",
+};
+
+/** Dopo quante ore un registro dei sensori non riscritto è una fotografia vecchia (le 3 ore di M2-bis). */
+export const ORE_MISURA_VECCHIA = 3;
+
+const giornoMese = (t) => {
+  const m = String(t || "").match(/^\d{4}-(\d{2})-(\d{2})/);
+  return m ? `${Number(m[2])}/${Number(m[1])}` : String(t || "?");
+};
+
+/**
+ * IL TITOLO DELLA CARD DI UN OCCHIO GUASTO. Pura.
+ *
+ * Il collaudo del cantiere l'ha bocciato così: «Il sito dei negozi non risponde da 219 giri» mentre
+ * il conto era fermo dal 16/11 (mancava la variabile del sito) e quel giorno il sito rispondeva 200.
+ * Il corpo della card lo diceva, il titolo no, e il titolo è il testo grosso che Nicola legge. Quando
+ * l'ultima misura è vecchia il titolo dice che il CONTROLLO è fermo, non che il servizio è giù.
+ */
+export function titoloCardGuasto(o) {
+  if (o?.misura_vecchia) {
+    return `Controlla se ${OGGETTO_A_VOCE[o.nome] || `«${o.nome}»`} risponde: il controllo è fermo dal ${giornoMese(o.misura_vecchia)}`;
+  }
+  return `${guastoAVoce(o?.nome)} da ${o?.giri ?? "?"} giri`;
+}
+
 /**
  * Gli occhi guasti da troppi giri di cui NESSUNA card in coda parla.
  *
@@ -103,7 +139,10 @@ export function guastoAVoce(nome) {
  * @param {string} testoCoda il testo di AZIONI-IN-ATTESA.md
  * @returns {Array<{nome: string, giri: number, ultimo_ok: string|null, dettaglio: string, misura_vecchia: string|null}>}
  */
-export function cecitaOrfane(sensori, testoCoda = "", { soglia = GIRI_CIECO_ORFANO } = {}) {
+export function cecitaOrfane(sensori, testoCoda = "", { soglia = GIRI_CIECO_ORFANO, aggiornato = null, adessoMs = Date.now(), oreVecchia = ORE_MISURA_VECCHIA } = {}) {
+  // Il registro intero non riscritto da ore: ogni suo «cieco da N giri» è fermo a quella data.
+  const msRegistro = aggiornato ? msDaTimbro(String(aggiornato).slice(0, 16)) : NaN;
+  const registroVecchio = Number.isFinite(msRegistro) && adessoMs - msRegistro > oreVecchia * 3_600_000 ? String(aggiornato).slice(0, 16) : null;
   const orfani = [];
   for (const [nome, v] of Object.entries(sensori || {})) {
     if (String(v?.stato) !== "cieco") continue;
@@ -117,7 +156,7 @@ export function cecitaOrfane(sensori, testoCoda = "", { soglia = GIRI_CIECO_ORFA
       dettaglio: String(v?.dettaglio || v?.ultimo_errore || "nessun dettaglio scritto"),
       // Se il registro dice che da qui non si è potuto rimisurare, il conto dei giri è fermo a quella
       // data: la card lo deve dire, o una fotografia vecchia passa per lo stato di adesso.
-      misura_vecchia: v?.non_misurato_qui ? String(v.non_misurato_qui).slice(0, 16) : null,
+      misura_vecchia: v?.non_misurato_qui ? String(v.non_misurato_qui).slice(0, 16) : registroVecchio,
     });
   }
   return orfani.sort((a, b) => b.giri - a.giri);
@@ -134,10 +173,11 @@ export function eventoCecitaOrfana(orfani) {
   return {
     ambito: "macchina",
     chiave: "occhio_guasto_senza_card",
-    colore: "🔴",
+    // Un controllo fermo non è un servizio giù: rosso solo se almeno una misura è di adesso.
+    colore: orfani.some((o) => !o.misura_vecchia) ? "🔴" : "🟡",
     reparto: "devops-sre",
     dedupPersistente: true,
-    titolo: `${guastoAVoce(primo.nome)} da ${primo.giri} giri`,
+    titolo: titoloCardGuasto(primo),
     firma: orfani.map((o) => o.nome).sort().join(","),
     prompt: `Sentinella macchina 🧠 — OCCHIO GUASTO SENZA PADRONE: ${elenco} ${orfani.length === 1 ? "è cieco" : "sono ciechi"} da troppi giri e in AZIONI-IN-ATTESA non c'è nessuna card che ne parli (sensori-cecita.json). Non è un sensore spento: era acceso e non risponde. Accoda la card con \`node cervello/sensori-spenti-check.mjs --accoda\`, poi cerca la causa (per il sito: stato del progetto su Vercel e /api/health). Ultimo ok di ${primo.nome}: ${primo.ultimo_ok || "mai"}.`,
   };

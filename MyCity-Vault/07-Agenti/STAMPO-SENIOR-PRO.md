@@ -115,6 +115,8 @@ Non tutti i vettori su tutti i senior (regola Efficienza). 5 sono **universali**
 (soprattutto AD + motori di soldi); 3 sono **ruolo-specifici**. Dettaglio in [[VETTORI-MULTINAZIONALE]].
 Legenda: ● primario · ○ utile · – non prioritario. Archetipi: **AD** · **Soldi** (vendite/marketing/growth/crm/content/designer/pr) · **Analitici** (analista/finanza/intelligence/data) · **Tech** (tech/frontend/backend/devops/builder/qa/security/ux/product) · **Fondamenta** (legale/security/ops/supporto/customer-success/onboarding).
 
+> 🗂️ **La stessa matrice vive come dato** in `cervello/archetipi-senior.json` (11/12/2026, AR-290): lì ogni senior ha archetipo, output_facing e accesso, e i guardiani leggono quel file. Se cambi una cella qui, cambiala lì: la prova `cervello/test/gusto-di-nicola-nei-dati.test.mjs` diventa rossa se le due copie divergono.
+
 | Vettore | AD | Soldi | Analitici | Tech | Fondamenta |
 |---|:--:|:--:|:--:|:--:|:--:|
 | **Universali** | | | | | |

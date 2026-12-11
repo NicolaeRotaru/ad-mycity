@@ -539,6 +539,21 @@ if command -v node >/dev/null 2>&1; then
   _hks_out="$(node "$SCRIPT_DIR/housekeeping-stato.mjs" 2>&1)"; _hks_rc=$?
   printf '%s\n' "$_hks_out" | esito_righe 2
   [ "$_hks_rc" -eq 2 ] && echo "[$(ts)] ⚠️  AR-847: lo spostamento di STATO.md non ha riconosciuto la forma del file (rc=2) — il file cresce e nessuno lo alleggerisce piu'." >&2
+  # AR-561 (seconda metà, cantiere dell'11/12/2026): STATO, SALA-OPERATIVA e RITMO ruotano da soli.
+  # I blocchi più vecchi vanno in Storico/ con un rimando nel file vivo: niente si cancella. L'esito si
+  # legge invece di seppellirlo: rc diverso da zero vuol dire che la rotazione non è riuscita.
+  _ruota_out="$(node "$SCRIPT_DIR/peso-contesto.mjs" --ruota 2>&1)"; _ruota_rc=$?
+  printf '%s\n' "$_ruota_out" | esito_righe 3
+  [ "$_ruota_rc" -ne 0 ] && echo "[$(ts)] ⚠️  AR-561: la rotazione dei file di memoria non è riuscita (rc=$_ruota_rc) — STATO, SALA o RITMO tornano a crescere senza che nessuno li alleggerisca." >&2
+  # AR-411 (cantiere dell'11/12/2026): una card aperta che cambia identità senza essere stata decisa
+  # stacca la firma di Nicola dalla card giusta. Il guardiano confronta le identità con la foto di prima.
+  _ident_out="$(node "$SCRIPT_DIR/consenso-azione.mjs" identita 2>&1)"; _ident_rc=$?
+  printf '%s\n' "$_ident_out" | esito_righe 3
+  [ "$_ident_rc" -ne 0 ] && echo "[$(ts)] ⚠️  AR-411: una card in coda ha cambiato identità senza essere stata decisa (rc=$_ident_rc) — una firma rischia di valere per la card sbagliata." >&2
+  # AR-746: quando arriva una misura vera della spesa, il tetto sulla quota di giri stimati scende.
+  _tetto_out="$(node "$SCRIPT_DIR/costo-ai.mjs" --tetto-misura --aggiorna 2>&1)"; _tetto_rc=$?
+  printf '%s\n' "$_tetto_out" | esito_righe 2
+  [ "$_tetto_rc" -ne 0 ] && echo "[$(ts)] ⚠️  AR-746: la quota dei giri con la spesa solo stimata ha superato il suo tetto (rc=$_tetto_rc)." >&2
   echo "[$(ts)] Sonda chiusura-loop quaderni (AR-009)..."
   node "$SCRIPT_DIR/chiusura-loop.mjs" --sonda 2>&1 | esito_righe 4 || true
   # PZ-008 (piano "chiudi i loop"): GATE chiusura-loop — chi ha scritto FATTO in Sala OGGI deve avere

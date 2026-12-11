@@ -126,9 +126,9 @@
       "verifica": {
         "tipo": "comando",
         "comando": "node cervello/test/occhio-guasto-senza-card.test.mjs",
-        "nota": "sul registro VERO dei sensori (sito_uptime cieco da 219 giri) e su una coda finta: il guardiano dei sensori spenti esce rosso e nomina il sito; con --accoda scrive UNA card con la marca sensore-cieco:sito_uptime e torna verde senza ripetersi; il nome scritto per caso in un'altra card non basta; la sentinella dei dati alza il rosso"
+        "nota": "sul registro VERO (sito_uptime cieco da 219 giri, conto fermo dal 16/11) il guardiano esce rosso, con --accoda scrive UNA card col titolo «Controlla se il sito dei negozi risponde: il controllo è fermo dal 16/11» e non «non risponde da 219 giri»; con un registro di adesso scrive il titolo rosso «non risponde da 12 giri»; un registro non riscritto da ore rende vecchia la misura anche senza la nota «non misurato qui»"
       },
-      "nota_fix": "Cosa era rotto: il sito dei negozi era in 503 da oltre cento giri (oggi il registro dice 219, ultima misura il 16/11) e nessuno lo portava in coda. La sentinella della cecità guardava solo i sensori «dati». Il guardiano dei sensori spenti scartava i ciechi scrivendo «li vede la sentinella cecità», che non li vedeva. Cosa ho cambiato: la decisione pura cecitaOrfane in cervello/regole-sensori.mjs. Un sensore cieco da almeno 10 giri, di qualunque classe, senza una card con la sua marca in coda, è un buco. sensori-spenti-check.mjs ora è rosso per quel buco. Con --accoda, che il giro gli passa già, scrive una card per guasto. La card dice anche la data dell'ultima misura: una fotografia vecchia non deve passare per lo stato di adesso. La frase falsa «li vede la sentinella cecità» è sparita. La sentinella dei dati ha la regola M2-ter, rossa, per lo stesso caso. La visita della salute vede il rosso attraverso il controllo sensori.spenti, che esegue quello stesso guardiano. Cosa resta fuori: la card vera non è ancora in AZIONI-IN-ATTESA.md. La scrive il primo giro, oppure `node cervello/sensori-spenti-check.mjs --accoda`, che io non ho lanciato sulla coda vera perché la coda non è nel mio territorio. Fino ad allora cervello/test/una-card-una-volta-sola.test.mjs (caso «sul mondo VERO il guardiano è verde») esce rosso per un motivo vero.",
+      "nota_fix": "Cosa era rotto: il sito dei negozi era in 503 da oltre cento giri (oggi il registro dice 219, ultima misura il 16/11) e nessuno lo portava in coda. La sentinella della cecità guardava solo i sensori «dati». Il guardiano dei sensori spenti scartava i ciechi scrivendo «li vede la sentinella cecità», che non li vedeva. Cosa ho cambiato: la decisione pura cecitaOrfane in cervello/regole-sensori.mjs. Un sensore cieco da almeno 10 giri, di qualunque classe, senza una card con la sua marca in coda, è un buco. sensori-spenti-check.mjs ora è rosso per quel buco. Con --accoda, che il giro gli passa già, scrive una card per guasto. La card dice anche la data dell'ultima misura: una fotografia vecchia non deve passare per lo stato di adesso. La frase falsa «li vede la sentinella cecità» è sparita. La sentinella dei dati ha la regola M2-ter, rossa, per lo stesso caso. La visita della salute vede il rosso attraverso il controllo sensori.spenti, che esegue quello stesso guardiano. Cosa resta fuori: la card vera non è ancora in AZIONI-IN-ATTESA.md. La scrive il primo giro, oppure `node cervello/sensori-spenti-check.mjs --accoda`, che io non ho lanciato sulla coda vera perché la coda non è nel mio territorio. Fino ad allora cervello/test/una-card-una-volta-sola.test.mjs (caso «sul mondo VERO il guardiano è verde») esce rosso per un motivo vero. GIRO 2, dopo la segnalazione della regista. La card esagerava nel titolo: «Il sito dei negozi non risponde da 219 giri», mentre il conto era fermo dal 16/11 (mancava MARKETPLACE_SITE_URL) e quel giorno la Sala diceva che il sito rispondeva 200. Il corpo lo diceva, il titolo no. Cosa ho cambiato: titoloCardGuasto() in regole-sensori.mjs, pura. Quando l'ultima misura è vecchia il titolo dice «Controlla se il sito dei negozi risponde: il controllo è fermo dal 16/11», la card è 🟡 e non 🔴, e il corpo dice che oggi il servizio potrebbe essere tornato su. «Vecchia» ha due prove possibili: la nota «non misurato qui» sul sensore, oppure il registro intero non riscritto da più di 3 ore (le 3 ore di M2-bis). La seconda serve quando non gira proprio nessuno. Lo stesso titolo e lo stesso colore valgono per l'evento della sentinella dei dati. La card #339 corretta a mano dalla regista resta com'è: la sua marca è già in coda, quindi il guardiano non ne scrive un'altra.",
       "mutanti": [
         {
           "file": "cervello/regole-sensori.mjs",
@@ -139,23 +139,47 @@
           "perche_conta": "la parola invece della card: un rosso senza padrone tornerebbe muto"
         },
         {
-          "file": "cervello/sensori-spenti-check.mjs",
-          "cerca": "  const orfani = cecitaOrfane(sensori, testoCoda);",
-          "sostituisci": "  const orfani = [];",
-          "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
-          "nome": "il guardiano dei sensori spenti torna a scartare i guasti",
-          "perche_conta": "è il guardiano chiamato dal giro con --accoda: senza, la card del sito giù non nasce"
-        },
-        {
           "file": "cervello/sentinella-dati.mjs",
           "cerca": "    const ev = eventoCecitaOrfana(s.occhi_guasti_orfani);",
           "sostituisci": "    const ev = null;",
           "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
           "nome": "la sentinella dei dati torna a non vedere l'occhio guasto senza card",
           "perche_conta": "M2 guarda solo i sensori dati: l'uptime del sito tornerebbe invisibile"
+        },
+        {
+          "file": "cervello/sensori-spenti-check.mjs",
+          "cerca": "  const orfani = cecitaOrfane(sensori, testoCoda, { aggiornato: cecita.aggiornato });",
+          "sostituisci": "  const orfani = [];",
+          "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
+          "nome": "il guardiano dei sensori spenti torna a scartare i guasti",
+          "perche_conta": "è il guardiano chiamato dal giro con --accoda: senza, la card del sito non nasce"
+        },
+        {
+          "file": "cervello/regole-sensori.mjs",
+          "cerca": "  if (o?.misura_vecchia) {",
+          "sostituisci": "  if (false) {",
+          "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
+          "nome": "il titolo torna a dire «non risponde da 219 giri» quando il controllo è fermo",
+          "perche_conta": "il titolo è il testo grosso che Nicola legge: direbbe giù un sito che nessuno misura dal 16/11"
+        },
+        {
+          "file": "cervello/regole-sensori.mjs",
+          "cerca": ": registroVecchio,",
+          "sostituisci": ": null,",
+          "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
+          "nome": "un registro non riscritto da ore torna a passare per una misura di adesso",
+          "perche_conta": "senza la nota «non misurato qui» il conto fermo tornerebbe a sembrare vivo"
+        },
+        {
+          "file": "cervello/sensori-spenti-check.mjs",
+          "cerca": "${titoloCardGuasto(o)} · ⏳ accodata",
+          "sostituisci": "${titoloCardGuasto({ ...o, misura_vecchia: null })} · ⏳ accodata",
+          "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
+          "nome": "il generatore della card ignora che la misura è ferma",
+          "perche_conta": "è il punto che la regista ha dovuto correggere a mano nella card #339"
         }
       ],
-      "non_vacuita": "provate a mano: la marca della card sostituita dal nome nudo (la parola invece della card), gli orfani azzerati in sensori-spenti-check.mjs, la regola M2-ter spenta in sentinella-dati.mjs. Test 1 tutte e tre le volte."
+      "non_vacuita": "provate a mano: la marca della card sostituita dal nome nudo (la parola invece della card), gli orfani azzerati in sensori-spenti-check.mjs, la regola M2-ter spenta in sentinella-dati.mjs. Test 1 tutte e tre le volte. Giro 2: il test nuovo, lanciato su regole-sensori.mjs e sensori-spenti-check.mjs di HEAD, esce 1. Provate a mano anche le quattro mutazioni nuove: il ramo «controllo fermo» del titolo spento, il registro vecchio che torna a passare per una misura di adesso, il generatore che ignora la misura ferma, gli orfani azzerati. Test 1 tutte e quattro le volte."
     },
     {
       "id": "AR-190",
@@ -303,17 +327,49 @@
       "verifica": {
         "tipo": "comando",
         "comando": "node cervello/test/forzature-nel-referto.test.mjs",
-        "nota": "esegue il controllo nuovo cervello.forzature con l'uscita di `cancelli-commit.mjs rapporto --json` iniettata: una forzatura recente è un rosso col numero, solo vecchie è verde col totale, registro illeggibile è ⚪; il numero entra nel riassunto di salute.json e nel suo storico"
+        "nota": "mette in scena la copia NUOVA (il comando vero su una cartella git senza registro): senza specchio il controllo è ⚪ e non scrive nessun numero nel referto; con uno specchio in memoria che ha visto 57a2855fc forzato stamattina è rosso; la visita copia il conto della copia nello specchio; col codice di prima i primi tre casi sono rossi"
       },
-      "nota_fix": "Cosa era rotto: il conto dei commit forzati viveva solo in .git/registro-cancelli.log. Non usciva dalla macchina che lo scrive e ripartiva da zero a ogni clone. Esisteva già uno «specchio» (rapporto --specchio), ma nessuno lo chiamava. Cosa ho cambiato in salute.mjs, senza toccare giro.sh come chiesto: il controllo nuovo cervello.forzature esegue `node cervello/cancelli-commit.mjs rapporto --json`. Dice sempre il totale. È rosso solo per le forzature degli ultimi 7 giorni, perché una forzatura di tre mesi fa resterebbe accesa per sempre. Il numero entra nel riassunto della visita come commit_forzati, con recenti, totale e visti, e quindi anche nello storico di salute.json, che viaggia con la memoria. cancelli-commit.mjs non è cambiato: il rapporto JSON esisteva già. Oggi questa copia ha 1 forzatura, del 2026-12-11 alle 09:15 (commit 57a2855fc).",
+      "nota_fix": "Cosa era rotto: il conto dei commit forzati viveva solo in .git/registro-cancelli.log. Non usciva dalla macchina che lo scrive e ripartiva da zero a ogni clone. Esisteva già uno «specchio» (rapporto --specchio), ma nessuno lo chiamava. Cosa ho cambiato in salute.mjs, senza toccare giro.sh come chiesto: il controllo nuovo cervello.forzature esegue `node cervello/cancelli-commit.mjs rapporto --json`. Dice sempre il totale. È rosso solo per le forzature degli ultimi 7 giorni, perché una forzatura di tre mesi fa resterebbe accesa per sempre. Il numero entra nel riassunto della visita come commit_forzati, con recenti, totale e visti, e quindi anche nello storico di salute.json, che viaggia con la memoria. cancelli-commit.mjs non è cambiato: il rapporto JSON esisteva già. Oggi questa copia ha 1 forzatura, del 2026-12-11 alle 09:15 (commit 57a2855fc). GIRO 2, dopo la bocciatura della lente A. Il collaudo ha trovato il buco: in una copia nuova (worktree, sessione cloud, oggi il caso normale) il registro in .git non c'è. Il rapporto rispondeva «0 commit visti» e il controllo era VERDE, con 57a2855fc forzato quella mattina. Era la malattia del lotto dentro la mia stessa cura. Cosa ho cambiato: zero commit visti, sia in questa copia sia nello specchio, adesso è ⚪ e mai verde. Un ⚪ non scrive nessun numero nel referto: prima la condizione era `dati.letto`, adesso è «esito ok o rotto». La visita lancia `cancelli-commit.mjs rapporto --json --specchio MyCity-Vault/90-Memoria-AI/auto-coscienza/cancelli-commit.json --macchina <casa>`: così il conto di questa copia si copia nello specchio, che viaggia con la memoria. Poi la visita legge lo specchio. Una copia nuova vede quindi le forzature viste dalle altre copie, contate una volta sola. cancelli-commit.mjs non è cambiato. Lo specchio in memoria non esiste ancora: lo crea la prima visita vera. Fino ad allora, da una copia nuova il controllo dice ⚪, che è la verità.",
       "mutanti": [
         {
           "file": "cervello/salute.mjs",
-          "cerca": "  if (forzature?.dati?.letto) {",
+          "cerca": "  if (vistiLocale === 0 && vistiSpecchio === 0 && forzatiSpecchio.length === 0) {",
+          "sostituisci": "  if (false) {",
+          "test": "cervello/test/forzature-nel-referto.test.mjs",
+          "nome": "la copia nuova senza registro torna a dire «zero forzature» in verde",
+          "perche_conta": "è il caso bocciato dal collaudo: 0 commit visti letti come 0 commit forzati, con 57a2855fc forzato quella mattina"
+        },
+        {
+          "file": "cervello/salute.mjs",
+          "cerca": "  if (forzature?.esito === \"ok\" || forzature?.esito === \"rotto\") {",
           "sostituisci": "  if (false) {",
           "test": "cervello/test/forzature-nel-referto.test.mjs",
           "nome": "il numero dei commit forzati non entra più nel referto",
           "perche_conta": "il conto tornerebbe a vivere solo dentro .git"
+        },
+        {
+          "file": "cervello/salute.mjs",
+          "cerca": "  if (forzature?.esito === \"ok\" || forzature?.esito === \"rotto\") {",
+          "sostituisci": "  if (forzature?.dati) {",
+          "test": "cervello/test/forzature-nel-referto.test.mjs",
+          "nome": "un conto cieco scrive comunque un numero nel referto",
+          "perche_conta": "il ⚪ diventerebbe «0 forzati» nel riassunto e nello storico: la stessa bugia, un piano più giù"
+        },
+        {
+          "file": "cervello/salute.mjs",
+          "cerca": "        ...giudicaForzature(r, { specchio: leggi(specchio), adessoMs }),",
+          "sostituisci": "        ...giudicaForzature(r, { specchio: null, adessoMs }),",
+          "test": "cervello/test/forzature-nel-referto.test.mjs",
+          "nome": "la visita smette di leggere lo specchio in memoria",
+          "perche_conta": "una copia nuova non vedrebbe più le forzature viste dalle altre copie"
+        },
+        {
+          "file": "cervello/salute.mjs",
+          "cerca": "      const r = esegui(\"cancelli-commit.mjs\", [\"rapporto\", \"--json\", \"--specchio\", specchio, \"--macchina\", CASA], 30_000);",
+          "sostituisci": "      const r = esegui(\"cancelli-commit.mjs\", [\"rapporto\", \"--json\"], 30_000);",
+          "test": "cervello/test/forzature-nel-referto.test.mjs",
+          "nome": "la visita smette di copiare il conto nello specchio",
+          "perche_conta": "il numero di questa copia resterebbe dentro .git e nessun'altra copia lo vedrebbe"
         },
         {
           "file": "cervello/salute.mjs",
@@ -324,11 +380,28 @@
           "perche_conta": "la forzatura resterebbe una riga che nessuno nota"
         }
       ],
-      "non_vacuita": "provate a mano: il numero tolto dal riassunto del referto, e il ramo rosso delle forzature recenti spento. Test 1 tutte e due le volte."
+      "non_vacuita": "Il test nuovo l'ho lanciato sul salute.mjs di HEAD (8bb464b13, la versione bocciata): esce 1, con rossi i casi 1, 2 e 3 (copia nuova verde, specchio ignorato, specchio mai scritto). Poi ho provato a mano le sei mutazioni del giro 2: ⚪ spento, numero tolto dal referto, ⚪ che scrive un numero, specchio non letto, specchio non scritto, forzatura recente non rossa. Il test è uscito 1 tutte e sei le volte, e 0 a codice rimesso."
     }
   ],
-  "mutanti_da_aggiornare": [],
-  "mutanti_controllati": "37 voci di cervello/mutanti.json puntano ai file che ho toccato (sentinella-dati, sensore-cassa, sensori-spenti-check, salute, sonda-volano, auto-fix, cancelli-commit): tutte e 37 trovano ancora il loro `cerca`, una volta sola. In sensori-spenti-check.mjs ho spostato il calcolo del numero della card in una funzione numeroNuovo() lasciando identiche, e uniche, le due righe che i mutanti di AR-751/AR-779 cercano.",
+  "mutanti_da_aggiornare": [
+    {
+      "difetto": "AR-588",
+      "file": "cervello/sensori-spenti-check.mjs",
+      "cerca_vecchio": "  const orfani = cecitaOrfane(sensori, testoCoda);",
+      "cerca_nuovo": "  const orfani = cecitaOrfane(sensori, testoCoda, { aggiornato: cecita.aggiornato });",
+      "sostituisci_nuovo": "  const orfani = [];",
+      "test": "cervello/test/occhio-guasto-senza-card.test.mjs"
+    },
+    {
+      "difetto": "AR-742",
+      "file": "cervello/salute.mjs",
+      "cerca_vecchio": "  if (forzature?.dati?.letto) {",
+      "cerca_nuovo": "  if (forzature?.esito === \"ok\" || forzature?.esito === \"rotto\") {",
+      "sostituisci_nuovo": "  if (false) {",
+      "test": "cervello/test/forzature-nel-referto.test.mjs"
+    }
+  ],
+  "mutanti_controllati": "Giro 2: 62 voci di cervello/mutanti.json puntano ai miei file. 60 trovano il loro `cerca`; le 2 spostate da me sono in mutanti_da_aggiornare, ognuna con il pezzo nuovo provato a mano (test rosso col pezzo rotto, verde rimesso).",
   "serve_alla_regista": {
     "AR-190 — kpi-registro.json (territorio di altri), in `kpi`": {
       "id": "burn-stimato-sensore",
@@ -366,8 +439,9 @@
       }
     ],
     "AR-190 — MyCity-Vault/07-Agenti/GLOSSARIO-KPI.md (territorio di altri), riga da mettere dopo «burn mensile (sensore del giro)»": "| **burn mensile stimato (sensore del giro)** | la somma delle voci di `cervello/abbonamenti.json` che il registro dei fatti conferma ancora (la frase citata, con il suo importo, deve comparire nel fatto); più la spesa per l'IA in euro solo se `costo-ai.json` la porta. Non entra mai nel runway (`cervello/sensore-cassa.mjs` → `burnStimato`) | una stima con fonte, non una dichiarazione: serve a fare la domanda a Nicola | aggiunta il 2026-12-11, da confermare da Nicola |",
-    "AR-588 — dopo aver ricucito": "lancia una volta `node cervello/sensori-spenti-check.mjs --accoda` (lo fa anche il primo giro): scrive in AZIONI-IN-ATTESA.md la card del sito che non risponde. Finché non c'è, cervello/test/una-card-una-volta-sola.test.mjs (caso «sul mondo VERO il guardiano è verde») è rosso per un motivo vero.",
-    "rossi visti nei test esistenti che NON sono di questa corsia": "freni-senza-fonte, guardiani-in-bacheca (giro.sh modificato da un'altra corsia), guardiano-mai-messo-di-guardia (freno-ricerca.mjs, file nuovo di un'altra corsia), prove-a-due-versi caso AR-158 (riparato da un'altra corsia: la prova «a due versi» si aspetta ancora il difetto)."
+    "AR-588 — dopo aver ricucito": "la card #339 è già in coda (corretta a mano dalla regista): con la sua marca il guardiano non ne scrive un'altra. Le prossime card di un controllo fermo nascono già col titolo giusto.",
+    "rossi visti nei test esistenti che NON sono di questa corsia": "freni-senza-fonte, guardiani-in-bacheca (giro.sh modificato da un'altra corsia), guardiano-mai-messo-di-guardia (freno-ricerca.mjs, file nuovo di un'altra corsia), prove-a-due-versi caso AR-158 (riparato da un'altra corsia: la prova «a due versi» si aspetta ancora il difetto). Giro 2: misura-che-non-sporca caso ⑲ (scrittori crudi del vault 50 > tetto 49). I miei file non hanno nessun writeFileSync nuovo: sonda-volano, sensore-cassa e sentinella-fonti ne avevano già quanti ne hanno ora. I modificati della lista sono consenso-azione, costo-ai, peso-contesto, sentinella-budget e sorvegliante, di altre corsie.",
+    "AR-742 — dopo aver ricucito": "niente da lanciare: lo specchio MyCity-Vault/90-Memoria-AI/auto-coscienza/cancelli-commit.json lo crea la prima visita vera (node cervello/salute.mjs). Va committato con la memoria, perché è il suo scopo."
   },
   "nati": [
     {

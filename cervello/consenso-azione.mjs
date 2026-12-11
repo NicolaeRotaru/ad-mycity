@@ -30,58 +30,29 @@ const ALLOWLIST = process.env.MANI_ALLOWLIST_FILE || fileURLToPath(new URL("./ma
 const BUDGET = process.env.BUDGET_REPARTI_FILE || fileURLToPath(new URL("../MyCity-Vault/05-Soldi-Rischi/budget-reparti.json", import.meta.url));
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Codici casella — MIRROR 1:1 di pannello/src/lib/azioni-attesa.ts (idSezione + codiceAzione +
-// parseHeading). Tenuti identici così il codice #A42 che l'esecutore calcola combacia con quello
-// che Nicola vede sul Pannello. Anti-drift: cervello/test/consenso-azione.bats pinza gli output.
-const DATA_RE = /\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2})?/;
+// AR-411 — L'IDENTITÀ DELLA CARD NON È PIÙ UNA COPIA A MANO.
+//
+// Qui c'era un «MIRROR 1:1» di pannello/src/lib/azioni-attesa.ts (idSezione + codiceAzione +
+// parseHeading), tenuto uguale da un commento. E l'id nasceva dal TITOLO: bastava che la macchina
+// ritoccasse un timbro e la card diventava un'altra, con la firma di Nicola appesa al vecchio id.
+// Adesso le due metà importano lo stesso modulo: l'id che il Pannello usa per registrare la firma è,
+// per costruzione, quello che l'esecutore cerca. `idSezione` resta esportato col suo nome di sempre
+// (è l'impronta del titolo, che vale ancora per le card nate prima del ponte).
+import {
+  cartelliniDoppi,
+  celleCard,
+  codiceAzione,
+  hashTitolo,
+  idCard,
+  identitaCambiate,
+  identitaCondivise,
+  parseHeading,
+} from "../pannello/src/lib/identita-card.mjs";
 
-export function idSezione(data, reparto, titolo) {
-  const s = `${data}|${reparto}|${titolo}`;
-  let h = 0;
-  for (let i = 0; i < s.length; i++) h = (Math.imul(31, h) + s.charCodeAt(i)) | 0;
-  return "S" + (h >>> 0).toString(36);
-}
+import { repartoInStop } from "./tetto-budget.mjs";
 
-export function codiceAzione(id) {
-  let h = 0;
-  const s = id || "";
-  for (let i = 0; i < s.length; i++) h = (Math.imul(131, h) + s.charCodeAt(i)) | 0;
-  const u = h >>> 0;
-  const lettera = String.fromCharCode(65 + (u % 26)); // A-Z
-  const numero = Math.floor(u / 26) % 100; // 00-99
-  return `#${lettera}${String(numero).padStart(2, "0")}`;
-}
-
-function parseHeading(heading) {
-  const h = heading.replace(/^#{2,3}\s+/, "").trim();
-  const parti = h.split("·").map((p) => p.trim());
-  let data = "";
-  let reparto = "";
-  const resto = [];
-  for (const p of parti) {
-    if (!data && DATA_RE.test(p) && /^\d{4}-\d{2}-\d{2}/.test(p)) {
-      data = (p.match(DATA_RE) || [""])[0];
-    } else if (!data && /(?:accodat|refresh)/i.test(p) && DATA_RE.test(p)) {
-      // «⏳ accodata …»: data di nascita in un pezzo etichettato (mirror 1:1 del Pannello —
-      // se questa riga divergesse, l'id calcolato qui non troverebbe più la firma del Pannello).
-      data = (p.match(DATA_RE) || [""])[0];
-      resto.push(p);
-    } else if (!reparto && p.startsWith("@")) {
-      reparto = p.replace(/^@/, "");
-    } else {
-      resto.push(p);
-    }
-  }
-  let titolo = resto.join(" · ").trim();
-  if (!reparto) {
-    const m = titolo.match(/@([a-z0-9-]+)/i) || titolo.match(/\(@?([a-z]+-[a-z]+)\)/);
-    if (m) reparto = m[1];
-  }
-  titolo = titolo.replace(/^[🟢🟡🔴⚠️✅❌️]+\s*/u, "").trim();
-  // Il numero fisso della card («#41 — …»): letto senza toglierlo dal titolo (mirror del Pannello).
-  const mNum = titolo.match(/^#(\d+)\s*[—–-]\s/);
-  return { data, reparto, titolo, cartellino: mNum ? mNum[1] : "" };
-}
+export { codiceAzione, idCard, cartelliniDoppi };
+export const idSezione = hashTitolo;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Lettura + parsing della coda in blocchi ## / ###.
@@ -139,14 +110,20 @@ export function cercaInCoda(md, azioneId, perche = "") {
 }
 
 export function blocchiCoda(md) {
-  const righe = (md || "").split("\n");
+  // Come il Pannello: quello che sta in un commento HTML è un esempio, non una card. Prima il Pannello
+  // lo scartava e l'esecutore no — e un esempio commentato poteva essere «trovato» da un invio.
+  const testo = String(md || "");
+  const righe = testo.replace(/<!--[\s\S]*?-->/g, "").split("\n");
+  // AR-411: un numero che compare due volte non identifica niente. Si conta sul file intero, con la
+  // stessa funzione del Pannello, così le due metà arrivano allo stesso id.
+  const doppi = cartelliniDoppi(testo);
   const out = [];
   let cur = null;
   const chiudi = () => {
     if (!cur) return;
     const blocco = cur.heading + "\n" + cur.corpo.join("\n");
     const { data, reparto, titolo, cartellino } = parseHeading(cur.heading);
-    const id = idSezione(data, reparto, titolo);
+    const id = idCard({ data, reparto, titolo, cartellino }, doppi);
     // AR-208 — il reparto viaggia col blocco: serviva già per l'id, ma veniva buttato via subito
     // dopo. Senza, il cancello non può sapere DI CHI è l'azione, e uno stop per reparto non ha
     // niente su cui applicarsi.
@@ -168,12 +145,10 @@ export function blocchiCoda(md) {
   // nessuna casella. La prima colonna è il numero, la quarta il titolo — stesse celle che legge
   // `parseTabella` nel Pannello.
   for (const r of righe) {
-    const m = r.match(/^\|\s*(\d+)\s*\|/);
-    if (!m) continue;
-    const celle = r.split("|").slice(1, -1).map((c) => c.trim());
-    if (celle.length < 8) continue;
-    const id = idSezione(celle[1], celle[2], celle[3]);
-    out.push({ heading: r, blocco: r, id, code: codiceAzione(id), cartellino: m[1], reparto: String(celle[2] || "").replace(/^@/, "") });
+    const celle = celleCard(r);
+    if (!celle) continue;
+    const id = idCard({ data: celle[1], reparto: celle[2], titolo: celle[3], cartellino: celle[0] }, doppi);
+    out.push({ heading: r, blocco: r, id, code: codiceAzione(id), cartellino: celle[0], reparto: String(celle[2] || "").replace(/^@/, "") });
   }
   return out;
 }
@@ -214,7 +189,13 @@ export function trovaAzione(md, azioneId) {
   for (const b of blocchi) {
     if (raw === b.id) return b;
     if (nc === normCode(b.code)) return b;
-    if (num && b.cartellino && num === b.cartellino) return b;
+  }
+  // AR-411 — il numero fisso apre UNA card sola. Se due card portano lo stesso numero, «ok 339» non
+  // sa quale delle due Nicola intende: prima vinceva la prima trovata, cioè una firma poteva andare a
+  // una card scelta dall'ordine del file. Ambiguo = non trovato = niente parte.
+  if (num) {
+    const conQuelNumero = blocchi.filter((b) => b.cartellino && b.cartellino === num);
+    if (conQuelNumero.length === 1) return conQuelNumero[0];
   }
   return null;
 }
@@ -316,37 +297,10 @@ export async function pausaAttiva() {
 // qualunque cosa — anche firmata. È la (a) del fix, ed è la metà che rende vera l'altra: finché
 // nessuno LEGGE il verdetto, misurarlo meglio non cambia niente.
 //
-// La regola è la stessa della sentinella (speso ≥ soglia × budget, e speso > 0): due copie di un
-// freno non sono un freno, quindi la casa definitiva è un modulo solo — ma `sentinella-budget.mjs`
-// è fuori dal territorio di questa corsia e la fusione va chiesta all'AD.
-
-/**
- * Un reparto è in stop? Pura: riceve il registro già letto.
- * @returns {{stop:boolean, motivo:string, misurabile:boolean}}
- */
-export function repartoInStop(registro, reparto) {
-  const nome = String(reparto || "").trim();
-  if (!nome) return { stop: false, misurabile: false, motivo: "azione senza reparto dichiarato: il tetto di spesa non ha su cosa applicarsi" };
-  if (registro == null) {
-    // Un registro dei budget che non si legge NON è un registro senza sfori. È il tetto dei soldi:
-    // al buio si sta fermi. Stessa scelta della PAUSA qui sopra.
-    return { stop: true, misurabile: false, motivo: `budget dei reparti non leggibile → fail-closed: nessuna spesa parte al buio` };
-  }
-  const r = (registro.reparti || {})[nome];
-  if (!r) return { stop: false, misurabile: false, motivo: `reparto "${nome}" non ha un budget dichiarato: niente tetto, niente stop` };
-  const soglia = Number(registro.soglia_stop ?? 1) || 1;
-  const budget = Number(r.budget) || 0;
-  const speso = Number(r.speso) || 0;
-  const usato = budget > 0 ? speso / budget : speso > 0 ? Infinity : 0;
-  if (usato >= soglia && speso > 0) {
-    return {
-      stop: true,
-      misurabile: true,
-      motivo: `reparto "${nome}" in STOP budget: speso ${speso}€ su ${budget}€ (tetto al ${Math.round(soglia * 100)}%) → non parte niente, nemmeno firmato, finché Nicola non rialza il tetto`,
-    };
-  }
-  return { stop: false, misurabile: true, motivo: `reparto "${nome}" sotto il tetto (${speso}€ / ${budget}€)` };
-}
+// AR-741 — la regola (speso ≥ soglia × budget, e speso > 0) vive in `tetto-budget.mjs`, la stessa
+// che usa la sentinella. Qui c'era una seconda copia, e già leggeva la soglia in un altro modo: con
+// `"soglia_stop": 0` la sentinella diceva STOP e questo cancello lasciava partire la spesa.
+export { repartoInStop };
 
 function leggiBudget() {
   try {
@@ -525,4 +479,116 @@ export async function consensoInvio({ azioneId, canale, destinatario }) {
   if (!a.ok) return { live: false, motivo: a.motivo };
 
   return { live: true, motivo: `consenso OK (${dove}, destinatario sbloccato, pausa off)` };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AR-411 (c) — IL GUARDIANO DELL'IDENTITÀ DELLE CARD.
+//
+// Il difetto non dava errori: una card che cambiava identità sembrava semplicemente una card nuova,
+// e la vecchia firma restava appesa a un id che non esisteva più. Nessuno confrontava gli id di ieri
+// con quelli di oggi. Questo pezzo lo fa: tiene una foto «numero della card → id» e a ogni giro
+// guarda le card ancora in coda.
+//   · una card col suo numero che ha cambiato id               → rosso (la firma si è staccata);
+//   · due card diverse con lo stesso id                        → rosso (una firma ne aprirebbe due);
+//   · lo stesso numero su due card                             → rosso (il numero non identifica più).
+// Quando è rosso NON aggiorna la foto: resta rosso finché il titolo non torna com'era o qualcuno
+// accetta il cambio con un motivo scritto (`--accetta <numero> --perche "…"`), che resta a verbale.
+//
+// Uso:  node cervello/consenso-azione.mjs identita            (exit 0 verde · 1 rosso · 2 cieco)
+//       node cervello/consenso-azione.mjs identita --accetta 312 --perche "riscritta da Nicola il …"
+
+const FOTO_IDENTITA =
+  process.env.IDENTITA_CARD_FILE ||
+  fileURLToPath(new URL("../MyCity-Vault/90-Memoria-AI/auto-coscienza/identita-card.json", import.meta.url));
+
+/**
+ * La verifica, pura: dal testo della coda e dalla foto precedente al verdetto.
+ * @param {string} md la coda
+ * @param {{carte?: Record<string,string>, accettate?: Record<string,{id:string}>}|null} foto
+ */
+export function verificaIdentita(md, foto) {
+  const numerate = blocchiCoda(md).filter((b) => b.cartellino);
+  const attuali = {};
+  for (const b of numerate) attuali[b.cartellino] = b.id;
+  const accettate = {};
+  for (const [n, v] of Object.entries(foto?.accettate || {})) accettate[n] = v?.id;
+  const adesso = numerate.map((b) => ({ cartellino: b.cartellino, id: b.id, titolo: parseHeading(b.heading).titolo }));
+  const cambiate = foto?.carte ? identitaCambiate(foto.carte, adesso, accettate) : [];
+  const condivise = identitaCondivise(adesso);
+  const doppi = [...cartelliniDoppi(md)];
+  return { numerate: numerate.length, attuali, cambiate, condivise, doppi, prima: !foto?.carte };
+}
+
+function oraPiacenza() {
+  const p = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false,
+  }).formatToParts(new Date());
+  const g = (t) => p.find((x) => x.type === t)?.value || "";
+  return `${g("year")}-${g("month")}-${g("day")} ${g("hour") === "24" ? "00" : g("hour")}:${g("minute")}`;
+}
+
+function cliIdentita(argv) {
+  const { md, perche } = leggiCodaConMotivo();
+  if (md == null) {
+    console.error(`⚪ CIECO — la coda non si legge (${perche}): non posso dire se una card ha cambiato identità.`);
+    return 2;
+  }
+  let foto = null;
+  try {
+    foto = JSON.parse(fs.readFileSync(FOTO_IDENTITA, "utf8"));
+  } catch (e) {
+    if (e?.code !== "ENOENT") {
+      console.error(`⚪ CIECO — la foto delle identità non si legge (${e?.code || e?.message}): non la riscrivo al buio.`);
+      return 2;
+    }
+  }
+  const i = argv.indexOf("--accetta");
+  if (i >= 0) {
+    const n = String(argv[i + 1] || "").replace(/^#/, "");
+    const j = argv.indexOf("--perche");
+    const motivo = j >= 0 ? String(argv[j + 1] || "").trim() : "";
+    const v = verificaIdentita(md, foto);
+    if (!n || !v.attuali[n] || motivo.length < 10) {
+      console.error("❌ Serve il numero di una card in coda e un motivo vero: --accetta <numero> --perche \"…\" (almeno 10 caratteri).");
+      return 2;
+    }
+    const nuova = { ...(foto || {}), carte: { ...(foto?.carte || {}), [n]: v.attuali[n] } };
+    nuova.accettate = { ...(foto?.accettate || {}), [n]: { id: v.attuali[n], da: foto?.carte?.[n] || "", perche: motivo, quando: oraPiacenza() } };
+    fs.writeFileSync(FOTO_IDENTITA, JSON.stringify(nuova, null, 2) + "\n");
+    console.log(`✅ card #${n}: nuova identità ${v.attuali[n]} accettata, con il motivo a verbale.`);
+    return 0;
+  }
+  const v = verificaIdentita(md, foto);
+  if (!v.numerate) {
+    console.log("⚪ nessuna card numerata in coda: niente da confrontare (non è un verde).");
+    return 0;
+  }
+  const rossi = [];
+  for (const c of v.cambiate) rossi.push(`card #${c.cartellino} ha cambiato identità (${c.da} → ${c.a}): la firma o la decisione sotto il vecchio id non vale più per lei — «${c.titolo.slice(0, 70)}»`);
+  for (const c of v.condivise) rossi.push(`l'identità ${c.id} è condivisa da ${c.quante} card diverse: una firma ne aprirebbe più d'una`);
+  for (const n of v.doppi) rossi.push(`il numero #${n} compare su più card: il numero non identifica più una card sola`);
+  if (rossi.length) {
+    console.error(`❌ IDENTITÀ DELLE CARD — ${rossi.length} problemi:\n   · ${rossi.join("\n   · ")}`);
+    console.error("   Rimedio: riporta il titolo com'era, oppure accetta il cambio con un motivo: node cervello/consenso-azione.mjs identita --accetta <numero> --perche \"…\"");
+    return 1;
+  }
+  const carte = v.attuali;
+  const uguale = foto?.carte && JSON.stringify(foto.carte) === JSON.stringify(carte);
+  if (!uguale) {
+    const accettate = Object.fromEntries(Object.entries(foto?.accettate || {}).filter(([n]) => n in carte));
+    fs.writeFileSync(FOTO_IDENTITA, JSON.stringify({ _cosa_e: "AR-411: numero della card → identità, per accorgersi quando una card in coda cambia id. La scrive cervello/consenso-azione.mjs identita.", aggiornata: oraPiacenza(), carte, accettate }, null, 2) + "\n");
+  }
+  console.log(`${v.prima ? "⚪ prima foto" : "✅ identità stabili"}: ${v.numerate} card numerate in coda, nessuna ha cambiato id, nessun id condiviso.`);
+  return 0;
+}
+
+const lanciatoDirettamente = (() => {
+  try {
+    return Boolean(process.argv[1]) && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+  } catch {
+    return false;
+  }
+})();
+if (lanciatoDirettamente && process.argv[2] === "identita") {
+  process.exit(cliIdentita(process.argv.slice(3)));
 }

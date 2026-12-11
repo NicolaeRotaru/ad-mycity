@@ -330,7 +330,7 @@ export async function leggiStatoReale(state) {
     const relCoda = "MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md";
     const pCoda = fileMemoriaDaLeggere(relCoda, { env: process.env, esiste: existsSync });
     const testoCoda = existsSync(pCoda) ? readFileSync(pCoda, "utf8") : "";
-    s.occhi_guasti_orfani = cecitaOrfane(cecita.sensori || {}, testoCoda);
+    s.occhi_guasti_orfani = cecitaOrfane(cecita.sensori || {}, testoCoda, { aggiornato: cecita.aggiornato });
   }
 
   const storico = readJson(STORICO_PATH, {});
