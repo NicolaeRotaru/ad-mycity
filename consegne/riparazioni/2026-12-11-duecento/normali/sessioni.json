@@ -23,7 +23,7 @@
    "finita": true,
    "costo_usd": 15.25,
    "giro_correzione": "chiuso 12:05, ricollaudo a K02 secondo",
-   "all_unione": "togliere col revert i commit di R02-001 (rompe_altro al secondo collaudo); 003 e 007 parziali restano aperte con la nota"
+   "all_unione": "12:37 chiesto a R02 di annullare lui i commit di 001 (rompe_altro al secondo collaudo)"
   },
   "R03": {
    "id": "session_015BmpnYNotgF7HoEPvm4hcY",
@@ -70,7 +70,8 @@
    "punta": "6a2821e325755ffd137eb8363afb5c67c1ba736b",
    "testa": "dfdc072fbd60bfc57574a85e518f34eb1ad8ecb3",
    "finita": true,
-   "costo_usd": 25.25
+   "costo_usd": 25.25,
+   "dopo_collaudo": "12:37 annulla 005 008 009 011 012 014 (rompe_altro, a 6 agenti: niente giro, vanno all onda dopo)"
   },
   "R07": {
    "id": "session_015BmpnZA8v3NZDsixMnSsCZ",
@@ -114,7 +115,8 @@
    "testa": "665cd4bcf57ca2bbf0f751e191d052284b11d004",
    "finita": true,
    "costo_usd": 21.79,
-   "serve_file_altrui_diff": "normali/serve-file-altrui/R10.md"
+   "serve_file_altrui_diff": "normali/serve-file-altrui/R10.md",
+   "dopo_collaudo": "12:37 annulla 003 (rompe_altro, a 6 agenti: niente giro, va all onda dopo)"
   }
  },
  "collaudatori": {
@@ -187,7 +189,12 @@
     "R06",
     "R10"
    ],
-   "titolo": "K04"
+   "titolo": "K04",
+   "verdetto": "7017cab847d34e682c0ee01de81587d2576a0353",
+   "costo_usd": 21.17,
+   "token": 380730,
+   "finita": true,
+   "nota": "R06 e R10 collaudati; verdetto in collaudi/K04.json; archiviato 12:37"
   },
   "K03 2.0": {
    "id": "session_015BmpnZRtTQZ5hbs7PM4YsE",
