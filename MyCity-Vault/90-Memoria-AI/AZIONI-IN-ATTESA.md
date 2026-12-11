@@ -36,11 +36,11 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ### 🔴 #339 — Controlla se il sito dei negozi risponde: il controllo è fermo dal 16/11 · ⏳ accodata 2026-12-11 11:13
 
-**Cosa cambia:** il controllo `sito_uptime` riceve un errore da 219 giri di fila (HTTP 503 su https://mycity-marketplace.com (dopo 3 tentativi)). L'ultima volta che ha risposto bene è stata il 2026-07-30 08:20. L'ultima misura è del 2026-11-16 01:35: da allora nessuno l'ha rifatta, quindi oggi potrebbe anche essere tornato a posto. Finché è così, chi segue un link verso quel servizio trova un errore, e nessun guardiano te lo stava dicendo.
+**Cosa cambia:** il controllo `sito_uptime` guarda se il sito dei negozi risponde. Ha ricevuto un errore per 219 giri di fila: HTTP 503 su https://mycity-marketplace.com, dopo 3 tentativi. L'ultima volta che ha risposto bene è stata il 2026-07-30 08:20. L'ultima misura è del 2026-11-16 01:35: da allora nessuno l'ha rifatta, quindi oggi potrebbe anche essere tornato a posto. Finché è così, chi segue un link verso quel servizio trova un errore, e nessun guardiano te lo stava dicendo.
 
 **Se va bene:** controlla tu con un clic (per il sito: apri mycity-marketplace.com dal telefono). Se funziona, dimmelo e rimetto in moto il controllo; se non funziona, il senior devops-sre cerca la causa e ti porta la riparazione da firmare.
 
-**Nota tecnica:** difetto AR-588. La scrive `node cervello/sensori-spenti-check.mjs --accoda` quando un sensore è cieco da almeno 10 giri e nessuna card lo nomina; il dato viene da `MyCity-Vault/90-Memoria-AI/auto-coscienza/sensori-cecita.json`. Non si ripete: la marca in testa alla card dice che il guasto ha già un padrone.
+**Nota tecnica:** difetto AR-588. Questa card la scrive `node cervello/sensori-spenti-check.mjs --accoda`. Lo fa quando un sensore è cieco da almeno 10 giri e nessuna card lo nomina. Il dato viene da `MyCity-Vault/90-Memoria-AI/auto-coscienza/sensori-cecita.json`. Non si ripete: la marca in testa alla card dice che il guasto ha già un padrone.
 - **Colore:** 🔴 (un servizio che deve incassare non risponde)
 - **Reparto:** devops-sre
 - **Origine:** `{origine:sensori-spenti-check, difetti:AR-588}`
