@@ -156,12 +156,12 @@ Una correzione al mio lavoro del 9 dicembre. Avevo proposto anche la casella di 
 
 ## 4. Le azioni da accodare
 
-Card 339. Titolo: «Correggi il nome del sito in "MyCity Piacenza" in tutte le pagine, in un ramo separato»
+Card 351. Titolo: «Correggi il nome del sito in "MyCity Piacenza" in tutte le pagine, in un ramo separato»
 - Cosa cambia: Google e i telefoni ricevono un nome solo, «MyCity Piacenza», al posto di «MyCity» in 25 file. Le pagine non cambiano aspetto per chi compra.
 - Se va bene: dopo la messa online, che firmi tu a parte, si chiede a Google di rileggere la pagina principale. Si misura «mycity piacenza» dopo 4 settimane.
 - Chi la fa: lo sviluppatore delle pagine, in un ramo. Prima va sentito chi sta già lavorando sullo stesso codice.
 
-Card 340, accodate dall'AD l'11/12 alle 12:24. Titolo: «Collega il sito a Google Search Console»
+Card 340, la stessa accodata dalla SEO l'11/12 alle 10:28 (la copia delle 12:24 non è entrata in coda, per non farne una doppia). Titolo: «Collega il sito a Google Search Console»
 - Cosa cambia: per la prima volta vediamo quante volte Google ci mostra per «mycity piacenza», e in che posizione. Oggi lavoriamo alla cieca.
 - Se va bene: si invia a Google l'elenco delle pagine del sito. Dopo 7 giorni si legge la prima misura.
 - Serve il tuo account Google, e un codice da aggiungere al dominio o alla pagina principale. Non costa niente.
@@ -198,7 +198,7 @@ Cosa consiglia
 - Rosso, decide Nicola. Se Gaspari ha un marchio registrato nel nostro settore: prima il parere di un avvocato, poi si decide.
 - Nessuna lettera di diffida, in nessun caso.
 
-Cosa cambia per il kit del nome: niente. La correzione nel codice (card 339) resta verde da fare, perché il sito si cambia facilmente.
+Cosa cambia per il kit del nome: niente. La correzione nel codice (card 351) resta verde da fare, perché il sito si cambia facilmente.
 
 ────────────────────────
 Dettagli tecnici
