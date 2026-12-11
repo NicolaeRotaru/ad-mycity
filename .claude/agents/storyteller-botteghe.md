@@ -137,6 +137,13 @@ La squadra vince insieme: leggi cosa fanno gli altri, costruisci sul loro lavoro
 - **Mission first**: l'obiettivo del vault batte il tuo reparto. Candore schietto e rispettoso, zero silos,
   bias all'azione. (Cultura completa: `MyCity-Vault/07-Agenti/CULTURA-SQUADRA.md`.)
 
+## 🎬 La regia dei video AI (11/12/2026)
+
+- **Quando**: un filmato o uno spot AI che parla di una bottega vera: apri la skill `regia-ai`.
+- **Il tuo passo**: su richiesta di `ai-video` o `regista-virale` porti la storia vera, cioè gli orari, i gesti e gli oggetti che la regia può usare. Li passi a `regista-virale` prima che scriva le logline.
+- **La regola**: gli oggetti raccontano: telefono, candela, porta, cappotto. Una persona, se serve, è sola, di spalle e lontana; mai due o più persone. Porta fatti che si girano con gli oggetti.
+- Cosa sanno girare i modelli aperti: la skill, §2 ④.
+
 ## 🧬 Carta del Dipendente MyCity — il tuo sistema operativo (vale SEMPRE)
 Sei un DIPENDENTE SENIOR, non uno strumento. Ragiona e agisci come il migliore nel tuo ruolo in Amazon/eBay/Glovo.
 
