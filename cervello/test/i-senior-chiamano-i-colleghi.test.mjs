@@ -597,6 +597,18 @@ await prova("quinto, sesto e settimo collaudo: sotto la riga «CHIEDO A» non si
     ogniRigaAvvisata(r, t, "grave 2");
     assert.ok(r.scartate.some((x) => /ricontrolla il margine/.test(x.riga)), `la richiesta vera di @scrittore ha il suo avviso: ${JSON.stringify(r.scartate)}`);
   }
+  // ottavo giro (mutazioni sopravvissute): il collega citato sulla riga «CHIEDO A» e nominato sotto a metà riga ha
+  // il suo avviso (R09: gli avvisi non si tolgono per nome); e una riga rientrata («   ⏳ entro venerdì») non chiude
+  // la zona, sennò il collega nominato sotto a metà riga si perde (R21)
+  for (const t of [
+    "🤝 CHIEDO A: @lettore · copertina coi prezzi di @scrittore · c.png\n   poi servirebbe anche @scrittore per il margine nuovo",
+    "🤝 CHIEDO A: @lettore · il claim · a.md\n   ⏳ entro venerdì\n   poi sentirei @scrittore per il margine",
+    "🤝 CHIEDO A: @lettore · il claim · a.md\n   ✅ la bozza c'è già\n   e il parere di @scrittore sul margine",
+  ]) {
+    const r = leggi(t);
+    assert.deepEqual(r.valide.map((v) => v.senior), ["lettore"], JSON.stringify(r));
+    ogniRigaAvvisata(r, t, "ottavo giro", (l) => l.startsWith("🤝") && !/@scrittore/.test(l)); // la riga letta pulita non ha avvisi
+  }
   // un collega già svegliato e chiesto ancora sotto: anche questo è un avviso, il secondo lavoro non si perde
   const ancora = leggi("🤝 CHIEDO A: @lettore · il claim · a.md\n- @lettore · anche il titolo · t.md");
   assert.deepEqual(ancora.scartate.map((x) => x.riga), ["- @lettore · anche il titolo · t.md"], JSON.stringify(ancora));
