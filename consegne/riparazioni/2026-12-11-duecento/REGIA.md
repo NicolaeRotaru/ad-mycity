@@ -1,7 +1,7 @@
 ---
 tipo: quaderno-di-bordo
 campagna: 2026-12-11-duecento
-aggiornato: 2026-12-11 18:48
+aggiornato: 2026-12-11 19:40
 ad: session_015BmpnUrZdc8y6gYFW9ACsd (Nicola parla lì: fermate ed esiti con send_message, nei quattro blocchi)
 ---
 
@@ -69,11 +69,11 @@ Valgono sopra la skill, dove la stringono.
 - mycity: integrazione `claude/gallant-babbage-b7k53y-duecento`, riparatori `…-mNN`. Titoli N.. normali, D.. delicati, G.. gravi; tag `riparazione-2026-12-11-duecento` e `onda-N-<ruolo>`.
 
 ## Il prossimo passo (della regista nuova)
-Leggi `normali/passaggio-regia-7.md`: R11 finito e collaudato da K05 (5 reggono, 4 parziali, 0 bocciate), R12 e R13
-ancora al lavoro, circa 91 $ sui 190 dell'onda 2. Poi K06 per R12 e R13, unione, controllo e fermata 3. Restano fuori
-fino alle risposte di Nicola: le tre firme (prove comuni con un finto, rimessa a mano, contratto n8n), le domande 5, 9,
-11, 12, 20, 21, e le migrazioni (mycity#446, ad-mycity#1364).
-Passaggi di mano: regia 1 a 626 mila token, secondo a 272 mila, terzo a 377 mila, quarto a 412 mila, quinto a 324 mila, sesto a 268 mila, settimo a 265 mila.
+Leggi `normali/passaggio-regia-8.md`: R12 e R13 finiti e collaudati da K06 (verdetto 726a241). Su R13 due voci
+rompono altro (010, 007: revert o un giro solo) e due sono senza verdetto (001, 005). Poi unione, controllore C02 e
+fermata 3. Circa 132 $ sui 190 dell'onda 2. Restano fuori fino alle risposte di Nicola: le tre firme (prove comuni
+con un finto, rimessa a mano, contratto n8n), le domande 5, 9, 11, 12, 20, 21, e le migrazioni (mycity#446, ad-mycity#1364).
+Passaggi di mano: regia 1 a 626 mila token, secondo a 272 mila, terzo a 377 mila, quarto a 412 mila, quinto a 324 mila, sesto a 268 mila, settimo a 265 mila, ottavo a 278 mila.
 
 ## Fatto finora
 - 2026-12-11 10:15-12:55 onda 1: schede, R01-R10, collaudi K01-K04, voci che rompevano annullate. Rilettura dei delicati: 113 veri, 165 leggeri.
@@ -81,3 +81,4 @@ Passaggi di mano: regia 1 a 626 mila token, secondo a 272 mila, terzo a 377 mila
 - 17:00-17:20 regia quinto: tetto scritto, rosso della scheda R10 tolto, onda 2 divisa e aperta, passaggio 5.
 - 17:20-18:08 regia sesto: piano di R13 confermato, cinque prove comuni dell'onda 2 date, due voci di R12 già cadute nell'onda 1 tolte col revert (ceeab34, 126cb57 sul ramo m12), guardie e unione di prova verdi, passaggio 6.
 - 18:08-18:48 regia settimo: R11 finito e collaudato da K05 (5 reggono, 4 parziali), K05 archiviato, sì condizionato a R13-004, main unito nel ramo, passaggio 7.
+- 18:38-19:40 regia ottavo: R12 e R13 finiti con guardie verdi, K06 aperto e collaudo chiuso (R12: 3 reggono, 4 parziali; R13: 4 reggono, 2 rompono altro, 2 senza verdetto), K06 sbloccato da un permesso, passaggio 8.

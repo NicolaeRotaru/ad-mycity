@@ -243,3 +243,4 @@
 2026-12-11 19:02 · K06 · R12 collaudato (verdetto 92cd0d3): 3 reggono (010, 011, 015), 4 parziali che non rompono altro, 0 bocciate, 13 nati minori · 51c2b37, prove comuni e revert verificati · 15,43 $ e 297 mila token · R13 in collaudo
 2026-12-11 19:05 · K06 · segnale «finita» dal verdetto di solo R12 (92cd0d3); R13 ancora in collaudo, arriva con send_message · segnale segnato
 2026-12-11 19:32 · K06 · BLOCKED dalle 19:10 su un permesso Bash (un revisore di R13), 21,34 $ e 324 mila token · interrotto, detto di non rilanciare il comando e di consegnare R13 adesso (oltre il 70% del tetto)
+2026-12-11 19:37 · K06 · verdetto finale 726a241 (R12 e R13): R13-010 e R13-007 rompe_altro, 001 e 005 senza verdetto · 22,26 $ · regia ottavo passa la mano (passaggio 8)
