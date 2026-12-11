@@ -50,3 +50,13 @@ Il codice dei riparatori: nessun ramo è ancora finito davvero. La CI della rich
 2. Cancella la catena di riserva `trig_01Rwdt3hoE9UTrwpDd35Hk7s` (delete_trigger) e fai partire la tua, ogni 30 minuti.
 3. Collaudi a catena senza ultracode (un K per 2-3 riparatori, `normali/collaudi/` come stampo), K a parte per G01.
 4. Unione nell'integrazione, `npm run verify`, controllore, `applica`, riga in `misure.json`, esito all'AD.
+
+### Dopo le 00:18 (aggiunto alle 00:29, prima di passare la mano davvero)
+- Finiti e archiviati (prima del collaudo, per liberare posti alla regia nuova; si riaprono con unarchive se K chiede correzioni):
+  D10 (R10) testa 825172ab, 6 riparati su 9, 9,22 $ · D02 (R02) testa 84fd41e, 3 riparati su 10, 8,46 $ ·
+  D11 (R11) testa 6856d03a, 9 riparati su 14, 9,52 $. Righe nel diario della sorveglianza.
+- D03: due commit con due voci ciascuno citavano un id solo (R03-002 e R03-012 mancanti nel messaggio). Strada data:
+  revert e cherry-pick con i due id nel messaggio, campo commit sul cherry-pick, rimessa e verify rifatti.
+- D06: revert di R06-008 (serve_file_altrui) e di R06-002 (scelta di Nicola), guardia verde, giro di correzione in corso.
+- Alle 00:28 la regia dodicesimo (session_015BmpnVTDU4xFfiCSWWCecn) ha preso i riparatori. La catena di riserva
+  trig_01Rwdt3hoE9UTrwpDd35Hk7s l'ha cancellata la regia undicesimo.
