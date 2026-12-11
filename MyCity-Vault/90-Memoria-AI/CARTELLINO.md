@@ -34,4 +34,4 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-06 23:23 · @rspp · FATTO · Consegnata la soglia: servo dal 1° fattorino approvato; pacchetto sicurezza entro 11/12
 - 2026-12-06 23:23 · @commercialista · FATTO · Prima mossa: 4 domande al commercialista abilitato su P.IVA, regime e fatture; servo da 5.000 €/mese
 - 2026-12-11 12:14 · @seo · FACCIO · controllo a mano schede Google di Pane Quotidiano e delle 2 botteghe non trovate (t-b2a5a7)
-- 2026-12-11 12:18 · @seo · FATTO · controllo a mano 3 schede Google: 0 su 3 lette (google.com bloccato), CAP sbagliato di Pane Quotidiano trovato, card 340
+- 2026-12-11 12:18 · @seo · FATTO · controllo a mano 3 schede Google: 0 su 3 lette (google.com bloccato), CAP sbagliato di Pane Quotidiano trovato, card 350

@@ -31,11 +31,11 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #340 — Chiedi a Pane Quotidiano l'accesso alla sua scheda Google e la conferma del codice postale · ⏳ accodata 2026-12-11 12:21 · @seo
+### 🔴 #350 — Chiedi a Pane Quotidiano l'accesso alla sua scheda Google e la conferma del codice postale · ⏳ accodata 2026-12-11 12:21 · @seo
 
 **In parole semplici.** La scheda Google è il riquadro che compare su Google Maps quando qualcuno cerca un negozio. Quella di Pane Quotidiano non l'ha mai letta nessuno. Il flusso automatico non può: aspetta la tua decisione sui costi di Google (card 265). Il controllo a mano dell'11/12 non è riuscito: questa sessione non può aprire google.com. Nel frattempo è emerso un errore vero: nel marketplace Pane Quotidiano ha il codice postale 29100. Via Calzolai sta nel 29121, come un'altra attività registrata al civico 24.
 
-**Cosa devi fare tu.** Prima, se puoi, due minuti su Google Maps dal telefono: cerca «Pane Quotidiano Via Calzolai Piacenza» e guarda se c'è la scheda, con che nome, indirizzo, categoria e orari. Poi scrivi «ok 340» e il messaggio qui sotto parte al negozio su WhatsApp.
+**Cosa devi fare tu.** Prima, se puoi, due minuti su Google Maps dal telefono: cerca «Pane Quotidiano Via Calzolai Piacenza» e guarda se c'è la scheda, con che nome, indirizzo, categoria e orari. Poi scrivi «ok 350» e il messaggio qui sotto parte al negozio su WhatsApp.
 
 Testo per il negozio (WhatsApp): «Buongiorno! Per aiutarvi a farvi trovare su Google Maps da chi cerca i vostri prodotti in centro, ci servirebbe un'occhiata alla vostra scheda Google. Se ce l'avete già, potete aggiungerci come gestori? Se non ce l'avete, la prepariamo noi e voi la confermate. Non cambiamo niente senza farvi vedere prima l'anteprima. Un'ultima cosa: il vostro codice postale è 29121? Sul nostro sito risulta 29100 e lo vorremmo correggere.»
 
