@@ -6,7 +6,7 @@
 
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { saltaSeNonSiPuo, accendi, spegni, apriUfficio, compitoFinto, guardaFumetti, scriviF } from "./schermo-comune.mjs";
+import { saltaSeNonSiPuo, accendi, spegni, TELEFONO_UFFICIO, apriUfficio, compitoFinto, guardaFumetti, scriviF } from "./schermo-comune.mjs";
 
 saltaSeNonSiPuo([]);
 
