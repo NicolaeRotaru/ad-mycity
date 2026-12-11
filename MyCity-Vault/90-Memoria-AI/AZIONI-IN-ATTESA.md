@@ -31,6 +31,24 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #339 — Premi «Migrazioni a mano» per accendere il pulsante «Genera il mio sito» · ⏳ accodata 2026-12-11 03:19 · @backend-dev
+
+Aggiornata il 2026-12-11 09:57: Nicola ha detto «margia», e la richiesta del sito è unita. Resta solo «Migrazioni a mano».
+
+Il pulsante che fa nascere il sito del negozio è pronto. Il collaudo del decimo giro è promosso, senza difetti gravi né medi. Per funzionare gli servono tre tabelle nuove sul database vero, dove tiene il conto.
+- Premi «Migrazioni a mano» su GitHub: il primo lavoro conta le migrazioni che mancano e te le mostra.
+- Finché non lo premi, il negozio non vede il pulsante: legge «Il pulsante per generare il sito si accende a breve.»
+- Scrivi «ok 339» e controllo con te il conto delle migrazioni.
+
+Non ho verificato il percorso vero n8n → AD → sito, né il database vero: le prove girano su una copia locale.
+
+Cosa cambia: i negozi si fanno il sito da soli dalla pagina «Sito web». Un negozio gratis ne genera fino a 10 al mese, un abbonato senza tetto al mese, e ognuno al massimo 3 volte al giorno.
+Se va bene: con le tabelle create il pulsante si accende da solo; proviamo insieme il primo sito di un negozio vero e guardiamo che arrivi entro 45 minuti.
+
+Dettagli: PR NicolaeRotaru/mycity#434, migrazione `migrations/999zt_il_sito_dal_pulsante_del_negozio.sql` (dopo la 999zs, NicolaeRotaru/mycity#432), fatto `sito.pulsante-genera`. Difetti vecchi trovati dal collaudo, da aprire a parte: E-1 il preventivo tratta l'abbonato come gratis se la lettura dell'abbonamento cade; E-2 le 12 voci dicono al negozio gratis «Il sito arriva con l'abbonamento Base».
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.

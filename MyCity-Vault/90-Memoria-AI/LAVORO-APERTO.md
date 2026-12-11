@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-11 00:04
+aggiornato: 2026-12-11 09:57
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -307,6 +307,8 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 ## 2 · Il mio lavoro sul sito
 
 ### Ancora da fare
+
+- **Pulsante «Genera il mio sito», aperto il 2026-12-09 23:20.** Il codice è unito il 2026-12-11 09:57 con mycity#434, col sì di Nicola. Resta «Migrazioni a mano» per le tabelle nuove: è la carta #339. Da aprire a parte: E-1 ed E-2. Fatto `sito.pulsante-genera`.
 
 - **Richieste dei negozi: il negozio scrive all'AD, l'AD prepara, Nicola approva in Admin (aperto 2026-12-09 20:42, aggiornato 2026-12-10 03:21).** PR https://github.com/NicolaeRotaru/mycity/pull/432 e https://github.com/NicolaeRotaru/ad-mycity/pull/1285. L'«Approva» scrive tutto o niente (funzione del database nella 999zs). Dalle 23:05 (Nicola): il prodotto dalle foto approvato va in vetrina da solo se è completo, e in Admin c'è una pagina sola «Da approvare». Dalle 23:49: un controllo fisso e gratuito guarda tutto il prodotto prima di Nicola. Due collaudi reggono su 0826ff0 (suite intera verde). Al rilascio basta la 999zs: le altre due che le rotte leggono, 999g e 999k, sono già in produzione. Registro del sito: 10 voci aperte, tutte minori, quasi tutte falsi allarmi del controllo. mycity#432 unita (2af88e0). I cinque controlli nuovi chiesti da Nicola («fai le prime 5», 2026-12-10 00:10) sono nella https://github.com/NicolaeRotaru/mycity/pull/433: tre giri di collaudo, l'ultimo regge; nel registro del sito 25 voci nuove, 12 aperte e tutte minori. Alle 03:20 sono entrate la #433 e la ad-mycity#1285. Resta a Nicola l'orario dell'AD. Attività pianificata: `consegne/2026-12-09-richieste-dei-negozi-attivita-pianificata.md`.
 

@@ -618,6 +618,58 @@
         "fidelity-negozi"
       ],
       "in_panchina": []
+    },
+    {
+      "quando": "2026-12-11 04:37",
+      "notizia": "n-f36ab03d05",
+      "fatti": [
+        {
+          "id": "sito.pulsante-genera",
+          "aggiornato": "2026-12-10 23:10",
+          "impronta": "f36ab03d05"
+        }
+      ],
+      "parole": [
+        "sito.pulsante-genera",
+        "3 volte al mese nella versione gratis e 30 con l'abbonamento",
+        "3 siti al mese per i negozi gratis e 30 con l'abbonamento",
+        "tetti 3 al mese gratis e 30 con l'abbonamento",
+        "pulsante del sito,Genera il mio sito,sito del pulsante"
+      ],
+      "tetto": 8,
+      "tetto_del_registro": 8,
+      "firma": "",
+      "svegliati": [
+        {
+          "senior": "prodotto-servizi",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «sito.pulsante-genera»"
+          ],
+          "esito": "Kit portato alla 1.3 con tre aggiunte che citano sito.pulsante-genera senza copiarne i numeri: come si tratta il pulsante, il contrasto aperto, l'esempio da evitare («siti illimitati»). Nessuna copia vecchia nei suoi file. Riga ESITO nel quaderno (11/12 04:35). Per Nicola: il listino dà al sito 2 modifiche gratis e 20 con l'abbonamento, il pulsante 10 e nessun tetto; raccomanda di tenere separati «modifiche fatte da SDG» e «siti generati col pulsante»."
+        },
+        {
+          "senior": "siti-clienti",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «sito.pulsante-genera»"
+          ],
+          "esito": "Kit portato alla v2 con la sezione G sul sito del pulsante (tetti, 45 minuti, indirizzo /sito/<nome>-<8 cifre> controllato nel codice); separati i due contatori in A ed E. Riga ESITO nel quaderno (11/12 04:36). Le pressioni del pulsante non sono modifiche. Per Nicola lo stesso contrasto col listino: raccomanda di leggere il «tieni 10» del 10/12 23:10 come detto solo del pulsante. Propone una frase per il suo mansionario, da firmare."
+        },
+        {
+          "senior": "backend-dev",
+          "gruppo": "card",
+          "motivi": [
+            "card #339 «Unisci il pulsante «Genera il mio sito» e poi premi «Migrazioni a mano»»"
+          ],
+          "esito": "Riletta la carta #339 contro il fatto e la migrazione 999zt a ed79ce7: 10 al mese gratis, nessun tetto per l'abbonato, 3 al giorno per negozio, 10 al giorno in tutto. Zero differenze fra fatto, carta e codice: la carta resta com'è. Riga ESITO nel quaderno (11/12 04:35). Da Nicola la firma di prima: unire mycity#434, poi «Migrazioni a mano»."
+        }
+      ],
+      "mancati": [],
+      "esclusi": [],
+      "da_chiedere_a_nicola": [],
+      "altri_possibili": [],
+      "in_panchina": []
     }
   ]
 }
