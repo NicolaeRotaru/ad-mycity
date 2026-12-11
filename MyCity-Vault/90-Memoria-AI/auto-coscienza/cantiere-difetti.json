@@ -33206,7 +33206,7 @@
       "impatto_crescita": "nessuno diretto"
     },
     {
-      "id": "AR-1448",
+      "id": "AR-1496",
       "nato_come": "scoperta",
       "nato_da": "consegne/automazioni/2026-12-11-ingresso-unico/collaudo-lente-A.md",
       "titolo": "Una card archiviata fra il piano e la chiusura blocca il giro della notizia",
@@ -33227,7 +33227,7 @@
       "impatto_crescita": "basso"
     },
     {
-      "id": "AR-1449",
+      "id": "AR-1497",
       "nato_come": "scoperta",
       "nato_da": "consegne/automazioni/2026-12-11-ingresso-unico/collaudo-lente-A.md",
       "titolo": "Dopo un giorno senza sveglia del sito, i cambi già annunciati tornano nel segnale",
@@ -33248,7 +33248,7 @@
       "impatto_crescita": "basso"
     },
     {
-      "id": "AR-1450",
+      "id": "AR-1498",
       "nato_come": "scoperta",
       "nato_da": "consegne/automazioni/2026-12-11-ingresso-unico/collaudo-lente-A.md",
       "titolo": "Tredici casi dell'ingresso unico non hanno una prova che li tenga",
@@ -33269,7 +33269,7 @@
       "impatto_crescita": "basso"
     },
     {
-      "id": "AR-1451",
+      "id": "AR-1499",
       "nato_come": "scoperta",
       "nato_da": "consegne/automazioni/2026-12-11-ingresso-unico/collaudo-lente-A.md",
       "titolo": "Una risposta fatta solo di spazi invisibili passa come risposta del padrone",
@@ -33290,10 +33290,10 @@
       "impatto_crescita": "basso"
     },
     {
-      "id": "AR-1452",
+      "id": "AR-1500",
       "nato_come": "regressione",
       "malattia": "non-pattern-izzabile",
-      "malattia_perche": "La forma è «il registro tenuto per nome di file»: un nome scelto a mano non si cerca con un pattern. La coprono la scorciatoia 53 di cervello/scorciatoie-note.md e le prove AR-1452 di cervello/test/giro-della-notizia.test.mjs (sospendi che non sovrascrive, --dal-ramo per impronta).",
+      "malattia_perche": "La forma è «il registro tenuto per nome di file»: un nome scelto a mano non si cerca con un pattern. La coprono la scorciatoia 53 di cervello/scorciatoie-note.md e le prove AR-1500 di cervello/test/giro-della-notizia.test.mjs (sospendi che non sovrascrive, --dal-ramo per impronta).",
       "nato_da": "consegne/automazioni/2026-12-11-ingresso-unico/collaudo-lente-A.md",
       "titolo": "Un giro della notizia lasciato a metà ne cancellava un altro senza che il freno se ne accorgesse",
       "gravita": "grave",
@@ -33313,7 +33313,7 @@
       "nota_fix": "Riparato l'11/12/2026 21:10 nello stesso lotto, prima del merge: nuovo comando notizia.mjs sospendi (nome n-<impronta>, rifiuta un piano diverso, unisce le risposte per senior, rifiuta un giro già chiuso o un piano toccato a mano); controlla --dal-ramo legge i giri in sospeso della base con git ls-tree e li confronta per impronta, e una cartella con un piano non committato non passa più per «main stesso». Passo 9 della sveglia, punto 11d della routine e MANUALE ora usano sospendi. Le prove «sospendi: …» e «--dal-ramo confronta i giri in sospeso per notizia…» sono rosse col codice di prima (rifatto il caso del collaudo: B copiato sopra A)."
     },
     {
-      "id": "AR-1453",
+      "id": "AR-1501",
       "nato_come": "regressione",
       "malattia": "non-pattern-izzabile",
       "malattia_perche": "La forma è «la firma che porta l'id dell'esecuzione»: quale campo identifica un problema e quale una ripetizione non si legge da un pattern. La coprono la scorciatoia 52 di cervello/scorciatoie-note.md e la prova «flussi in errore» del repo N8N (flussi/test/28c-sveglia-senior.test.mjs).",
@@ -33337,7 +33337,7 @@
       "nota_fix": "Riparato l'11/12/2026 20:55 nel ramo claude/adoring-carson-1mads0 del repo N8N, prima del merge."
     },
     {
-      "id": "AR-1454",
+      "id": "AR-1502",
       "nato_come": "scoperta",
       "nato_da": "consegne/automazioni/2026-12-11-ingresso-unico/collaudo-lente-A.md",
       "titolo": "Un testo che nega il «senza limite» veniva letto come legame vero",
@@ -33358,7 +33358,7 @@
       "nota_fix": "Riparato l'11/12/2026 21:10: con un «non» prima di «senza limite» nella stessa frase la regola è quella severa (sul totale). Prova nella «la regola si legge dal testo del fatto…», rossa togliendo la riga."
     },
     {
-      "id": "AR-1455",
+      "id": "AR-1503",
       "nato_come": "scoperta",
       "nato_da": "consegne/automazioni/2026-12-11-ingresso-unico/collaudo-lente-A.md",
       "titolo": "Un piano rotto nella cartella dei giri in sospeso non teneva rosso il suo giro",
@@ -33379,7 +33379,7 @@
       "nota_fix": "Riparato l'11/12/2026 21:10 con pianoInSospeso: un piano rotto dice perché ed è rosso; con --dal-ramo lo stesso file rotto già sulla base resta una nota. Prova nella «--dal-ramo confronta i giri in sospeso per notizia…»."
     },
     {
-      "id": "AR-1456",
+      "id": "AR-1504",
       "nato_come": "scoperta",
       "nato_da": "collaudo lente B dell'ingresso unico (referto nel quaderno di qa, 11/12/2026 20:57)",
       "titolo": "Le istruzioni della sveglia non dicevano il costo vero, le ondate e come scrivere le risposte",
@@ -33401,7 +33401,7 @@
       "nota_fix": "Riparato l'11/12/2026 21:10: card 338 e SPEC col costo misurato (circa 10 senior a sveglia, fino a 5,7 milioni di token nel giorno peggiore); passi 2, 8 e 9 riscritti; il motivo del tetto di 3 senior per compito ora dice che conta i padroni, non il costo."
     },
     {
-      "id": "AR-1457",
+      "id": "AR-1505",
       "nato_come": "scoperta",
       "nato_da": "referto del ricollaudo dell'11/12/2026 (riassunto nella PR dell'ingresso unico)",
       "titolo": "Una parola usata da un solo reparto può far scendere il suo legame vero fra i facoltativi",
@@ -33422,7 +33422,7 @@
       "impatto_crescita": "basso"
     },
     {
-      "id": "AR-1458",
+      "id": "AR-1506",
       "nato_come": "scoperta",
       "nato_da": "referto del ricollaudo dell'11/12/2026 (riassunto nella PR dell'ingresso unico)",
       "titolo": "Il piano della notizia stampato in una pipe si tronca dopo 64 KB",

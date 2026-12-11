@@ -14781,7 +14781,7 @@
  },
  {
   "lotto": "2026-12-11 l'ingresso unico",
-  "difetto": "AR-1452",
+  "difetto": "AR-1500",
   "nome": "il --dal-ramo torna a confrontare i giri in sospeso per percorso: un piano copiato sopra un altro passa per «c'era già»",
   "file": "cervello/notizia.mjs",
   "cerca": "if (sullaBaseSospesi && sullaBaseSospesi.impronte.has(e.impronta)) {",
@@ -14791,7 +14791,7 @@
  },
  {
   "lotto": "2026-12-11 l'ingresso unico",
-  "difetto": "AR-1452",
+  "difetto": "AR-1500",
   "nome": "sospendi sovrascrive il piano in sospeso di un'altra sveglia",
   "file": "cervello/notizia.mjs",
   "cerca": "if (JSON.stringify(gia) !== JSON.stringify(piano)) {",
@@ -14801,7 +14801,7 @@
  },
  {
   "lotto": "2026-12-11 l'ingresso unico",
-  "difetto": "AR-1452",
+  "difetto": "AR-1500",
   "nome": "un giro della base che sul ramo sparisce senza chiudersi non è più rosso",
   "file": "cervello/notizia.mjs",
   "cerca": "if (improntaOra.has(imp) || notizieChiuse.has(`n-${imp}`)) continue;",
@@ -14811,7 +14811,7 @@
  },
  {
   "lotto": "2026-12-11 l'ingresso unico",
-  "difetto": "AR-1454",
+  "difetto": "AR-1502",
   "nome": "«non … senza limite» torna a essere letto come legame vero",
   "file": "cervello/notizia.mjs",
   "cerca": "  if (/\\bnon\\b[^.;:]*senza limit[ei]/i.test(t)) return REGOLA.totale;\n",
@@ -14821,7 +14821,7 @@
  },
  {
   "lotto": "2026-12-11 l'ingresso unico",
-  "difetto": "AR-1455",
+  "difetto": "AR-1503",
   "nome": "un piano rotto nei giri in sospeso torna a essere saltato in silenzio",
   "file": "cervello/notizia.mjs",
   "cerca": "      if (letto.rotto) {\n        rotti.push({ rel, motivo: letto.rotto, testo });\n        continue;\n      }",

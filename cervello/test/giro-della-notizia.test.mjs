@@ -1152,7 +1152,7 @@ const EVENTO = { chiave: "flusso-in-errore:28c", titolo: "Il flusso 28c è andat
 
 test("la regola si legge dal testo del fatto: «senza limite» vuol dire legame vero, il resto resta com'era", () => {
   assert.equal(regolaDalTesto(LEGAME), REGOLA.legame);
-  // AR-1454 (collaudo dell'11/12, m1): un testo che dice il contrario non deve passare per legame vero.
+  // AR-1502 (collaudo dell'11/12, m1): un testo che dice il contrario non deve passare per legame vero.
   assert.equal(regolaDalTesto("L'AD non sveglia più senza limite: tetto di 8 su tutti."), REGOLA.totale);
   assert.equal(regolaDalTesto("Da oggi non si sveglia nessuno senza limiti, mai."), REGOLA.totale);
   assert.equal(regolaDalTesto("Nessuno si sveglia senza limite."), REGOLA.totale);
@@ -1436,7 +1436,7 @@ test("un cambiamento lasciato a metà: rosso finché il suo giro non è chiuso; 
 // ROSSA SUL CODICE DI PRIMA (5912c88): il collaudo dell'11/12 (G2 della lente A, G3 della lente B) ha riprodotto due
 // sveglie che copiano il loro /tmp/piano-1.json nella cartella dei giri in sospeso: B sovrascrive A, A sparisce, e
 // chiuso B il freno esce verde. Qui il giro in sospeso prende il nome della sua notizia e non si sovrascrive.
-test("AR-1452 · sospendi: il giro a metà prende il nome della notizia, non sovrascrive un altro piano e unisce le risposte", () => {
+test("AR-1500 · sospendi: il giro a metà prende il nome della notizia, non sovrascrive un altro piano e unisce le risposte", () => {
   const r = repoFinto({ fatti: [] });
   try {
     const pA = join(r.dir, "piano-1.json");
@@ -1487,7 +1487,7 @@ test("AR-1452 · sospendi: il giro a metà prende il nome della notizia, non sov
   }
 });
 
-test("AR-1452 e AR-1455 · --dal-ramo confronta i giri in sospeso per notizia: un piano sovrascritto sul ramo è rosso, uno rotto anche", () => {
+test("AR-1500 e AR-1503 · --dal-ramo confronta i giri in sospeso per notizia: un piano sovrascritto sul ramo è rosso, uno rotto anche", () => {
   const r = repoFinto({ fatti: [] });
   const git = (...a) => {
     const x = spawnSync("git", ["-c", "user.email=prova@example.invalid", "-c", "user.name=prova", "-c", "commit.gpgsign=false", ...a], { cwd: r.dir, encoding: "utf8" });
@@ -1525,7 +1525,7 @@ test("AR-1452 e AR-1455 · --dal-ramo confronta i giri in sospeso per notizia: u
   }
 });
 
-test("AR-1455 · pianoInSospeso: un piano si legge, uno rotto dice perché", () => {
+test("AR-1503 · pianoInSospeso: un piano si legge, uno rotto dice perché", () => {
   assert.deepEqual(pianoInSospeso("{ no"), { rotto: "non è JSON" });
   assert.deepEqual(pianoInSospeso("[]"), { rotto: "non è un piano" });
   assert.equal(pianoInSospeso(JSON.stringify({ fatti: [{ id: "a" }] })).evento, null);
