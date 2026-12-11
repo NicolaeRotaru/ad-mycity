@@ -19,7 +19,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -38,6 +38,8 @@ import {
   improntaEvento,
   leggiEvento,
   paroleDelLegame,
+  paroleSicure,
+  pianoInSospeso,
   pianoDellaNotizia,
   puliziaParole,
   regolaAllOra,
@@ -1150,6 +1152,9 @@ const EVENTO = { chiave: "flusso-in-errore:28c", titolo: "Il flusso 28c è andat
 
 test("la regola si legge dal testo del fatto: «senza limite» vuol dire legame vero, il resto resta com'era", () => {
   assert.equal(regolaDalTesto(LEGAME), REGOLA.legame);
+  // Collaudo dell'11/12, m1: un testo che dice il contrario non deve passare per legame vero.
+  assert.equal(regolaDalTesto("L'AD non sveglia più senza limite: tetto di 8 su tutti."), REGOLA.totale);
+  assert.equal(regolaDalTesto("Da oggi non si sveglia nessuno senza limiti, mai."), REGOLA.totale);
   assert.equal(regolaDalTesto(TETTO_FATTO.valore), REGOLA.totale);
   assert.equal(regolaDalTesto(undefined), REGOLA.totale, "nel dubbio la regola più severa");
   assert.equal(tettoDalRegistro({ fatti: [tettoLegame()] }), 8, "il testo nuovo dice ancora il tetto");
@@ -1163,20 +1168,23 @@ test("la regola si legge dal testo del fatto: «senza limite» vuol dire legame 
 });
 
 test("col legame vero chi ha una card si sveglia sempre, anche oltre il tetto; chi è solo nel kit resta nel tetto", () => {
-  // Nove card sulla partita IVA in una coda di cinquanta, come nella coda vera (100 card l'11/12).
+  // Nove card su due parole che distinguono, ognuna sotto la soglia della parola comune: cinque sulla partita IVA,
+  // quattro sul regime forfettario, in una coda di cinquanta (la coda vera aveva 100 card l'11/12).
   const altre = Array.from({ length: 41 }, (_, i) => ({ cartellino: String(100 + i), reparto: "omega", azione: "altro", testo: `un lavoro che non c'entra (${i})` }));
-  const carte = [...["beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota", "kappa"].map((s, i) => ({ cartellino: String(i), reparto: s, azione: "partita IVA", testo: "partita IVA" })), ...altre];
+  const sul = (s, i) => (i < 5 ? "partita IVA" : "regime forfettario");
+  const carte = [...["beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota", "kappa"].map((s, i) => ({ cartellino: String(i), reparto: s, azione: sul(s, i), testo: sul(s, i) })), ...altre];
   const kit = new Map([["lambda", "la partita IVA"], ["mu", "partita IVA, ancora"]]);
-  const p = pianoBase({ carte, kit, tetto: 1, regola: REGOLA.legame });
+  const parole = ["partita IVA", "regime forfettario"];
+  const p = pianoBase({ carte, kit, parole, tetto: 1, regola: REGOLA.legame });
   assert.equal(p.regola, REGOLA.legame);
   assert.equal(p.daChiedere.length, 0, "nessuno col legame vero aspetta Nicola");
   assert.equal(p.svegliare.filter((c) => c.gruppo !== "kit").length, 10, "il responsabile e le nove card");
   assert.equal(p.svegliare.filter((c) => c.gruppo === "kit").length, 1, "un posto solo per chi è nel kit");
   assert.equal(p.altriPossibili.length, 1);
-  const vecchia = pianoBase({ carte, kit, tetto: 1 });
+  const vecchia = pianoBase({ carte, kit, parole, tetto: 1 });
   assert.equal(vecchia.svegliare.length, 1, "con la regola di prima il tetto conta tutti");
   assert.equal(vecchia.daChiedere.length, 9);
-  const soli = pianoBase({ carte, kit, tetto: 8, regola: REGOLA.legame, soloObbligatori: true });
+  const soli = pianoBase({ carte, kit, parole, tetto: 8, regola: REGOLA.legame, soloObbligatori: true });
   assert.ok(soli.svegliare.every((c) => c.gruppo !== "kit"), "--solo-obbligatori tiene fuori il kit");
 });
 
@@ -1194,7 +1202,7 @@ test("il freno misura ogni giro con la regola della sua ora: dieci card senza fi
   const ieri = fattoCambiato({ ora: "2026-12-10 14:00" });
   const vecchio = controllo({ registro: { fatti: [tettoLegame(), ieri] }, senior: SENIOR, giri: [giroDelTetto(), giroPer(ieri, dieci)] });
   assert.equal(vecchio.rossi.length, 1);
-  assert.match(vecchio.rossi[0], /svegliato 10 senior, oltre il tetto di 8/);
+  assert.match(vecchio.rossi[0], /svegliato 10 \w+, oltre il tetto di 8/);
 });
 
 test("il gruppo scritto nel piano non si crede: una card che non c'è non sveglia gratis", () => {
@@ -1235,7 +1243,7 @@ test("il gruppo scritto nel piano non si crede: una card che non c'è non svegli
 });
 
 // ROSSA SUL CODICE DI PRIMA (2fd8c19): la prova a secco di builder-automazioni, 11/12 21:00, con --parole
-// "ordine fermo|ordini fermi|negozio": 17 senior per un ordine fermo, 9 «col legame vero» quasi tutti per la
+// "ordine fermo|ordini fermi|negozio": 17 svegliati per un ordine fermo, 9 «col legame vero» quasi tutti per la
 // sola parola «negozio» (32 card su 100). Una parola così non è un legame: è l'argomento di tutta la coda.
 test("una parola che pesca in troppe card non è un legame vero: sveglia solo chi ha la card sulla parola che distingue", () => {
   const generiche = ["beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta"].map((s, i) => ({ cartellino: String(i), reparto: s, azione: `card ${i}`, testo: `Il negozio deve rispondere (${i}).` }));
@@ -1245,17 +1253,26 @@ test("una parola che pesca in troppe card non è un legame vero: sveglia solo ch
   const lavori = [{ senior: "kappa", titolo: "Il negozio non ha caricato le foto", perche: "manca il catalogo" }];
   const { legame, comuni } = paroleDelLegame(["negozio", "ordini fermi"], carte, lavori);
   assert.deepEqual(legame, ["ordini fermi"]);
-  assert.deepEqual(comuni, [{ parola: "negozio", card: 8, lavori: 1, letti: 22 }]);
+  assert.deepEqual(comuni, [{ parola: "negozio", card: 8, lavori: 1 }]);
   // Sotto la soglia una parola resta un legame: cinque card non bastano a farla comune.
   assert.deepEqual(paroleDelLegame(["negozio"], carte.slice(0, 5), []).legame, ["negozio"]);
-  assert.deepEqual(SOGLIA_LEGAME, { almeno: 5, quota: 0.2 });
+  assert.equal(SOGLIA_LEGAME, 5);
+  // La soglia è assoluta: sei card su cento restano troppe (con una quota, «n8n» in 11 card su 100 passava per legame).
+  const cento = [...carte.slice(0, 6), ...Array.from({ length: 94 }, (_, i) => ({ cartellino: String(200 + i), reparto: "omega", azione: "altro", testo: `altro (${i})` }))];
+  assert.deepEqual(paroleDelLegame(["negozio"], cento, []).comuni.map((c) => c.card), [6]);
+  // Le parole del fatto stesso (id e frasi col valore vecchio) non sono mai comuni: chi le cita va avvisato.
+  assert.deepEqual(paroleDelLegame(["negozio"], carte, lavori, ["Negozio"]).legame, ["negozio"]);
+  const conCaccia = { ...fattoCambiato(), caccia: [{ pattern: "Il negozio deve rispondere", dal: "2026-12-10 14:00" }] };
+  assert.deepEqual(paroleSicure([conCaccia]), ["prova.fatto", "Il negozio deve rispondere"]);
+  const pc = pianoBase({ fatti: [conCaccia], carte, lavori, parole: ["Il negozio deve rispondere"], tetto: 1, regola: REGOLA.legame });
+  assert.equal(pc.svegliare.filter((c) => c.gruppo === "card").length, 7, "sette card citano il valore vecchio: si svegliano tutte");
   const kit = new Map([["lambda", "il negozio sotto casa"]]);
   const p = pianoBase({ carte, lavori, kit, parole: ["negozio", "ordini fermi"], tetto: 8, regola: REGOLA.legame });
   const legati = p.svegliare.filter((c) => c.gruppo === "card" || c.gruppo === "lavoro-trovato").map((c) => c.senior);
   assert.deepEqual(legati, ["iota"], "solo la card degli ordini fermi");
   assert.ok(p.svegliare.some((c) => c.senior === "lambda" && c.gruppo === "kit"), "chi ha la parola nel kit resta fra i facoltativi");
   assert.deepEqual(p.parole_comuni.map((c) => c.parola), ["negozio"]);
-  assert.ok(p.avvisi.some((a) => /«negozio» compare in 8 card e 1 lavori su 22: è troppo comune/.test(a)));
+  assert.ok(p.avvisi.some((a) => /«negozio» compare in 8 card e 1 lavori: è troppo comune/.test(a)));
   // Con la regola di prima non cambia niente: lì il tetto conta già tutti.
   const vecchia = pianoBase({ carte, lavori, kit, parole: ["negozio", "ordini fermi"], tetto: 20 });
   assert.equal(vecchia.svegliare.filter((c) => c.gruppo === "card").length, 8);
@@ -1413,4 +1430,101 @@ test("un cambiamento lasciato a metà: rosso finché il suo giro non è chiuso; 
   } finally {
     r.pulisci();
   }
+});
+
+// ROSSA SUL CODICE DI PRIMA (5912c88): il collaudo dell'11/12 (G2 della lente A, G3 della lente B) ha riprodotto due
+// sveglie che copiano il loro /tmp/piano-1.json nella cartella dei giri in sospeso: B sovrascrive A, A sparisce, e
+// chiuso B il freno esce verde. Qui il giro in sospeso prende il nome della sua notizia e non si sovrascrive.
+test("sospendi: il giro a metà prende il nome della notizia, non sovrascrive un altro piano e unisce le risposte", () => {
+  const r = repoFinto({ fatti: [] });
+  try {
+    const pA = join(r.dir, "piano-1.json");
+    assert.equal(r.corri("piano", "--evento", r.scrivi("evA.json", { ...EVENTO, chiave: "ordine-fermo:42", titolo: "L'ordine 42 è fermo da tre ore", responsabili: ["beta", "gamma"] }), "--salva", pA).status, 0);
+    const a = JSON.parse(readFileSync(pA, "utf8"));
+    const s1 = r.corri("sospendi", "--piano", pA, "--esiti", r.scrivi("eA.json", [{ senior: "beta", esito: "Ho guardato l'ordine 42: è fermo dal negozio." }]));
+    assert.equal(s1.status, 0, s1.stderr);
+    assert.match(s1.stdout, /Mancano: gamma/);
+    const dir = join(r.mem, "giri-in-sospeso");
+    assert.ok(existsSync(join(dir, `n-${a.impronta}-piano.json`)), "il nome è quello della notizia");
+    // La sveglia dopo usa di nuovo /tmp/piano-1.json, con un altro cambiamento: un file suo, A resta.
+    assert.equal(r.corri("piano", "--evento", r.scrivi("evB.json", EVENTO), "--salva", pA).status, 0);
+    const b = JSON.parse(readFileSync(pA, "utf8"));
+    assert.notEqual(b.impronta, a.impronta);
+    assert.equal(r.corri("sospendi", "--piano", pA).status, 0);
+    assert.deepEqual(readdirSync(dir).sort(), [`n-${a.impronta}-esiti.json`, `n-${a.impronta}-piano.json`, `n-${b.impronta}-esiti.json`, `n-${b.impronta}-piano.json`].sort());
+    // Chiuso B, A resta rosso: niente verde muto.
+    assert.equal(r.corri("chiudi", "--piano", join(dir, `n-${b.impronta}-piano.json`), "--esiti", r.scrivi("eB.json", [{ senior: "beta", esito: "Ho riavviato il flusso 28c." }])).status, 0);
+    const k = r.corri("controlla");
+    assert.equal(k.status, 1, k.stdout);
+    assert.match(k.stdout, /«ordine-fermo:42» ha il giro lasciato a metà in MyCity-Vault\/90-Memoria-AI\/giri-in-sospeso\/n-[0-9a-f]{10}-piano\.json/);
+    assert.match(k.stdout, new RegExp(`--esiti MyCity-Vault/90-Memoria-AI/giri-in-sospeso/n-${a.impronta}-esiti\\.json`));
+    // Un piano diverso per la stessa notizia non sovrascrive quello in sospeso.
+    const ritoccato = { ...a, avvisi: ["un piano rifatto"] };
+    const no = r.corri("sospendi", "--piano", r.scrivi("ritoccato.json", ritoccato));
+    assert.equal(no.status, 2, no.stdout);
+    assert.match(no.stderr, /c'è già un piano in sospeso per n-[0-9a-f]{10}, diverso da questo: non lo sovrascrivo/);
+    // Lo stesso piano con una risposta in più: le risposte si uniscono, quella vecchia resta.
+    assert.equal(r.corri("sospendi", "--piano", join(dir, `n-${a.impronta}-piano.json`), "--esiti", r.scrivi("eA2.json", [{ senior: "gamma", esito: "Ho scritto al negozio dell'ordine 42." }])).status, 0);
+    const esiti = JSON.parse(readFileSync(join(dir, `n-${a.impronta}-esiti.json`), "utf8"));
+    assert.deepEqual(esiti.map((e) => e.senior).sort(), ["beta", "gamma"]);
+    // E con quei due file il giro si chiude: il freno torna verde.
+    assert.equal(r.corri("chiudi", "--piano", join(dir, `n-${a.impronta}-piano.json`), "--esiti", join(dir, `n-${a.impronta}-esiti.json`)).status, 0);
+    assert.equal(r.corri("controlla").status, 0);
+    // Un giro già chiuso non si rimette in sospeso.
+    const chiuso = r.corri("sospendi", "--piano", join(dir, `n-${a.impronta}-piano.json`));
+    assert.equal(chiuso.status, 2);
+    assert.match(chiuso.stderr, /è già chiuso/);
+    // Un piano toccato a mano non si mette da parte.
+    const toccato = r.corri("sospendi", "--piano", r.scrivi("toccato.json", { ...b, evento: { ...b.evento, titolo: "un altro titolo" } }));
+    assert.equal(toccato.status, 2);
+    assert.match(toccato.stderr, /toccato a mano/);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("--dal-ramo confronta i giri in sospeso per notizia: un piano sovrascritto sul ramo è rosso", () => {
+  const r = repoFinto({ fatti: [] });
+  const git = (...a) => {
+    const x = spawnSync("git", ["-c", "user.email=prova@example.invalid", "-c", "user.name=prova", "-c", "commit.gpgsign=false", ...a], { cwd: r.dir, encoding: "utf8" });
+    assert.equal(x.status, 0, x.stderr);
+    return x.stdout;
+  };
+  try {
+    const dir = join(r.mem, "giri-in-sospeso");
+    mkdirSync(dir, { recursive: true });
+    // Su main: il giro della sveglia A, col nome vecchio (piano-1.json), come lo lasciava il passo 9 di prima.
+    const nome = join(dir, "piano-1.json");
+    assert.equal(r.corri("piano", "--evento", r.scrivi("evA.json", { ...EVENTO, chiave: "ordine-fermo:42", titolo: "L'ordine 42 è fermo da tre ore" }), "--salva", nome).status, 0);
+    git("init", "-q", "-b", "main");
+    git("add", "-A");
+    git("commit", "-q", "-m", "main");
+    git("checkout", "-q", "-b", "lavoro");
+    // Sul ramo la sveglia B copia il suo piano sopra lo stesso nome.
+    assert.equal(r.corri("piano", "--evento", r.scrivi("evB.json", EVENTO), "--salva", nome).status, 0);
+    const k = r.corri("controlla", "--dal-ramo", "--base", "main");
+    assert.equal(k.status, 1, k.stdout);
+    assert.match(k.stdout, /«flusso-in-errore:28c» ha il giro lasciato a metà/, "il piano nuovo è del ramo, anche se il nome c'era già");
+    assert.match(k.stdout, /«ordine-fermo:42» era in sospeso sulla base \(MyCity-Vault\/90-Memoria-AI\/giri-in-sospeso\/piano-1\.json\) e su questo ramo è sparito/);
+    // Chiuso B, A resta rosso finché non torna e non si chiude.
+    assert.equal(r.corri("chiudi", "--piano", nome, "--esiti", r.scrivi("eB.json", [{ senior: "beta", esito: "Ho riavviato il flusso 28c." }])).status, 0);
+    const ancora = r.corri("controlla", "--dal-ramo", "--base", "main");
+    assert.equal(ancora.status, 1, ancora.stdout);
+    assert.match(ancora.stdout, /«ordine-fermo:42» era in sospeso sulla base/);
+    // Un piano rotto nella cartella è rosso; lo stesso piano rotto già sulla base resta una nota.
+    writeFileSync(join(dir, "n-rotto-piano.json"), "{ non è json");
+    assert.match(r.corri("controlla", "--dal-ramo", "--base", "main").stdout, /n-rotto-piano\.json è rotto \(non è JSON\)/);
+    writeFileSync(join(dir, "n-evento-senza-impronta-piano.json"), JSON.stringify({ fatti: [], svegliare: [], evento: { chiave: "x" } }));
+    assert.match(r.corri("controlla").stdout, /n-evento-senza-impronta-piano\.json è rotto \(il cambiamento non ha l'impronta della sua notizia\)/);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("pianoInSospeso: un piano si legge, uno rotto dice perché", () => {
+  assert.deepEqual(pianoInSospeso("{ no"), { rotto: "non è JSON" });
+  assert.deepEqual(pianoInSospeso("[]"), { rotto: "non è un piano" });
+  assert.equal(pianoInSospeso(JSON.stringify({ fatti: [{ id: "a" }] })).evento, null);
+  assert.deepEqual(pianoInSospeso(JSON.stringify({ impronta: "0123456789", evento: { chiave: "k" } })).evento, { chiave: "k", impronta: "0123456789" });
+  assert.match(pianoInSospeso(JSON.stringify({ impronta: "zz", evento: { chiave: "k" } })).rotto, /impronta/);
 });

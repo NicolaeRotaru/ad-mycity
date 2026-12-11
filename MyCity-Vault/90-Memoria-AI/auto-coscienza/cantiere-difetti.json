@@ -33204,6 +33204,197 @@
         "nota": "La prova col compito di Nicola va aggiunta con la riparazione. Oggi le prove passano anche col difetto: non usarle per chiudere la scheda."
       },
       "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1448",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/automazioni/2026-12-11-ingresso-unico/collaudo-lente-A.md",
+      "titolo": "Una card archiviata fra il piano e la chiusura blocca il giro della notizia",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 22:10",
+      "origine": "collaudo lente A dell'ingresso unico, 11/12/2026 21:00, su 2fd8c19 (tech, mutazioni in un worktree)",
+      "dove": "cervello/notizia.mjs, comandoChiudi e legamiNonVeri (la card del gruppo «card» si rilegge al chiudi)",
+      "descrizione": "Se Nicola archivia la card fra il piano e il chiudi, il chiudi rifiuta quel senior («ha una card sulla notizia, ma adesso nella coda non c'è»). Rifatto il piano, la sua risposta non si può più scrivere («non era nel piano»): il giro si chiude solo buttando una risposta vera.",
+      "impatto": "Fallisce chiuso: nessun giro finto, ma una risposta vera va persa o il giro resta aperto.",
+      "causa_radice": "Il chiudi non distingue una card finta da una card vera archiviata dopo il piano.",
+      "fix_proposto": "Al chiudi, una card che manca dalla coda ma c'è nell'archivio della coda vale ancora come legame; oppure il senior passa nei facoltativi con la sua risposta.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova va scritta con la riparazione: una card spostata in archivio fra piano e chiudi, e il giro che si chiude con la risposta."
+      },
+      "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1449",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/automazioni/2026-12-11-ingresso-unico/collaudo-lente-A.md",
+      "titolo": "Dopo un giorno senza sveglia del sito, i cambi già annunciati tornano nel segnale",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 22:10",
+      "origine": "collaudo lente A dell'ingresso unico, 11/12/2026 21:00, su 2fd8c19 (tech, mutazioni in un worktree)",
+      "dove": "pannello/src/lib/ufficio/sveglia.ts, segnaleDelSito (se l'ultima sveglia del sito è fuori dalle 24 ore della coda si guarda indietro di 48 ore)",
+      "descrizione": "Se l'ultima sveglia del sito cade fuori dalle 24 ore che la coda restituisce, il segnale guarda indietro di 48 ore e rimette nel testo commit già annunciati il giorno prima (simulazione sim-p5b.mts del collaudo). La regola «una al giorno» regge e nessun commit si perde.",
+      "impatto": "Il release-manager rilegge cambi già visti: tempo sprecato, nessun danno ai dati.",
+      "causa_radice": "Il punto di partenza è la sveglia precedente solo se è dentro la finestra letta dalla coda.",
+      "fix_proposto": "Ricordare il commit più recente già annunciato (nella firma o nella riga della sveglia) e partire da lì, qualunque sia l'età.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova va scritta con la riparazione: sveglia del sito di 30 ore fa e commit vecchi che non devono tornare."
+      },
+      "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1450",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/automazioni/2026-12-11-ingresso-unico/collaudo-lente-A.md",
+      "titolo": "Tredici casi dell'ingresso unico non hanno una prova che li tenga",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 22:10",
+      "origine": "collaudo lente A dell'ingresso unico, 11/12/2026 21:00, su 2fd8c19 (tech, mutazioni in un worktree)",
+      "dove": "cervello/test/giro-della-notizia.test.mjs, pannello/src/lib/ufficio-sveglia.test.mts, N8N flussi/test/28c-sveglia-senior.test.mjs",
+      "descrizione": "Il collaudo ha rotto il codice in 47 punti: 32 diventano rossi. Restano verdi, cioè senza prova, N1 (varianti di «senza limite»), N4 (storia muta senza regola severa), N6 e N7 (legame card o lavoro su un altro argomento), N17 (chiudi con più di 8 obbligatori), N18 (seguito coi mancati facoltativi), P6 (lavoro riaperto durante una sveglia), P9 (in_attesa trattato come finito), X2 (il 28c che esclude sé stesso: il banco non ha $workflow), X4 (spazi in ESCLUDI_FLUSSI), X5 (ORE_FALLITI), X7 (stato 200), X8 (workflowId numerico). Il codice di oggi fa giusto in tutti i casi: provati a mano.",
+      "impatto": "Se uno di quei punti si rompe domani, nessuna prova se ne accorge.",
+      "causa_radice": "Le prove coprono i casi principali e non le varianti.",
+      "fix_proposto": "Una prova per ognuno dei tredici casi, ognuna rotta apposta prima di consegnarla.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Si chiude quando le tredici mutazioni del referto diventano rosse."
+      },
+      "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1451",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/automazioni/2026-12-11-ingresso-unico/collaudo-lente-A.md",
+      "titolo": "Una risposta fatta solo di spazi invisibili passa come risposta del padrone",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 22:10",
+      "origine": "collaudo lente A dell'ingresso unico, 11/12/2026 21:00, su 2fd8c19 (tech, mutazioni in un worktree)",
+      "dove": "cervello/notizia.mjs, controllo dell'esito (lunghezza minima dopo il taglio degli spazi)",
+      "descrizione": "Un esito di 20 spazi a larghezza zero passa il controllo dei 15 caratteri. Gli spazi normali e lo spazio duro sono rifiutati. Serve malafede: si scrive e non blocca.",
+      "impatto": "Un giro potrebbe chiudersi con una risposta vuota, solo se qualcuno lo fa apposta.",
+      "causa_radice": "Il taglio degli spazi non conta i caratteri invisibili (U+200B e simili).",
+      "fix_proposto": "Togliere i caratteri di formato (categoria Cf) prima di misurare l'esito.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova va scritta con la riparazione: un esito di soli U+200B rifiutato."
+      },
+      "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1452",
+      "nato_come": "regressione",
+      "nato_da": "consegne/automazioni/2026-12-11-ingresso-unico/collaudo-lente-A.md",
+      "titolo": "Un giro della notizia lasciato a metà ne cancellava un altro senza che il freno se ne accorgesse",
+      "gravita": "grave",
+      "stato": "aperto",
+      "nato": "2026-12-11 22:20",
+      "origine": "collaudo lente A dell'ingresso unico, 11/12/2026 21:00, su 2fd8c19 (tech, mutazioni in un worktree); confermato da collaudo lente B dell'ingresso unico, 11/12/2026 20:57, su 2fd8c19 e N8N 2d0b74a (qa, montaggio vero in copia)",
+      "dove": "pannello/src/lib/ufficio/sveglia.ts passo 9 (copia di /tmp/piano-N.json) e cervello/notizia.mjs comandoControlla (--dal-ramo confrontava per percorso)",
+      "descrizione": "Ogni sveglia numera i suoi piani da 1. Il passo 9 copiava /tmp/piano-1.json nella cartella dei giri in sospeso: la sveglia B sovrascriveva il giro della sveglia A. Il --dal-ramo confrontava per percorso e diceva «c'era già sulla base»; chiuso B, il freno usciva verde e A spariva senza essere mai chiuso.",
+      "impatto": "Un cambiamento notato e mai chiuso: i senior che dovevano saperlo non lo sanno, e il freno dice verde.",
+      "causa_radice": "Il registro dei giri in sospeso era tenuto per nome di file, scelto a mano.",
+      "fix_proposto": "Un comando che mette da parte il giro col nome della notizia (n-<impronta>) e non sovrascrive; --dal-ramo confronta per impronta e diventa rosso se un giro della base sparisce senza chiudersi.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "comando": "node --test cervello/test/giro-della-notizia.test.mjs"
+      },
+      "impatto_crescita": "nessuno diretto",
+      "nota_fix": "Riparato l'11/12/2026 22:20 nello stesso lotto, prima del merge: nuovo comando notizia.mjs sospendi (nome n-<impronta>, rifiuta un piano diverso, unisce le risposte per senior, rifiuta un giro già chiuso o un piano toccato a mano); controlla --dal-ramo legge i giri in sospeso della base con git ls-tree e li confronta per impronta, e una cartella con un piano non committato non passa più per «main stesso». Passo 9 della sveglia, punto 11d della routine e MANUALE ora usano sospendi. Le prove «sospendi: …» e «--dal-ramo confronta i giri in sospeso per notizia…» sono rosse col codice di prima (rifatto il caso del collaudo: B copiato sopra A)."
+    },
+    {
+      "id": "AR-1453",
+      "nato_come": "regressione",
+      "nato_da": "consegne/automazioni/2026-12-11-ingresso-unico/collaudo-lente-A.md",
+      "titolo": "Lo stesso flusso n8n rotto si prendeva tutte le sveglie gialle del giorno",
+      "gravita": "grave",
+      "stato": "aperto",
+      "nato": "2026-12-11 22:20",
+      "origine": "collaudo lente A dell'ingresso unico, 11/12/2026 21:00, su 2fd8c19 (tech, mutazioni in un worktree); confermato da collaudo lente B dell'ingresso unico, 11/12/2026 20:57, su 2fd8c19 e N8N 2d0b74a (qa, montaggio vero in copia)",
+      "dove": "NicolaeRotaru/N8N flussi/28c-sveglia-senior/codice/prepara-sveglia.js (firma del segnale flusso-in-errore)",
+      "descrizione": "La firma era «flusso:ultima esecuzione». Un flusso che fallisce a ogni giro cambiava firma ogni 15 minuti: simulate 48 ore, 3 sveglie gialle su 3 al giorno per lo stesso guasto, e un passaggio a operations arrivato a mezzogiorno restava fermo 2 giorni. Anche le riprese a mano (mode retry) contavano come errori nuovi.",
+      "impatto": "Un guasto solo consuma il tetto giallo delle 24 ore: gli altri lavori non partono.",
+      "causa_radice": "La firma conteneva l'id dell'esecuzione, che cambia a ogni ripetizione dello stesso guasto.",
+      "fix_proposto": "La firma è l'elenco ordinato dei flussi rotti; mode manual e retry restano fuori.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova sta nel repo N8N: node --test flussi/test/28c-sveglia-senior.test.mjs (rossa col codice di prima: 2 prove con la firma vecchia, 1 senza l'esclusione di retry). Rifatta la simulazione di 48 ore del collaudo con la firma nuova: 1 sveglia al giorno per lo stesso guasto, il passaggio a operations parte alle 12:07."
+      },
+      "impatto_crescita": "nessuno diretto",
+      "nota_fix": "Riparato l'11/12/2026 22:00 nel ramo claude/adoring-carson-1mads0 del repo N8N, prima del merge."
+    },
+    {
+      "id": "AR-1454",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/automazioni/2026-12-11-ingresso-unico/collaudo-lente-A.md",
+      "titolo": "Un testo che nega il «senza limite» veniva letto come legame vero",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 22:20",
+      "origine": "collaudo lente A dell'ingresso unico, 11/12/2026 21:00, su 2fd8c19 (tech, mutazioni in un worktree)",
+      "dove": "cervello/notizia.mjs regolaDalTesto",
+      "descrizione": "«Il legame vero non sveglia più senza limite» dava la regola del legame vero, cioè il contrario di quello che dice.",
+      "impatto": "Solo se un giorno si torna indietro scrivendo la negazione: il tetto resterebbe aperto.",
+      "causa_radice": "La regola cercava solo le parole «senza limite».",
+      "fix_proposto": "Un «non» prima del «senza limite», nella stessa frase, dà la regola severa.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "comando": "node --test cervello/test/giro-della-notizia.test.mjs"
+      },
+      "impatto_crescita": "nessuno diretto",
+      "nota_fix": "Riparato l'11/12/2026 22:20: con un «non» prima di «senza limite» nella stessa frase la regola è quella severa (sul totale). Prova nella «la regola si legge dal testo del fatto…», rossa togliendo la riga."
+    },
+    {
+      "id": "AR-1455",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/automazioni/2026-12-11-ingresso-unico/collaudo-lente-A.md",
+      "titolo": "Un piano rotto nella cartella dei giri in sospeso non teneva rosso il suo giro",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 22:20",
+      "origine": "collaudo lente A dell'ingresso unico, 11/12/2026 21:00, su 2fd8c19 (tech, mutazioni in un worktree)",
+      "dove": "cervello/notizia.mjs giriInSospeso",
+      "descrizione": "Un piano di un cambiamento troncato o senza impronta veniva saltato in silenzio: uscita 0, niente detto. Il commento diceva il contrario.",
+      "impatto": "Un cambiamento a metà poteva sparire dal freno per un file rovinato.",
+      "causa_radice": "La lettura del file stava in un try/catch muto.",
+      "fix_proposto": "Un piano che non si legge, o un cambiamento senza impronta, è rosso finché qualcuno non lo sistema; uguale sulla base resta una nota.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "comando": "node --test cervello/test/giro-della-notizia.test.mjs"
+      },
+      "impatto_crescita": "nessuno diretto",
+      "nota_fix": "Riparato l'11/12/2026 22:20 con pianoInSospeso: un piano rotto dice perché ed è rosso; con --dal-ramo lo stesso file rotto già sulla base resta una nota. Prova nella «--dal-ramo confronta i giri in sospeso per notizia…»."
+    },
+    {
+      "id": "AR-1456",
+      "nato_come": "scoperta",
+      "nato_da": "collaudo lente B dell'ingresso unico (referto nel quaderno di qa, 11/12/2026 20:57)",
+      "titolo": "Le istruzioni della sveglia non dicevano il costo vero, le ondate e come scrivere le risposte",
+      "gravita": "grave",
+      "stato": "aperto",
+      "nato": "2026-12-11 22:20",
+      "origine": "collaudo lente B dell'ingresso unico, 11/12/2026 20:57, su 2fd8c19 e N8N 2d0b74a (qa, montaggio vero in copia)",
+      "dove": "pannello/src/lib/ufficio/sveglia.ts ISTRUZIONI_SVEGLIA passi 2, 8 e 9; card 338 e SPEC della sveglia",
+      "descrizione": "Con l'ingresso unico ogni sveglia apre un giro della notizia: misurati 6, 7 e 10 senior per un ordine fermo, un flusso in errore e un cambio del sito, 12 per un compito con 2 lavori. La card 338 diceva ancora 175 mila token a sveglia. Il passo 2 diceva «tutti insieme in parallelo», contro le ondate da 12 del manuale, e senza preventivo. Il passo 8 non diceva di scrivere le risposte (testo libero) con lo strumento Write; il passo 9 sospendeva il giro per qualunque risposta mancante, anche dove basta --mancati.",
+      "impatto": "Nicola firmerebbe «vero» su un costo sbagliato di sette volte; un compito grosso sveglierebbe tutti insieme.",
+      "causa_radice": "Le istruzioni e la card erano state scritte prima che ogni sveglia diventasse un giro della notizia.",
+      "fix_proposto": "Card e SPEC col costo nuovo; passo 2 con conto e ondate da 12; passo 8 con Write e --mancati; passo 9 col comando sospendi.",
+      "dimensione": "coerenza-azioni",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nicola legge il costo rifatto nella card 338 prima di «ok 338 vero». Le parole delle istruzioni le controlla la prova «le istruzioni della sveglia…» di pannello/src/lib/ufficio-sveglia.test.mts."
+      },
+      "impatto_crescita": "nessuno diretto",
+      "nota_fix": "Riparato l'11/12/2026 22:20: card 338 e SPEC col costo misurato (circa 10 senior a sveglia, fino a 5,7 milioni di token nel giorno peggiore); passi 2, 8 e 9 riscritti; il motivo del tetto di 3 senior per compito ora dice che conta i padroni, non il costo."
     }
   ],
   "meta": {

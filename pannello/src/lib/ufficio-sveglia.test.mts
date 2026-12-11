@@ -558,7 +558,7 @@ test("il compito per l'AD: un blocco per senior con la sua sveglia, e le istruzi
   assert.match(r, /Perché: Chiama il negozio\. Firma del segnale: ordini-fermi:ordine-101\./);
   assert.match(r, /La sua sveglia: chiama il negozio/);
   assert.match(r, /2\. @customer-success\n- È scattato: Recupera i clienti scontenti\n {2}\(lavoro trovato t-99aa00\)/);
-  for (const parola of ["strumento Task", "in parallelo", "ricontrolla che il motivo sia ancora vero", "DA FIRMARE:", "negozi veri", "PRESO: @nome", "CHIUSO: @nome", "TROVATO:", "non sveglia nessuno", "25 minuti"]) {
+  for (const parola of ["strumento Task", "in parallelo", "ricontrolla che il motivo sia ancora vero", "DA FIRMARE:", "negozi veri", "PRESO: @nome", "CHIUSO: @nome", "TROVATO:", "non sveglia nessuno", "25 minuti", "al massimo 12 alla volta", "notizia.mjs sospendi", "con lo strumento Write", "--mancati"]) {
     assert.ok(r.includes(parola), `il compito deve dire «${parola}»`);
   }
   assert.match(r, /\nSenior della sveglia: operations=rosso, customer-success=giallo\nChiavi della sveglia: s:ordini-fermi:[0-9a-f]{8}, t:t-99aa00$/);

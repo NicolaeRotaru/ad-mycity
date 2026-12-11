@@ -297,7 +297,10 @@ function tettoObbligatorio(registro) {
  * perde le due parole, il freno diventa più severo, mai più largo.
  */
 export function regolaDalTesto(valore) {
-  return /senza limit[ei]/i.test(String(valore ?? "")) ? REGOLA.legame : REGOLA.totale;
+  const t = String(valore ?? "");
+  // «non sveglia più senza limite» dice il contrario (collaudo dell'11/12, m1): nel dubbio la regola più severa.
+  if (/\bnon\b[^.;:]*senza limit[ei]/i.test(t)) return REGOLA.totale;
+  return /senza limit[ei]/i.test(t) ? REGOLA.legame : REGOLA.totale;
 }
 
 export function regolaDalRegistro(registro) {
@@ -318,23 +321,35 @@ const eObbligatorio = (gruppo) => GRUPPI[gruppo]?.obbligatorio === true;
 
 /**
  * Una parola che pesca in troppe card non è un legame: è un argomento generico. Misurato l'11/12/2026 sulla coda
- * vera (100 card in attesa): «negozio» in 32, «cliente» in 23, «Pane Quotidiano» in 22; «ordini fermi» in 1. Col
- * legame vero senza tetto, una parola così sveglierebbe mezza squadra (la prova a secco di builder-automazioni:
- * 17 senior per un ordine fermo). Comune = più di 5 fra card e lavori, e più di uno su cinque di quelli letti.
+ * vera (100 card in attesa): «sito» in 66, «negozio» in 32, «ordine» in 26, «cliente» in 23, «n8n» in 11,
+ * «partita IVA» in 8; «ordini fermi» in 1, «note di versione» in 0. Col legame vero senza tetto, una parola così
+ * sveglierebbe mezza squadra: la prova a secco di builder-automazioni ne contava 17 per un ordine fermo, il
+ * collaudo 23 per un cambio del sito. Comune = più di 5 fra card e lavori.
+ * Le parole che vengono dal fatto stesso (il suo id e le frasi col valore vecchio) non sono mai comuni: una card
+ * che cita il valore vecchio va riscritta, ed è il legame più vero che c'è.
  */
-export const SOGLIA_LEGAME = Object.freeze({ almeno: 5, quota: 0.2 });
+export const SOGLIA_LEGAME = 5;
+
+/** Le parole sicure di una notizia: l'id dei fatti e le frasi del valore vecchio di questo cambio. */
+export function paroleSicure(fatti) {
+  return (Array.isArray(fatti) ? fatti : []).flatMap((f) => [f?.id, ...frasiDiQuestoCambio(f)]).filter((x) => typeof x === "string" && x);
+}
 
 /** Le parole che possono fare un legame vero, e quelle troppo comuni (con quante card e lavori pescano). Pura. */
-export function paroleDelLegame(parole, carte, lavori, soglia = SOGLIA_LEGAME) {
+export function paroleDelLegame(parole, carte, lavori, sicure = [], soglia = SOGLIA_LEGAME) {
   const lc = Array.isArray(carte) ? carte : [];
   const ll = Array.isArray(lavori) ? lavori : [];
-  const letti = lc.length + ll.length;
+  const certe = new Set((Array.isArray(sicure) ? sicure : []).map(normalizza));
   const legame = [];
   const comuni = [];
   for (const p of Array.isArray(parole) ? parole : []) {
+    if (certe.has(normalizza(p))) {
+      legame.push(p);
+      continue;
+    }
     const card = lc.filter((k) => righeCheCitano(k?.testo, [p]).righe).length;
     const lav = ll.filter((x) => righeCheCitano(`${x?.titolo ?? ""}\n${x?.perche ?? ""}`, [p]).righe).length;
-    if (card + lav > soglia.almeno && card + lav > letti * soglia.quota) comuni.push({ parola: p, card, lavori: lav, letti });
+    if (card + lav > soglia) comuni.push({ parola: p, card, lavori: lav });
     else legame.push(p);
   }
   return { legame, comuni };
@@ -457,9 +472,9 @@ export function pianoDellaNotizia({ fatti = [], evento = null, senior, parole, k
 
   // Col legame vero senza tetto, una parola generica non apre la porta a tutti: card e lavori si cercano solo con le
   // parole che distinguono. Chi ha la parola comune nel kit o nel quaderno resta fra i facoltativi, nel tetto.
-  const { legame: paroleLegame, comuni: paroleComuni } = regola === REGOLA.legame ? paroleDelLegame(parole, carte, lavori) : { legame: parole, comuni: [] };
+  const { legame: paroleLegame, comuni: paroleComuni } = regola === REGOLA.legame ? paroleDelLegame(parole, carte, lavori, paroleSicure(fatti)) : { legame: parole, comuni: [] };
   for (const c of paroleComuni)
-    avvisi.push(`«${c.parola}» compare in ${c.card} card e ${c.lavori} lavori su ${c.letti}: è troppo comune per un legame vero, quindi da sola non sveglia chi ha una card o un lavoro. Usa parole che distinguono il cambiamento; se uno di loro c'entra davvero, mettilo con --aggiungi`);
+    avvisi.push(`«${c.parola}» compare in ${c.card} card e ${c.lavori} lavori: è troppo comune per un legame vero, quindi da sola non sveglia chi ha una card o un lavoro. Usa parole che distinguono il cambiamento; se uno di loro c'entra davvero, mettilo con --aggiungi`);
   if (carte == null) avvisi.push("la coda delle card non si è potuta leggere: chi ha una card in sospeso non è stato cercato");
   else
     for (const c of carte) {
@@ -969,7 +984,7 @@ export async function comandoChiudi(argv, { adesso } = {}) {
   for (const [s, c] of pianificati) if (c?.gruppo === "responsabile" && !responsabili.has(s)) rifiuti.push(`«${s}» nel piano è segnato responsabile ma non lo è: il piano è stato toccato a mano, rifallo`);
   // Col legame vero chi ha una card o un lavoro in sospeso non conta nel tetto: il gruppo scritto nel piano non si
   // crede sulla parola, si ricontrolla sulla coda e sui lavori di adesso (un piano ritoccato non sveglia gratis).
-  if (regola === REGOLA.legame) for (const r of await legamiNonVeri(pianificati, piano)) rifiuti.push(r);
+  if (regola === REGOLA.legame) for (const r of await legamiNonVeri(pianificati, piano, attuali.filter(Boolean))) rifiuti.push(r);
   const oltreNelSeguito = [...pianificati].filter(([s, c]) => (regola === REGOLA.legame ? !eObbligatorio(c?.gruppo) : !responsabili.has(s)));
   if (seguito && firma.length < 10 && oltreNelSeguito.length) rifiuti.push("il seguito sveglia senior oltre il tetto: serve la firma di Nicola, rifallo con --firma \"…\" (senza firma si risvegliano solo i senior con un legame vero rimasti senza risposta)");
   for (const m of mancati) {
@@ -1023,7 +1038,7 @@ export async function comandoChiudi(argv, { adesso } = {}) {
  * Chi nel piano è segnato «card» o «lavoro-trovato» ma adesso non ha una card in coda o un lavoro aperto che
  * parla della notizia. Si cerca con le stesse parole del piano e lo stesso lettore del piano.
  */
-async function legamiNonVeri(pianificati, piano) {
+async function legamiNonVeri(pianificati, piano, fattiAttuali = []) {
   const sospetti = [...pianificati].filter(([, c]) => c?.gruppo === "card" || c?.gruppo === "lavoro-trovato");
   if (!sospetti.length) return [];
   const parole = Array.isArray(piano.parole) ? piano.parole.filter((x) => typeof x === "string") : [];
@@ -1042,7 +1057,7 @@ async function legamiNonVeri(pianificati, piano) {
       rifiuti.push(`il file dei lavori del piano non si rilegge (${e.message}): rifai il piano`);
     }
   }
-  const legame = paroleDelLegame(parole, carte, tutti).legame;
+  const legame = paroleDelLegame(parole, carte, tutti, paroleSicure(fattiAttuali)).legame;
   for (const k of carte || []) if (righeCheCitano(k.testo, legame).righe) conCard.add(nomeSenior(k.reparto));
   for (const l of tutti) if (righeCheCitano(`${l.titolo ?? ""}\n${l.perche ?? ""}`, legame).righe) conLavoro.add(nomeSenior(l.senior));
   for (const [s, c] of sospetti) {
@@ -1162,7 +1177,16 @@ async function laBase(base) {
     const mb = gitLetto(["merge-base", "HEAD", base], RADICE, { timeout: 30_000 });
     const head = gitLetto(["rev-parse", "HEAD"], RADICE, { timeout: 30_000 });
     if (!mb || !head) return null;
-    return { mb, head, leggi: (rel) => gitLetto(["show", `${mb}:${rel}`], RADICE, { timeout: 30_000 }) };
+    return {
+      mb,
+      head,
+      leggi: (rel) => gitLetto(["show", `${mb}:${rel}`], RADICE, { timeout: 30_000 }),
+      /** I file di una cartella sulla base (percorsi interi), [] se la cartella non c'è, null se git non risponde. */
+      elenca: (cartella) => {
+        const out = gitLetto(["ls-tree", "--name-only", mb, `${cartella}/`], RADICE, { timeout: 30_000 });
+        return out == null ? null : String(out).split("\n").map((x) => x.trim()).filter(Boolean);
+      },
+    };
   } catch {
     return null;
   }
@@ -1209,31 +1233,78 @@ export function cambiatiDalRamo(registro, giri, testoRegistroBase, testoGiriBase
  * Si riconosce un piano da quello che c'è dentro (un elenco «fatti»), non dal nome del file: un piano salvato
  * con un nome diverso da quello del manuale va trovato lo stesso.
  */
+const SOSPESO_REL = "MyCity-Vault/90-Memoria-AI/giri-in-sospeso";
+
+/**
+ * Legge un piano messo da parte. Un piano con un evento ha bisogno della sua impronta: senza, il controllo non
+ * saprebbe mai se il suo giro è chiuso. Torna { piano, evento: {chiave, impronta} | null } o { rotto: motivo }.
+ */
+export function pianoInSospeso(testo) {
+  let piano;
+  try {
+    piano = JSON.parse(testo);
+  } catch {
+    return { rotto: "non è JSON" };
+  }
+  if (!piano || typeof piano !== "object" || Array.isArray(piano)) return { rotto: "non è un piano" };
+  if (piano.evento == null) return { piano, evento: null };
+  if (typeof piano.evento !== "object") return { rotto: "l'evento non è un oggetto" };
+  const impronta = typeof piano.impronta === "string" && /^[0-9a-f]{10}$/.test(piano.impronta) ? piano.impronta : null;
+  if (!impronta) return { rotto: "il cambiamento non ha l'impronta della sua notizia" };
+  return { piano, evento: { chiave: String(piano.evento.chiave ?? "").slice(0, 100), impronta } };
+}
+
 function giriInSospeso() {
   const m = new Map();
   /** I cambiamenti (piani con «evento»): non hanno un fatto nel registro che li tenga rossi, quindi il rosso
    * nasce dal file stesso finché il loro giro non è chiuso (ingresso unico, 11/12). */
   const eventi = [];
+  /** I piani rotti (collaudo dell'11/12, m2): un piano che non si legge non può tenere rosso il suo giro, quindi
+   * il rosso lo tiene il file stesso finché qualcuno non lo sistema. Le risposte («-esiti.json») non sono piani. */
+  const rotti = [];
   try {
     for (const nome of readdirSync(P.inSospeso())) {
-      const rel = `MyCity-Vault/90-Memoria-AI/giri-in-sospeso/${nome}`;
+      if (nome.startsWith(".") || !nome.endsWith(".json") || nome.endsWith("-esiti.json")) continue;
+      const rel = `${SOSPESO_REL}/${nome}`;
+      let testo = "";
       try {
-        const piano = JSON.parse(readFileSync(join(P.inSospeso(), nome), "utf8"));
-        for (const f of Array.isArray(piano?.fatti) ? piano.fatti : []) if (f?.id) m.set(f.id, rel);
-        if (piano?.evento && typeof piano.evento === "object") {
-          const chiave = String(piano.evento.chiave ?? "").slice(0, 100);
-          const impronta = typeof piano.impronta === "string" && /^[0-9a-f]{10}$/.test(piano.impronta) ? piano.impronta : null;
-          eventi.push({ rel, chiave, impronta });
-        }
+        testo = readFileSync(join(P.inSospeso(), nome), "utf8");
       } catch {
-        /* un file rotto non nasconde il rosso: il rosso resta, senza il suggerimento */
+        rotti.push({ rel, motivo: "non si legge", testo: null });
+        continue;
       }
+      const letto = pianoInSospeso(testo);
+      if (letto.rotto) {
+        rotti.push({ rel, motivo: letto.rotto, testo });
+        continue;
+      }
+      for (const f of Array.isArray(letto.piano.fatti) ? letto.piano.fatti : []) if (f?.id) m.set(f.id, rel);
+      if (letto.evento) eventi.push({ rel, ...letto.evento });
     }
   } catch {
     /* la cartella di solito non c'è */
   }
   m.eventi = eventi;
+  m.rotti = rotti;
   return m;
+}
+
+/** Le impronte dei cambiamenti in sospeso sulla base: { impronte: Map(impronta → {rel, chiave}), rotti: Set(rel+testo) } o null. */
+function sospesiDellaBase(b) {
+  const nomi = b.elenca(SOSPESO_REL);
+  if (nomi == null) return null;
+  const impronte = new Map();
+  const rotti = new Set();
+  for (const rel of nomi) {
+    const nome = rel.slice(rel.lastIndexOf("/") + 1);
+    if (nome.startsWith(".") || !nome.endsWith(".json") || nome.endsWith("-esiti.json")) continue;
+    const testo = b.leggi(rel);
+    if (testo == null) continue;
+    const letto = pianoInSospeso(testo);
+    if (letto.rotto) rotti.add(`${rel}\n${String(testo).trim()}`);
+    else if (letto.evento) impronte.set(letto.evento.impronta, { rel, chiave: letto.evento.chiave });
+  }
+  return { impronte, rotti };
 }
 
 export async function comandoControlla(argv) {
@@ -1263,7 +1334,20 @@ export async function comandoControlla(argv) {
     };
     // Sulla base stessa (il push su main, cartella pulita) il ramo non ha niente di suo: si controlla tutto,
     // così il debito entrato in main lo vede almeno la CI di main (terzo collaudo, G3-bis).
-    const sullaBase = Boolean(b && b.mb === b.head && testoBaseRegistro === comeOra(P.registro()) && testoBaseGiri === comeOra(P.giri()));
+    // Anche la cartella dei giri in sospeso deve essere quella della base: un piano copiato sopra un altro, non
+    // ancora committato, non fa di questa cartella «main stesso» (il controllo per notizia lo deve vedere).
+    const cartellaComeBase = () => {
+      const nomi = b.elenca(SOSPESO_REL);
+      if (nomi == null) return false;
+      let ora = [];
+      try {
+        ora = readdirSync(P.inSospeso());
+      } catch {
+        ora = [];
+      }
+      return nomi.length === ora.length && nomi.every((rel) => (b.leggi(rel) ?? "").trim() === comeOra(join(RADICE, rel)));
+    };
+    const sullaBase = Boolean(b && b.mb === b.head && testoBaseRegistro === comeOra(P.registro()) && testoBaseGiri === comeOra(P.giri()) && cartellaComeBase());
     if (b) baseLetta = { b, sullaBase };
     const delta = b && !sullaBase ? cambiatiDalRamo(registro, giri, testoBaseRegistro, testoBaseGiri) : null;
     if (sullaBase) nota = `⚪ questo è ${base} stesso, senza commit suoi: controllo tutti i fatti.`;
@@ -1284,17 +1368,38 @@ export async function comandoControlla(argv) {
   });
   // Un cambiamento (evento) lasciato a metà: nessun fatto del registro lo tiene rosso, lo tiene rosso il suo piano.
   const notizieChiuse = new Set(giri.map((g) => g?.notizia).filter((n) => typeof n === "string"));
+  // Col --dal-ramo pesa solo quello che questo ramo ha portato. Il confronto con la base si fa per impronta, cioè
+  // per notizia, mai per nome di file (collaudo dell'11/12, G2): un piano nuovo copiato sopra il nome di uno vecchio
+  // non deve passare per «c'era già», e un giro della base che sul ramo sparisce senza chiudersi è rosso.
+  const confronto = flags["dal-ramo"] && baseLetta && !baseLetta.sullaBase;
+  const sullaBaseSospesi = confronto ? sospesiDellaBase(baseLetta.b) : null;
+  if (confronto && !sullaBaseSospesi) nota += " ⚪ I giri in sospeso della base non si leggono: controllo tutti quelli di adesso.";
   let eventiFuori = 0;
+  const improntaOra = new Set(sospesi.eventi.map((e) => e.impronta));
   for (const e of sospesi.eventi) {
-    if (e.impronta && notizieChiuse.has(`n-${e.impronta}`)) continue;
-    // Col --dal-ramo pesa solo il piano che questo ramo ha portato: uno che c'era già sulla base lo vede il controllo intero.
-    if (flags["dal-ramo"] && baseLetta && !baseLetta.sullaBase && baseLetta.b.leggi(e.rel) !== null) {
+    if (notizieChiuse.has(`n-${e.impronta}`)) continue;
+    if (sullaBaseSospesi && sullaBaseSospesi.impronte.has(e.impronta)) {
       eventiFuori += 1;
       continue;
     }
-    esito.rossi.push(`il cambiamento «${e.chiave || "senza chiave"}» ha il giro lasciato a metà in ${e.rel}: sveglia chi manca e chiudilo con node cervello/notizia.mjs chiudi --piano ${e.rel} --esiti <file>`);
+    esito.rossi.push(`il cambiamento «${e.chiave || "senza chiave"}» ha il giro lasciato a metà in ${e.rel}: sveglia chi manca e chiudilo con node cervello/notizia.mjs chiudi --piano ${e.rel} --esiti ${/-piano\.json$/.test(e.rel) ? e.rel.replace(/-piano\.json$/, "-esiti.json") : "<il file delle risposte>"}`);
+  }
+  if (sullaBaseSospesi) {
+    for (const [imp, v] of sullaBaseSospesi.impronte) {
+      if (improntaOra.has(imp) || notizieChiuse.has(`n-${imp}`)) continue;
+      esito.rossi.push(`il cambiamento «${v.chiave || "senza chiave"}» era in sospeso sulla base (${v.rel}) e su questo ramo è sparito senza che il suo giro sia chiuso: rimetti il piano e chiudilo, non sovrascriverlo`);
+    }
   }
   if (eventiFuori) nota += ` ⚠️ Fuori da questo ramo restano ${eventiFuori} cambiamenti col giro a metà: li vede \`node cervello/notizia.mjs controlla\`.`;
+  let rottiFuori = 0;
+  for (const x of sospesi.rotti) {
+    if (sullaBaseSospesi && x.testo != null && sullaBaseSospesi.rotti.has(`${x.rel}\n${x.testo.trim()}`)) {
+      rottiFuori += 1;
+      continue;
+    }
+    esito.rossi.push(`il giro in sospeso ${x.rel} è rotto (${x.motivo}): un piano che non si legge non tiene rosso il suo giro. Rimettilo com'era con node cervello/notizia.mjs sospendi`);
+  }
+  if (rottiFuori) nota += ` ⚠️ Fuori da questo ramo restano ${rottiFuori} giri in sospeso rotti: li vede \`node cervello/notizia.mjs controlla\`.`;
   if (flags.json) console.log(JSON.stringify({ ...esito, nota }, null, 2));
   else {
     console.log(`📣 Giro della notizia — ${esito.fatti} fatti; cambiati dal ${INIZIO}: ${esito.cambiati}${esito.minori ? ` (${esito.minori} cambi minori, senza giro)` : ""}.`);
@@ -1310,13 +1415,64 @@ export async function comandoControlla(argv) {
   return esito.rossi.length ? 1 : 0;
 }
 
+/**
+ * Mette da parte un giro lasciato a metà, col nome della sua notizia: `giri-in-sospeso/n-<impronta>-piano.json` e
+ * `…-esiti.json`. Collaudo dell'11/12 (G2): la sveglia copiava /tmp/piano-1.json col suo nome, e il numero ripartiva
+ * da 1 a ogni sveglia; la sveglia B sovrascriveva il giro in sospeso della sveglia A, che spariva senza un rosso.
+ * Qui un piano diverso non sovrascrive mai quello in sospeso, e le risposte si uniscono senior per senior.
+ */
+export async function comandoSospendi(argv) {
+  const { pos, flags } = argomenti(argv, { valori: ["piano", "esiti"] });
+  if (pos.length) throw new ErroreUso(`sospendi non vuole argomenti sciolti («${pos[0]}»)`);
+  if (!flags.piano) throw new ErroreUso("uso: sospendi --piano piano.json [--esiti esiti.json]");
+  const piano = leggiJson(flags.piano, "il piano");
+  if (!piano || !Array.isArray(piano.svegliare) || !Array.isArray(piano.fatti) || typeof piano.impronta !== "string" || !/^[0-9a-f]{10}$/.test(piano.impronta)) {
+    throw new ErroreUso("il piano non ha la forma di `notizia.mjs piano --salva`");
+  }
+  if (piano.evento != null) {
+    const ev = leggiEvento(piano.evento, seniorVeri());
+    if (improntaEvento(ev) !== piano.impronta) throw new ErroreUso("l'evento del piano non corrisponde alla sua impronta: il piano è stato toccato a mano, rifallo");
+  }
+  const seguito = piano.seguito_di != null;
+  const notizia = `n-${piano.impronta}`;
+  if (!seguito && leggiGiri().giri.some((g) => g?.notizia === notizia)) throw new ErroreUso(`il giro ${notizia} è già chiuso: non c'è niente da mettere in sospeso`);
+  const nuovi = flags.esiti ? leggiJson(flags.esiti, "il file degli esiti") : [];
+  if (!Array.isArray(nuovi) || nuovi.some((e) => !e || typeof e !== "object" || typeof e.senior !== "string")) throw new ErroreUso("gli esiti devono essere un elenco [{senior, esito}]");
+  const nome = seguito ? `${notizia}-seguito` : notizia;
+  const dir = P.inSospeso();
+  const filePiano = join(dir, `${nome}-piano.json`);
+  const fileEsiti = join(dir, `${nome}-esiti.json`);
+  const rel = (f) => `MyCity-Vault/90-Memoria-AI/giri-in-sospeso/${f.slice(dir.length + 1)}`;
+  if (existsSync(filePiano)) {
+    const gia = leggiJson(filePiano, "il piano in sospeso");
+    if (JSON.stringify(gia) !== JSON.stringify(piano)) {
+      throw new ErroreUso(`c'è già un piano in sospeso per ${notizia}, diverso da questo: non lo sovrascrivo. Continua quel giro: sveglia chi manca e chiudi con --piano ${rel(filePiano)} --esiti ${rel(fileEsiti)}`);
+    }
+  }
+  let vecchi = [];
+  if (existsSync(fileEsiti)) {
+    vecchi = leggiJson(fileEsiti, "le risposte in sospeso");
+    if (!Array.isArray(vecchi)) throw new ErroreUso(`${rel(fileEsiti)} non è un elenco [{senior, esito}]: sistemalo a mano prima di aggiungere risposte`);
+  }
+  // Le risposte si uniscono: quelle già messe da parte restano, quella più nuova dello stesso senior vince.
+  const perSenior = new Map();
+  for (const e of [...vecchi, ...nuovi]) if (e && typeof e.senior === "string") perSenior.set(nomeSenior(e.senior), e);
+  const esiti = [...perSenior.values()];
+  if (!(await scriviCondiviso(filePiano, piano)) || !(await scriviCondiviso(fileEsiti, esiti))) throw new ErroreUso("il giro in sospeso non è stato scritto (memoria in sola lettura o scrittura rifiutata)");
+  const mancano = [...new Set(piano.svegliare.map((c) => nomeSenior(c?.senior ?? "")).filter(Boolean))].filter((s) => !perSenior.has(s));
+  console.log(`⏸️  Giro ${notizia} in sospeso: ${rel(filePiano)} e ${rel(fileEsiti)} (${esiti.length} risposte).`);
+  if (mancano.length) console.log(`   Mancano: ${mancano.join(", ")}. Mettilo nella PR e in LAVORO-APERTO: la prossima sessione sveglia solo loro e chiude con quei due file.`);
+  return 0;
+}
+
 async function main(argv) {
   const [cmd, ...resto] = argv;
   try {
     if (cmd === "piano") return await comandoPiano(resto);
     if (cmd === "chiudi") return await comandoChiudi(resto);
     if (cmd === "controlla") return await comandoControlla(resto);
-    console.error("uso: node cervello/notizia.mjs piano <id…> | chiudi --piano f --esiti f | controlla");
+    if (cmd === "sospendi") return await comandoSospendi(resto);
+    console.error("uso: node cervello/notizia.mjs piano <id…> | chiudi --piano f --esiti f | sospendi --piano f [--esiti f] | controlla");
     return 2;
   } catch (e) {
     if (e instanceof ErroreUso) console.error(`⛔ ${e.message}`);

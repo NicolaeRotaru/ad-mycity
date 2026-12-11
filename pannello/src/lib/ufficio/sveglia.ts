@@ -61,7 +61,11 @@ export const TETTO_GIORNO = 3;
 /** I rossi possono andare oltre quel tetto di così: mai più di TETTO_GIORNO + ROSSI_IN_PIU in 24 ore, in tutto. */
 export const ROSSI_IN_PIU = 4;
 export const TETTO_GIORNO_MASSIMO = TETTO_GIORNO + ROSSI_IN_PIU;
-/** In un compito al massimo 3 senior, e al massimo 2 lavori per senior: deve stare nella mezz'ora che n8n aspetta. */
+/**
+ * In un compito al massimo 3 senior padroni, e al massimo 2 lavori per senior: deve stare nella mezz'ora che n8n
+ * aspetta. Dall'11/12 ogni lavoro passa anche dal giro della notizia, che sveglia altri senior (6-14 misurati dal
+ * collaudo dell'11/12): questi tetti contano i padroni, non il costo. Il costo vero sta nella card 338.
+ */
 export const MAX_SENIOR_PER_COMPITO = 3;
 export const MAX_LAVORI_PER_SENIOR = 2;
 /** Quanti segnali si accettano in una chiamata. */
@@ -772,15 +776,15 @@ export const RIGA_EVENTO = "Il cambiamento per il giro della notizia:";
 export const ISTRUZIONI_SVEGLIA = [
   "Come procedi:",
   `1. Ogni lavoro qui sopra è un cambiamento: prima di affidarlo fai il giro della notizia, così lo sanno tutti i senior che c'entrano e non solo il padrone. Per ogni riga «${RIGA_EVENTO}» scrivi il JSON di quella riga, così com'è, nel file /tmp/evento-N.json (N = 1, 2, 3…) con lo strumento Write, mai con un comando della shell: dentro ci sono testi letti dai dati. Poi lancia node cervello/notizia.mjs piano --evento /tmp/evento-N.json --parole "<da 2 a 4 parole separate da |>" --salva /tmp/piano-N.json, per esempio --parole "ordini fermi|consegna in ritardo". Le parole le scegli tu: quelle che un senior avrebbe scritto in una card su questo argomento. Servono parole che distinguono: il nome di un negozio da solo, «negozio» o «cliente» pescano mezza coda, e il piano lo dice.`,
-  "2. Affida con lo strumento Task (subagent_type col nome del senior), tutti insieme in parallelo: al padrone il suo blocco di questa sveglia; a ogni altro senior del campo «compiti» del piano il suo testo. Un senior che compare in più piani lo svegli una volta sola, con tutti i suoi testi. Se il piano dice che il cambiamento ha già il suo giro, lavora solo il padrone e il giro non si rifà.",
+  "2. Prima di affidare conta i senior di tutti i piani insieme (chi compare in più piani conta una volta) e scrivi il conto nella risposta: ognuno costa circa 45-72 mila token. Poi affida con lo strumento Task (subagent_type col nome del senior), in parallelo ma al massimo 12 alla volta: chi viene dopo il dodicesimo parte nell'ondata successiva. Al padrone va il suo blocco di questa sveglia; a ogni altro senior del campo «compiti» del piano il suo testo. Un senior che compare in più piani lo svegli una volta sola, con tutti i suoi testi. Se il piano dice che il cambiamento ha già il suo giro, lavora solo il padrone e il giro non si rifà.",
   "3. Ogni senior prima ricontrolla che il motivo sia ancora vero: se non lo è più, lo dice e si ferma.",
   "4. Fa da solo analisi, bozze e proposte, e consegna il lavoro finito, non la descrizione di cosa farebbe.",
   "5. Quello che tocca clienti, negozi, soldi o legale lo prepara completo sotto «DA FIRMARE:» (testo esatto, destinatario, canale) e non lo manda.",
   "6. Il lavoro pesante si fa solo sui negozi veri: per un negozio di prova o non confermato, solo bozze neutre.",
   "7. Il padrone chiude con «PRESO: @nome · t-… entro AAAA-MM-GG · perché» o «CHIUSO: @nome · t-… · com'è finita» e, se vede altro da fare, «TROVATO: …». " +
     "Un TROVATO scritto qui non sveglia nessuno: resta nella casella, per il giro e per Nicola. Lo stesso vale per una riga scritta adesso nel registro dei lavori trovati o una PASSO-A nella Sala: per questo un lavoro nuovo va solo nella riga TROVATO.",
-  "8. Chiudi ogni giro: le risposte in /tmp/esiti-N.json, così: [{\"senior\": \"...\", \"esito\": \"...\"}], poi node cervello/notizia.mjs chiudi --piano /tmp/piano-N.json --esiti /tmp/esiti-N.json. Senza la risposta del padrone il giro non si chiude. Il registro dei giri va nella PR, con il resto del lavoro.",
-  "9. Il tempo è poco: la risposta deve partire entro 25 minuti dall'inizio. Se al minuto 18 manca la risposta di qualcuno, non chiudere e non buttare niente: copia /tmp/piano-N.json in MyCity-Vault/90-Memoria-AI/giri-in-sospeso/ e le risposte arrivate accanto, mettili nella PR e scrivi chi manca. Consegna quello che c'è.",
+  "8. Chiudi ogni giro. Scrivi le risposte nel file /tmp/esiti-N.json con lo strumento Write, mai con un comando della shell: sono testi liberi dei senior. La forma è [{\"senior\": \"...\", \"esito\": \"...\"}]. Poi lancia node cervello/notizia.mjs chiudi --piano /tmp/piano-N.json --esiti /tmp/esiti-N.json. Senza la risposta del padrone il giro non si chiude; per un altro senior che non ha risposto aggiungi --mancati \"nome:perché\". Il registro dei giri va nella PR, con il resto del lavoro.",
+  "9. Il tempo è poco: la risposta deve partire entro 25 minuti dall'inizio. Se al minuto 18 manca ancora la risposta di un padrone, non chiudere e non buttare niente. Lancia node cervello/notizia.mjs sospendi --piano /tmp/piano-N.json --esiti /tmp/esiti-N.json: mette il giro da parte col nome della sua notizia e non ne sovrascrive mai un altro. Metti nella PR i file che ha scritto, scrivi chi manca e consegna quello che c'è.",
 ].join("\n");
 
 /** Il testo del compito (la parte dopo «Il compito:»). */

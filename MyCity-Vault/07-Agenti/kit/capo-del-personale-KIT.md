@@ -82,7 +82,7 @@ Un piano ha cinque righe, non di più:
   responsabili del dato e chi ha una card o un lavoro in sospeso sull'argomento. **Il tetto di 8 vale solo per i
   facoltativi:** chi è pescato da una parola nel kit, nel quaderno o nel mansionario, o aggiunto come contributo; oltre
   gli 8 facoltativi l'AD chiede prima a Nicola. Esempio: una notizia con 11 legami veri e 10 facoltativi sveglia 11 + 8
-  = 19 senior, in due ondate (12 e 7). Prima, dal 10/12, il tetto di 8 valeva sul totale: quei giri restano misurati con la regola del loro giorno.
+  = 19 persone della squadra, in due ondate (12 e 7). Prima, dal 10/12, il tetto di 8 valeva sul totale: quei giri restano misurati con la regola del loro giorno.
   Rispondere vuol dire che la porta funziona; **non** è il lavoro vero del mese, perché di solito aggiorna un kit e non
   sposta un numero. Un motore di soldi fermo resta fermo anche se ha risposto a dieci notizie.
 - **Panchina e notizia**: chi è in panchina si sveglia se ha un legame vero (è responsabile, o ha una card o un lavoro
@@ -99,14 +99,14 @@ Un piano ha cinque righe, non di più:
   45-72 mila token per ogni senior svegliato. Il conto di prima, «8 × 45-63 mila = 0,36-0,50 milioni», non è più il
   tetto: era la regola del tetto sul totale.
 - Il conto nuovo ha due pezzi: i facoltativi costano al massimo 8 × 45-72 mila = 0,36-0,58 milioni; i legami veri
-  costano 45-72 mila l'uno, senza limite. Esempio: 12 legami veri più 8 facoltativi fanno 20 senior, cioè 0,90-1,44
+  costano 45-72 mila l'uno, senza limite. Esempio: 12 legami veri più 8 facoltativi fanno 20 persone della squadra, cioè 0,90-1,44
   milioni per **una** notizia. È già il tetto di 0,9 milioni di un'intera settimana di turno.
 - Cosa vuol dire per me: **una sola notizia grossa basta a far saltare la prova a campione** (soglia 0,65 milioni), non
   più due. Prima di comporre il turno leggo quanti senior hanno svegliato le notizie della settimana, nel file dei giri
   (campo `svegliati`), e li moltiplico per 45-72 mila.
 - I legami veri non chiedono la firma a Nicola: il «senza limite» l'ha firmato lui l'11/12. L'AD però scrive il
-  preventivo nel messaggio, e oltre 12 senior li sveglia a ondate di 12 (regola ⑥ del manuale dell'AD). Il tetto di 8
-  resta solo per i facoltativi; il turno settimanale resta sotto la regola ⑱ (oltre 12 senior o 2 milioni si chiede).
+  preventivo nel messaggio, e chi viene dopo il dodicesimo lo sveglia nell'ondata successiva, a gruppi di 12 (regola ⑥ del manuale dell'AD). Il tetto di 8
+  resta solo per i facoltativi; il turno settimanale resta sotto la regola ⑱ (oltre 12 persone della squadra o 2 milioni si chiede).
 
 ## H. La memoria della squadra
 - Un quaderno oltre i 20 KB costa a ogni chiamata: il 9/12 `tech` pesava 138 KB, `devops-sre` 96 KB, `ad` 88 KB,
