@@ -1,0 +1,1392 @@
+[
+  {
+    "chiave": "accessibilita|nella scheda del negozio, aprendo «scrivi la partita iva» il cursore si perde, e invio non salva",
+    "delicata": false,
+    "perche": "solo fuoco, modulo e tasto Invio sulla casella"
+  },
+  {
+    "chiave": "accessibilita|in prodotti da inserire il bottone che apre «quantità e orari» non dice se è aperto, e «vedi la vetrina» apre un'altra scheda senza avvisare",
+    "delicata": false,
+    "perche": "solo attributi aria e avviso di nuova scheda"
+  },
+  {
+    "chiave": "accessibilita|il nuovo avviso «trascina il segnaposto sul negozio» non ha una strada da tastiera, e il lettore di schermo chiama il segnaposto «marker»",
+    "delicata": false,
+    "perche": "solo testo alternativo, etichette e frase di aiuto"
+  },
+  {
+    "chiave": "accessibilita-visiva|le scelte non selezionate di quantità, giorni e momenti non hanno un bordo visibile: sembrano testo, non bottoni",
+    "delicata": false,
+    "perche": "solo contrasto dei bordi"
+  },
+  {
+    "chiave": "ai-endpoints|il riassunto delle recensioni con l'intelligenza artificiale, se il modello risponde vuoto, dà al negozio un riassunto vuoto come se fosse riuscito",
+    "delicata": false,
+    "perche": "cambia solo la risposta di errore della rotta AI"
+  },
+  {
+    "chiave": "api-backend|l'indirizzo del negozio si salva com'è scritto, senza la città che «cerca» aggiunge e trova: la scheda del nuovo cliente arriva con la città vuota",
+    "delicata": false,
+    "perche": "aggiunge la città all'indirizzo del negozio, niente soldi né permessi"
+  },
+  {
+    "chiave": "api-backend|se la lettura degli appuntamenti cade, «prodotti da inserire» dice «non fissato, chiamalo» e rimette in lista i negozi archiviati, senza avvisare nessuno",
+    "delicata": false,
+    "perche": "segnala letture cadute e log, non cambia dati"
+  },
+  {
+    "chiave": "api-backend|fermare l'abbonamento in contanti e correggere quantità e orari di un negozio non lasciano traccia di chi l'ha fatto",
+    "delicata": true,
+    "perche": "aggiunge scritture nel registro azioni di staff su abbonamenti in contanti"
+  },
+  {
+    "chiave": "api-backend|nei preventivi col link, se cade la lettura dei contanti sparisce il tasto «ferma l'abbonamento» e nessuno sa che la lettura è caduta",
+    "delicata": false,
+    "perche": "mostra lettura caduta e log, non cambia lo stop"
+  },
+  {
+    "chiave": "api-backend|se il salvataggio di quantità e orari non riesce, il messaggio dà sempre la colpa a una modifica del database mancante, e l'errore resta solo nella console",
+    "delicata": false,
+    "perche": "solo motivo di errore, codici di risposta e log"
+  },
+  {
+    "chiave": "api-backend|durante l'appuntamento, il negozio dove si trova nicola scende in fondo alla lista, sotto quelli senza appuntamento",
+    "delicata": false,
+    "perche": "solo ordinamento della lista admin"
+  },
+  {
+    "chiave": "api-backend|quando lo staff nasconde una recensione, l'autore riceve un avviso senza il motivo e senza come contestarlo",
+    "delicata": false,
+    "perche": "solo testo della notifica all'autore"
+  },
+  {
+    "chiave": "api-backend|la partita iva dallo staff si scrive solo per i negozi in attesa: per un negozio già approvato o sospeso il pannello non la fa correggere",
+    "delicata": true,
+    "perche": "lo staff modifica la partita IVA di negozi già approvati"
+  },
+  {
+    "chiave": "api-backend|l'allarme sulle cancellazioni account non eseguite arriva quattro volte al giorno invece di una",
+    "delicata": false,
+    "perche": "solo frequenza dell'allarme"
+  },
+  {
+    "chiave": "api-backend|un bonifico fermo apposta per un reclamo o un reso aperto fa suonare l'allarme «qualcosa lo respinge»",
+    "delicata": true,
+    "perche": "filtri condivisi col giro dei bonifici ai negozi"
+  },
+  {
+    "chiave": "api-backend|il sorvegliante guarda sempre le stesse prime venti anomalie: oltre quelle, una nuova non suona mai",
+    "delicata": false,
+    "perche": "solo ordinamento delle letture del sorvegliante"
+  },
+  {
+    "chiave": "api-backend|il giro che annulla gli ordini non accettati risponde «tutto a posto» anche quando il rimborso fallisce a ogni giro",
+    "delicata": false,
+    "perche": "cambia solo il codice di risposta del giro, non i rimborsi"
+  },
+  {
+    "chiave": "api-backend|se il database non risponde, chi chiede un reso legge «ordine non trovato» o «l'articolo non è di quest'ordine»",
+    "delicata": false,
+    "perche": "solo risposta 503 su lettura caduta"
+  },
+  {
+    "chiave": "api-backend|con la carta, se il database non risponde, la cassa dice «prodotti non trovati» o «variante non valida»",
+    "delicata": false,
+    "perche": "solo messaggio di errore su lettura caduta in cassa"
+  },
+  {
+    "chiave": "api-backend|se la merce di una cassa con la carta abbandonata non torna in vendita, nessuno lo sa: il pezzo resta invisibile per sempre",
+    "delicata": true,
+    "perche": "tocca la scadenza delle casse con carta e il webhook Stripe"
+  },
+  {
+    "chiave": "api-backend|se il servizio di posta ha un intoppo, l'email di nuovo reso al negozio e quella di reso rifiutato al cliente si perdono, mentre le altre due email dei resi tornano in coda",
+    "delicata": false,
+    "perche": "solo coda e ripetizione delle email dei resi"
+  },
+  {
+    "chiave": "api-backend|se il database non risponde, la pagina dell'account dice che non c'è nessuna cancellazione in corso anche quando c'è",
+    "delicata": false,
+    "perche": "solo stato mostrato su lettura caduta"
+  },
+  {
+    "chiave": "api-backend|quando il database ha un guasto, registrare i contanti dichiarati dal fattorino risponde «ordine non trovato»",
+    "delicata": false,
+    "perche": "solo messaggio di errore su lettura caduta"
+  },
+  {
+    "chiave": "api-backend|sospendere un agente, ritirare un suo invito o fermare l'abbonamento in contanti di un negozio non lasciano traccia di chi l'ha fatto",
+    "delicata": true,
+    "perche": "registro azioni su sospensione agenti e stop abbonamenti in contanti"
+  },
+  {
+    "chiave": "api-backend|se la data di accettazione dei termini non si scrive sul profilo, il sito risponde «fatto» lo stesso",
+    "delicata": true,
+    "perche": "scrittura del consenso ai termini sul profilo"
+  },
+  {
+    "chiave": "api-backend|un corpo illeggibile non viene rifiutato: il pannello crea lo stesso un link d'invito per agenti coi valori di serie",
+    "delicata": true,
+    "perche": "creazione inviti agenti e annullo ordini da admin"
+  },
+  {
+    "chiave": "api-backend|se il database non risponde, caricare un prodotto per un negozio vero dal pannello dice «negozio di destinazione non valido»",
+    "delicata": false,
+    "perche": "distingue solo guasto da negozio non valido"
+  },
+  {
+    "chiave": "api-backend|quando il lavoro sul catalogo finisce, due controlli dello stato insieme contano due volte la spesa e possono riaprire un lavoro già applicato",
+    "delicata": true,
+    "perche": "registrazione della spesa AI e cambio di stato condizionato"
+  },
+  {
+    "chiave": "api-backend|nelle due chat e in «migliora tutto» la scheda del prodotto arriva al modello senza il recinto che la separa dalle istruzioni",
+    "delicata": true,
+    "perche": "difesa del modello da istruzioni nascoste: sicurezza"
+  },
+  {
+    "chiave": "api-backend|le righe del registro «chi ha cambiato cosa» scritte dall'ai partono senza essere aspettate e su vercel possono perdersi",
+    "delicata": false,
+    "perche": "cambia solo come si attende la scrittura del registro"
+  },
+  {
+    "chiave": "api-backend|il negozio in verifica può caricare da file molti più dei 200 prodotti promessi, perché il tetto non conta le righe che stanno arrivando",
+    "delicata": true,
+    "perche": "limite di prodotti per negozi non approvati: regola di accesso"
+  },
+  {
+    "chiave": "api-backend|la lettura del prodotto da foto e altre dieci rotte rispondono «dati non validi» a un corpo troppo grande, e la foto dice «formato sbagliato» per qualunque errore",
+    "delicata": false,
+    "perche": "solo codici di errore 413 e 400"
+  },
+  {
+    "chiave": "api-backend|l'aggiornamento dei prezzi esterni parte dopo la risposta senza la regola del progetto, e su vercel può morire a metà",
+    "delicata": false,
+    "perche": "solo esecuzione dopo la risposta"
+  },
+  {
+    "chiave": "api-backend|con più di otto foto, «ordina le foto con l'ai» dice «foto riordinate» e non riordina niente",
+    "delicata": false,
+    "perche": "solo ordine delle foto e messaggio di successo"
+  },
+  {
+    "chiave": "api-backend|le due rotte delle foto chiamano «json non valido» un corpo troppo grande",
+    "delicata": false,
+    "perche": "solo codice di errore 413"
+  },
+  {
+    "chiave": "api-backend|nella ricerca utenti dell'amministratore un asterisco vale «qualunque cosa»",
+    "delicata": false,
+    "perche": "solo ricerca utenti per lo staff"
+  },
+  {
+    "chiave": "api-backend|con n8n giù l'agente vede un elenco di schede vuoto, uguale a «non ne hai»",
+    "delicata": false,
+    "perche": "solo errore e log su n8n giù"
+  },
+  {
+    "chiave": "api-backend|due rifiuti che non passano mai rispondono «riprova fra poco», così l'agente e il modulo 12 ritentano all'infinito",
+    "delicata": false,
+    "perche": "solo codice di risposta 409 invece di 503"
+  },
+  {
+    "chiave": "api-backend|l'avviso a nicola promette il primo mese a metà prezzo anche al negozio che lo ha già avuto",
+    "delicata": true,
+    "perche": "calcolo del canone del primo mese, tocca anche il webhook Stripe"
+  },
+  {
+    "chiave": "api-backend|la pagina dello stato servizi smette di aspettare database e pagamenti dopo 3,5 secondi, ma le loro chiamate restano aperte",
+    "delicata": false,
+    "perche": "solo tempi della pagina stato servizi"
+  },
+  {
+    "chiave": "api-backend|in sviluppo e nelle prove la partita iva salvata dal negozio risulta sempre non valida",
+    "delicata": false,
+    "perche": "solo verificatore finto in sviluppo"
+  },
+  {
+    "chiave": "api-backend|nella chat assistenza la scheda da approvare mostra un prezzo nuovo che il server poi rifiuta, senza avvisare prima",
+    "delicata": false,
+    "perche": "solo testo della proposta, il server già rifiuta"
+  },
+  {
+    "chiave": "api-backend|nel cruscotto di oggi la mezzanotte dipende dall'orologio del telefono dell'amministratore",
+    "delicata": false,
+    "perche": "solo fuso orario del cruscotto"
+  },
+  {
+    "chiave": "api-backend|se il servizio di accesso non risponde, ogni rotta protetta dice «devi accedere» invece di «servizio non disponibile», e la prova esistente finge un caso che non succede",
+    "delicata": true,
+    "perche": "gestione degli errori di accesso e sessione"
+  },
+  {
+    "chiave": "api-backend|dopo aver riaccettato i termini, chi aveva un indirizzo lungo torna alla home invece che alla cassa o alla pagina del negozio",
+    "delicata": false,
+    "perche": "solo indirizzo di ritorno, già filtrato"
+  },
+  {
+    "chiave": "api-backend|la pagina guadagni del fattorino, su tutto, conta solo le ultime mille consegne senza dirlo",
+    "delicata": true,
+    "perche": "totali dei guadagni del fattorino, forse nuova funzione del database"
+  },
+  {
+    "chiave": "architettura|la mappa dell'agente decide da sola se un negozio si vede sul marketplace, e non conosce la scelta «no, solo i servizi»",
+    "delicata": false,
+    "perche": "solo link alla vetrina nella mappa"
+  },
+  {
+    "chiave": "architettura|un negozio messo prima «solo mycity» e poi col business dallo stesso agente tiene scheda e pagella aperte anche senza pagare",
+    "delicata": true,
+    "perche": "scheda e servizi aperti senza pagare l'abbonamento"
+  },
+  {
+    "chiave": "architettura|la regola nuova sugli allergeni per le categorie alimentari che non si chiamano «alimentari» non scatta mai nelle porte del catalogo con l'intelligenza artificiale: nessuna legge il segno della categoria, e le prove se lo scrivono da sole",
+    "delicata": true,
+    "perche": "regola obbligatoria degli allergeni nei salvataggi AI"
+  },
+  {
+    "chiave": "architettura|le regole nuove che confrontano gli attributi «come fa il database» non hanno nessuna prova: tolte quattro righe una alla volta, le 243 prove restano verdi",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "architettura|la riga della coda della posta si scrive in due funzioni copiate, col nome del modello ripetuto in tre file, e le due copie sono già diverse",
+    "delicata": false,
+    "perche": "solo riordino del codice della coda email"
+  },
+  {
+    "chiave": "architettura|il controllo della fascia accetta «tostring» e «constructor» come abbonamenti",
+    "delicata": true,
+    "perche": "validazione della fascia usata per i prezzi d'abbonamento"
+  },
+  {
+    "chiave": "architettura|le due copie della regola del codice sconto non fanno lo stesso conto: in cassa lo sconto può risultare un centesimo più alto di quello addebitato",
+    "delicata": true,
+    "perche": "calcolo dello sconto del codice"
+  },
+  {
+    "chiave": "architettura|due azioni scritte nel registro amministrativo mancano dal catalogo: il conto stripe da chiudere di un account cancellato non si può filtrare e sparisce dopo 200 righe",
+    "delicata": false,
+    "perche": "solo etichette e tipi del registro"
+  },
+  {
+    "chiave": "architettura|il commento dell'etichetta di spedizione promette un codice qr e niente dati in più, ma il codice stampa telefono e note",
+    "delicata": true,
+    "perche": "potrebbe togliere il telefono dall'etichetta: dati personali"
+  },
+  {
+    "chiave": "coerenza-brand|le quattro email dei resi partono nude, senza la testata mycity e senza il piede con privacy e preferenze che hanno tutte le altre email",
+    "delicata": false,
+    "perche": "solo cornice grafica delle email"
+  },
+  {
+    "chiave": "deploy-sre|il cancello di main conta come passate le prove nel browser col database di prova anche quando non ne ha girata nessuna",
+    "delicata": false,
+    "perche": "solo integrazione continua"
+  },
+  {
+    "chiave": "deploy-sre|molte delle prime migrazioni, rilanciate a mano per sbaglio, disfano decisioni prese dopo, eppure si dicono «ripetibili senza paura» in testa",
+    "delicata": true,
+    "perche": "migrazioni con regole di accesso e funzioni del database"
+  },
+  {
+    "chiave": "deploy-sre|il manuale delle emergenze dà istruzioni sql per bloccare un utente o sospendere un negozio che oggi il database rifiuta tutte",
+    "delicata": true,
+    "perche": "istruzioni SQL d'emergenza su ruoli, sospensioni e rimborsi"
+  },
+  {
+    "chiave": "flussi-conversione|la lista dei negozi da riempire dice «chiamalo» e «approvi il negozio» ma non dà né il telefono né il link per approvare",
+    "delicata": false,
+    "perche": "mostra allo staff telefono e link, niente scritture"
+  },
+  {
+    "chiave": "flussi-conversione|nel modulo del venditore l’abbonamento parte già su «nessuno»: basta toccare «sì, su mycity» per mandare al titolare un link «solo mycity» che dal link non può cambiare",
+    "delicata": false,
+    "perche": "solo scelta obbligatoria nel modulo"
+  },
+  {
+    "chiave": "flussi-conversione|alla focaccia in vendita mancano allergeni e ingredienti, ma la frase per salvare nomina solo gli allergeni: il negoziante viene respinto due volte",
+    "delicata": false,
+    "perche": "solo testo della frase"
+  },
+  {
+    "chiave": "flussi-conversione|nella vecchia demo del preventivo il titolare può toccare un abbonamento diverso da quello fissato col venditore, e alla conferma se lo vede cambiare",
+    "delicata": true,
+    "perche": "blocca la fascia d'abbonamento che il titolare paga"
+  },
+  {
+    "chiave": "frontend-ux|dopo l'invio, /sell dice al negozio di «continuare a comprare» e non che può già preparare vetrina e prodotti (modalità demo)",
+    "delicata": false,
+    "perche": "solo testi e pulsanti"
+  },
+  {
+    "chiave": "frontend-ux|aperto «modifica la richiesta» non si torna indietro: bisogna rispuntare i tre consensi e rimandare, o ricaricare la pagina",
+    "delicata": true,
+    "perche": "cambia come si raccolgono i consensi nella modifica"
+  },
+  {
+    "chiave": "microcopy|il campo indirizzo del negozio suggerisce «es. via roma 1, milano», una città dove il selettore rifiuta il negozio",
+    "delicata": false,
+    "perche": "solo segnaposto"
+  },
+  {
+    "chiave": "microcopy|la disponibilità si chiede sempre «in pezzi», anche quando il prezzo è al chilo, al litro o ogni 100 g",
+    "delicata": false,
+    "perche": "solo etichetta"
+  },
+  {
+    "chiave": "microcopy|il fattorino che apre «vendi su mycity» legge un consiglio da collaudatore: «per una prova… finestra in incognito»",
+    "delicata": false,
+    "perche": "solo testo mostrato per ruolo"
+  },
+  {
+    "chiave": "microcopy|fermare l'abbonamento in contanti chiede di valutare un caso che la riga non mostra, e dopo non dice cosa è successo",
+    "delicata": false,
+    "perche": "solo testi e esito restituito"
+  },
+  {
+    "chiave": "microcopy|se il salvataggio di quantità e orari non va, nicola legge «manca la migrazione 999zn nel database»",
+    "delicata": false,
+    "perche": "solo testo del messaggio"
+  },
+  {
+    "chiave": "microcopy|il titolare che ha scelto solo i servizi legge «su mycity entri gratis» e «vendere da subito», proprio sopra «il tuo negozio non compare sul marketplace»",
+    "delicata": false,
+    "perche": "solo testi"
+  },
+  {
+    "chiave": "microcopy|al passo del codice il riepilogo dimentica mycity, chiama «solo mycity» una cosa mai vista prima e offre «cambia» su scelte che non si cambiano",
+    "delicata": false,
+    "perche": "solo testo del riepilogo"
+  },
+  {
+    "chiave": "microcopy|sul link del preventivo il riquadro chiede «di quali servizi hai bisogno?» anche quando i servizi sono fermi e non si possono scegliere",
+    "delicata": false,
+    "perche": "solo titolo"
+  },
+  {
+    "chiave": "microcopy|sul link senza scelte del venditore si legge che l'abbonamento «è a parte», ma per entrare bisogna sceglierne uno per forza",
+    "delicata": true,
+    "perche": "l'alternativa cambia la regola d'ingresso senza abbonamento"
+  },
+  {
+    "chiave": "microcopy|il commento in testa al listino dice ancora «solo canone e niente percentuale», e il flusso delle bozze copia da lì",
+    "delicata": false,
+    "perche": "solo commento"
+  },
+  {
+    "chiave": "microcopy|l'allarme sulle cancellazioni ferme è scritto senza accenti né apostrofi",
+    "delicata": false,
+    "perche": "solo accenti"
+  },
+  {
+    "chiave": "navigazione-gerarchia|inserendo i prodotti da «prodotti da inserire», il menu laterale accende «prodotti» invece della voce da cui si è arrivati",
+    "delicata": false,
+    "perche": "solo menu laterale"
+  },
+  {
+    "chiave": "navigazione-gerarchia|sulla mappa dei clienti può sparire pane quotidiano, il punto da cui la pagina misura tutte le distanze",
+    "delicata": false,
+    "perche": "solo riferimento sulla mappa"
+  },
+  {
+    "chiave": "navigazione-gerarchia|in modifica la frase che dice cosa manca sta sopra la linea che chiude l'anteprima, staccata dal tasto salva dal menu «stato»",
+    "delicata": false,
+    "perche": "solo posizione della frase e aria"
+  },
+  {
+    "chiave": "pagamenti-stripe|se la cassa in contanti annulla un ordine per un errore e non riesce a ridare il credito mycity, il credito del cliente sparisce e nessuno lo sa",
+    "delicata": true,
+    "perche": "restituzione del credito MyCity nella cassa in contanti"
+  },
+  {
+    "chiave": "pagamenti-stripe|con la posta spenta, l'email del rimborso partita dal webhook è in coda, ma la campanella dice «non può andare in coda, avvisa tu»",
+    "delicata": false,
+    "perche": "solo avviso sulla posta, non il rimborso"
+  },
+  {
+    "chiave": "pagamenti-stripe|se l'account del negozio non esiste più, il «nuovo ordine» va in coda e la campanella dice «è in coda», ma il giro della posta lo butta senza dirlo",
+    "delicata": false,
+    "perche": "solo coda e avviso della posta"
+  },
+  {
+    "chiave": "pagamenti-stripe|la campanella della posta spenta dice «è in coda» anche quando la scrittura in coda è fallita: ora c'è la prova che diventa rossa",
+    "delicata": false,
+    "perche": "solo esito della coda email"
+  },
+  {
+    "chiave": "pagamenti-stripe|un rimborso dopo il bonifico del lunedì, ripreso dopo un tentativo interrotto, non scrive mai il debito del negozio né l'avviso «riprendi»",
+    "delicata": true,
+    "perche": "debito del negozio dopo il bonifico"
+  },
+  {
+    "chiave": "pagamenti-stripe|l'avviso del debito dice «toglila tu dal prossimo bonifico», ma il tasto «bonifico fatto» non sa registrare una cifra ridotta e il debito non si chiude mai",
+    "delicata": true,
+    "perche": "debito del negozio e bonifico manuale"
+  },
+  {
+    "chiave": "pagamenti-stripe|duecento ordini di un negozio che non ha attivato i pagamenti fermano i bonifici di tutti gli altri negozi",
+    "delicata": true,
+    "perche": "giro dei bonifici ai negozi"
+  },
+  {
+    "chiave": "pagamenti-stripe|il reclamo dice al negozio e all'amministratore che il bonifico resta fermo anche quando è già partito",
+    "delicata": false,
+    "perche": "solo frase sullo stato del bonifico"
+  },
+  {
+    "chiave": "pagamenti-stripe|se il server si spegne fra «rimborsato» e il rimborso, il reso resta chiuso senza soldi e non si può più finire",
+    "delicata": true,
+    "perche": "ordine fra stato del reso e rimborso"
+  },
+  {
+    "chiave": "pagamenti-stripe|con la carta, se la cassa cade e la merce non torna a scaffale, nessuno lo sa e resta impegnata per sempre",
+    "delicata": true,
+    "perche": "annullo del tentativo con carta, merce e codice sconto"
+  },
+  {
+    "chiave": "pagamenti-stripe|con due resi su un ordine pagato metà col credito e metà in contanti, al cliente torna un centesimo di credito in più e un centesimo di bonifico in meno",
+    "delicata": true,
+    "perche": "ripartizione del rimborso fra credito e bonifico"
+  },
+  {
+    "chiave": "pagamenti-stripe|due storni al negozio partiti insieme sullo stesso ordine: il database ne ricorda uno solo, e con la stessa cifra stripe ne fa uno solo",
+    "delicata": true,
+    "perche": "storni al negozio su Stripe"
+  },
+  {
+    "chiave": "pagamenti-stripe|il compenso del fattorino verso un conto stripe che non esiste più si ritenta a ogni giro, per sempre, e il fattorino continua a leggere «collegato»",
+    "delicata": true,
+    "perche": "compenso del fattorino su Stripe"
+  },
+  {
+    "chiave": "pagamenti-stripe|sul contrassegno pagato quasi tutto col credito, il rimborso pieno chiede indietro al fattorino il compenso intero invece di quello versato: stripe rifiuta e resta solo una riga nel log",
+    "delicata": true,
+    "perche": "storno del compenso del fattorino"
+  },
+  {
+    "chiave": "pagamenti-stripe|quando si apre una contestazione e lo storno del compenso del fattorino non riesce, nessuno lo sa",
+    "delicata": false,
+    "perche": "aggiunge solo una riga all'avviso agli amministratori"
+  },
+  {
+    "chiave": "pagamenti-stripe|se alla vittoria di una contestazione parziale il database non risponde, agli amministratori si dice che il negozio non ha un conto stripe, e stripe non riprova",
+    "delicata": true,
+    "perche": "ripetizione del webhook Stripe sulla contestazione"
+  },
+  {
+    "chiave": "pagamenti-stripe|i promemoria dei soldi da sistemare a mano nelle contestazioni sono scritti come avvisi di contorno: se la riga non si scrive spariscono e stripe non riprova",
+    "delicata": true,
+    "perche": "avvisi dei soldi fanno ripetere il webhook Stripe"
+  },
+  {
+    "chiave": "pagamenti-stripe|se stripe ripete una contestazione persa su due negozi, l'avviso dimentica il negozio a cui la quota va ripresa a mano",
+    "delicata": true,
+    "perche": "quote da riprendere nelle contestazioni perse"
+  },
+  {
+    "chiave": "pagamenti-stripe|quando la fascia scelta non si può più servire e il pagamento si rimborsa, la merce che non torna in vendita non la sa nessuno",
+    "delicata": true,
+    "perche": "rimborso della fascia e merce, webhook Stripe"
+  },
+  {
+    "chiave": "pagamenti-stripe|se alla vittoria di una contestazione su un buono regalo il database non risponde, l'avviso «buono da riattivare» non parte e stripe non riprova",
+    "delicata": true,
+    "perche": "ripetizione del webhook sui buoni regalo"
+  },
+  {
+    "chiave": "pagamenti-stripe|se il database inciampa mentre scrive un rimborso pieno arrivato da stripe, il sito risponde «tutto a posto», stripe non riprova e l'ordine resta pagato e da preparare",
+    "delicata": true,
+    "perche": "rimborso pieno e stato dell'ordine"
+  },
+  {
+    "chiave": "pagamenti-stripe|nel rimborso pieno dal cruscotto, se lo storno del compenso del fattorino fallisce nessuno lo sa: resta solo una riga nel log",
+    "delicata": true,
+    "perche": "storno del compenso del fattorino nel rimborso"
+  },
+  {
+    "chiave": "pagamenti-stripe|una sponsorizzazione rimborsata prima di nascere nasce lo stesso, accesa",
+    "delicata": true,
+    "perche": "sponsorizzazione pagata e rimborsata"
+  },
+  {
+    "chiave": "pagamenti-stripe|se il primo tentativo crea il buono regalo e poi si ferma, il codice non arriva mai al destinatario",
+    "delicata": true,
+    "perche": "buono regalo creato e codice da inviare"
+  },
+  {
+    "chiave": "pagamenti-stripe|due passaggi sui soldi ignorano l'errore del database: il bonifico pagato durante un rimborso pieno e la merce di un carrello nato a metà",
+    "delicata": true,
+    "perche": "storno del bonifico e chiusura del carrello"
+  },
+  {
+    "chiave": "pagamenti-stripe|se fallisce il versamento di stripe sul conto di mycity, l'avviso dice che è il bonifico di un negozio sconosciuto",
+    "delicata": false,
+    "perche": "solo testo dell'avviso"
+  },
+  {
+    "chiave": "pagamenti-stripe|il totale dall'inizio del negozio chiede i rimborsi ma poi non li toglie",
+    "delicata": true,
+    "perche": "calcolo del totale netto del negozio"
+  },
+  {
+    "chiave": "performance-percepita|il modulo del prodotto aperto da «prodotti da inserire» si disegna prima nella versione generica, poi cambia",
+    "delicata": false,
+    "perche": "solo disegno della pagina"
+  },
+  {
+    "chiave": "privacy-legale|dopo «rimetti visibile» o una decisione cambiata in «respinta», chi ha segnalato una recensione legge il contrario di quello che è online",
+    "delicata": true,
+    "perche": "stato delle segnalazioni e recensioni rimesse online"
+  },
+  {
+    "chiave": "privacy-legale|una recensione nascosta resta nel database senza scadenza, con il motivo e chi l'ha nascosta, e l'informativa non lo dice",
+    "delicata": true,
+    "perche": "tempi di conservazione dei dati e potatura"
+  },
+  {
+    "chiave": "privacy-legale|nel pannello lo staff decide se nascondere una recensione vedendo testo e voto ma non le sue foto",
+    "delicata": false,
+    "perche": "staff vede foto già pubbliche della recensione"
+  },
+  {
+    "chiave": "privacy-legale|il giro dei sei mesi può lasciare l'email del titolare nei testi del lavoro e segnarlo come «persona tolta», se la prima lettura dell'accesso non risponde",
+    "delicata": true,
+    "perche": "rimozione dei dati personali del titolare"
+  },
+  {
+    "chiave": "privacy-legale|quando un fattorino cancella l'account si cancellano le foto dei contanti e della consegna di tutti gli ordini che ha portato, anche quelli con un reclamo aperto",
+    "delicata": true,
+    "perche": "cancellazione delle prove di consegna del fattorino"
+  },
+  {
+    "chiave": "privacy-legale|un numero di telefono straniero dentro il testo di un errore arriva a sentry in chiaro",
+    "delicata": true,
+    "perche": "telefoni in chiaro verso Sentry: dati personali"
+  },
+  {
+    "chiave": "privacy-legale|il campo città della cassa parte verso google e posthog senza nessuna pulizia",
+    "delicata": true,
+    "perche": "città del cliente verso Google e PostHog"
+  },
+  {
+    "chiave": "privacy-legale|la pulizia dei buoni regalo mai pagati si spegne in silenzio con qualunque tabella mancante",
+    "delicata": false,
+    "perche": "cambia solo la segnalazione del salto, non cosa si cancella"
+  },
+  {
+    "chiave": "qa-flussi|la campanella della posta spenta riscritta il 2 dicembre non arriva mai: ne parte prima un'altra con la stessa chiave, e la prova resta verde su un testo che nessuno legge",
+    "delicata": false,
+    "perche": "solo doppione dell'avviso e prova"
+  },
+  {
+    "chiave": "qa-flussi|«modifica la richiesta» rimette sul negozio il telefono vecchio: quello cambiato in «dati del negozio» viene sovrascritto senza avviso",
+    "delicata": true,
+    "perche": "come si salvano i telefoni nella richiesta del negozio"
+  },
+  {
+    "chiave": "qa-flussi|a ogni negozio nuovo nicola riceve «approva da utenti», ma col modulo corto mancano sempre i dati di chi firma e l'approvazione fallisce",
+    "delicata": false,
+    "perche": "solo testo dell'avviso"
+  },
+  {
+    "chiave": "qa-flussi|un negozio vero della provincia (fiorenzuola, castel san giovanni) si sente dire «cerca di nuovo l'indirizzo» e gira a vuoto: nessuna strada d'uscita",
+    "delicata": false,
+    "perche": "solo frase e contatto"
+  },
+  {
+    "chiave": "qa-flussi|al lancio niente abbigliamento, ma il modulo prodotto offre «abbigliamento» e un capo va in vendita e si vede dai clienti",
+    "delicata": true,
+    "perche": "blocco delle categorie sul server o regola di lettura"
+  },
+  {
+    "chiave": "qa-flussi|un prezzo scritto «0,004» passa il modulo e il prodotto va in vendita a 0,00 €",
+    "delicata": true,
+    "perche": "convalida del prezzo salvato"
+  },
+  {
+    "chiave": "qa-flussi|la riga che fa entrare gratis i negozi «solo mycity» segnati prima della migrazione nuova non ha nessuna prova: togliendola restano verdi 371 prove",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "qa-flussi|il debito del negozio dopo il bonifico del lunedì ha due strade senza prova: il bonifico segnato mentre il rimborso esce, e la quota che non si riesce a scrivere sull'ordine",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "qa-flussi|la prova «lo stesso rimborso ripreso scrive un debito solo» non arriva mai alla scrittura del debito: resta verde anche togliendo il controllo dei doppioni",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "qa-flussi|se l'account del negozio non ha un indirizzo email, nessuna prova controlla che il «nuovo ordine» non finisca in una coda da cui non partirà mai",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "qa-flussi|nelle prove sql un controllo sparisce in silenzio se la sua lettura non trova righe, e il file resta verde con un controllo in meno",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "qa-flussi|due prove che leggono il sorgente invece di eseguirlo restano verdi col comportamento rotto: la registrazione dal carrello e la rotellina per chi riduce le animazioni",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "qa-flussi|le prove sql danno un rosso falso a chi le lancia con un amministratore del database che non si chiama postgres",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "qa-flussi|la prova della cassa controlla i nomi delle funzioni, non che la scelta «paghi alla consegna» arrivi davvero alla cassa",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "qa-flussi|la guardia sulle categorie degli avvisi non guarda gli avvisi di resi, annulli e reclami: una categoria sbagliata lì resta verde ovunque",
+    "delicata": false,
+    "perche": "solo costante e tipi delle categorie"
+  },
+  {
+    "chiave": "qa-flussi|la prova che vieta di scrivere consegna gratis col carrello non letto cerca solo una frase, e resta verde anche se la cassa scrive gratis",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "qa-flussi|la protezione dal doppio pagamento delle sponsorizzazioni è sorvegliata da una ricerca di parole, che resta verde anche se ogni clic crea una chiave nuova",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "qa-flussi|nessuna prova preme «ordina» nella cassa: se il credito partisse anche quando il saldo non è stato letto, tutte le 76 prove della cassa restano verdi",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "qa-flussi|se l'ordine in contanti da due negozi si annulla a metà, la merce del primo può non tornare a scaffale e nessuna prova se ne accorge",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "qa-flussi|la prova dell'ordine con la posta spenta aspetta 60 millesimi a orologio vero e sotto carico diventa rossa a caso",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "rls-database|chi ha scritto una recensione poi nascosta resta nell'elenco dei nomi pubblici",
+    "delicata": true,
+    "perche": "vista pubblica e regola di lettura delle recensioni"
+  },
+  {
+    "chiave": "rls-database|il debito del negozio si apre ma non si chiude mai, e la stessa cifra sta già in un altro registro",
+    "delicata": true,
+    "perche": "chiusura dei debiti del negozio"
+  },
+  {
+    "chiave": "rls-database|le due regole nuove sui debiti e sulla vetrina non hanno una prova che gira su un database vero",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "rls-database|il fattorino che conferma il ritiro nello stesso istante di un annullo riporta in vita l'ordine annullato",
+    "delicata": true,
+    "perche": "stato dell'ordine annullato e ritiro"
+  },
+  {
+    "chiave": "sicurezza-auth|quando lo staff nasconde o rimette visibile una recensione non resta traccia nel registro delle azioni, e rimettendola si cancella anche chi l'aveva nascosta e perché",
+    "delicata": true,
+    "perche": "registro delle azioni dello staff"
+  },
+  {
+    "chiave": "sicurezza-auth|chiunque, anche senza account, può scrivere segnalazioni direttamente nel database, saltando il freno e il controllo che la rotta fa",
+    "delicata": true,
+    "perche": "permessi di scrittura sulla tabella segnalazioni"
+  },
+  {
+    "chiave": "sicurezza-auth|se il magazzino chiuso dei resi manca, la foto del pacco con nome e indirizzo finisce in quello pubblico e nessuno lo sa",
+    "delicata": true,
+    "perche": "foto private dei resi nel secchio pubblico"
+  },
+  {
+    "chiave": "sicurezza-auth|nella scheda dell'agente i link delle fonti in fondo non controllano che l'indirizzo sia https",
+    "delicata": false,
+    "perche": "solo controllo del link già filtrato a monte"
+  },
+  {
+    "chiave": "stati-ui|se /sell non riesce a leggere il profilo, mostra il modulo vuoto come a chi non ha mai chiesto niente",
+    "delicata": false,
+    "perche": "solo stato di errore"
+  },
+  {
+    "chiave": "stati-ui|senza rete, la pagina prodotti da inserire resta muta: niente caricamento, niente errore, niente «vuoto»",
+    "delicata": false,
+    "perche": "solo stato senza rete"
+  },
+  {
+    "chiave": "stati-ui|su «vendi su mycity», se l'uscita non riesce, l'amministratore finisce sulla registrazione ancora collegato e senza nessun avviso",
+    "delicata": true,
+    "perche": "uscita dall'account e sessione"
+  },
+  {
+    "chiave": "stati-ui|quando il modulo rifiuta il salvataggio per gli allergeni non porta al campo e non lo segna: sul telefono bisogna risalire il modulo a cercarlo",
+    "delicata": false,
+    "perche": "solo fuoco e segni di errore"
+  },
+  {
+    "chiave": "stati-ui|la rotella di «cerca» segue la ricerca sbagliata: si spegne mentre la seconda lavora, e resta accesa quando l'avviso dice di premere cerca",
+    "delicata": false,
+    "perche": "solo rotella di caricamento"
+  },
+  {
+    "chiave": "stati-ui|con la fila dei clienti vuota la mappa dell'agente non lo dice più: conta i negozi già su mycity come attività da visitare",
+    "delicata": false,
+    "perche": "solo conteggi della mappa"
+  },
+  {
+    "chiave": "stati-ui|l'amministratore elimina un prodotto dal browser con una cancellazione vera: il freno del database, pensato per i negozi, per lui è aperto apposta",
+    "delicata": true,
+    "perche": "cancellazione dei prodotti da parte dell'amministratore"
+  },
+  {
+    "chiave": "stati-ui|nei preventivi, se la lettura degli abbonamenti in contanti cade, la pagina mostra i negozi come se non avessero canone, senza dire niente",
+    "delicata": false,
+    "perche": "solo messaggio di lettura caduta"
+  },
+  {
+    "chiave": "stati-ui|nell'elenco ordini, se l'annullamento riceve una risposta che non è json (errore del server o della rete), il messaggio è un errore di programma e non una frase",
+    "delicata": false,
+    "perche": "solo messaggio di errore"
+  },
+  {
+    "chiave": "stati-ui|nei daily drops la tendina dei prodotti mostra al massimo 500 prodotti in ordine alfabetico e non dice che ce ne sono altri",
+    "delicata": false,
+    "perche": "solo limite della tendina"
+  },
+  {
+    "chiave": "stati-ui|se una delle letture del carrello fallisce, scorte, prezzi e dati del reso non si caricano e nessuno lo vede",
+    "delicata": false,
+    "perche": "solo stato di errore del carrello"
+  },
+  {
+    "chiave": "stati-ui|nell'elenco notifiche, i gruppi spenti si tolgono dopo aver scaricato le prime 50, e le pagine possono restare quasi vuote",
+    "delicata": false,
+    "perche": "solo filtro delle notifiche"
+  },
+  {
+    "chiave": "stati-ui|sulla lista, rinomina, cambio di visibilità ed eliminazione dicono «fatto» anche se il database non ha toccato nessuna riga",
+    "delicata": true,
+    "perche": "scritture sulle liste con filtro sul proprietario"
+  },
+  {
+    "chiave": "stati-ui|se la sessione manca, la pagina notifiche manda all'accesso senza ricordare da dove si veniva",
+    "delicata": false,
+    "perche": "solo indirizzo di ritorno"
+  },
+  {
+    "chiave": "stati-ui|nel caricamento prodotti da file un prezzo scritto «1e3» diventa 13 euro e passa i controlli",
+    "delicata": true,
+    "perche": "lettura del prezzo da file"
+  },
+  {
+    "chiave": "stati-ui|la giornata del fattorino parte dalla mezzanotte del suo telefono, non da quella di piacenza",
+    "delicata": false,
+    "perche": "solo fuso orario"
+  },
+  {
+    "chiave": "stati-ui|nell'ai per il catalogo, una risposta del server che non è json mostra al negozio un errore di programmatore e non c'è tempo massimo",
+    "delicata": false,
+    "perche": "solo messaggio di errore e tempo massimo"
+  },
+  {
+    "chiave": "stati-ui|tre pagine leggono la risposta del server senza controllare che sia json: con un errore 502 il negozio o il fattorino legge un messaggio da programmatore",
+    "delicata": false,
+    "perche": "solo messaggio di errore"
+  },
+  {
+    "chiave": "stati-ui|il fattorino scrive da solo scadenza di patente e assicurazione e il telefono, senza controlli di formato",
+    "delicata": true,
+    "perche": "scritture di dati del fattorino tramite rotta server"
+  },
+  {
+    "chiave": "stati-ui|il profilo pubblico di una persona, con nome e cognome, si può trovare su google: la pagina non dice «non indicizzare»",
+    "delicata": true,
+    "perche": "profilo pubblico con dati personali sui motori di ricerca"
+  },
+  {
+    "chiave": "stati-ui|la lista condivisa, se cade la lettura degli sconti, mostra il prezzo pieno senza avvisare",
+    "delicata": false,
+    "perche": "solo avviso sugli sconti non letti"
+  },
+  {
+    "chiave": "stati-ui|se la lettura del tipo di annuncio cade, un servizio da prenotare si può mettere nel carrello come un prodotto",
+    "delicata": false,
+    "perche": "solo gestione dell'errore di lettura"
+  },
+  {
+    "chiave": "stati-ui|il modulo di reso si può inviare due volte con un doppio tocco veloce, e il cliente legge un errore dopo aver letto il successo",
+    "delicata": false,
+    "perche": "solo freno al doppio tocco nella pagina"
+  },
+  {
+    "chiave": "stati-ui|se la lettura delle preferenze fallisce, le impostazioni mostrano notifiche accese che nel database potrebbero essere spente",
+    "delicata": false,
+    "perche": "solo stato di errore delle impostazioni"
+  },
+  {
+    "chiave": "stati-ui|oltre 500 recensioni la scheda scrive 500 e calcola la media solo sulle prime 500",
+    "delicata": true,
+    "perche": "nuova vista sulle recensioni: regole di lettura"
+  },
+  {
+    "chiave": "stati-ui|con aggiungi al carrello ripetuto, la scheda porta nel carrello più pezzi di quelli disponibili e dice sempre aggiunto",
+    "delicata": false,
+    "perche": "solo quantità nel carrello e messaggio"
+  },
+  {
+    "chiave": "stati-ui|se la lettura degli indirizzi cade, la rubrica dice che non hai nessun indirizzo salvato",
+    "delicata": false,
+    "perche": "solo stato di errore"
+  },
+  {
+    "chiave": "stati-ui|salvando un indirizzo come predefinito, se il secondo passo cade l'indirizzo è salvato ma la pagina dice errore e restano due predefiniti",
+    "delicata": true,
+    "perche": "salvataggio degli indirizzi personali in transazione"
+  },
+  {
+    "chiave": "stati-ui|comprando un buono regalo, una risposta persa fa cambiare la chiave anti-doppio-pagamento e un secondo tocco apre un secondo pagamento",
+    "delicata": true,
+    "perche": "chiave anti-doppio pagamento dei buoni regalo"
+  },
+  {
+    "chiave": "stati-ui|copiando il link di invito, se il telefono rifiuta la copia non si vede nessun messaggio",
+    "delicata": false,
+    "perche": "solo messaggio di copia"
+  },
+  {
+    "chiave": "frontend-ux|in «dati del negozio» la partita iva si chiede due volte quando manca e il modulo dei bonifici non vede quella appena salvata",
+    "delicata": false,
+    "perche": "solo campo in sola lettura nel modulo"
+  },
+  {
+    "chiave": "api-backend|se la partita iva entra dal modulo dei bonifici l'avviso a nicola dice «dati fiscali cambiati» e non se il negozio si può approvare",
+    "delicata": false,
+    "perche": "solo testo dell'avviso"
+  },
+  {
+    "chiave": "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+    "delicata": true,
+    "perche": "credito MyCity applicato e totale dell'ordine"
+  },
+  {
+    "chiave": "deploy-sre|manca il tasto per fermare tutti gli ordini in un colpo: oggi si può solo sospendere il negozio, e il fornaio riceve un avviso brusco",
+    "delicata": true,
+    "perche": "interruttore admin che ferma tutti gli ordini"
+  },
+  {
+    "chiave": "dati-analytics|gli ordini annullati o rimborsati restano venduti per sempre in google analytics e posthog",
+    "delicata": true,
+    "perche": "eventi di rimborso verso analytics con consenso"
+  },
+  {
+    "chiave": "coerenza-brand|lo stesso errore di campo è bordeaux, rosa o rosso a seconda della pagina, anche dentro il checkout",
+    "delicata": false,
+    "perche": "solo colori"
+  },
+  {
+    "chiave": "tipografia|con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso",
+    "delicata": false,
+    "perche": "solo plurali"
+  },
+  {
+    "chiave": "microcopy|nella campanella metà degli avvisi comincia con una faccina e metà no",
+    "delicata": true,
+    "perche": "riscrive con migrazione la funzione degli stati ordine"
+  },
+  {
+    "chiave": "performance|le pagine che vendono si disegnano solo nel browser, e il preload della prima foto non serve a niente",
+    "delicata": false,
+    "perche": "solo disegno lato server"
+  },
+  {
+    "chiave": "pagamenti-stripe|se il credito mycity copre quasi tutto l ordine annullato, la differenza della consegna non viene tolta da nessuna parte",
+    "delicata": true,
+    "perche": "annullo con credito e addebito della consegna"
+  },
+  {
+    "chiave": "pagamenti-stripe|ordine coperto dal credito e pagato con la carta: al cliente tornano 2 € in più e la frutta resta incassata a 13 €",
+    "delicata": true,
+    "perche": "rimborso fra credito e carta"
+  },
+  {
+    "chiave": "coerenza-brand|il numero d'ordine cambia forma fra un'email e l'altra: #abcdef12 alla conferma, #abcdef all'annullo e nelle righe del carrello",
+    "delicata": false,
+    "perche": "solo formato del numero d'ordine"
+  },
+  {
+    "chiave": "privacy-legale|il venditore può rimettere in vendita da solo un prodotto tolto dopo una segnalazione accolta",
+    "delicata": true,
+    "perche": "negozio rimette in vendita prodotto tolto dall'admin"
+  },
+  {
+    "chiave": "deploy-sre|nessuna pagina admin mostra la configurazione mancante (chiave di servizio, dati del titolare)",
+    "delicata": true,
+    "perche": "mostra in admin lo stato di chiavi e segreti"
+  },
+  {
+    "chiave": "microcopy|la campanella «ordine pronto» e quella del ritiro dicono ancora «rider»; la pagina dell'ordine, la cassa e altre pagine del cliente pure",
+    "delicata": true,
+    "perche": "riscrive con migrazione funzioni del database su ordini e fattorini"
+  },
+  {
+    "chiave": "qa-flussi|il reso di un solo articolo: il cliente vede il prezzo pieno della riga, il negozio si vede proporre la riga meno la sua parte di sconto",
+    "delicata": true,
+    "perche": "cifra proposta per il reso"
+  },
+  {
+    "chiave": "qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+    "delicata": true,
+    "perche": "coordinate salvate decidono zona di consegna in cassa"
+  },
+  {
+    "chiave": "api-backend|con la posta spenta l'avviso in coda perde la chiave di idempotenza: due invii dello stesso avviso diventano due email",
+    "delicata": false,
+    "perche": "solo doppioni delle email in coda"
+  },
+  {
+    "chiave": "pagamenti-stripe|il debito non si registra quando lo storno di un bonifico stripe già partito non riesce",
+    "delicata": true,
+    "perche": "debito del negozio sullo storno fallito"
+  },
+  {
+    "chiave": "pagamenti-stripe|ordine held già pagato a mano senza segnare «bonifico fatto»: il sito non lo vede",
+    "delicata": true,
+    "perche": "debito su ordine pagato a mano"
+  },
+  {
+    "chiave": "api-backend|il «nuovo ordine» rimesso in coda parte anche se l'ordine e' stato annullato nel frattempo",
+    "delicata": false,
+    "perche": "solo invio dell'email in coda"
+  },
+  {
+    "chiave": "deploy-sre|le foto nuove dei resi escono dalla copia delle foto che gira sempre",
+    "delicata": true,
+    "perche": "copia di riserva delle foto private dei resi"
+  },
+  {
+    "chiave": "frontend-ux|un amministratore collegato vede le recensioni nascoste nella pagina del prodotto, e anche nella media",
+    "delicata": false,
+    "perche": "solo visualizzazione per l'amministratore"
+  },
+  {
+    "chiave": "api-backend|con un ordinamento diverso dalla pertinenza, un errore di battitura nella ricerca dà zero risultati",
+    "delicata": false,
+    "perche": "solo ricerca dei prodotti"
+  },
+  {
+    "chiave": "architettura|il sito fatto da noi vale come sito solo perché è scritto nell’ordine: nessuno controlla che sia davvero online",
+    "delicata": false,
+    "perche": "solo controllo che il sito sia online"
+  },
+  {
+    "chiave": "deploy-sre|le prove unitarie della ci superano il limite di 15 minuti e rendono rosso il controllo «main» su main",
+    "delicata": false,
+    "perche": "solo integrazione continua"
+  },
+  {
+    "chiave": "microcopy|con la carta accesa la pagina guadagni dà il calendario di stripe anche ai contanti che si versano ancora a mano il lunedì",
+    "delicata": false,
+    "perche": "solo testo della pagina guadagni"
+  },
+  {
+    "chiave": "pagamenti-stripe|dopo la separazione, il consiglio «sponsorizza» in analisi e la frase sulle sponsorizzate nell'aiuto seguono ancora l'interruttore dell'abbonamento",
+    "delicata": false,
+    "perche": "solo interruttore dei testi"
+  },
+  {
+    "chiave": "privacy-legale|cancellando l'account del cliente le foto della consegna spariscono anche con un reclamo o una contestazione in banca ancora aperta",
+    "delicata": true,
+    "perche": "cancellazione delle prove di consegna con contestazione aperta"
+  },
+  {
+    "chiave": "privacy-legale|chi scrive una recensione nascosta dopo una segnalazione riceve un avviso senza la motivazione e senza come contestare",
+    "delicata": false,
+    "perche": "solo testo della notifica all'autore"
+  },
+  {
+    "chiave": "architettura|senza riga in corso l'ordine a sdg prende il canone scritto nel codice, non il listino delle impostazioni che il link ha mostrato",
+    "delicata": true,
+    "perche": "canone dell'ordine a SDG"
+  },
+  {
+    "chiave": "microcopy|chi è entrato gratis con una riga in contanti rimasta da un «sì» di prima legge «il tuo abbonamento è attivo» senza fascia",
+    "delicata": true,
+    "perche": "riga d'abbonamento in contanti rimasta attiva"
+  },
+  {
+    "chiave": "architettura|se al clic il listino non si legge o la riga non si riscrive, l'ordine parte col canone vecchio senza avvisare nicola",
+    "delicata": true,
+    "perche": "canone vecchio sull'ordine a SDG"
+  },
+  {
+    "chiave": "architettura|con il pagamento online acceso il canone dell'ordine a sdg resta quello della riga vecchia",
+    "delicata": true,
+    "perche": "canone dell'ordine col pagamento online"
+  },
+  {
+    "chiave": "architettura|il prezzo si rilegge al clic, non quello che il titolare ha visto sul link",
+    "delicata": true,
+    "perche": "prezzo confermato dal titolare"
+  },
+  {
+    "chiave": "pagamenti-stripe|uno storno del bonifico recuperato a mano resta reversal_failed per sempre: nessuna strada nel codice lo chiude",
+    "delicata": true,
+    "perche": "stato dello storno del bonifico"
+  },
+  {
+    "chiave": "api-backend|il giro degli ordini scaduti risponde 500 con ok:true quando restano ordini da chiudere a mano o rimborsi falliti",
+    "delicata": false,
+    "perche": "solo corpo della risposta e prove"
+  },
+  {
+    "chiave": "api-backend|restano doppie nel giro degli scaduti la scrittura del turno new→canceled (con pending→failed) e l'orchestrazione rimborso/rimessa in coda",
+    "delicata": true,
+    "perche": "annullo e rimborso degli ordini scaduti"
+  },
+  {
+    "chiave": "api-backend|con la posta spenta la campanella del rimborso scrive «l'email «email di rimborso al cliente»» e dice che non può andare in coda",
+    "delicata": false,
+    "perche": "solo testo dell'avviso"
+  },
+  {
+    "chiave": "qa-flussi|sulla pagina dell'ordine di un ritiro in negozio il riquadro del negozio mostra l'indirizzo del cliente come se fosse di consegna",
+    "delicata": false,
+    "perche": "solo riquadro mostrato al cliente"
+  },
+  {
+    "chiave": "rls-database|lo script del rilascio porta la chiave del guardiano dei profili ma non quella del guardiano degli ordini",
+    "delicata": true,
+    "perche": "chiave che scavalca il guardiano degli ordini"
+  },
+  {
+    "chiave": "rls-database|le ricostruzioni del database della ci applicano le migrazioni senza la chiave del guardiano dei profili, la produzione ora con la chiave",
+    "delicata": false,
+    "perche": "solo ricostruzione di prova della CI"
+  },
+  {
+    "chiave": "rls-database|la semina 006 cancella ancora l'admin demo e si porta via quello che lui ha firmato",
+    "delicata": true,
+    "perche": "semina che cancella l'amministratore e le sue firme"
+  },
+  {
+    "chiave": "rls-database|la semina 001 cancella i prodotti dei venditori demo e consiglia di cancellare gli utenti demo, fattorino compreso",
+    "delicata": true,
+    "perche": "semina che cancella prodotti e utenti"
+  },
+  {
+    "chiave": "dati-analytics|se la lettura di resi o reclami risponde senza errore ma senza elenco, il pannello dei bonifici la conta come «nessun reso»",
+    "delicata": true,
+    "perche": "decide se compare il tasto «bonifico fatto»"
+  },
+  {
+    "chiave": "microcopy|il riassunto degli abbonamenti promette il primo mese a metà anche quando lo sconto non vale",
+    "delicata": false,
+    "perche": "solo frase mostrata"
+  },
+  {
+    "chiave": "privacy-legale|la pagina dei cookie non dice che la bozza della cassa tiene anche il ritiro e si salva nella scheda quando la sessione scade",
+    "delicata": false,
+    "perche": "solo testo della pagina cookie"
+  },
+  {
+    "chiave": "frontend-ux|anche la pagina abbonamento dice al negozio in verifica di scrivere dall'aiuto, che per lui è chiuso",
+    "delicata": false,
+    "perche": "solo testo e link"
+  },
+  {
+    "chiave": "api-backend|«consegna troppo in ritardo» sul pane crea il reso senza l'avviso dei prodotti esclusi dal recesso",
+    "delicata": false,
+    "perche": "solo nota sul reso al negozio"
+  },
+  {
+    "chiave": "api-backend|le pagine admin del prodotto non vedono l obbligo alimentare della radice",
+    "delicata": false,
+    "perche": "solo colonne lette per il modulo"
+  },
+  {
+    "chiave": "performance|preconnect a stripe su ogni pagina verso un indirizzo che il sito non carica mai",
+    "delicata": false,
+    "perche": "solo preconnessione"
+  },
+  {
+    "chiave": "layout-responsive|nella chat le etichette per i lettori di schermo escono dal filo e allungano la pagina di centinaia di pixel vuoti",
+    "delicata": false,
+    "perche": "solo impaginazione"
+  },
+  {
+    "chiave": "rls-database|la scadenza del documento d'identità ha la colonna, ma nessuno la scrive e nessun controllo la guarda",
+    "delicata": true,
+    "perche": "scadenza del documento d'identità per l'accesso dei fattorini"
+  },
+  {
+    "chiave": "pagamenti-stripe|dispute.ts è a 595 righe sul tetto di 600: la prossima correzione dovrà spostare codice fuori",
+    "delicata": true,
+    "perche": "sposta codice del webhook delle contestazioni"
+  },
+  {
+    "chiave": "pagamenti-stripe|col pagamento online acceso, la pagina dell'agente direbbe che lo sblocco è fallito",
+    "delicata": false,
+    "perche": "solo messaggio della pagina"
+  },
+  {
+    "chiave": "pagamenti-stripe|l'avviso della contestazione persa in parte dà solo il totale, non quanto riprendere a ogni negozio",
+    "delicata": true,
+    "perche": "quote da riprendere per negozio nel webhook contestazioni"
+  },
+  {
+    "chiave": "pagamenti-stripe|un evento di apertura della contestazione ritrasmesso dopo la vittoria rifà gli storni a negozi e fattorino",
+    "delicata": true,
+    "perche": "storni rifatti su contestazione vinta"
+  },
+  {
+    "chiave": "microcopy|la scheda di un abbonamento di sdg promette il primo mese a metà anche a chi non ne ha diritto",
+    "delicata": false,
+    "perche": "solo frase mostrata"
+  },
+  {
+    "chiave": "frontend-ux|un negozio approvato col pagamento fallito vede per un attimo «scrivici» verso il modulo contatti invece dell'aiuto",
+    "delicata": false,
+    "perche": "solo link"
+  },
+  {
+    "chiave": "privacy-legale|al negozio senza conto dei pagamenti la spiegazione della cancellazione rinviata indica una sola strada: completare il conto",
+    "delicata": false,
+    "perche": "solo testo della spiegazione"
+  },
+  {
+    "chiave": "privacy-legale|due commenti dicono che l'avviso all'autore vale anche per la recensione, ma il codice la lascia fuori",
+    "delicata": false,
+    "perche": "solo commenti"
+  },
+  {
+    "chiave": "dati-analytics|nella risposta del giro di notte delle cancellazioni il negozio in attesa si conta due volte",
+    "delicata": false,
+    "perche": "solo conteggi della risposta"
+  },
+  {
+    "chiave": "pagamenti-stripe|dopo un rimborso in contanti con la quota del negozio non scritta, l'avviso dà l'istruzione sbagliata in due casi",
+    "delicata": true,
+    "perche": "avvisi e debito per la quota da riprendere"
+  },
+  {
+    "chiave": "api-backend|sopra la griglia c'è scritto 0 prodotti mentre sotto ci sono i prodotti simili",
+    "delicata": false,
+    "perche": "solo conteggio mostrato"
+  },
+  {
+    "chiave": "api-backend|le pagine prodotto dell'admin e del venditore condividono la memoria delle categorie, ma leggono colonne diverse",
+    "delicata": false,
+    "perche": "solo memoria delle categorie"
+  },
+  {
+    "chiave": "api-backend|con molti ordini annullati o storni falliti l'allarme operativo rischia di rimandare tutto a ogni giro",
+    "delicata": false,
+    "perche": "solo lunghezza della lettura degli allarmi"
+  },
+  {
+    "chiave": "qa-flussi|la prova su chi paga lo sconto si accontenta di qualsiasi frase «lo paga / a carico» nei testi del negozio, senza guardare chi paga",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "qa-flussi|quando la presa del carrello non passa, le riserve abbandonate lo saltano in silenzio e accanto all'ordine con la carta può nascere anche la cassa in contanti",
+    "delicata": true,
+    "perche": "doppio ordine con carta e contanti"
+  },
+  {
+    "chiave": "qa-flussi|il finto database di una prova non sa fare .is e annulla.ts lo usa: si vede solo da un log di errore",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "microcopy|con il nome del negozio vuoto la bozza mostra un indirizzo diverso da quello che il sito userà",
+    "delicata": false,
+    "perche": "solo testo della bozza"
+  },
+  {
+    "chiave": "qa-flussi|su un ritiro al banco con la quota non scritta parte anche l'avviso pensato per i contanti da versare",
+    "delicata": false,
+    "perche": "solo quale avviso parte"
+  },
+  {
+    "chiave": "pagamenti-stripe|su una contestazione di una parte, se lo storno al fattorino riesce su stripe ma non viene scritto sull'ordine e l'avviso ripassa dopo 24 ore, al fattorino si storna due volte",
+    "delicata": true,
+    "perche": "doppio storno al fattorino"
+  },
+  {
+    "chiave": "qa-flussi|l'amministratore può cancellare un negozio archiviato che ha ancora ordini aperti o pagamenti da ricevere: il controllo della 572 c'è solo nel giro notturno",
+    "delicata": true,
+    "perche": "cancellazione account con ordini e pagamenti aperti"
+  },
+  {
+    "chiave": "api-backend|con la posta spenta la campanella della cassa in contanti dice «sono in coda» anche quando la scrittura in email_queue è fallita",
+    "delicata": false,
+    "perche": "solo testo della campanella"
+  },
+  {
+    "chiave": "immagini-media|placehold.co resta ammesso in altri tre elenchi del sito",
+    "delicata": false,
+    "perche": "solo elenchi di immagini ammesse"
+  },
+  {
+    "chiave": "immagini-media|dopo che placehold.co è stato tolto restano commenti che parlano di «quattro domini»",
+    "delicata": false,
+    "perche": "solo commenti"
+  },
+  {
+    "chiave": "frontend-ux|un commento dice che lo scheletro del negozio è tolto, ma il file c'è ancora",
+    "delicata": false,
+    "perche": "solo commento"
+  },
+  {
+    "chiave": "privacy-legale|nelle griglie il prezzo al chilo non compare mai",
+    "delicata": false,
+    "perche": "solo prezzo al chilo mostrato"
+  },
+  {
+    "chiave": "qa-flussi|le prove della «posta a metà» di cancella account passano per il motivo sbagliato",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "qa-flussi|la porta cancella account pretende anche il mittente sul dominio dei contatti, l'invio no",
+    "delicata": true,
+    "perche": "condizione della porta di cancellazione account"
+  },
+  {
+    "chiave": "pagamenti-stripe|un ordine pagato con la carta il cui residuo da rendere arriva a 0 € non si annulla: il rimborso rifiuta 0 € e l'annullo risponde «rimborso fallito»",
+    "delicata": true,
+    "perche": "annullo e rimborso a zero euro"
+  },
+  {
+    "chiave": "qa-flussi|reso di una riga su un ordine in contanti pagato in parte col credito: il negozio propone il netto tagliato al totale (7 €), il cliente vedrebbe 8 €",
+    "delicata": true,
+    "perche": "cifra proposta per il reso"
+  },
+  {
+    "chiave": "qa-flussi|la guardia della bozza della cassa dice ancora «non scade», ora vale solo per «ordina»",
+    "delicata": false,
+    "perche": "solo titolo della prova"
+  },
+  {
+    "chiave": "qa-flussi|il messaggio di «riordina» perde i cambi di prezzo di un centesimo",
+    "delicata": false,
+    "perche": "solo messaggio del riordino"
+  },
+  {
+    "chiave": "qa-flussi|un prezzo salvato sul mezzo centesimo dà un avviso «1,01 € → 1,01 €»",
+    "delicata": false,
+    "perche": "solo avviso mostrato"
+  },
+  {
+    "chiave": "sicurezza-auth|due rotte di registrazione con controlli diversi",
+    "delicata": true,
+    "perche": "rotte di registrazione e ruoli"
+  },
+  {
+    "chiave": "qa-flussi|se il primo tentativo del pagamento muore dopo aver preso il carrello e la carta torna indietro, il secondo tentativo non riesce a chiudere il carrello e la merce resta fuori vendita",
+    "delicata": true,
+    "perche": "chiusura del carrello, merce e codice sconto"
+  },
+  {
+    "chiave": "api-backend|quando la coda della posta rifiuta l'email, gli amministratori ricevono due avvisi per la stessa email persa, e uno in più a ogni ripetizione di stripe",
+    "delicata": false,
+    "perche": "solo doppioni degli avvisi sulla posta"
+  },
+  {
+    "chiave": "privacy-legale|la cancellazione dell'account toglie dal registro solo name e reason (lib/account/cancellazione.ts:663), ma restano due testi liberi che possono contenere un nome:…",
+    "delicata": true,
+    "perche": "dati personali nel registro dopo la cancellazione"
+  },
+  {
+    "chiave": "privacy-legale|il sorvegliante delle cancellazioni esclude solo chi ha la cassa del fattorino aperta.",
+    "delicata": false,
+    "perche": "solo allarme del sorvegliante"
+  },
+  {
+    "chiave": "qa-flussi|la prova della guardia resta verde con partially_refunded tolto dai pagamenti aperti, con lo stato vuoto letto come delivered e con ready, assigned o picked_up messi…",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "flussi-conversione|il riordino conta i prezzi cambiati con math.abs(adesso - a.prezzostorico) >= 0.01: da 1,12 a 1,13 € il toast «un prezzo è cambiato dall'ultima volta» non esce,…",
+    "delicata": false,
+    "perche": "solo messaggio del riordino"
+  },
+  {
+    "chiave": "qa-flussi|rider_payout_tentativo fisso a 1 alla contestazione vinta lascia verde la prova, che parte sempre da 0.",
+    "delicata": true,
+    "perche": "il fattorino potrebbe non essere ripagato"
+  },
+  {
+    "chiave": "frontend-ux|nella pagina del prodotto la scheda del venditore legge store_reviews dal browser senza filtro su nascosta_il, e la regola della 999zo lascia passare is_admin().",
+    "delicata": false,
+    "perche": "solo visualizzazione per l'amministratore"
+  },
+  {
+    "chiave": "qa-flussi|un ordine in contanti fatto proprio mentre l'account si cancella perde l'indirizzo di consegna",
+    "delicata": true,
+    "perche": "cancellazione account e dati di consegna"
+  },
+  {
+    "chiave": "ai-endpoints|su un prodotto senza categoria, una sottocategoria sbagliata proposta dalla chat o dal lotto scrive la sola radice e dice «modifiche salvate», senza l'avviso che il modulo invece mostra",
+    "delicata": false,
+    "perche": "solo avviso sulla sottocategoria"
+  },
+  {
+    "chiave": "ai-endpoints|nella chat assistenza un motivo lungo (prezzo fuori banda più sottocategoria che non c'è) diventa «qualcosa non ha funzionato. riprova fra un momento.»",
+    "delicata": false,
+    "perche": "solo messaggio di errore"
+  },
+  {
+    "chiave": "sicurezza-auth|se il negozio salva caratteristiche o parole chiave nello stesso millesimo del clic di nicola su «approva», il suo salvataggio si perde (aperto, dichiarato)",
+    "delicata": true,
+    "perche": "salvataggio che sovrascrive dati del negozio"
+  },
+  {
+    "chiave": "frontend-ux|la pagina di admin delle schede e il riquadro «hai solo le foto?» non hanno una prova automatica della pagina (aperto)",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "architettura|su un prodotto senza prezzo l'ad può proporre qualsiasi prezzo fino a 100.000 € (aperto)",
+    "delicata": true,
+    "perche": "banda del primo prezzo proposto"
+  },
+  {
+    "chiave": "architettura|una richiesta «da fare» non si può scartare dall'admin: se il giro dell'ad non la manda, resta ferma (aperto)",
+    "delicata": false,
+    "perche": "solo pulsante scarta per richieste ferme"
+  },
+  {
+    "chiave": "api-backend|una richiesta resta «approvata» con l'esito vuoto se il server si ferma prima della scrittura, e nicola non la vede più in nessuna lista (aperto)",
+    "delicata": true,
+    "perche": "riprendere l'approvazione riscrive i prodotti del negozio"
+  },
+  {
+    "chiave": "qa-flussi|nessuna prova automatica apre le liste di admin «da approvare» (aperto)",
+    "delicata": false,
+    "perche": "solo prove automatiche"
+  },
+  {
+    "chiave": "api-backend|il confronto del prezzo sulla categoria intera ferma prodotti onesti molto cari in una sottocategoria sola: composizione per matrimonio a 350 € fra steli da 2-4 €, barolo a 280 € fra vini da 6-11 € (10 su 95 nei cataloghi mirati) (aperto)",
+    "delicata": false,
+    "perche": "solo soglia del controllo, non cambia i prezzi"
+  },
+  {
+    "chiave": "api-backend|il prezzo coi simili a dieci volte non vede un ×10 sotto la mediana (candela a 99 € fra candele da 12-18 €) e dà falsi allarmi dove molti nomi cominciano con la stessa parola (penne, anelli: 5 su 108) (aperto)",
+    "delicata": false,
+    "perche": "solo soglia del controllo, non cambia i prezzi"
+  }
+]
