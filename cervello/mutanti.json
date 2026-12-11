@@ -14759,7 +14759,7 @@
   "lezione": "AR-1163",
   "nome": "l'onda 2 dimentica le fasce dell'onda 1 e riparte dagli stessi nomi",
   "file": "cervello/riparazione-sessioni.mjs",
-  "cerca": "const finePrima = piano.onde.flatMap((o) => Object.values(o.sessioni).map((s) => s.migrazioni)).filter(eFasciaDiNomi).map((f) => f[1]).reduce((a, b) => (b > a ? b : a), \"\");",
+  "cerca": "const finePrima = [...piano.onde.flatMap((o) => Object.values(o.sessioni).map((s) => s.migrazioni)), ...fratelli.fasce.map((x) => x.fascia)].filter(eFasciaDiNomi).map((f) => f[1]).reduce((a, b) => (b > a ? b : a), \"\");",
   "sostituisci": "const finePrima = \"\";",
   "test": "cervello/test/riparazione-sessioni.test.mjs",
   "perche_conta": "Un ramo dell'onda 1 non ancora unito usa 999zza: l'onda 2 non deve ridare quel nome a un'altra sessione."
@@ -14858,7 +14858,7 @@
   "lezione": "AR-1163",
   "nome": "eMigrazione torna a riconoscere solo i nomi a cifre",
   "file": "cervello/riparazione-sessioni.mjs",
-  "cerca": "export const eMigrazione = (p) => /^(supabase\\/)?migrations\\/[^/]+\\.sql$/.test(p);",
+  "cerca": "export const eMigrazione = (p) => /^(supabase\\/)?migrations\\/[^/]+\\.sql$/i.test(p);",
   "sostituisci": "export const eMigrazione = (p) => /^(supabase\\/)?migrations\\/\\d+_[^/]+\\.sql$/.test(p);",
   "test": "cervello/test/riparazione-sessioni.test.mjs",
   "perche_conta": "Con la regola vecchia una migrazione come 999zl_x.sql decideva di chi è la voce, e due voci che la citano si scontravano per niente."
@@ -14917,6 +14917,105 @@
   "sostituisci": "for (const [n, f] of fasce) if (false) rossi.push(",
   "test": "cervello/test/riparazione-sessioni.test.mjs",
   "perche_conta": "Una fascia come [\"999zza\", \"1000\"] passerebbe senza controlli: la guardia poi la direbbe illeggibile a metà del lavoro."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "dividi non guarda le fasce dei piani fratelli della campagna",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": ", ...fratelli.fasce.map((x) => x.fascia)].filter(eFasciaDiNomi)",
+  "sostituisci": "].filter(eFasciaDiNomi)",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "È il rilievo che bloccava (collaudo dell'11/12): normali/ e delicati/ divisi sulla stessa base ricevevano gli stessi nomi, 999zza-999zzc."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "un piano fratello illeggibile non ferma più la divisione",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "    if (fratelli.illeggibili.length) return cieco(",
+  "sostituisci": "    if (false) return cieco(",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "Un piano che non si legge può avere fasce di nomi: dividere senza guardarle ridà quei nomi a un'altra sessione."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "copertura-prima non confronta più le fasce con quelle dei fratelli",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "fasceAltrui: fratelli.fasce,",
+  "sostituisci": "fasceAltrui: [],",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "Una fascia rimessa a mano sopra quella di delicati/ resterebbe verde fino all'unione, dove la CI del sito trova il doppione."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "la copertura non vede la sovrapposizione con un piano fratello",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "if (eFasciaDiNomi([c, d]) && !(b < c || d < a))",
+  "sostituisci": "if (false)",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "Due piani della stessa campagna con la stessa fascia scrivono due migrazioni con lo stesso nome."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "una fascia che parte proprio dall'ultima migrazione passa",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "if (ultimaMigrazione !== null && a <= ultimaMigrazione)",
+  "sostituisci": "if (ultimaMigrazione !== null && a < ultimaMigrazione)",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "Collaudo dell'11/12, mutazione sopravvissuta: [999zt, 999zzb] con l'ultima a 999zt ridà un nome già usato."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "la guardia prende la regola larga della deriva al posto di quella della CI",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "export const RE_NOME_MIGRAZIONE = /^(\\d{3}(?:z*[a-z])?)_[a-z0-9]+(?:_[a-z0-9]+)*\\.sql$/;",
+  "sostituisci": "export const RE_NOME_MIGRAZIONE = /^(\\d{3}(?:z*[a-z])?)_([a-z0-9_]+)\\.sql$/;",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "Collaudo dell'11/12, mutazione sopravvissuta: «999zza__doppio.sql» e «999zza_coda_.sql» la CI del sito li rifiuta, la guardia deve dirlo prima."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "un file .SQL con la maiuscola torna a passare come file nuovo",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "[^/]+\\.sql$/i.test(p)",
+  "sostituisci": "[^/]+\\.sql$/.test(p)",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "Il sito applica solo *.sql: un .SQL nella cartella non lo applica nessuno, e la sessione crede di aver scritto la migrazione."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "una migrazione in supabase/migrations/ passa sul sito",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "    if (!p.startsWith(\"migrations/\")) return",
+  "sostituisci": "    if (false) return",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "Il sito non ha quella cartella: una migrazione lì non la applica nessuno."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "fuori da consegne/riparazioni la cartella con REGIA.md non conta più come campagna",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "  for (const d of [assoluta, dirname(assoluta)]) if (existsSync(join(d, \"REGIA.md\"))) return d;",
+  "sostituisci": "",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "La campagna si riconosce da REGIA.md (skill riparazione): senza, due piani accanto non si vedono."
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",

@@ -19,7 +19,7 @@ import {
   fileDaCampoSito, fileDaSchedaMacchina, assegnaOnda, controllaOnda, giudicaPercorso, importDi, percorsiNominati,
   regoleReferto, regoleCollaudo, campioneDi, decidi, chiaviDoppie, classifica, CONDIVISI_MACCHINA, RE_SPENTA, contaAsserzioni,
   eccezioneFirmata, restringeIlSalto, primoNomeDopo, fasceDiNomi, nomiDellaFascia, ultimaMigrazioneFra, fileCheDecidono,
-  RISERVA_A_MANO, FASCIA_NOMI,
+  RISERVA_A_MANO, FASCIA_NOMI, radiceCampagna,
 } from "../riparazione-sessioni.mjs";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
@@ -1437,6 +1437,10 @@ test("migrazioni col nome · la guardia vuole un nome della fascia, che il sito 
     "migrations/1000_a_quattro_cifre.sql": /il sito non accetta questo nome/,
     "migrations/999zza_Con_Le_Maiuscole.sql": /il sito non accetta questo nome/,
     "migrations/999zzab_due_lettere.sql": /il sito non accetta questo nome/,
+    "migrations/999zza__doppio_trattino.sql": /il sito non accetta questo nome/,
+    "migrations/999zza_trattino_in_coda_.sql": /il sito non accetta questo nome/,
+    "migrations/999zza_estensione.SQL": /il sito non accetta questo nome/,
+    "supabase/migrations/999zza_altra_cartella.sql": /il sito applica solo i file di migrations\//,
     "migrations/999zt_il_sito.sql": /già esistente non si modifica/,
     "migrations/100_vecchia.sql": /già esistente non si modifica/,
   };
@@ -1462,6 +1466,10 @@ test("migrazioni col nome · la copertura controlla le fasce di nomi: sovrappost
   assert.equal(rossi(onda(["999zza", "999zzc"], ["999zzd", "999zzf"])), "");
   assert.match(rossi(onda(["999zza", "999zzc"], ["999zzc", "999zze"])), /R02: la fascia 999zzc-999zze si sovrappone a quella di R01/);
   assert.match(rossi(onda(["999zr", "999zt"], ["999zzd", "999zzf"])), /R01: la fascia 999zr-999zt non parte sopra l'ultima migrazione esistente \(999zt\)/);
+  assert.match(rossi(onda(["999zt", "999zzb"], ["999zzd", "999zzf"])), /R01: la fascia 999zt-999zzb non parte sopra l'ultima migrazione esistente \(999zt\)/, "partire PROPRIO dall'ultima è già un nome usato");
+  const conAltrui = (o) => controllaOnda(o, { candidate: o.candidate, casa: "sito", ultimaMigrazione: "999zt", fasceAltrui: [{ dove: "delicati, onda 1, R01", fascia: ["999zzc", "999zze"] }] }).join("\n");
+  assert.match(conAltrui(onda(["999zza", "999zzc"], ["999zzg", "999zzi"])), /R01: la fascia 999zza-999zzc si sovrappone a quella di delicati, onda 1, R01 \(999zzc-999zze\)/);
+  assert.equal(conAltrui(onda(["999zzf", "999zzh"], ["999zzi", "999zzk"])), "");
   assert.match(rossi(onda(["999zzc", "999zza"], ["999zzd", "999zzf"])), /R01: fascia di migrazioni rovesciata 999zzc-999zza/);
   assert.match(rossi(onda([1000, 1009], ["999zzd", "999zzf"])), /le fasce mescolano numeri \(R01\) e nomi \(R02\)/);
   assert.match(rossi(onda(["999zza", "1000"], ["999zzd", "999zzf"])), /R01: la fascia \["999zza","1000"\] non è fatta di nomi/);
@@ -1504,4 +1512,62 @@ test("migrazioni col nome · copertura-prima su un piano vecchio a numeri: il nu
     assert.equal(r.status, 1, r.stdout);
     assert.match(r.stdout, /R01: la fascia 240-249 non parte sopra l'ultima migrazione esistente \(245\)/);
   } finally { rmSync(dir, { recursive: true, force: true }); rmSync(c, { recursive: true, force: true }); }
+});
+
+// La campagna con più piani (normali/, delicati/, gravi/): il programma di regia divide «delicati» accanto a «normali»,
+// sulla stessa base. Prima prendevano gli stessi nomi (collaudo dell'11/12, lente A).
+function campagnaConDuePiani(base, radice) {
+  const voci = (p) => [
+    { chiave: `${p}|a`, gravita: "minore", dimensione: "x", titolo: "a", file: [`lib/${p}-a.ts`] },
+    { chiave: `${p}|b`, gravita: "minore", dimensione: "y", titolo: "b", file: [`lib/${p}-b.ts`] },
+  ];
+  for (const p of ["normali", "delicati"]) {
+    mkdirSync(join(radice, p), { recursive: true });
+    writeFileSync(join(radice, p, "perimetro.json"), JSON.stringify({ casa: "sito", profilo: "tutto", lavorabili: voci(p) }));
+  }
+}
+test("migrazioni col nome · due piani della stessa campagna divisi sulla stessa base non prendono gli stessi nomi", () => {
+  const { dir, base } = depositoDelSito();
+  const casa = mkdtempSync(join(tmpdir(), "riparazione-fratelli-"));
+  const radice = join(casa, "consegne", "riparazioni", "2026-12-11-prova");
+  try {
+    campagnaConDuePiani(base, radice);
+    for (const p of ["normali", "delicati"]) {
+      const r = lancia("dividi", "--cartella", join(radice, p), "--repo", dir, "--base", base, "--sessioni", "2");
+      assert.equal(r.status, 0, r.stdout + r.stderr);
+    }
+    const fasce = (p) => Object.values(JSON.parse(readFileSync(join(radice, p, "piano.json"), "utf8")).onde[0].sessioni).map((s) => s.migrazioni);
+    assert.deepEqual(fasce("normali"), [["999zza", "999zzc"], ["999zzd", "999zzf"]]);
+    assert.deepEqual(fasce("delicati"), [["999zzg", "999zzi"], ["999zzj", "999zzl"]]);
+    // La copertura di un piano guarda le fasce del fratello: una fascia rimessa a mano sopra la sua è rossa.
+    const pianoD = JSON.parse(readFileSync(join(radice, "delicati", "piano.json"), "utf8"));
+    pianoD.onde[0].sessioni.R01.migrazioni = ["999zzb", "999zzd"];
+    writeFileSync(join(radice, "delicati", "piano.json"), JSON.stringify(pianoD));
+    const r = lancia("copertura-prima", "--cartella", join(radice, "normali"), "--repo", dir, "--onda", "1", "--registro", join(casa, "nessun-registro.json"));
+    assert.equal(r.status, 1, r.stdout);
+    assert.match(r.stdout, /R01: la fascia 999zza-999zzc si sovrappone a quella di delicati, onda 1, R01 \(999zzb-999zzd\)/);
+    // Un piano fratello che non si legge ferma la divisione: le sue fasce potrebbero scontrarsi.
+    mkdirSync(join(radice, "gravi"));
+    writeFileSync(join(radice, "gravi", "piano.json"), "{ a metà");
+    writeFileSync(join(radice, "gravi", "perimetro.json"), JSON.stringify({ casa: "sito", profilo: "tutto", lavorabili: [] }));
+    mkdirSync(join(radice, "ancora"));
+    writeFileSync(join(radice, "ancora", "perimetro.json"), JSON.stringify({ casa: "sito", profilo: "tutto", lavorabili: [{ chiave: "z|c", gravita: "minore", dimensione: "z", titolo: "c", file: ["lib/c.ts"] }] }));
+    const r2 = lancia("dividi", "--cartella", join(radice, "ancora"), "--repo", dir, "--base", base);
+    assert.notEqual(r2.status, 0, r2.stdout);
+    assert.match(r2.stdout + r2.stderr, /non leggo il piano .*gravi\/piano\.json della stessa campagna/);
+    assert.ok(!existsSync(join(radice, "ancora", "piano.json")), "fermata prima di scrivere il piano");
+  } finally { rmSync(dir, { recursive: true, force: true }); rmSync(casa, { recursive: true, force: true }); }
+});
+
+test("migrazioni col nome · fuori da consegne/riparazioni la campagna è la cartella con REGIA.md", () => {
+  const { dir, base } = depositoDelSito();
+  const radice = mkdtempSync(join(tmpdir(), "riparazione-regia-"));
+  try {
+    writeFileSync(join(radice, "REGIA.md"), "# regia\n");
+    campagnaConDuePiani(base, radice);
+    assert.equal(radiceCampagna(join(radice, "normali")), radice);
+    for (const p of ["normali", "delicati"]) assert.equal(lancia("dividi", "--cartella", join(radice, p), "--repo", dir, "--base", base, "--sessioni", "2").status, 0);
+    const prima = JSON.parse(readFileSync(join(radice, "delicati", "piano.json"), "utf8")).onde[0].sessioni.R01.migrazioni;
+    assert.deepEqual(prima, ["999zzg", "999zzi"]);
+  } finally { rmSync(dir, { recursive: true, force: true }); rmSync(radice, { recursive: true, force: true }); }
 });
