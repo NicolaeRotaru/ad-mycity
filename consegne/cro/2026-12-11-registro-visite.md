@@ -19,7 +19,7 @@ Vuol dire «nessuno ci ha dato il permesso di contarlo».
 Anche a novembre il registro vedeva un solo browser al giorno: il numero di visite non è mai stato vero.
 
 ## Cosa devi fare
-Decidere se accendere un contatore delle visite senza cookie e senza dati personali (card #340 in coda).
+Decidere se accendere un contatore delle visite senza cookie e senza dati personali (card #349 in coda).
 Prima di decidere, leggi il parere del legale qui sotto.
 
 ## Cosa non ho verificato
