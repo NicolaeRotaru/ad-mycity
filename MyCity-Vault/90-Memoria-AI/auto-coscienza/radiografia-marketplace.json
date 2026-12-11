@@ -375,12 +375,12 @@
   "fonti_non_lette": [],
   "sintesi": "Il problema più grave trovato oggi era una chiave del database leggibile da chiunque, e Nicola l'ha già spenta. Dei difetti nuovi nessuno è bloccante, ma il rimborso di un ordine in contanti va ancora fatto a mano, fuori dal sito.",
   "meta": {
-    "findings": 4241,
+    "findings": 4244,
     "bloccanti": 37,
     "gravi": 788,
-    "minori": 3416,
+    "minori": 3419,
     "agenti": null,
-    "aggiornato": "2026-12-11 03:19"
+    "aggiornato": "2026-12-12 00:30"
   },
   "confronto_precedente": {
     "data": "2026-12-03",
