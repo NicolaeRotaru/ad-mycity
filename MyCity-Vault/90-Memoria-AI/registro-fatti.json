@@ -3660,7 +3660,11 @@
           "dal": "2026-12-10 23:10"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "siti-clienti",
+        "prodotto-servizi"
+      ]
     }
   ]
 }
