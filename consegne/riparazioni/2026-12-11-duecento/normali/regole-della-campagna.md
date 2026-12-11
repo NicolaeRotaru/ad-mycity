@@ -1,7 +1,19 @@
 ## Le regole di questa campagna (2026-12-11-duecento, onda 1 dei normali)
 
+### In parole semplici
 Questo foglio dice ai dieci riparatori cosa cambia in questa campagna rispetto alle regole generali.
-Vale sopra il foglio generale, dove lo stringe.
+Vale sopra il foglio generale, dove lo stringe. Per esempio: in quest'onda nessuno scrive migrazioni nuove.
+
+### Cosa cambia per te
+Niente: lo leggono le sessioni, in coda al foglio generale.
+
+### Cosa devi fare
+Niente: sono le tue scelte dell'11/12 mattina, scritte per chi ripara.
+
+### Cosa non ho verificato
+Che ogni riparatore le rispetti: lo controllano la guardia del ramo e il collaudo.
+
+### Le regole
 
 1. **Nessuna migrazione nuova in quest'onda.** La fascia di numeri «da 1000 a 1009» della scheda non si usa.
    Il sito oggi accetta nomi di migrazione fino a 999zz. Una sessione a parte sta preparando i nomi nuovi.
