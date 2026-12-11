@@ -51,6 +51,11 @@ Invece di tre lavori hai tre sì da dare: un clic, un copia-incolla, una rispost
 - Domanda 1, «siete in regola senza partita IVA?»: foglio `06-frase-partita-iva.md` (gestione-obiezioni).
 - Domanda 2, «il mese gratis conta da oggi o dalla partita IVA?»: foglio `07-mese-gratis.md` (negoziatore).
 
+**Le due raccomandazioni in breve.**
+- Domanda 1. L'agente non dice mai «siamo in regola»: può dirlo solo un commercialista. Dice: «Oggi a lei MyCity non chiede un euro e non trattiene niente: i soldi dei suoi ordini le arrivano interi. Prima di chiederle qualsiasi pagamento apriremo la partita IVA. E lei lo saprà per scritto almeno 30 giorni prima.»
+- Domanda 2. Il mese gratis conta da oggi. Esempio: abbonamento il 15/12/2026, mese gratis fino al 14/1/2027. Dopo non paga finché non riceve l'avviso scritto, 30 giorni prima.
+- Le due risposte hanno un pezzo nuovo in comune: l'avviso scritto 30 giorni prima di chiedere soldi. Trenta giorni sono già il preavviso della disdetta. Se dici sì, cambia un fatto: oggi il registro dice che il 10% riparte il giorno della partita IVA. Lo registro solo dopo il tuo sì.
+
 ## Dettagli tecnici
 - Database (SELECT, sola lettura) 2026-12-11 17:00: `profiles` id `f84ba26a` role seller, `approval_status = pending`, `approval_requested_at` 2026-12-03 11:50 UTC, `legal_birth_date` vuota, prodotti 0. Gli altri tre alimentari (`88469da0`, `3fbd9e3c`, `bdc183ed`) e il doppione `31bb7d25`: `approval_status` vuoto, prodotti 0.
 - Codice del sito (mycity a 4234c20): `app/api/admin/users/[id]/moderate/route.ts:81-85` (approva = scrive `approval_status`, `is_approved`, `approved_at`), `:52` (avviso al negozio), `:292-297` (unico blocco: minore età); `lib/maggiore-eta.ts:110` (data vuota = «mancante», non «minorenne»); `app/admin/users/page.tsx:998` («Esamina») e `:1509` («Approva», nessuna condizione per i negozi).
