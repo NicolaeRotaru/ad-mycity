@@ -85,6 +85,8 @@ La pagina privacy del sito ha una parte nuova. Dice alle attività mai iscritte 
 - **Una lettera di riservatezza firmata dai 4 agenti attivi.** La pagina dice che sono «tenuti alla riservatezza»: senza lettera è vero a metà. Si manda solo col tuo via.
 - **Il controllo del Registro pubblico delle opposizioni prima di chiamare gli 89 numeri presi dalla mappa.** Telefonare per proporre il servizio è pubblicità con operatore. Il dpo chiede il parere di legale-privacy prima di partire.
 
+**Da decidere insieme: card #346, #359, #360 e #365.** Parlano tutte delle stesse 671 attività della fila degli agenti, e vengono da tre lavori diversi dell'11/12. Su due punti dicono cose diverse. Il primo è per quanto tenerle: la #360 propone 6 mesi se mai visitate e 12 dalla visita, la #365 dice 12 mesi. Il secondo è se avvisarle una per una: la #360 lo lascia scegliere all'avvocato, la #365 dice di no. Basta una risposta sola per tutte e quattro.
+
 Cosa cambia: una ditta individuale che riceve la telefonata di un agente trova online chi l'ha cercata e come dire di no. Così evitiamo che quella telefonata diventi un reclamo al Garante.
 Se va bene: il dpo scrive la frase finale per gli agenti e la lettera da firmare, e tech mette la cancellazione dopo 12 mesi nella pulizia notturna del sito.
 
@@ -140,6 +142,8 @@ Dettagli: `app/privacy/page.tsx` righe 306-345 (fornitori); `lib/agenzia/abbonam
 
 Dal 1/12 il sito tiene 671 attività di Piacenza prese da OpenStreetMap: nome, indirizzo, sito e, per 89 su 671, il telefono. Per una ditta individuale il nome è quello del titolare, quindi è un dato personale. La legge chiede di avvisarle al primo contatto, e comunque entro un mese: circa il 1/1/2027. Con 5 agenti non si visitano tutte in tempo. Il parere della squadra: lettera per posta con la sola informativa, oppure togliere il nome della persona finché non c'è la visita. Fino ad allora niente email, SMS, WhatsApp o telefonate a freddo, nemmeno per prenotare la visita.
 
+**Da decidere insieme: card #346, #359, #360 e #365.** Parlano tutte delle stesse 671 attività della fila degli agenti, e vengono da tre lavori diversi dell'11/12. Su due punti dicono cose diverse. Il primo è per quanto tenerle: la #360 propone 6 mesi se mai visitate e 12 dalla visita, la #365 dice 12 mesi. Il secondo è se avvisarle una per una: la #360 lo lascia scegliere all'avvocato, la #365 dice di no. Basta una risposta sola per tutte e quattro.
+
 Cosa cambia: le 671 attività vengono avvisate in regola prima del 1° gennaio, e chi non diventa cliente viene cancellato dopo un tempo scritto (proposta: 6 mesi se mai visitata, 12 mesi dalla visita, subito per chi dice no).
 Se va bene: l'avvocato sceglie fra lettera e nome tolto e valida test, testo e tempi; il reparto tecnico scrive la cancellazione automatica in un ramo del sito.
 
@@ -158,6 +162,8 @@ Gli agenti hanno in mano 671 attività prese da OpenStreetMap, con un pulsante �
 - L'avviso pubblico va sulla pagina privacy entro il 28/12/2026, un mese dall'accensione della fila (28/11 alle 02:00). Prima vanno completati i dati veri del titolare: è la card #165.
 - I 4 agenti attivi ricevono lo script di 6 righe, il biglietto con il diritto di opporsi e 11 istruzioni scritte da firmare.
 - Un avvocato o un DPO abilitato rilegge tutto prima della pubblicazione: il testo è un parere tecnico in bozza.
+
+**Da decidere insieme: card #346, #359, #360 e #365.** Parlano tutte delle stesse 671 attività della fila degli agenti, e vengono da tre lavori diversi dell'11/12. Su due punti dicono cose diverse. Il primo è per quanto tenerle: la #360 propone 6 mesi se mai visitate e 12 dalla visita, la #365 dice 12 mesi. Il secondo è se avvisarle una per una: la #360 lo lascia scegliere all'avvocato, la #365 dice di no. Basta una risposta sola per tutte e quattro.
 
 Cosa cambia: le 671 attività della fila degli agenti hanno una base legale scritta e, entro il 28/12, un avviso pubblico. Una telefonata a freddo parte solo verso un numero controllato; chi dice «non chiamatemi più» non viene più cercato.
 Se va bene: il tecnico aggiunge alla fila lo stato «opposta», che non torna mai in fila, e spegne «Chiama» sui numeri non controllati. Poi si pubblica la sezione privacy e gli agenti ricevono script e istruzioni.
@@ -388,6 +394,8 @@ Ogni agente ha sul telefono la fila dei posti da visitare: 671 attività, di cui
 - «ok 346» con le 4 risposte: il reparto tecnico costruisce la seconda spunta e la porta chiusa su un ramo di prova del sito. Niente va online.
 - La modifica al database (la categoria nuova nel registro dei consensi) la applichi tu, prima del codice. Al contrario la fila si chiude per tutti.
 - Prima dell'uso vero, il testo va riletto da un avvocato o da un DPO abilitato: l'hanno scritto due senior, non un professionista.
+
+**Da decidere insieme: card #346, #359, #360 e #365.** Parlano tutte delle stesse 671 attività della fila degli agenti, e vengono da tre lavori diversi dell'11/12. Su due punti dicono cose diverse. Il primo è per quanto tenerle: la #360 propone 6 mesi se mai visitate e 12 dalla visita, la #365 dice 12 mesi. Il secondo è se avvisarle una per una: la #360 lo lascia scegliere all'avvocato, la #365 dice di no. Basta una risposta sola per tutte e quattro.
 
 Cosa cambia: i 4 agenti attivi, al primo accesso dopo la modifica, firmano prima di rivedere le 671 attività. Ogni firma resta a verbale con giorno, ora e versione del testo: è la prova da mostrare al Garante.
 Se va bene: con le tue 4 risposte preparo la richiesta di unione del sito con le sue prove; tu applichi la modifica al database e unisci.
