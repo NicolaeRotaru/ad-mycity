@@ -6,6 +6,9 @@ fonte: richiesta di Nicola in chat, 2026-12-11 21:12, con lo schermo della pagin
 
 # Il sito del pulsante: finito davvero, e «Rifai» che cambia solo un pezzo
 
+> **In due righe (2026-12-11 23:56):** il sito finito e «Rifai» su un pezzo solo sono costruiti e collaudati.
+> Manca solo il sì di Nicola: aprire la PR, unirla, applicare la migrazione.
+
 Questo quaderno segue un lavoro sul sito che il negozio si fa da solo col pulsante. Serve a ripartire senza rileggere la chat.
 
 ## In parole semplici
