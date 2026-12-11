@@ -1,6 +1,6 @@
 {
   "_cosa_e": "I tassi misurati delle campagne di riparazione. Il preventivo di un'onda si fa SOLO da qui (lezione 3 del 15/11), mai da un rimedio sperato. Si aggiunge una riga a ogni fase misurata; le righe vecchie non si riscrivono.",
-  "_aggiornato": "2026-12-11 11:05",
+  "_aggiornato": "2026-12-11 13:55",
   "calibrazione_limite": {
     "usd_per_punto": 30.5,
     "fonte": "Nicola 12/11 sera: onda 1 (610 $) = 20% del limite settimanale",
@@ -323,6 +323,17 @@
       "usd_per_voce_chiusa": 5.89,
       "nati": null,
       "nota": "Scritta il 2026-12-05 23:05 dall'analisi delle lezioni. usage.cost_usd della sessione letto con get_session: 801,22 $, 2.668.975.344 token riletti dalla cache, finestra arrivata a circa 574 mila token senza passaggi di regia. Voci: 217 dell'onda più 31 di cucitura; chiuse 105 riparate e 31 già a posto, unite con mycity#384 e #385. Nel registro il campo è riparazione_27_11 (155 voci: 103 riparate, 30 già a posto, 4 riaperte dopo). Il vantaggio viene in parte dalle 121 note del 27/11: è una misura sola, non una regola. I nati non sono stati contati a parte."
+    },
+    {
+      "fase": "campagna del 2026-12-11 «duecento», normali onda 1 (10 riparatori da 12-16 voci senza ultracode, 6 collaudi, 1 controllore, 4 regie; nessuna migrazione)",
+      "voci_lavorate": 142,
+      "voci_che_reggono": 80,
+      "voci_chiuse": 80,
+      "usd": 370.69,
+      "usd_per_voce_lavorata": 2.61,
+      "usd_per_voce_chiusa": 4.63,
+      "nati": 99,
+      "nota": "Scritta il 2026-12-11 13:55 dalla regia quarto. usage.cost_usd con get_session: riparatori 189,73 $, collaudatori 90,22 $ (K01 12,86 · K02 15,50 · K03 23,38 · K02 secondo 14,49 · K04 21,26 · K03 2.0 2,73), controllori 10,52 $ (C01 0,38 fermo su un permesso · C01 secondo 10,14), regie 80,22 $ (47,11 + 8,43 + 13,15 + 11,53, la quarta ancora aperta). Esito da applica con C01: 75 si chiudono + 5 già riparate, 62 aperte (fra cui 3 rosse al controllo, annullate col revert, e 11 annullate dopo il collaudo), 99 nati tutti minori (44 dei riparatori, 51 dei collaudi, 4 del controllo). Ancora prima dell'unione di Nicola: le chiusure nel registro arrivano dopo."
     }
   ],
   "casi_base_per_il_preventivo": {

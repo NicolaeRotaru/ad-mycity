@@ -1,0 +1,84 @@
+{
+ "controllore": "C01",
+ "onda": 1,
+ "finita": true,
+ "testa": "da72c34805e73a52564f633d2bf60900a3223767",
+ "verify": {
+  "comando": "npm run verify && tests/sql/harness/run.sh",
+  "esito": "verde",
+  "dettaglio": "verify verde: 3030 file di prova, 19108 prove, 2 saltate, lint 0 errori; apply 302 migrazioni, 0 fallite; run 170 file, 169 verdi: l'unico rosso è onda3-r10-salva-prodotto-colonne-nuove.test.sql (R09-009, aperta, come la base); riparazione-r05-lucchetto-approva verde; il passo CI nuovo delle semine (riparazione-r12-le-semine-girano.sh) gira verde in locale"
+ },
+ "voci_rosse": [
+  {
+   "id": "R04-014",
+   "chiave": "api-backend|se la lettura dei servizi cade su un blocco di prodotti, quei servizi compaiono nelle griglie come prodotti da mettere nel carrello",
+   "perche": "components/hooks/useServizi.ts:24: ora leggiServizi lancia, la query va in errore (retry 1, components/providers/QueryProvider.tsx:95) e useServizi rende new Map(), quindi in ProductGrid.tsx:747 e nelle altre 7 griglie i servizi si vedono ancora come prodotti col «+» del carrello (prima solo quelli del blocco caduto, ora tutti); CartUpsell.tsx:54 e FrequentlyBoughtTogether.tsx:54 fanno .catch(() => new Map()), stesso effetto. La correzione toglie solo la cache di 5 minuti."
+  },
+  {
+   "id": "R04-016",
+   "chiave": "api-backend|le fasce di prodotti spariscono in silenzio quando la lettura dal database non riesce",
+   "perche": "lib/queries/fasce-prodotti.ts ora lancia l'errore, ma tutti e cinque i chiamanti fanno data = [] e return null (TrendingNow.tsx:59-62, SimilarProducts.tsx:69, SponsoredCarousel.tsx:108, RecentlyViewed.tsx:83, FrequentlyBoughtTogether.tsx:63) e nessuno registra l'errore: con la lettura caduta la fascia sparisce ancora senza dire niente; cambia solo che la query riprova una volta."
+  },
+  {
+   "id": "R10-001",
+   "chiave": "deploy-sre|il freno che limita gli aiutanti delle sessioni di riparazione si spegne in silenzio se la sessione non sta proprio accanto alla cartella dell'ad",
+   "perche": ".claude/settings.json:24: il gancio PreToolUse su Agent|Task|Workflow ora esce con 2 se non trova ../ad-mycity/cervello/riparazione/freno-subagenti.mjs (o AD_MYCITY_DIR): blocca i subagenti in ogni sessione senza ad-mycity accanto, non solo in quelle di riparazione (sessioni di sviluppo normali, controllori a cui il mandato vieta di clonare ad-mycity); qui ha rifiutato tutti gli 11 lanci di C01."
+  }
+ ],
+ "nuovi_difetti_visti": [
+  {
+   "titolo": "Le rotte che creano prodotti con l'IA leggono ancora le categorie senza la colonna dell'obbligo e senza guardare l'errore",
+   "dimensione": "api-backend",
+   "severita": "minore",
+   "file": "app/api/ai/catalog-create/route.ts:129",
+   "descrizione": "Lo stesso difetto di R02-006/R02-008/R02-010 è rimasto nelle due rotte sorelle: catalog-create (riga 129) e catalog-create-bulk (riga 112) fanno select('id, name, slug, parent_id') senza richiede_dichiarazioni_alimentari e una lettura caduta diventa []. Oggi sono spente (AI_NEGOZI_ACCESA=false), quindi minore.",
+   "voce_vicina": "R02-006",
+   "riservato": false
+  },
+  {
+   "titolo": "La chiave di idempotenza che la chat manda a catalog-create il server la ignora",
+   "dimensione": "stati-ui",
+   "severita": "minore",
+   "file": "app/api/ai/catalog-create/route.ts:68",
+   "descrizione": "SupportProductAssistant.tsx (giro di R08-014) manda idempotency-key nell'intestazione e idempotency_key nel corpo, ma BodySchema (z.object non strict) lo toglie e la rotta non guarda nessuna chiave: un nuovo tentativo dopo una rete caduta può ancora creare due bozze. Resta solo il blocco del doppio tocco lato client. Rotta spenta al lancio.",
+   "voce_vicina": "R08-014",
+   "riservato": false
+  },
+  {
+   "titolo": "npm audit di oggi trova un avviso alto su zod che si chiude solo passando a zod 4",
+   "dimensione": "architettura",
+   "severita": "minore",
+   "file": "package-lock.json (node_modules/zod 3.25.76)",
+   "descrizione": "npm audit --omit=dev alla testa: i tre avvisi di R07-001/R07-002 (cross-spawn, dompurify, ws) sono chiusi, ma ne risulta uno nuovo alto: zod <4.6.6, GHSA-mrhx-c7xc-m3w5 (memoria esaurita validando collezioni enormi), che si chiude solo con un salto di versione maggiore (zod 4); più 9 moderati (glob/minimatch/js-beautify tramite @sentry/nextjs e resend). Fuori dalle voci di R07, che chiedevano correzioni senza salti maggiori.",
+   "voce_vicina": "R07-002",
+   "riservato": false
+  },
+  {
+   "titolo": "Le categorie con prodotti ora sfogliano tutto il catalogo nel browser di ogni visitatore",
+   "dimensione": "performance",
+   "severita": "minore",
+   "file": "lib/queries/categorie-piene.ts:87",
+   "descrizione": "Con R04-015 la lettura passa da massimo 5 pagine a tutte le pagine (fino a 200.000 prodotti, cioè 200 richieste in fila, più fino a 20 pagine di negozi), e la fanno CategoryBar, Footer, SearchBar, CategoryShowcase e precarico. Con il catalogo di oggi sono poche richieste; oltre qualche decina di migliaia di prodotti la barra delle categorie diventa lenta.",
+   "voce_vicina": "R04-015",
+   "riservato": false
+  }
+ ],
+ "file_toccati": 254,
+ "file_guardati": 154,
+ "file_non_guardati": {
+  "quanti": 100,
+  "perche": "sono le prove unitarie nuove dei riparatori (tests/unit/riparazione-*): girano tutte verdi in verify, i collaudatori le hanno già rimesse contro il difetto e il mandato chiede di leggerle solo se servono a capire una voce. Lette: 3 su 103 (servizi-lettura-caduta, su-misura-ordine, sdg-la-tua-attivita). Guardati: i 104 file sorgente (diff), le 37 prove comuni modificate, i 10 referti (come dati delle voci)."
+ },
+ "altri_controlli": {
+  "voci_annullate": "le 11 voci annullate col revert (R02-001, R03-001, R03-002, R06-005, R06-008..R06-012, R06-014, R10-003) lasciano i loro file uguali alla base; l'unica differenza in app/admin/segnalazioni/page.tsx e accogli/route.ts è di R03-004",
+  "R02-004": "regge: tolta la correzione in lib/agenzia/pezzi-dell-ordine.ts le 2 prove di riparazione-r02-su-misura-ordine diventano rosse, rimessa tornano verdi; la frase nuova («5 video a settimana») non indebolisce la prova",
+  "prove_comuni_adattate": "nessuna più debole; riparazione-r09-pulsante-tu-sopra-la-cassa (R10-005) e riparazione-r16-scala-testo (R10-012) diventano rosse rimettendo i file della base (3 casi rossi); le 20 righe di R02-009 accendono solo AI_NEGOZI_ACCESA nel finto",
+  "voci_G": "R02-016, R03-015, R03-016, R06-002, R07-006: reggono (R03-016: il freno è chiamato da app/sign-up/page.tsx; R06-002: un solo interruttore ABBONAMENTO_NEGOZI_ACCESO per abbonamento e sponsorizzate)"
+ },
+ "conto": {
+  "subagenti": 0,
+  "token_stimati": 400000,
+  "nota": "11 subagenti rifiutati dal gancio di R10-001 (costo zero): revisione fatta a mano dal controllore. Costo letto dalla regia con get_session: 10,14 $."
+ },
+ "nota_della_regia": "Ricevuto con send_message da C01 secondo (session_015BmpnWceH1u14M6x1R3pso), nato sul sito senza ad-mycity: la regia l'ha messo qui il 2026-12-11 alle 13:52. Le chiavi delle voci rosse sono quelle del registro (R10-001 completata dalla regia da decisioni.json, a richiesta del controllore). R04-014, R04-016 e R10-001 sono annullate col revert sul ramo unito (6dae05d, f1ca186, 6fee797)."
+}

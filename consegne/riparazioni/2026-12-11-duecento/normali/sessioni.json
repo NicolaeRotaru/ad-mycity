@@ -10,7 +10,8 @@
    "partenza": "2026-12-11 10:12",
    "punta": "0500de58f73ddb00b695e682abce9901ed39082e",
    "testa": "771306d6bcdc58de4ef49c97669af09a67576cf1",
-   "finita": true
+   "finita": true,
+   "costo_usd": 11.91
   },
   "R02": {
    "id": "session_015BmpnW1fqg69gVy18FufJi",
@@ -21,7 +22,7 @@
    "punta": "0d1daef6bd2d8dd0c0fc5121a215dfcfc1ca3413",
    "testa": "e3b1cfb1b793fa7b0126c67d73bef86dcb1fd14e",
    "finita": true,
-   "costo_usd": 16.63,
+   "costo_usd": 17.15,
    "giro_correzione": "chiuso 12:05, ricollaudo a K02 secondo",
    "all_unione": "12:53 001 annullata (3 revert), scheda.ts uguale alla base; la prova di 004 cambiata dopo il collaudo in e3b1cfb (solo la frase d esempio): la guardi il controllore"
   },
@@ -34,7 +35,7 @@
    "punta": "4e4e1012994fb8887ada662af8a77f15eb3a4154",
    "testa": "8dba2b70cafff3af961c62388584210d04ba3d7a",
    "finita": true,
-   "costo_usd": 25.37,
+   "costo_usd": 26.1,
    "giro_correzione": "chiuso 12:36 (strada C): 001 e 002 tolte col revert, 004 e 009 parziali; ricollaudo a K03 2.0"
   },
   "R04": {
@@ -46,7 +47,7 @@
    "punta": "8310b14752fdb00488d73d27e325b069bbf5d9dd",
    "testa": "83f5e578108ab4e85de1d288c95739b70496c853",
    "finita": true,
-   "costo_usd": 22.21,
+   "costo_usd": 22.69,
    "giro_correzione": "chiuso 12:28 su 007, scritto da R04 senza subagente (fuori dalla regola del capo squadra); ricollaudo a K03 2.0"
   },
   "R05": {
@@ -58,7 +59,7 @@
    "punta": "241966a4526cd065b72344d084ddf81e98ac27f7",
    "testa": "901a0681448b1818b9cb488712b9aabfb8f1ee58",
    "finita": true,
-   "costo_usd": 17.24,
+   "costo_usd": 19.63,
    "giro_correzione": "chiuso 11:54"
   },
   "R06": {
@@ -70,7 +71,7 @@
    "punta": "2dd805c174e3263044e71c7789e559bcd2b421f6",
    "testa": "f44f73f343b01e45c677d3aed89025135e5700b3",
    "finita": true,
-   "costo_usd": 26.92,
+   "costo_usd": 27.52,
    "dopo_collaudo": "12:52 annullate 005 008 009 011 012 014 e anche 010 (stessa funzione di 008); i quattro file di agenzia uguali alla base"
   },
   "R07": {
@@ -81,7 +82,8 @@
    "partenza": "2026-12-11 10:12",
    "punta": "7e2aa73bc8f9765ac7c14345858bfeef2d0a7b43",
    "testa": "c9930d9f22ef7285d34a32c2b070d1b3be962a32",
-   "finita": true
+   "finita": true,
+   "costo_usd": 8.87
   },
   "R08": {
    "id": "session_015BmpnZ16wuCBMcAYgcrLZb",
@@ -92,7 +94,7 @@
    "punta": "2ab7dc69b4aa5f02d142f495c7aed4b8173c7a70",
    "testa": "72052fb8d1f3390f7f6f1d404fc84fb1a7329ad9",
    "finita": true,
-   "costo_usd": 13.87,
+   "costo_usd": 14.78,
    "giro_correzione": "chiuso 12:09, ricollaudo a K02 secondo"
   },
   "R09": {
@@ -103,7 +105,8 @@
    "partenza": "2026-12-11 10:12",
    "punta": "6ef6dad554ec13a670ac61bd9159a606be3989b4",
    "testa": "eaa48f166985ab6174b3fd98c40b8e8a658cc360",
-   "finita": true
+   "finita": true,
+   "costo_usd": 15.03
   },
   "R10": {
    "id": "session_015BmpnZKuJ4HS6tYqd2DmhV",
@@ -114,7 +117,7 @@
    "punta": "0fa1b6b42cb6d571f01ba9f2ef9bf06f3fbcac38",
    "testa": "c6a7c1af4823086e74e2b1715b0170c14c797571",
    "finita": true,
-   "costo_usd": 24.96,
+   "costo_usd": 26.05,
    "serve_file_altrui_diff": "normali/serve-file-altrui/R10.md",
    "dopo_collaudo": "12:50 003 annullata (3 revert), script uguale alla base"
   }
@@ -131,7 +134,7 @@
    ],
    "titolo": "K01",
    "finita": true,
-   "costo_usd": 12.77,
+   "costo_usd": 12.86,
    "token": 409418
   },
   "K02": {
@@ -145,7 +148,7 @@
    ],
    "titolo": "K02",
    "finita": true,
-   "costo_usd": 15.41,
+   "costo_usd": 15.5,
    "token": 382000
   },
   "K03": {
@@ -175,7 +178,7 @@
    "titolo": "K02 secondo",
    "nota": "ricollaudo di R05, R02 e R08 chiuso; verdetto in collaudi/K02.json; archiviato 12:26",
    "verdetto_R05": "964218566cd2858adfa4f1de67fe0981ce4cf042",
-   "costo_usd": 14.41,
+   "costo_usd": 14.49,
    "verdetto_R02": "6fbd26ac52e656887a0ae4691ed8715e0c33d71c",
    "verdetto": "361f90867f9fbb08ea2731ab9c4883fbbccb4785",
    "token": 310089,
@@ -191,7 +194,7 @@
    ],
    "titolo": "K04",
    "verdetto": "7017cab847d34e682c0ee01de81587d2576a0353",
-   "costo_usd": 21.17,
+   "costo_usd": 21.26,
    "token": 380730,
    "finita": true,
    "nota": "R06 e R10 collaudati; verdetto in collaudi/K04.json; archiviato 12:37"
@@ -208,7 +211,7 @@
    "nota": "ricollaudo di R04-007 (regge) e del giro di R03 (001 002 tolte, nessun danno ai riparati); verdetto in collaudi/K03.json; archiviato 12:41",
    "verdetto_R04": "9d4de2cd503165845b5e751cc4471405e2a84233",
    "verdetto": "989eaed6010c43f29049dc57f3f5a6c9b633b1d0",
-   "costo_usd": 2.09,
+   "costo_usd": 2.73,
    "finita": true
   }
  },
@@ -226,7 +229,8 @@
    "partenza": "c49b0273df955e12c353b8e05727de0342af0a27",
    "integrazione": "da72c34805e73a52564f633d2bf60900a3223767",
    "aperto": "2026-12-11 13:16",
-   "archiviato": "2026-12-11 13:30 · fermo sul permesso per leggere il sito, 0,33 $, nessun lavoro"
+   "archiviato": "2026-12-11 13:30 · fermo sul permesso per leggere il sito, 0,33 $, nessun lavoro",
+   "costo_usd": 0.38
   },
   "C01 secondo": {
    "id": "session_015BmpnWceH1u14M6x1R3pso",
@@ -234,8 +238,11 @@
    "deposito": "mycity (nato sul sito allo SHA di integrazione, non spinge niente: C01.json lo manda alla regia)",
    "onda": 1,
    "integrazione": "da72c34805e73a52564f633d2bf60900a3223767",
-   "aperto": "2026-12-11 13:31"
+   "aperto": "2026-12-11 13:31",
+   "costo_usd": 10.14,
+   "referto": "controlli/C01.json (ricevuto con send_message, 13:52)"
   }
  },
- "integrazione_onda_1": "da72c34805e73a52564f633d2bf60900a3223767"
+ "integrazione_onda_1": "da72c34805e73a52564f633d2bf60900a3223767",
+ "integrazione_onda_1_dopo_i_revert": "6fee797 (da spingere dopo il verify)"
 }

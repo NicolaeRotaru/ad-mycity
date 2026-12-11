@@ -1,6 +1,6 @@
 {
   "campagna": "normali",
-  "quando": "2026-12-11 12:58",
+  "quando": "2026-12-11 13:51",
   "decisioni": [
     {
       "id": "R01-001",
@@ -750,14 +750,15 @@
       "chiave": "api-backend|se la lettura dei servizi cade su un blocco di prodotti, quei servizi compaiono nelle griglie come prodotti da mettere nel carrello",
       "gravita": "minore",
       "esito": "riparato",
-      "verdetto": "regge",
+      "verdetto": "rossa_al_controllo",
       "collaudatore": "K03",
-      "decisione": "si_chiude",
-      "perche": "",
+      "decisione": "resta_aperta",
+      "perche": "rossa al controllo sul ramo unito (C01: components/hooks/useServizi.ts:24: ora leggiServizi lancia, la query va in errore (retry 1, components/providers/QueryProvider.tsx:95) e useServizi rende new Map(), quindi in ProductGrid.tsx:747 e nelle altre 7 griglie i servizi si vedono ancora come prodotti col «+» del carrello (prima solo quelli del blocco caduto, ora tutti); CartUpsell.tsx:54 e FrequentlyBoughtTogether.tsx:54 fanno .catch(() => new Map()), stesso effetto. La correzione toglie solo la cache di 5 minuti.)",
       "come": "collaudo pieno",
       "verifica_comando": "npx vitest run tests/unit/riparazione-r04-servizi-lettura-caduta.test.ts",
       "non_vacuita": "node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base 552caf9^ --file lib/products/servizio.ts --prove tests/unit/riparazione-r04-servizi-lettura-caduta.test.ts --json → uscita 0 (riparatore); git -C ../wt-a checkout --quiet --detach 552caf9 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-a --base 552caf9^ --file lib/products/servizio.ts --prove tests/unit/riparazione-r04-servizi-lettura-caduta.test.ts --json → uscita 0 (K03)",
-      "nota_fix": "leggiServizi, se un blocco dà un errore che non è «schema indietro», lancia l'errore invece di continuare con la mappa a metà: useServizi non la tiene più come buona per cinque minuti (react-query riprova). Prima della 999g resta «nessun servizio»."
+      "nota_fix": "leggiServizi, se un blocco dà un errore che non è «schema indietro», lancia l'errore invece di continuare con la mappa a metà: useServizi non la tiene più come buona per cinque minuti (react-query riprova). Prima della 999g resta «nessun servizio».",
+      "controllo": "C01: components/hooks/useServizi.ts:24: ora leggiServizi lancia, la query va in errore (retry 1, components/providers/QueryProvider.tsx:95) e useServizi rende new Map(), quindi in ProductGrid.tsx:747 e nelle altre 7 griglie i servizi si vedono ancora come prodotti col «+» del carrello (prima solo quelli del blocco caduto, ora tutti); CartUpsell.tsx:54 e FrequentlyBoughtTogether.tsx:54 fanno .catch(() => new Map()), stesso effetto. La correzione toglie solo la cache di 5 minuti."
     },
     {
       "id": "R04-015",
@@ -780,14 +781,15 @@
       "chiave": "api-backend|le fasce di prodotti spariscono in silenzio quando la lettura dal database non riesce",
       "gravita": "minore",
       "esito": "riparato",
-      "verdetto": "regge",
+      "verdetto": "rossa_al_controllo",
       "collaudatore": "K03",
-      "decisione": "si_chiude",
-      "perche": "",
+      "decisione": "resta_aperta",
+      "perche": "rossa al controllo sul ramo unito (C01: lib/queries/fasce-prodotti.ts ora lancia l'errore, ma tutti e cinque i chiamanti fanno data = [] e return null (TrendingNow.tsx:59-62, SimilarProducts.tsx:69, SponsoredCarousel.tsx:108, RecentlyViewed.tsx:83, FrequentlyBoughtTogether.tsx:63) e nessuno registra l'errore: con la lettura caduta la fascia sparisce ancora senza dire niente; cambia solo che la query riprova una volta.)",
       "come": "collaudo pieno",
       "verifica_comando": "npx vitest run tests/unit/riparazione-r04-fasce-lettura-caduta.test.ts",
       "non_vacuita": "node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base a6dead8^ --file lib/queries/fasce-prodotti.ts --prove tests/unit/riparazione-r04-fasce-lettura-caduta.test.ts --json → uscita 0 (riparatore); git -C ../wt-b checkout --quiet --detach a6dead8 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-b --base a6dead8^ --file lib/queries/fasce-prodotti.ts --prove tests/unit/riparazione-r04-fasce-lettura-caduta.test.ts --json → uscita 0 (K03)",
-      "nota_fix": "Le sei letture (tendenze: funzione e prodotti; simili; sponsorizzati; spesso comprati insieme; ultimi visti) controllano `error` e lo lanciano, come già i suggerimenti del carrello. Una lettura vuota ma riuscita resta vuota."
+      "nota_fix": "Le sei letture (tendenze: funzione e prodotti; simili; sponsorizzati; spesso comprati insieme; ultimi visti) controllano `error` e lo lanciano, come già i suggerimenti del carrello. Una lettura vuota ma riuscita resta vuota.",
+      "controllo": "C01: lib/queries/fasce-prodotti.ts ora lancia l'errore, ma tutti e cinque i chiamanti fanno data = [] e return null (TrendingNow.tsx:59-62, SimilarProducts.tsx:69, SponsoredCarousel.tsx:108, RecentlyViewed.tsx:83, FrequentlyBoughtTogether.tsx:63) e nessuno registra l'errore: con la lettura caduta la fascia sparisce ancora senza dire niente; cambia solo che la query riprova una volta."
     },
     {
       "id": "R05-001",
@@ -1731,14 +1733,15 @@
       "chiave": "deploy-sre|il freno che limita gli aiutanti delle sessioni di riparazione si spegne in silenzio se la sessione non sta proprio accanto alla cartella dell'ad",
       "gravita": "minore",
       "esito": "riparato",
-      "verdetto": "regge",
+      "verdetto": "rossa_al_controllo",
       "collaudatore": "K04",
-      "decisione": "si_chiude",
-      "perche": "",
+      "decisione": "resta_aperta",
+      "perche": "rossa al controllo sul ramo unito (C01: .claude/settings.json:24: il gancio PreToolUse su Agent|Task|Workflow ora esce con 2 se non trova ../ad-mycity/cervello/riparazione/freno-subagenti.mjs (o AD_MYCITY_DIR): blocca i subagenti in ogni sessione senza ad-mycity accanto, non solo in quelle di riparazione (sessioni di sviluppo normali, controllori a cui il mandato vieta di clonare ad-mycity); qui ha rifiutato tutti gli 11 lanci di C01.)",
       "come": "collaudo pieno",
       "verifica_comando": "npx vitest run tests/unit/riparazione-r10-freno-dalla-cartella-giusta.test.ts --reporter=dot",
       "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base e1cd84e^ --file .claude/settings.json --prove tests/unit/riparazione-r10-freno-dalla-cartella-giusta.test.ts --json → uscita 0 (riparatore); cd /home/user/ad-mycity && timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-r10a --base e1cd84e7c74b2eab908ba55980d226b6b7756937^ --file .claude/settings.json --prove tests/unit/riparazione-r10-freno-dalla-cartella-giusta.test.ts --json → uscita 0 (K04)",
-      "nota_fix": "Cambiata solo la riga del comando del freno: lo cerca in ${AD_MYCITY_DIR:-$CLAUDE_PROJECT_DIR/../ad-mycity} e, se manca, lo dice ed esce 2 (blocca) invece di 1. Blocco permissions identico byte per byte. Rilanciato a mano da /tmp: il settimo lancio di un riparatore-minori esce 2, Workflow esce 2."
+      "nota_fix": "Cambiata solo la riga del comando del freno: lo cerca in ${AD_MYCITY_DIR:-$CLAUDE_PROJECT_DIR/../ad-mycity} e, se manca, lo dice ed esce 2 (blocca) invece di 1. Blocco permissions identico byte per byte. Rilanciato a mano da /tmp: il settimo lancio di un riparatore-minori esce 2, Workflow esce 2.",
+      "controllo": "C01: .claude/settings.json:24: il gancio PreToolUse su Agent|Task|Workflow ora esce con 2 se non trova ../ad-mycity/cervello/riparazione/freno-subagenti.mjs (o AD_MYCITY_DIR): blocca i subagenti in ogni sessione senza ad-mycity accanto, non solo in quelle di riparazione (sessioni di sviluppo normali, controllori a cui il mandato vieta di clonare ad-mycity); qui ha rifiutato tutti gli 11 lanci di C01."
     },
     {
       "id": "R10-002",
