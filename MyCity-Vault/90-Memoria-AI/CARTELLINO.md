@@ -41,3 +41,5 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-11 12:06 · @cro · FATTO · Ricontrollo t-cbc3e8: motivo non più vero, nessun richiamo, regola di conteggio proposta
 - 2026-12-11 12:06 · @cro · FACCIO · carrelli salvati: prodotti che non esistono più
 - 2026-12-11 12:14 · @cro · FATTO · correzione del promemoria carrelli + prova, PR su mycity
+- 2026-12-11 12:16 · @seo · FACCIO · chiudere il lavoro t-seo-gbp (scheda Google di MyCity, card 345) dopo il fatto seo.ambito
+- 2026-12-11 12:18 · @seo · FATTO · t-seo-gbp fermato (non fatto): nota in consegne/seo/2026-12-11-chiusura-scheda-google-mycity.md
