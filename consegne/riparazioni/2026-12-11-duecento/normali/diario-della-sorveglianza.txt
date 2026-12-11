@@ -184,3 +184,4 @@
 2026-12-11 12:26 · K02 secondo · ricollaudo di R08 (361f908, guardia ✅, valida-collaudo ✅): 012 e 005 reggono; 013, 014, 011 parziali (al secondo collaudo, restano aperte) · tre difetti nuovi minori · 14,41 $ a turno chiuso · copiato in collaudi/K02.json · archiviato
 2026-12-11 12:27 · Revisione e merge PR · chiesto se ad-mycity#1331 è unibile · risposto «resta aperta», non toccare i rami della campagna
 2026-12-11 12:29 · R04 · giro su 007 chiuso (22,21 $) · guardia ✅ · referto ✅ · scritto da R04 senza subagente nuovo (era a 6): fuori dalla regola del capo squadra, accettato perché il collaudo resta indipendente, lezione per fine onda · ricollaudo a K03 2.0 con la lente più severa
+2026-12-11 12:31 · K03 2.0 · segnale «ramo fermo» atteso: il giro di R04 gli è arrivato alle 12:29 · aggiunto ai noti, sorveglianza rilanciata
