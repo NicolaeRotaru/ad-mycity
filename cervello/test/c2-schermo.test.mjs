@@ -271,7 +271,7 @@ test("UFFICIO · sul telefono la pianta riempie la sua altezza, e il dito la spo
   await p.waitForTimeout(600);
   // Prima la pianta intera lasciava una fascia vuota sopra e sotto: lì il disegno era trasparente.
   const fasce = await p.evaluate(() => {
-    const c = document.querySelector("canvas");
+    const c = document.querySelector('canvas[role="img"]');
     const g = c.getContext("2d");
     const riga = (y) => {
       const d = g.getImageData(0, y, c.width, 1).data;
@@ -283,14 +283,16 @@ test("UFFICIO · sul telefono la pianta riempie la sua altezza, e il dito la spo
   });
   assert.ok(fasce.alto > 0.9 && fasce.basso > 0.9, `la pianta non riempie la sua altezza: in alto è disegnato il ${Math.round(fasce.alto * 100)}% della riga, in basso il ${Math.round(fasce.basso * 100)}%`);
   const impronta = () => p.evaluate(() => {
-    const c = document.querySelector("canvas");
+    const c = document.querySelector('canvas[role="img"]');
     const d = c.getContext("2d").getImageData(0, Math.round(c.height / 2), c.width, 1).data;
     let h = 0;
     for (let i = 0; i < d.length; i += 4) h = (h * 31 + d[i] + d[i + 1] * 7 + d[i + 2] * 13) % 1000000007;
     return h;
   });
   const prima = await impronta();
-  const box = await p.locator("canvas").boundingBox();
+  // 11/12/2026 — con pioggia o nebbia vera a Piacenza il meteo aggiunge un secondo canvas (aria-hidden) sopra la pianta:
+  // «canvas» da solo ne trovava due e la prova si rompeva in CI col maltempo. La pianta si cerca per ruolo.
+  const box = await p.locator('canvas[role="img"]').boundingBox();
   const cdp = await p.context().newCDPSession(p);
   const dito = (type, x, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1 }] });
   const y = box.y + box.height / 2;
@@ -306,7 +308,7 @@ test("UFFICIO · sul telefono la pianta riempie la sua altezza, e il dito la spo
   assert.equal(await aperto(), "Tutta la pianta", `il trascinamento ha aperto «${await aperto()}»: doveva solo spostare la pianta`);
   // Un trascinamento corto, partito proprio sopra un ufficio: il browser manda comunque il clic, e non deve aprire niente.
   const centro = await p.evaluate(() => {
-    const c = document.querySelector("canvas");
+    const c = document.querySelector('canvas[role="img"]');
     const v = c.__pianta;
     const r = c.getBoundingClientRect();
     const st = v.stanze.find((s) => s[1] === "s" && v.cam.ox + (s[2] + s[4] / 2) * v.cam.k > 40 && v.cam.ox + (s[2] + s[4] / 2) * v.cam.k < r.width - 40);
@@ -345,14 +347,14 @@ test("UFFICIO · sul telefono la pianta riempie la sua altezza, e il dito la spo
 test("UFFICIO · toccando un nome scritto sulla pianta si apre la scheda di quella persona, non del vicino", async () => {
   const { p, errori, inviati } = await apriUfficio();
   // Con «riduci movimento» (TELEFONO_UFFICIO) l'ufficio scelto deve comparire lo stesso sulla pianta.
-  const k0 = await p.evaluate(() => document.querySelector("canvas").__pianta.cam.k);
+  const k0 = await p.evaluate(() => document.querySelector('canvas[role="img"]').__pianta.cam.k);
   const squadra = p.locator('nav[aria-label="Gli uffici"] button').filter({ hasText: /\d+\/\d+/ }).first();
   const nomeSquadra = (await squadra.textContent()).replace(/\d+\/\d+$/, "").trim();
   await squadra.click();
   let v = null;
   for (let i = 0; i < 21 && !(v && v.nomi.length); i++) {
     await p.waitForTimeout(144);
-    v = await p.evaluate(() => document.querySelector("canvas").__pianta);
+    v = await p.evaluate(() => document.querySelector('canvas[role="img"]').__pianta);
   }
   assert.ok(v.cam.k > k0 * 1.5, `aperto «${nomeSquadra}» con «riduci movimento», ma la pianta è rimasta intera (ingrandimento ${k0.toFixed(1)} → ${v.cam.k.toFixed(1)})`);
   assert.ok(v.nomi.length >= 2, `nella stanza aperta mancano i nomi scritti: ne trovo ${v.nomi.length}`);
@@ -367,7 +369,7 @@ test("UFFICIO · toccando un nome scritto sulla pianta si apre la scheda di quel
   for (const [x0, y0, w, h, nome] of v.nomi.slice(0, 8)) {
     await p.evaluate(() => window.scrollTo(0, 0));
     await p.waitForTimeout(144);
-    const r = await p.locator("canvas").first().boundingBox(); // dopo la prima scheda c'è anche il canvas della faccia
+    const r = await p.locator('canvas[role="img"]').first().boundingBox(); // dopo la prima scheda c'è anche il canvas della faccia
     if (y0 + h / 2 < 8 || y0 + h / 2 > r.height - 8) continue;
     await p.touchscreen.tap(r.x + x0 + w / 2, r.y + y0 + h / 2);
     await p.waitForTimeout(377);
@@ -379,7 +381,7 @@ test("UFFICIO · toccando un nome scritto sulla pianta si apre la scheda di quel
     let dopo = null;
     for (let i = 0; i < 8 && !(dopo && dopo.scelto === nome); i++) {
       await p.waitForTimeout(111);
-      dopo = await p.evaluate(() => document.querySelector("canvas").__pianta);
+      dopo = await p.evaluate(() => document.querySelector('canvas[role="img"]').__pianta);
     }
     assert.equal(dopo.nomi.filter((n) => n[4] === nome).length, 1, `scelto «${nome}», il suo nome non è più scritto sotto di lui`);
     assert.equal(dopo.scelto, nome, `scelto «${nome}», il nome colorato sopra l'anello non è il suo`);
@@ -407,12 +409,12 @@ test("UFFICIO · sul computer con «riduci movimento» l'ufficio di Nicola si ap
   await p.reload({ waitUntil: "networkidle", timeout: 90000 });
   await p.waitForSelector("canvas", { timeout: 90000 });
   await p.waitForTimeout(1000);
-  const leggi = () => p.evaluate(() => document.querySelector("canvas").__pianta);
+  const leggi = () => p.evaluate(() => document.querySelector('canvas[role="img"]').__pianta);
   const aspetta = async (va) => { let v = await leggi(); for (let i = 0; i < 21 && !va(v); i++) { await p.waitForTimeout(111); v = await leggi(); } return v; };
   const v0 = await leggi();
   const n = v0.stanze.find((r) => r[1] === "n");
   assert.ok(n, "sulla pianta non trovo l'ufficio di Nicola");
-  const r = await p.locator("canvas").first().boundingBox();
+  const r = await p.locator('canvas[role="img"]').first().boundingBox();
   await p.mouse.click(r.x + v0.cam.ox + (n[2] + n[4] / 2) * v0.cam.k, r.y + v0.cam.oy + (n[3] + n[5] / 2) * v0.cam.k);
   const dentro = await aspetta((v) => v.cam.k > v0.cam.k * 2);
   assert.ok(dentro.cam.k > v0.cam.k * 2, `cliccato «${n[0]}» con «riduci movimento», ma la pianta è rimasta intera (ingrandimento ${v0.cam.k.toFixed(1)} → ${dentro.cam.k.toFixed(1)})`);
@@ -431,7 +433,7 @@ test("UFFICIO · con una finestra larga 960 punti la pianta resta intera, come s
   await p.waitForSelector("canvas", { timeout: 60000 });
   await p.waitForTimeout(1500);
   const v = await p.evaluate(() => {
-    const c = document.querySelector("canvas");
+    const c = document.querySelector('canvas[role="img"]');
     return { ...c.__pianta, cw: c.clientWidth, ch: c.clientHeight };
   });
   assert.equal(v.compatto, false, "a 960 punti la pianta si comporta da telefono, ma la striscia degli uffici non c'è");
@@ -447,10 +449,10 @@ test("UFFICIO · sul telefono il pizzico ingrandisce anche a dita sfalsate, non 
   const cdp = await p.context().newCDPSession(p);
   const dita = (type, pts) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
   const vista = () => p.evaluate(() => {
-    const c = document.querySelector("canvas");
+    const c = document.querySelector('canvas[role="img"]');
     return { ...c.__pianta.cam, cw: c.clientWidth, ch: c.clientHeight, w: c.__pianta.w, h: c.__pianta.h };
   });
-  const box = await p.locator("canvas").first().boundingBox();
+  const box = await p.locator('canvas[role="img"]').first().boundingBox();
   const mx = box.x + box.width / 2;
   const my = box.y + box.height / 2;
   // 1. Il primo dito scende di 12 punti (trema), poi arriva il secondo e le due dita si allargano: è un pizzico.
@@ -468,7 +470,7 @@ test("UFFICIO · sul telefono il pizzico ingrandisce anche a dita sfalsate, non 
   assert.ok(k1 > k0 * 1.5, `un pizzico iniziato con un dito che trema non ha ingrandito (ingrandimento ${k0.toFixed(1)} → ${k1.toFixed(1)})`);
   // 2. Nella stanza aperta, rimpicciolendo molto col pizzico, la pianta copre ancora tutto il palco. Si usa
   // la squadra più in alto a sinistra: la vista automatica di una stanza sul bordo mostra un margine fuori pianta.
-  const inAlto = await p.evaluate(() => document.querySelector("canvas").__pianta.stanze.filter((r) => r[1] === "s").sort((a, b) => a[3] - b[3] || a[2] - b[2])[0][0]);
+  const inAlto = await p.evaluate(() => document.querySelector('canvas[role="img"]').__pianta.stanze.filter((r) => r[1] === "s").sort((a, b) => a[3] - b[3] || a[2] - b[2])[0][0]);
   await p.locator('nav[aria-label="Gli uffici"] button', { hasText: inAlto }).first().click();
   await p.waitForTimeout(900);
   await dita("touchStart", [[mx - 144, my], [mx + 144, my]]);
@@ -485,7 +487,7 @@ test("UFFICIO · sul telefono il pizzico ingrandisce anche a dita sfalsate, non 
   await p.locator('nav[aria-label="Gli uffici"] button', { hasText: "Tutta la pianta" }).click();
   await p.waitForTimeout(600);
   const su = await p.evaluate(() => {
-    const c = document.querySelector("canvas");
+    const c = document.querySelector('canvas[role="img"]');
     const v = c.__pianta;
     const r = c.getBoundingClientRect();
     const st = v.stanze.find((s) => s[1] === "s" && v.cam.ox + (s[2] + s[4] / 2) * v.cam.k > 40 && v.cam.ox + (s[2] + s[4] / 2) * v.cam.k < r.width - 40);
@@ -524,7 +526,7 @@ test("UFFICIO · col telefono in orizzontale, dove la pianta ci sta tutta, il su
   await p.waitForSelector("canvas", { timeout: 60000 });
   await p.waitForTimeout(1500);
   const v = await p.evaluate(() => {
-    const c = document.querySelector("canvas");
+    const c = document.querySelector('canvas[role="img"]');
     return { ...c.__pianta, cw: c.clientWidth };
   });
   const nota = (await p.locator('[role="note"]').textContent()).trim();
@@ -552,7 +554,7 @@ test("UFFICIO · chi lavora porta un segnalino col nome sopra la testa, solo lui
   );
   await p.waitForTimeout(1200);
   const pianta = await p.evaluate(() => {
-    const c = document.querySelector("canvas");
+    const c = document.querySelector('canvas[role="img"]');
     const info = c.__pianta || {};
     const dpr = c.width / c.getBoundingClientRect().width;
     const g = c.getContext("2d");
@@ -573,8 +575,8 @@ test("UFFICIO · chi lavora porta un segnalino col nome sopra la testa, solo lui
     assert.ok(Math.abs(r - 60) < 30 && Math.abs(g - 192) < 30 && Math.abs(b - 176) < 30, `il segnalino di «${c.nome}» non si vede: lì la pianta è rgb(${c.rgb.join(",")})`);
   }
   // Toccato il segnalino, si apre la scheda di quella persona.
-  const [x, y, w, h] = await p.evaluate(() => document.querySelector("canvas").__pianta.segnalini.find((s) => s[4] === "finanza"));
-  const box = await p.locator("canvas").boundingBox();
+  const [x, y, w, h] = await p.evaluate(() => document.querySelector('canvas[role="img"]').__pianta.segnalini.find((s) => s[4] === "finanza"));
+  const box = await p.locator('canvas[role="img"]').boundingBox();
   await p.mouse.click(box.x + x + w / 2, box.y + y + h / 2);
   await p.waitForTimeout(600);
   assert.equal(await p.locator('[aria-label="La scheda di finanza"]').count(), 1, "toccato il segnalino di «finanza», ma la sua scheda non si è aperta");
@@ -602,7 +604,7 @@ test("UFFICIO · scelta una voce in «Il punto», chi è di quella voce ha il se
   await p.waitForTimeout(1200);
   // Quanto è chiara la pianta: tutta, e in un quadratino attorno a ognuno di quelli segnati.
   const luce = (punti) => p.evaluate((punti) => {
-    const c = document.querySelector("canvas");
+    const c = document.querySelector('canvas[role="img"]');
     const dpr = c.width / c.getBoundingClientRect().width;
     const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
     const lum = (i) => 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
@@ -620,7 +622,7 @@ test("UFFICIO · scelta una voce in «Il punto», chi è di quella voce ha il se
   await voce.click();
   await p.waitForTimeout(900);
   const segnati = await p.evaluate(() => {
-    const c = document.querySelector("canvas");
+    const c = document.querySelector('canvas[role="img"]');
     const dpr = c.width / c.getBoundingClientRect().width;
     const g = c.getContext("2d");
     return (c.__pianta.segnalini || []).map(([x, y, w, h, nome, px, py]) => {

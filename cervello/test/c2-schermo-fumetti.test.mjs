@@ -32,7 +32,7 @@ test("UFFICIO · la busta delle risposte da leggere sta accanto a «Nicola», de
     });
     await p.waitForTimeout(1500);
     const m = await p.evaluate(() => {
-      const c = document.querySelector("canvas");
+      const c = document.querySelector('canvas[role="img"]');
       const P = c.__pianta || {};
       return { posta: P.posta, larga: c.getBoundingClientRect().width, alta: c.getBoundingClientRect().height, targhe: P.targhe || [] };
     });
@@ -58,10 +58,10 @@ test("UFFICIO · sul telefono il fumetto di un compito in coda o in errore non c
       const { p, errori } = await apriUfficio({ ...TELEFONO_UFFICIO, viewport }, (pg) =>
         pg.route("**/api/ufficio/compito", (r) => (r.request().method() === "GET" ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ compiti }) }) : r.fallback())),
       );
-      await p.locator("canvas").scrollIntoViewIfNeeded();
+      await p.locator('canvas[role="img"]').scrollIntoViewIfNeeded();
       await p.waitForTimeout(1500);
       const m = await p.evaluate(() => {
-        const P = document.querySelector("canvas").__pianta || {};
+        const P = document.querySelector('canvas[role="img"]').__pianta || {};
         return { fumetti: P.fumetti || [], targhe: P.targhe || [] };
       });
       const dove = `${viewport.width}×${viewport.height}, ${stato}`;
@@ -95,10 +95,10 @@ test("UFFICIO · sul telefono, con una voce scelta, il fumetto non copre il nome
       });
     });
     await p.getByRole("button", { name: /Ha consegnato/ }).first().click();
-    await p.locator("canvas").scrollIntoViewIfNeeded();
+    await p.locator('canvas[role="img"]').scrollIntoViewIfNeeded();
     await p.waitForTimeout(1500);
     const m = await p.evaluate(() => {
-      const c = document.querySelector("canvas");
+      const c = document.querySelector('canvas[role="img"]');
       const P = c.__pianta || {};
       const cr = c.getBoundingClientRect();
       const t = [...document.querySelectorAll("button")].find((b) => /Vedi solo/.test(b.textContent || ""));
