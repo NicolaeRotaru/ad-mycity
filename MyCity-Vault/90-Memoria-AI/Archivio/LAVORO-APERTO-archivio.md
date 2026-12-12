@@ -1,7 +1,7 @@
 ---
 tipo: archivio-lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-12 08:10
+aggiornato: 2026-12-12 10:05
 ---
 
 # 🗄️ Archivio — le voci chiuse del lavoro aperto
@@ -218,3 +218,7 @@ La pagina viva era salita a 201.316 caratteri con le voci dei fili dell'Ufficio,
 ## Chiusa il 2026-12-12 08:10
 
 - **I fili dell'Ufficio, sul lavoro chiesto davvero: unita il 2026-12-12 alle 07:49 (aperto 2026-12-11 23:49).** FATTO. La richiesta è NicolaeRotaru/ad-mycity#1391, aperta il 2026-12-12 alle 01:55. Quando l'AD chiama un senior, la guardia lo scrive nel cartellino, e la pianta e la scheda lo mostrano. La frase sugli elenchi vuoti è tolta per tua scelta (12/12, 00:57). Finché la guardia parte solo nelle sessioni con il solo progetto dell'AD, i fili restano quasi vuoti.
+
+## Chiusa il 2026-12-12 10:05
+
+- **Il numero di scheda doppio sul ramo principale: unita il 2026-12-12 alle 10:00 (aperto 2026-12-12 08:10, richiesta NicolaeRotaru/ad-mycity#1394).** FATTO. Dopo l'unione, su main il guardiano dei numeri esce 0 e le prove dei numeri passano 34 su 34. Questa mattina sono entrate due richieste a due minuti di distanza. Tutte e due avevano preso il numero AR-1515. Finché resta doppio, ogni richiesta nuova ha una prova rossa. La cura dà un numero nuovo alla scheda della guardia e corregge il controllo dei numeri, che con due schede uguali ne guardava una sola.
