@@ -78,7 +78,7 @@ export function compitoTurno(quanti: number, convoca: readonly string[]): string
     `2. Affida a ognuno, con lo strumento Task e tutti insieme in parallelo, il suo focus e questo compito: «${CACCIA}»`,
     "3. I lavori trovati non si eseguono: oggi si guardano e basta. Li sceglie Nicola dalla casella «Lavori trovati» dell'ufficio.",
     "4. Il tempo è poco: la risposta deve partire entro 25 minuti dall'inizio. Se un senior non ha finito, consegna quello che c'è e scrivi chi manca.",
-    "5. In fondo ricopia le righe di ognuno col suo nome davanti, una per riga: «TROVATO: @nome · giallo · Titolo — motivo». Se un senior non ha trovato niente: «TROVATO: @nome · niente — perché».",
+    "5. In fondo ricopia le righe di ognuno col suo nome davanti, una per riga: «TROVATO: @nome · giallo · Titolo — motivo. In parole semplici: … Propongo: …», con la frase semplice di ognuno. Se un senior non ha trovato niente: «TROVATO: @nome · niente — perché».",
   ].join("\n");
 }
 

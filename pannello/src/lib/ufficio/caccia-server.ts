@@ -5,7 +5,7 @@ import { vaultToIso } from "@/lib/format";
 import squadra from "@/lib/ufficio/squadra.json";
 import { leggiSala } from "@/lib/ufficio/stato";
 import { compitoPerCaccia } from "@/lib/ufficio/compito";
-import { cacciaLavori, GIORNI_PROMESSA_MAX, unisciCompiti, type Caccia, type Marketplace, type NegozioSalute } from "@/lib/ufficio/caccia";
+import { applicaSemplici, cacciaLavori, GIORNI_PROMESSA_MAX, sempliciDaTesto, unisciCompiti, type Caccia, type Marketplace, type NegozioSalute } from "@/lib/ufficio/caccia";
 import { leggiOkr, leggiQuaderno, scrivaniaDi, type Scrivania } from "@/lib/ufficio/scrivania";
 
 // LA LETTURA delle fonti della caccia e della scrivania, una sola per la casella, la scrivania e i compiti.
@@ -36,8 +36,11 @@ export async function leggiMarketplace(adesso: number): Promise<{ dati: Marketpl
   return { dati, letto: dati ? new Date(adesso).toISOString() : null };
 }
 
+/** Il file delle frasi semplici scritte a parte (vedi leggiSemplici): l'AD lo riempie per i lavori già trovati. */
+export const FILE_SEMPLICI = "90-Memoria-AI/lavori-trovati-semplici.json";
+
 export async function leggiCaccia(adesso = Date.now()): Promise<Caccia & { marketplace_letto: string | null; marketplace_collegato: boolean }> {
-  const [registro, salaRaw, cartellinoRaw, righeCompiti, vecchi, mercato] = await Promise.all([
+  const [registro, salaRaw, cartellinoRaw, righeCompiti, vecchi, mercato, semplici] = await Promise.all([
     readVaultFileEsito("90-Memoria-AI/LAVORI-TROVATI.md"),
     readVaultFile("90-Memoria-AI/SALA-OPERATIVA.md").catch(() => null),
     readVaultFile("90-Memoria-AI/CARTELLINO.md").catch(() => null),
@@ -46,6 +49,7 @@ export async function leggiCaccia(adesso = Date.now()): Promise<Caccia & { marke
     // senza, una promessa a 50 giorni spariva quando il suo compito usciva dalla finestra (collaudo del 9/12).
     leggiRigheCompitiUfficioConRighe(new Date(adesso - (GIORNI_PROMESSA_MAX + 30) * 86_400_000).toISOString(), 400),
     leggiMarketplace(adesso),
+    readVaultFile(FILE_SEMPLICI).catch(() => null),
   ]);
   const uniti = unisciCompiti(righeCompiti, vecchi);
   // Testo intero e risposta grezza: il segno del lavoro affidato e le righe TROVATO (vedi compitoPerCaccia).
@@ -62,6 +66,7 @@ export async function leggiCaccia(adesso = Date.now()): Promise<Caccia & { marke
   });
   return {
     ...caccia,
+    lavori: applicaSemplici(caccia.lavori, sempliciDaTesto(semplici)),
     fonti: { ...caccia.fonti, compiti: uniti.letti ? caccia.fonti.compiti : null },
     marketplace_letto: mercato.letto,
     marketplace_collegato: marketplaceDbConnected(),

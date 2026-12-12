@@ -12,32 +12,46 @@
 // l'etichetta — «Cosa ha visto» (la prova, con le fonti sotto), «Cosa cambia» (se il senior l'ha scritto), «Se lo affidi»
 // (cosa farà il senior, per colore) — e in fondo, chiusi, i dettagli tecnici. La divisione della frase la fa
 // `spiegaLavoro`, pura e provata sulle righe vere.
+// Il quadro e le righe (Nicola, 11/12/2026: «migliora ulteriormente le schede dei lavori trovati dai senior e rendile più
+// da leggere per me e poter capire velocemente il quadro della situazione»): in cima il quadro in due frasi e i numeri
+// che filtrano (colore, «aspettano te», stanza); sotto, una riga per lavoro — colore, titolo, chi, stanza, quando e due
+// righe della prova — che si apre sulla scheda intera. Con 98 lavori se ne leggeva una e mezza per schermata. I conti
+// sono `quadroTrovati`, `filtraTrovati` e `fraseQuadro`, pure e provate sulle righe vere in lib/ufficio-caccia.test.mts.
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   aperto,
+  COLORI,
+  filtraTrovati,
+  fraseQuadro,
   MAX_RISPOSTA,
   ordinePerData,
+  quadroTrovati,
+  quantiDiColore,
   rispostaPer,
   rispostaVuota,
   seLoAffidi,
+  seLoAffidiBreve,
   spiegaLavoro,
+  stanzaDelLavoro,
   type Caccia,
+  type FiltroTrovati,
   type Colore,
   type FonteTrovato,
   type LavoroTrovato,
   type StatoTrovato,
 } from "@/lib/ufficio/caccia";
 import { paroleNonValida, parolePromessa } from "@/lib/ufficio/scrivania";
+import { aChi, maiuscola, ruoloDi, stanzaSemplice } from "@/lib/ufficio/ruoli";
 
 // I colori sono quelli della regola d'oro, scritti in parole.
 export type DatiTrovati = Caccia & { marketplace_letto?: string | null; marketplace_collegato?: boolean };
 // Il colore si legge in cima a ogni casella, in parole: sull'etichetta cosa vuol dire, al passaggio la regola intera.
 // Sull'etichetta niente promesse su cosa farà il senior: quello lo dice «Se lo affidi», con le regole vere del compito
 // (collaudo del 10/12: «Verde · lo fa da solo» stava sopra un lavoro che toccava un negozio, e quindi aspettava la firma).
-const COLORE_TROVATO: Record<Colore, { nome: string; parola: string; breve: string; colore: string }> = {
-  rosso: { nome: "Rosso", parola: "Tocca soldi, clienti veri o la legge: il senior lo prepara e parte solo con la tua firma.", breve: "Rosso · aspetta la tua firma", colore: "#ef6b7d" },
-  giallo: { nome: "Giallo", parola: "Impatto medio, che si può correggere. Quello che tocca negozi, clienti veri o soldi aspetta comunque la tua firma.", breve: "Giallo · impatto medio", colore: "#f0b04f" },
-  verde: { nome: "Verde", parola: "Si può disfare e tocca poco. Quello che tocca negozi, clienti veri o soldi aspetta comunque la tua firma.", breve: "Verde · si può disfare", colore: "#6cc17a" },
+const COLORE_TROVATO: Record<Colore, { nome: string; plurale: string; parola: string; breve: string; colore: string }> = {
+  rosso: { nome: "Rosso", plurale: "Rossi", parola: "Tocca soldi, clienti veri o la legge: il senior lo prepara e parte solo con la tua firma.", breve: "Rosso · aspetta la tua firma", colore: "#ef6b7d" },
+  giallo: { nome: "Giallo", plurale: "Gialli", parola: "Impatto medio, che si può correggere. Quello che tocca negozi, clienti veri o soldi aspetta comunque la tua firma.", breve: "Giallo · impatto medio", colore: "#f0b04f" },
+  verde: { nome: "Verde", plurale: "Verdi", parola: "Si può disfare e tocca poco. Quello che tocca negozi, clienti veri o soldi aspetta comunque la tua firma.", breve: "Verde · si può disfare", colore: "#6cc17a" },
 };
 /** Come l'ha trovato, detto dopo il nome di chi l'ha trovato: «seo l'ha notato mentre faceva un compito». */
 const FONTE_TROVATO: Record<FonteTrovato, string> = {
@@ -70,7 +84,10 @@ const NOMI_FONTI: Record<keyof Caccia["fonti"], string> = {
   marketplace: "i dati del marketplace",
 };
 const POLL_TROVATI_MS = 3 * 60_000; // la caccia cambia piano: ogni 3 minuti basta
-const PRIMI_TROVATI = 8;
+// Le righe chiuse sono corte: se ne mostrano 15 prima di «Mostrali tutti» (con le schede aperte erano 8).
+const PRIMI_TROVATI = 15;
+/** Le stanze col numero nel quadro, prima di «Altre N stanze». */
+const PRIME_STANZE = 6;
 
 /** «9/12 alle 14:05», ora di Piacenza. */
 function quando(iso: string | null | undefined): string {
@@ -140,7 +157,7 @@ export function useLavoriTrovati() {
 }
 export type LavoriTrovatiStato = ReturnType<typeof useLavoriTrovati>;
 
-/** La casella grande della pagina Ufficio: da fare, fatti e chiusi, archiviati. */
+/** La casella grande della pagina Ufficio: il quadro in cima, poi una riga per lavoro che si apre. Da fare, fatti e chiusi, archiviati. */
 export function CasellaLavoriTrovati({
   lt,
   nomeDi,
@@ -149,11 +166,14 @@ export function CasellaLavoriTrovati({
   affida,
   rispondi,
   chiE,
+  stanzaDi,
 }: {
   lt: LavoriTrovatiStato;
   nomeDi: (nome: string) => string;
   /** La descrizione del senior (la sua porta d'ingresso): compare passando sul suo nome. */
   chiE?: (nome: string) => string | undefined;
+  /** La stanza dell'ufficio del senior: il quadro conta i lavori stanza per stanza. Senza, vanno tutti in Direzione. */
+  stanzaDi?: (nome: string) => string | undefined;
   /** true se il nome ha un omino nella pagina (altrimenti il lavoro va all'AD). */
   esiste: (nome: string) => boolean;
   vaiA: (nome: string) => void;
@@ -163,6 +183,12 @@ export function CasellaLavoriTrovati({
 }) {
   const [vistaTrovati, setVistaTrovati] = useState<"aperti" | "finiti" | "archiviati">("aperti");
   const [tuttiTrovati, setTuttiTrovati] = useState(false);
+  // Il quadro (Nicola, 11/12/2026: «capire velocemente il quadro della situazione»): ogni numero è un filtro.
+  const [filtro, setFiltro] = useState<FiltroTrovati>({});
+  const [tutteLeStanze, setTutteLeStanze] = useState(false);
+  // Le righe aperte: chiuse si legge il titolo, aperte tutta la scheda. Più di una alla volta, per confrontarle.
+  const [righeAperte, setRigheAperte] = useState<Record<string, boolean>>({});
+  const apriRiga = (id: string) => setRigheAperte((m) => ({ ...m, [id]: !m[id] }));
   // La risposta: una casella aperta alla volta; quello che Nicola ha scritto resta se chiude e riapre.
   const [inRisposta, setInRisposta] = useState<string | null>(null);
   const [bozzeRisposta, setBozzeRisposta] = useState<Record<string, string>>({});
@@ -188,7 +214,7 @@ export function CasellaLavoriTrovati({
         return;
       }
       const ora = quando(new Date().toISOString()).split(" ").pop();
-      setEsitiRisposta((m) => ({ ...m, [l.id]: { ok: true, parola: `Risposta mandata a ${nomeDi(nome)} alle ${ora}: riparte da quello che hai scritto tu.` } }));
+      setEsitiRisposta((m) => ({ ...m, [l.id]: { ok: true, parola: `Risposta mandata ${aChi(chi(nome))} alle ${ora}: riparte da quello che hai scritto tu.` } }));
       // Se nel frattempo Nicola non ha scritto altro, la casella si svuota e si chiude. Se ha continuato a scrivere,
       // resta aperta con la parte nuova soltanto: la parte già mandata non si rimanda due volte (collaudo del 9/12).
       const ora2 = bozzeOra.current[l.id] ?? "";
@@ -209,43 +235,79 @@ export function CasellaLavoriTrovati({
   // Per data e ora, il più recente in cima; nello stesso minuto prima il rosso (Nicola, 11/12/2026).
   const lavori = ordinePerData(trovati?.lavori ?? [], trovati?.marketplace_letto);
   const archiviato = (l: LavoroTrovato) => lt.archiviati.includes(l.id);
+  // La stanza di chi lo fa davvero: un senior che non ha un omino nella pagina passa il lavoro all'AD, cioè in Direzione.
+  const stanzaVera = (s: string) => (esiste(s) ? stanzaDi?.(s) : undefined);
+  // Il senior detto come a voce («l'esperto della privacy», Nicola 11/12/2026: «parla una lingua diversa dalla mia»).
+  // Il nome vero («dpo») resta nel suggerimento del mouse e nei dettagli: serve a chi lo fa.
+  const chi = (n: string) => ruoloDi(n === "AD" || esiste(n) ? n : nomeDi(n));
   const aperti = lavori.filter((l) => aperto(l) && !archiviato(l));
   const finiti = lavori.filter((l) => (l.stato === "fatto" || l.stato === "chiuso") && !archiviato(l));
   const nascosti = lavori.filter(archiviato);
-  const lista = vistaTrovati === "aperti" ? aperti : vistaTrovati === "finiti" ? finiti : nascosti;
+  const quadro = quadroTrovati(aperti, stanzaVera);
+  // Senza lavori aperti non c'è niente da filtrare: il quadro (e il suo «Mostrali tutti») non si vede.
+  const filtrato = vistaTrovati === "aperti" && quadro.totale > 0 && !!(filtro.colore || filtro.aspettaTe || filtro.stanza);
+  const lista = vistaTrovati === "aperti" ? filtraTrovati(aperti, filtro, stanzaVera) : vistaTrovati === "finiti" ? finiti : nascosti;
   const mostrati = tuttiTrovati ? lista : lista.slice(0, PRIMI_TROVATI);
   const fonti = trovati ? (Object.keys(NOMI_FONTI) as (keyof Caccia["fonti"])[]) : [];
   const lette = fonti.filter((f) => trovati?.fonti[f] === true).map((f) => NOMI_FONTI[f]);
   const nonLette = fonti
     .filter((f) => trovati?.fonti[f] !== true)
     .map((f) => (f === "marketplace" && trovati?.marketplace_collegato === false ? `${NOMI_FONTI[f]} (non collegati al Pannello)` : NOMI_FONTI[f]));
-  const nuovi = aperti.filter((l) => l.stato === "nuovo").length;
-  const tardi = aperti.filter((l) => (l.promessa?.ritardo ?? 0) > 0).length;
   const schede: { k: typeof vistaTrovati; parola: string; n: number }[] = [
     { k: "aperti", parola: "Da fare", n: aperti.length },
     { k: "finiti", parola: "Fatti e chiusi", n: finiti.length },
     { k: "archiviati", parola: "Archiviati da te", n: nascosti.length },
   ];
+  const stanzeMostrate = tutteLeStanze ? quadro.stanze : quadro.stanze.slice(0, PRIME_STANZE);
+  /** Un bottone del quadro: il numero e la parola, acceso quando il filtro è attivo. */
+  const bottoneFiltro = (chiave: string, acceso: boolean, fai: () => void, parola: string, n: number, colore?: string, titolo?: string) => (
+    <button
+      key={chiave}
+      type="button"
+      aria-pressed={acceso}
+      onClick={() => {
+        fai();
+        setTuttiTrovati(false);
+      }}
+      title={titolo}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-[3px] text-[12.5px] ${acceso ? "border-[#e9a084] bg-[rgba(233,160,132,0.14)] text-[#f3ebe0] font-semibold" : "border-[#5a4d42] text-[#d8cdbf] hover:border-[#b5a998]"}`}
+    >
+      {colore && <span aria-hidden className="inline-block w-2 h-2 rounded-full" style={{ background: colore }} />}
+      {parola}
+      <span className="tabular-nums font-semibold text-[#f3ebe0]">{n}</span>
+    </button>
+  );
   return (
     <section aria-label="Lavori trovati dai senior" className="flex flex-col gap-[13px] rounded-[13px] p-[13px]" style={{ background: "rgba(255,236,214,0.03)", border: "1px solid rgba(255,236,214,0.08)" }}>
       <div className="flex flex-wrap items-baseline gap-x-[13px] gap-y-1">
         {/* Sotto «Da guardare» (un h3 della pagina): la casella è un h4, le sue caselle h5. */}
         <h4 className="m-0 text-[15px] font-bold">Lavori trovati dai senior</h4>
-        {trovati && (
-          <span className="text-sm text-[#b5a998]">
-            {nuovi === 1 ? "1 da affidare" : `${nuovi} da affidare`}
-            {aperti.length - nuovi > 0 ? `, ${aperti.length - nuovi} già presi o affidati` : ""}
-            {tardi > 0 && <span className="text-[#ef6b7d] font-semibold">{`, ${tardi === 1 ? "1 promessa scaduta" : `${tardi} promesse scadute`}`}</span>}
-          </span>
-        )}
         {trovati && <span className="ml-auto text-xs text-[#9d9282]">cercati alle {quando(trovati.ora).split(" ").pop()}, di nuovo fra 3 minuti</span>}
       </div>
-      <p className="text-sm text-[#b5a998] max-w-[754px] leading-relaxed">
-        Qui ci sono i lavori che nessuno ha chiesto e che i senior hanno visto da fare: nei dati del marketplace, nei passaggi fra colleghi
-        rimasti a metà, o mentre lavoravano a un compito. Ogni casella dice cosa propone, cosa ha visto, cosa succede se la affidi e,
-        quando il senior l&apos;ha scritto, cosa cambia. Sono in ordine di data e ora, il più recente in cima; nello stesso minuto viene prima il rosso. Non parte niente da solo: «Affidalo» prepara il compito nella scheda del senior e lo mandi tu, «Rispondi» gli manda una tua
-        correzione, «Archivia» la nasconde senza cancellare niente.
+      <p className="m-0 text-sm text-[#b5a998] max-w-[754px] leading-relaxed">
+        I lavori che i senior hanno visto da fare senza che nessuno li chiedesse, il più recente in cima. Tocca una riga per leggerla
+        tutta: lì trovi «Affidalo», «Rispondi» e «Archivia». Non parte niente da solo.
       </p>
+      <details className="text-xs text-[#9d9282] -mt-[5px]">
+        <summary className="cursor-pointer hover:text-[#f3ebe0]">Cosa vogliono dire i colori, e cosa succede se affidi</summary>
+        <ul className="mt-[5px] flex flex-col gap-[5px]">
+          {COLORI.map((k) => (
+            <li key={k} className="flex items-start gap-2 leading-snug">
+              <span aria-hidden className="mt-[4px] inline-block w-2 h-2 shrink-0 rounded-full" style={{ background: COLORE_TROVATO[k].colore }} />
+              <span>
+                <span className="font-semibold" style={{ color: COLORE_TROVATO[k].colore }}>
+                  {COLORE_TROVATO[k].nome}.
+                </span>{" "}
+                <span className="text-[#d8cdbf]">{COLORE_TROVATO[k].parola}</span> Se lo affidi: {seLoAffidiBreve(k)}
+              </span>
+            </li>
+          ))}
+          <li className="leading-snug">
+            Prima di partire il senior ricontrolla che il lavoro sia ancora vero. «Archivia» nasconde la riga solo su questo dispositivo: non
+            si cancella niente.
+          </li>
+        </ul>
+      </details>
       {trovati === undefined ? (
         <p className="text-sm text-[#9d9282]">Cerco i lavori trovati…</p>
       ) : trovati === null ? (
@@ -269,19 +331,95 @@ export function CasellaLavoriTrovati({
               </button>
             ))}
           </div>
+          {vistaTrovati === "aperti" && quadro.totale > 0 && (
+            <div role="group" aria-label="Il quadro dei lavori da fare" className="flex flex-col gap-[8px] rounded-[10px] p-[10px]" style={{ background: "rgba(255,236,214,0.05)" }}>
+              <p className="m-0 text-[14.5px] font-semibold leading-snug text-[#f3ebe0]">{fraseQuadro(quadro)}</p>
+              {(quadro.daAffidare > 0 || quadro.inCorso > 0) && (
+                <p className="m-0 -mt-[4px] text-xs text-[#b5a998]">
+                  {quadro.daAffidare === 1 ? "1 da affidare" : `${quadro.daAffidare} da affidare`}
+                  {quadro.inCorso === 1 ? ", 1 già preso o affidato" : quadro.inCorso > 1 ? `, ${quadro.inCorso} già presi o affidati` : ""}.
+                </p>
+              )}
+              <div className="flex flex-wrap gap-[6px]" aria-label="Guarda per colore">
+                {bottoneFiltro("tutti", !filtro.colore && !filtro.aspettaTe, () => setFiltro((f) => ({ ...f, colore: null, aspettaTe: false })), "Tutti", quadro.totale)}
+                {COLORI.filter((k) => quadro.perColore[k] > 0).map((k) =>
+                  bottoneFiltro(
+                    k,
+                    filtro.colore === k,
+                    () => setFiltro((f) => ({ ...f, colore: f.colore === k ? null : k })),
+                    COLORE_TROVATO[k].plurale,
+                    quadro.perColore[k],
+                    COLORE_TROVATO[k].colore,
+                    COLORE_TROVATO[k].parola,
+                  ),
+                )}
+                {quadro.aspettanoTe > 0 &&
+                  bottoneFiltro(
+                    "te",
+                    !!filtro.aspettaTe,
+                    () => setFiltro((f) => ({ ...f, aspettaTe: !f.aspettaTe })),
+                    "Aspettano te",
+                    quadro.aspettanoTe,
+                    "#f0b04f",
+                    "Aspettano una tua parola prima di partire: la scrivi con «Rispondi».",
+                  )}
+              </div>
+              {quadro.stanze.length > 1 && (
+                <div className="flex flex-col gap-[5px]">
+                  <div className={ETICHETTA}>In quali stanze</div>
+                  <div className="flex flex-wrap gap-[6px]" aria-label="Guarda per stanza">
+                    {stanzeMostrate.map((s) =>
+                      bottoneFiltro(
+                        `s:${s.stanza}`,
+                        filtro.stanza === s.stanza,
+                        () => setFiltro((f) => ({ ...f, stanza: f.stanza === s.stanza ? null : s.stanza })),
+                        stanzaSemplice(s.stanza),
+                        s.n,
+                        undefined,
+                        s.rossi ? `${quantiDiColore(s.rossi, "rosso")} su ${s.n}` : undefined,
+                      ),
+                    )}
+                    {quadro.stanze.length > PRIME_STANZE && (
+                      <button type="button" onClick={() => setTutteLeStanze((v) => !v)} className="text-[12.5px] font-medium text-[#e9a084] hover:underline">
+                        {tutteLeStanze ? "Meno stanze" : `Altre ${quadro.stanze.length - PRIME_STANZE} stanze`}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+              {filtrato && (
+                <p role="status" className="m-0 text-xs text-[#d8cdbf]">
+                  {`Ne vedi ${lista.length} su ${quadro.totale}.`}{" "}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFiltro({});
+                      setTuttiTrovati(false);
+                    }}
+                    className="font-semibold text-[#e9a084] hover:underline"
+                  >
+                    Mostrali tutti
+                  </button>
+                </p>
+              )}
+            </div>
+          )}
           {mostrati.length ? (
             <ul
-              className="grid gap-[13px]"
+              className="m-0 grid list-none items-start gap-[8px] p-0"
               // Una colonna nella colonna stretta del «Punto», due quando la casella ha spazio (sotto la pianta, sul telefono
-              // girato): una casella larga si legge in poche righe, due strette diventavano colonne di testo.
+              // girato). `items-start`: una riga aperta non allunga quella accanto.
               style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 24rem), 1fr))" }}
             >
               {mostrati.map((l) => {
                 const c = COLORE_TROVATO[l.colore];
                 const nome = esiste(l.senior) ? l.senior : "AD";
                 const sp = spiegaLavoro(l);
+                // Il lavoro in parole semplici, quando c'è: titolo e spiegazione vengono da lì, la riga del senior va nei dettagli.
+                const se = l.semplice ?? null;
                 const vivo = aperto(l) && !archiviato(l);
                 const daAffidare = (l.stato === "nuovo" || l.stato === "preso") && !archiviato(l);
+                const aperta = !!righeAperte[l.id] || inRisposta === l.id;
                 const stato =
                   l.stato === "preso" && !l.promessa
                     ? "L'ha preso, ma la data va riscritta."
@@ -290,137 +428,213 @@ export function CasellaLavoriTrovati({
                       : STATO_TROVATO[l.stato];
                 const chiEBreve = nome === "AD" ? "" : mestiereBreve(chiE?.(nome));
                 const quandoTrovato = l.fonte === "marketplace" ? (trovati.marketplace_letto ? `dati letti il ${quando(trovati.marketplace_letto)}` : "") : quando(l.quando);
-                const bottoneNome = (n: string) => (
-                  <button type="button" className="font-semibold text-[#f3ebe0] hover:underline" title={mestiere(chiE?.(n)) || undefined} onClick={() => vaiA(n)}>
-                    {nomeDi(n)}
+                const stanza = stanzaDelLavoro(l, stanzaVera);
+                const scaduta = (l.promessa?.ritardo ?? 0) > 0 && aperto(l);
+                // Chiusa, sotto il titolo: la prova in due righe; a lavoro finito, com'è finita.
+                const anteprima = (l.esito && !vivo ? `Com'è finita: ${l.esito}` : se?.spiega || sp.vista || sp.cambia || "").trim();
+                const bozza = !!(bozzeRisposta[l.id] ?? "").trim();
+                // forma: «inizio» apre la frase (maiuscola), «a» porta la preposizione («all'esperto della privacy»).
+                const bottoneNome = (n: string, forma: "inizio" | "a" | "dentro" = "dentro") => (
+                  <button
+                    type="button"
+                    className="font-semibold text-[#f3ebe0] hover:underline"
+                    title={[nomeDi(n), mestiere(chiE?.(n))].filter(Boolean).join(" — ")}
+                    onClick={() => vaiA(n)}
+                  >
+                    {forma === "inizio" ? maiuscola(chi(n)) : forma === "a" ? aChi(chi(n)) : chi(n)}
                   </button>
                 );
                 return (
-                  <li key={l.id} className="rounded-[10px] p-[13px] border-l-4 flex flex-col gap-[8px]" style={{ borderLeftColor: c.colore, background: "rgba(255,236,214,0.05)" }}>
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
-                      <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: c.colore }} title={c.parola}>
-                        <span aria-hidden className="inline-block w-2 h-2 rounded-full" style={{ background: c.colore }} />
-                        {/* A lavoro finito, il colore e basta: «aspetta la tua firma» accanto a «Chiuso» diceva il falso. */}
-                        {vivo ? c.breve : c.nome}
+                  <li key={l.id} className="rounded-[10px] border-l-4 flex flex-col" style={{ borderLeftColor: c.colore, background: aperta ? "rgba(255,236,214,0.07)" : "rgba(255,236,214,0.04)" }}>
+                    {/* La riga chiusa: colore, titolo, chi e dove, e due righe della prova. Si legge in tre secondi; tocca per aprirla.
+                        Il bottone sta dentro il titolo (un h5 non può stare dentro un bottone): è lo schema delle righe che si aprono. */}
+                    <h5 className="m-0 text-[14.5px] font-semibold">
+                    <button
+                      type="button"
+                      aria-expanded={aperta}
+                      aria-controls={`trovato-${l.id}`}
+                      onClick={() => {
+                          // Mentre la risposta parte la riga resta aperta: si vede «La mando…» e poi com'è andata (come «Chiudi», spento in volo).
+                          if (risposteInVolo[l.id]) return;
+                          // Aperta, si chiude con un tocco solo, anche con la risposta aperta: la bozza resta («risposta in bozza»).
+                          if (aperta) {
+                            if (inRisposta === l.id) setInRisposta(null);
+                            setRigheAperte((m) => ({ ...m, [l.id]: false }));
+                          } else apriRiga(l.id);
+                        }}
+                      className="flex w-full flex-col gap-[3px] rounded-[10px] border-0 bg-transparent px-[10px] py-[8px] text-left hover:bg-[rgba(255,236,214,0.04)]"
+                    >
+                      <span className="flex items-start gap-2">
+                        <span className="flex-1 text-[14.5px] font-semibold leading-snug text-[#f3ebe0]">{se?.titolo ?? sp.titolo}</span>
+                        <span aria-hidden className={`mt-[2px] shrink-0 text-[11px] text-[#9d9282] transition-transform ${aperta ? "rotate-90" : ""}`}>
+                          ▸
+                        </span>
                       </span>
-                      {quandoTrovato && <span className="ml-auto tabular-nums text-[#9d9282]">{quandoTrovato}</span>}
-                    </div>
-                    <h5 className="m-0 text-[15px] font-semibold leading-snug text-[#f3ebe0]">{sp.titolo}</h5>
-                    <p className="m-0 text-xs leading-relaxed text-[#b5a998]">
-                      {l.fonte === "marketplace" ? (
-                        <>Trovato nei dati del marketplace: è un lavoro per {bottoneNome(nome)}.</>
-                      ) : l.fonte === "passaggio" && l.da ? (
-                        <>
-                          {esiste(l.da) ? bottoneNome(l.da) : <span className="font-semibold text-[#f3ebe0]">{nomeDi(l.da)}</span>} l&apos;ha passato a {bottoneNome(nome)}.
-                        </>
-                      ) : (
-                        <>
-                          {bottoneNome(nome)} {FONTE_TROVATO[l.fonte]}.
-                        </>
-                      )}{" "}
-                      {stato}
-                      {/* Chi è il senior, da leggere anche sul telefono e con la tastiera: il passaggio del mouse non basta. */}
-                      {chiEBreve && <span className="block text-[#9d9282]">{`${nomeDi(nome)} serve per ${chiEBreve}.`}</span>}
-                    </p>
-                    {sp.aspettaTe && vivo && (
-                      <p className="m-0 rounded-[8px] px-[8px] py-[5px] text-xs leading-relaxed text-[#f3ebe0]" style={{ background: "rgba(240,176,79,0.12)", border: "1px solid rgba(240,176,79,0.35)" }}>
-                        <span className="font-semibold text-[#f0b04f]">Aspetta una tua parola.</span> Se sai già la risposta, scrivila con «Rispondi»: {nomeDi(nome)} riparte da lì.
-                      </p>
-                    )}
-                    {(sp.vista || sp.fonti.length > 0) && (
-                      <div>
-                        <div className={ETICHETTA}>Cosa ha visto</div>
-                        {sp.vista && <p className="m-0 mt-0.5 text-sm leading-snug text-[#e6dccf] break-words">{sp.vista}</p>}
-                        {sp.fonti.length > 0 && (
-                          <p className="m-0 mt-1 text-xs leading-snug text-[#9d9282] break-words">
-                            {sp.fonti.length === 1 ? "Da dove viene" : "Da dove vengono"}: {sp.fonti.join(" · ")}
+                      <span className="flex flex-wrap items-center gap-x-[6px] gap-y-[3px] text-[11.5px] font-normal leading-snug text-[#9d9282]">
+                        <span className="inline-flex items-center gap-1 font-semibold" style={{ color: c.colore }}>
+                          <span aria-hidden className="inline-block w-[7px] h-[7px] rounded-full" style={{ background: c.colore }} />
+                          {c.nome}
+                        </span>
+                        <span aria-hidden>·</span>
+                        <span className="text-[#d8cdbf]" title={nomeDi(nome)}>
+                          lo segue {chi(nome)}
+                        </span>
+                        <span aria-hidden>·</span>
+                        <span>{stanzaSemplice(stanza)}</span>
+                        {quandoTrovato && (
+                          <>
+                            <span aria-hidden>·</span>
+                            <span className="tabular-nums">{quandoTrovato}</span>
+                          </>
+                        )}
+                        {sp.aspettaTe && vivo && <span className="rounded-full px-[6px] py-[1px] font-semibold text-[#1d1712] bg-[#f0b04f]">aspetta te</span>}
+                        {scaduta && <span className="rounded-full px-[6px] py-[1px] font-semibold text-[#1d1712] bg-[#ef6b7d]">in ritardo</span>}
+                        {vivo && l.stato === "preso" && <span className="rounded-full border border-[#5a4d42] px-[6px] py-[0px] text-[#d8cdbf]">preso</span>}
+                        {vivo && l.stato === "affidato" && <span className="rounded-full border border-[#5a4d42] px-[6px] py-[0px] text-[#d8cdbf]">affidato</span>}
+                        {bozza && !aperta && <span className="rounded-full border border-[#b35e44] px-[6px] py-[0px] text-[#e9a084]">risposta in bozza</span>}
+                      </span>
+                      {!aperta && anteprima && <span className="line-clamp-2 text-[12.5px] font-normal leading-snug text-[#b5a998] break-words">{anteprima}</span>}
+                    </button>
+                    </h5>
+                    {aperta && (
+                      <div id={`trovato-${l.id}`} className="flex flex-col gap-[8px] px-[10px] pb-[10px]">
+                        <p className="m-0 text-xs leading-relaxed text-[#b5a998]">
+                          {/* A lavoro finito, il colore e basta: «aspetta la tua firma» accanto a «Chiuso» diceva il falso. */}
+                          <span className="font-semibold" style={{ color: c.colore }} title={c.parola}>
+                            {vivo ? c.breve : c.nome}.
+                          </span>{" "}
+                          {l.fonte === "marketplace" ? (
+                            <>Trovato nei dati del marketplace: è un lavoro per {bottoneNome(nome)}.</>
+                          ) : l.fonte === "passaggio" && l.da ? (
+                            <>
+                              {esiste(l.da) ? bottoneNome(l.da, "inizio") : <span className="font-semibold text-[#f3ebe0]">{maiuscola(chi(l.da))}</span>} l&apos;ha passato {bottoneNome(nome, "a")}.
+                            </>
+                          ) : (
+                            <>
+                              {bottoneNome(nome, "inizio")} {FONTE_TROVATO[l.fonte]}.
+                            </>
+                          )}{" "}
+                          {stato}
+                        </p>
+                        {sp.aspettaTe && vivo && (
+                          <p className="m-0 rounded-[8px] px-[8px] py-[5px] text-xs leading-relaxed text-[#f3ebe0]" style={{ background: "rgba(240,176,79,0.12)", border: "1px solid rgba(240,176,79,0.35)" }}>
+                            <span className="font-semibold text-[#f0b04f]">Aspetta una tua parola.</span> Se sai già la risposta, scrivila con «Rispondi»: {chi(nome)} riparte da lì.
                           </p>
                         )}
+                        {se ? (
+                          <>
+                            <div>
+                              <div className={ETICHETTA}>In parole semplici</div>
+                              <p className="m-0 mt-0.5 text-[14.5px] leading-snug text-[#f3ebe0] break-words">{se.spiega}</p>
+                            </div>
+                            {se.propone && (
+                              <div>
+                                <div className={ETICHETTA}>Cosa propone</div>
+                                <p className="m-0 mt-0.5 text-[14.5px] leading-snug text-[#f3ebe0] break-words">{se.propone}</p>
+                              </div>
+                            )}
+                          </>
+                        ) : (
+                          <ComeLHaScritto sp={sp} />
+                        )}
+                        {/* Un lavoro che aspetta una tua parola non si sblocca affidandolo: lì basta il riquadro sopra. */}
+                        {daAffidare && !sp.aspettaTe && (
+                          <div>
+                            <div className={ETICHETTA}>Se lo affidi</div>
+                            <p className="m-0 mt-0.5 text-sm leading-snug text-[#b5a998]">{seLoAffidi(l.colore, chi(nome))}</p>
+                          </div>
+                        )}
+                        {l.promessa && (
+                          <div className={`text-xs ${scaduta ? "text-[#ef6b7d] font-semibold" : "text-[#b5a998]"}`}>
+                            {maiuscola(chi(l.promessa.chi === "AD" || esiste(l.promessa.chi) ? l.promessa.chi : nome))}: {parolePromessa(l)}
+                            {l.promessa.motivo ? ` (${l.promessa.motivo})` : ""}
+                          </div>
+                        )}
+                        {l.promessaNonValida && (
+                          <div className="text-xs text-[#ef6b7d] font-semibold break-words">
+                            {maiuscola(chi(l.promessaNonValida.chi === "AD" || esiste(l.promessaNonValida.chi) ? l.promessaNonValida.chi : nome))}: {paroleNonValida(l)}. Va riscritta.
+                          </div>
+                        )}
+                        {l.esito && <div className="text-xs text-[#b5a998] break-words">Com&apos;è finita: {l.esito}</div>}
+                        {/* Sotto, chiusi, i dettagli per chi lo fa: come l'ha scritto il senior (quando sopra c'è la versione
+                            semplice), chi è col suo nome vero, e i codici. Sopra questa riga niente sigle né percorsi. */}
+                        <details className="text-xs text-[#9d9282]">
+                          <summary className="cursor-pointer hover:text-[#f3ebe0]">
+                            {se ? "Dettagli per chi lo fa: come l'ha scritto il senior" : "Dettagli per chi lo fa"}
+                          </summary>
+                          <div className="mt-1.5 flex flex-col gap-[8px]">
+                            {se && (
+                              <>
+                                <div>
+                                  <div className={ETICHETTA}>Il suo titolo</div>
+                                  <p className="m-0 mt-0.5 text-sm leading-snug text-[#e6dccf] break-words">{sp.titolo}</p>
+                                </div>
+                                <ComeLHaScritto sp={sp} />
+                              </>
+                            )}
+                            <p className="m-0 leading-snug">
+                              Chi lo segue: <span className="font-mono text-[11px] text-[#b5a998]">{nomeDi(nome)}</span>
+                              {chiEBreve ? `, che serve per ${chiEBreve}.` : "."}
+                            </p>
+                            {sp.tecnici.length > 0 && (
+                              <ul className="m-0 space-y-0.5 p-0 list-none">
+                                {sp.tecnici.map((t, i) => (
+                                  <li key={i} className="font-mono text-[11px] text-[#b5a998] break-all">
+                                    {t}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        </details>
+                        {inRisposta === l.id && vivo && (
+                          <RispostaAlLavoro
+                            l={l}
+                            nome={chi(nome)}
+                            bozza={bozzeRisposta[l.id] ?? ""}
+                            scrivi={(t) => scriviRisposta(l.id, t)}
+                            inVolo={!!risposteInVolo[l.id]}
+                            manda={() => mandaRisposta(l, nome)}
+                            chiudi={() => setInRisposta(null)}
+                          />
+                        )}
+                        {esitiRisposta[l.id] && (
+                          <div role="status" className={`text-xs break-words ${esitiRisposta[l.id].ok ? "text-[#6cc17a]" : "text-[#ef6b7d] font-semibold"}`}>
+                            {esitiRisposta[l.id].parola}
+                          </div>
+                        )}
+                        <div className="pt-[5px] flex flex-wrap items-center gap-2">
+                          {daAffidare && (
+                            <button
+                              type="button"
+                              onClick={() => affida(l)}
+                              title={`Apre il compito già scritto nella scheda di ${nomeDi(nome)} (${chi(nome)}): lo leggi e lo mandi tu.`}
+                              className="rounded-lg bg-[#b35e44] text-white text-xs font-medium px-2.5 py-1 hover:bg-[#c96a4e]"
+                            >
+                              Affidalo {aChi(chi(nome))}
+                            </button>
+                          )}
+                          {vivo && inRisposta !== l.id && (
+                            <button
+                              type="button"
+                              onClick={() => setInRisposta(l.id)}
+                              title={`Scrivi solo la tua correzione: ${chi(nome)} la riceve insieme a questo lavoro.`}
+                              className="rounded-lg border border-[#b35e44] text-[#f3ebe0] text-xs font-medium px-2.5 py-1 hover:bg-[rgba(179,94,68,0.18)]"
+                            >
+                              Rispondi{bozza ? " (bozza)" : ""}
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => lt.archivia(l.id, !archiviato(l))}
+                            title={archiviato(l) ? undefined : "Lo nasconde su questo dispositivo: non si cancella niente."}
+                            className="ml-auto text-xs text-[#9d9282] hover:text-[#f3ebe0] underline"
+                          >
+                            {archiviato(l) ? "Riportalo fra quelli da fare" : "Archivia"}
+                          </button>
+                        </div>
                       </div>
                     )}
-                    {sp.cambia && (
-                      <div>
-                        <div className={ETICHETTA}>Cosa cambia</div>
-                        <p className="m-0 mt-0.5 text-sm leading-snug text-[#e6dccf] break-words">{sp.cambia}</p>
-                      </div>
-                    )}
-                    {/* Un lavoro che aspetta una tua parola non si sblocca affidandolo: lì basta il riquadro sopra. */}
-                    {daAffidare && !sp.aspettaTe && (
-                      <div>
-                        <div className={ETICHETTA}>Se lo affidi</div>
-                        <p className="m-0 mt-0.5 text-sm leading-snug text-[#b5a998]">{seLoAffidi(l.colore, nomeDi(nome))}</p>
-                      </div>
-                    )}
-                    {l.promessa && (
-                      <div className={`text-xs ${l.promessa.ritardo > 0 && aperto(l) ? "text-[#ef6b7d] font-semibold" : "text-[#b5a998]"}`}>
-                        {nomeDi(l.promessa.chi === "AD" || esiste(l.promessa.chi) ? l.promessa.chi : nome)}: {parolePromessa(l)}
-                        {l.promessa.motivo ? ` (${l.promessa.motivo})` : ""}
-                      </div>
-                    )}
-                    {l.promessaNonValida && (
-                      <div className="text-xs text-[#ef6b7d] font-semibold break-words">
-                        {nomeDi(l.promessaNonValida.chi === "AD" || esiste(l.promessaNonValida.chi) ? l.promessaNonValida.chi : nome)}: {paroleNonValida(l)}. Va riscritta.
-                      </div>
-                    )}
-                    {l.esito && <div className="text-xs text-[#b5a998] break-words">Com&apos;è finita: {l.esito}</div>}
-                    {sp.tecnici.length > 0 && (
-                      <details className="text-xs text-[#9d9282]">
-                        <summary className="cursor-pointer hover:text-[#f3ebe0]">Dettagli tecnici, per chi lo fa ({sp.tecnici.length})</summary>
-                        <ul className="mt-1 space-y-0.5">
-                          {sp.tecnici.map((t, i) => (
-                            <li key={i} className="font-mono text-[11px] text-[#b5a998] break-all">
-                              {t}
-                            </li>
-                          ))}
-                        </ul>
-                      </details>
-                    )}
-                    {inRisposta === l.id && vivo && (
-                      <RispostaAlLavoro
-                        l={l}
-                        nome={nomeDi(nome)}
-                        bozza={bozzeRisposta[l.id] ?? ""}
-                        scrivi={(t) => scriviRisposta(l.id, t)}
-                        inVolo={!!risposteInVolo[l.id]}
-                        manda={() => mandaRisposta(l, nome)}
-                        chiudi={() => setInRisposta(null)}
-                      />
-                    )}
-                    {esitiRisposta[l.id] && (
-                      <div role="status" className={`text-xs break-words ${esitiRisposta[l.id].ok ? "text-[#6cc17a]" : "text-[#ef6b7d] font-semibold"}`}>
-                        {esitiRisposta[l.id].parola}
-                      </div>
-                    )}
-                    <div className="mt-auto pt-[5px] flex flex-wrap items-center gap-2">
-                      {daAffidare && (
-                        <button
-                          type="button"
-                          onClick={() => affida(l)}
-                          title={`Apre il compito già scritto nella scheda di ${nomeDi(nome)}: lo leggi e lo mandi tu.`}
-                          className="rounded-lg bg-[#b35e44] text-white text-xs font-medium px-2.5 py-1 hover:bg-[#c96a4e]"
-                        >
-                          Affidalo a {nomeDi(nome)}
-                        </button>
-                      )}
-                      {vivo && inRisposta !== l.id && (
-                        <button
-                          type="button"
-                          onClick={() => setInRisposta(l.id)}
-                          title={`Scrivi solo la tua correzione: ${nomeDi(nome)} la riceve insieme a questo lavoro.`}
-                          className="rounded-lg border border-[#b35e44] text-[#f3ebe0] text-xs font-medium px-2.5 py-1 hover:bg-[rgba(179,94,68,0.18)]"
-                        >
-                          Rispondi{(bozzeRisposta[l.id] ?? "").trim() ? " (bozza)" : ""}
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => lt.archivia(l.id, !archiviato(l))}
-                        title={archiviato(l) ? undefined : "Lo nasconde su questo dispositivo: non si cancella niente."}
-                        className="ml-auto text-xs text-[#9d9282] hover:text-[#f3ebe0] underline"
-                      >
-                        {archiviato(l) ? "Riportalo fra quelli da fare" : "Archivia"}
-                      </button>
-                    </div>
                   </li>
                 );
               })}
@@ -428,24 +642,25 @@ export function CasellaLavoriTrovati({
           ) : (
             <p className="text-sm text-[#b5a998]">
               {vistaTrovati === "aperti"
-                ? nonLette.length
-                  ? "Nelle fonti che ho letto non c'è nessun lavoro da fare. Non posso dire lo stesso di quelle che non ho letto, qui sotto."
-                  : "Nelle fonti lette non c'è nessun lavoro da fare adesso."
+                ? filtrato
+                  ? "Con questi filtri non c'è nessun lavoro: tocca «Tutti» per rivederli."
+                  : nonLette.length
+                    ? "Nelle fonti che ho letto non c'è nessun lavoro da fare. Non posso dire lo stesso di quelle che non ho letto, qui sotto."
+                    : "Nelle fonti lette non c'è nessun lavoro da fare adesso."
                 : vistaTrovati === "finiti"
                   ? "Nessun lavoro trovato è ancora stato fatto o chiuso."
                   : "Non hai archiviato niente."}{" "}
-              {vistaTrovati === "aperti" && "Per far cercare lavoro a un senior, tocca il suo omino e premi «Fagli cercare lavoro da solo»."}
+              {vistaTrovati === "aperti" && !filtrato && "Per far cercare lavoro a un senior, tocca il suo omino e premi «Fagli cercare lavoro da solo»."}
             </p>
           )}
           {lista.length > PRIMI_TROVATI && (
-            <button type="button" onClick={() => setTuttiTrovati((v) => !v)} className="text-sm font-medium hover:underline">
+            <button type="button" onClick={() => setTuttiTrovati((v) => !v)} className="self-start text-sm font-medium hover:underline">
               {tuttiTrovati ? "Mostrane meno" : `Mostrali tutti (${lista.length})`}
             </button>
           )}
-          <p className="text-xs text-[#9d9282]">
+          <p className="m-0 text-xs text-[#9d9282]">
             {lette.length ? `Ho guardato: ${lette.join(", ")}.` : "Non ho potuto guardare nessuna fonte."}
-            {nonLette.length ? ` Non ho potuto leggere: ${nonLette.join(", ")}.` : ""} Archiviare nasconde il lavoro solo su questo
-            dispositivo: non si cancella niente.
+            {nonLette.length ? ` Non ho potuto leggere: ${nonLette.join(", ")}.` : ""}
           </p>
         </>
       )}
@@ -496,7 +711,7 @@ function RispostaAlLavoro({
         }}
         maxLength={MAX_RISPOSTA}
         rows={3}
-        aria-label={`La tua risposta a ${nome}`}
+        aria-label={`La tua risposta ${aChi(nome)}`}
         placeholder={`Es.: «Non è così: i prodotti veri sono altri, ricontrolla prima la vetrina»`}
         className="w-full resize-y rounded-[8px] border border-[#5a4d42] bg-[rgba(0,0,0,0.2)] p-2 text-sm text-[#f3ebe0] placeholder:text-[#7d7368] focus:border-[#e9a084] focus:outline-none"
       />
@@ -507,7 +722,7 @@ function RispostaAlLavoro({
           disabled={!pronta}
           className="rounded-lg bg-[#b35e44] text-white text-xs font-medium px-2.5 py-1 hover:bg-[#c96a4e] disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {inVolo ? "La mando…" : `Manda a ${nome}`}
+          {inVolo ? "La mando…" : `Manda ${aChi(nome)}`}
         </button>
         <button type="button" onClick={chiudi} disabled={inVolo} className="text-xs text-[#9d9282] hover:text-[#f3ebe0] underline disabled:opacity-50">
           Chiudi
@@ -526,6 +741,31 @@ function RispostaAlLavoro({
   );
 }
 
+/** Come l'ha scritto il senior: cosa ha visto, da dove viene, cosa cambia. Sopra quando manca la versione semplice, nei dettagli quando c'è. */
+function ComeLHaScritto({ sp }: { sp: ReturnType<typeof spiegaLavoro> }) {
+  return (
+    <>
+      {(sp.vista || sp.fonti.length > 0) && (
+        <div>
+          <div className={ETICHETTA}>Cosa ha visto</div>
+          {sp.vista && <p className="m-0 mt-0.5 text-sm leading-snug text-[#e6dccf] break-words">{sp.vista}</p>}
+          {sp.fonti.length > 0 && (
+            <p className="m-0 mt-1 text-xs leading-snug text-[#9d9282] break-words">
+              {sp.fonti.length === 1 ? "Da dove viene" : "Da dove vengono"}: {sp.fonti.join(" · ")}
+            </p>
+          )}
+        </div>
+      )}
+      {sp.cambia && (
+        <div>
+          <div className={ETICHETTA}>Cosa cambia</div>
+          <p className="m-0 mt-0.5 text-sm leading-snug text-[#e6dccf] break-words">{sp.cambia}</p>
+        </div>
+      )}
+    </>
+  );
+}
+
 /** Nel profilo di un senior: i lavori trovati per lui, da mettere nella sua casella con un tocco. */
 export function TrovatiDelSenior({ senior, lt, metti }: { senior: string; lt: LavoriTrovatiStato; metti: (testo: string) => void }) {
   const suoi = ordinePerData(lt.trovati?.lavori ?? [], lt.trovati?.marketplace_letto).filter((l) => l.senior === senior && aperto(l) && !lt.archiviati.includes(l.id));
@@ -537,7 +777,9 @@ export function TrovatiDelSenior({ senior, lt, metti }: { senior: string; lt: La
           <li key={l.id} className="flex items-start gap-2">
             <span aria-hidden className="mt-1.5 inline-block w-2 h-2 rounded-full shrink-0" style={{ background: COLORE_TROVATO[l.colore].colore }} />
             <span className="min-w-0">
-              <span className="font-medium">{l.titolo}</span>
+              <span className="font-medium" title={l.semplice ? l.titolo : undefined}>
+                {l.semplice?.titolo ?? l.titolo}
+              </span>
               {l.stato !== "affidato" ? (
                 <button type="button" onClick={() => metti(l.compito)} className="ml-2 text-xs underline text-[#b5a998] hover:text-[#f3ebe0]">
                   Mettilo nella casella
