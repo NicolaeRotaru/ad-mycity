@@ -97,7 +97,7 @@ export const CONSULTO =
  * parole del lavoro fatto («dispute», «marketing»). La legge `nomiDelTimbro` in lib/ufficio/timbra-compito.ts.
  */
 export const RIGA_TIMBRO =
-  `Sotto, in una riga a sé, scrivi «Timbro:» seguito solo dai nomi esatti dei senior che hanno lavorato, colleghi sentiti compresi, ` +
+  `Sotto, in una riga a sé, scrivi «Timbro:» seguito solo dai nomi esatti dei senior che hanno lavorato a questo compito, colleghi sentiti compresi, ` +
   `ognuno con la chiocciola e separati da virgole: per esempio «Timbro: @contabilita, @finanza». Niente altro su quella riga, ` +
   `nemmeno «e»: con una parola in più il Pannello non timbra nessuno. Se hai fatto tutto da solo, la riga non c'è.`;
 // Come lavora l'AD quando un compito arriva a lui (Nicola, 8/12/2026: «riesce ad usare i dipendenti che già ha?
@@ -120,10 +120,10 @@ export const COME_LAVORA_AD =
  * compito incollato a mano, la coda) timbra ancora con timbra.mjs: lì la rotta dell'esito non passa.
  */
 export const TIMBRO =
-  `Il cartellino: se questa sessione non può salvare e pubblicare file (la routine che parte da n8n), non lanciare cervello/timbra.mjs ` +
-  `e non avvisare che il cartellino non è timbrato: lo timbra il Pannello quando arriva la risposta. In fondo alla risposta metti ` +
-  `la riga «Chi ci ha lavorato: …», scritta per Nicola come vuoi. ${RIGA_TIMBRO} Se invece la sessione pubblica i suoi file, timbra ` +
-  `anche con node cervello/timbra.mjs <nome> FATTO "<cosa ha consegnato>". I file di una sessione che non li salva si perdono: ` +
+  `Il cartellino: se il compito ti arriva dalla routine che parte da n8n, non lanciare cervello/timbra.mjs e non avvisare che il ` +
+  `cartellino non è timbrato: lo timbra il Pannello quando arriva la risposta, anche se il lavoro lo salvi in una PR. In fondo alla risposta metti ` +
+  `la riga «Chi ci ha lavorato: …», scritta per Nicola come vuoi. ${RIGA_TIMBRO} Se invece lavori dalla coda del worker, che pubblica ` +
+  `la memoria da solo, timbra anche con node cervello/timbra.mjs <nome> FATTO "<cosa ha consegnato>". I file di una sessione che non li salva si perdono: ` +
   `metti nella risposta il contenuto che serve a Nicola, e se un file citato non resta, scrivilo negli avvisi.`;
 const UUID_CHAT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SEPARA = "\n\nIl compito:\n";

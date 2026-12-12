@@ -36,8 +36,8 @@ export async function POST(req: NextRequest) {
 
   const riga = await cambiaCompitoUfficioSeStato(esito.id, ["in_attesa", "in_corso"], { stato: esito.stato, risultato: esito.risultato });
   // Il cartellino lo timbra il Pannello: la routine che ha fatto il lavoro non conserva file né timbrature
-  // (lib/ufficio/timbra-compito.ts). Si legge la risposta intera, prima del taglio, perché la riga «Chi ci ha
-  // lavorato» sta in fondo. Solo sulla riga cambiata adesso: una risposta scartata o ripetuta non timbra.
+  // (lib/ufficio/timbra-compito.ts). Si legge la risposta intera, prima del taglio, perché la riga «Timbro:» sta
+  // in fondo. Solo sulla riga cambiata adesso: una risposta scartata o ripetuta non timbra.
   if (riga && riga !== "non_collegata" && esito.stato === "fatto") {
     const grezzo = (corpo as { risultato?: unknown }).risultato;
     await timbraCartellino(esito.id, riga.esperto ?? null, typeof grezzo === "string" ? grezzo : esito.risultato);

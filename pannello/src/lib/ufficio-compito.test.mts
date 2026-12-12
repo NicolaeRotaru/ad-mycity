@@ -32,7 +32,7 @@ test("un compito per un senior: lavoro col suo nome, affidato a lui, col cartell
   assert.equal(r.squadra, false);
   assert.ok(r.richiesta.startsWith(`${MARCA} Compito di Nicola per «grant-writer» (stanza Bandi) · dato dall'ufficio del Pannello il 07/12/2026 alle 23:31.`));
   assert.match(r.richiesta, /subagent_type: "grant-writer"/);
-  // Il cartellino lo timbra il Pannello dalla riga «Chi ci ha lavorato»: la routine non conserva file (11/12/2026).
+  // Il cartellino lo timbra il Pannello dalla riga «Timbro: @nome, @nome»: la routine non conserva file (11-12/12/2026).
   assert.ok(r.richiesta.includes(TIMBRO));
   // La riga per il Pannello col suo formato: senza, nessun compito timbra più nessuno.
   assert.ok(TIMBRO.includes(RIGA_TIMBRO) && RIGA_TIMBRO.includes("Timbro: @contabilita, @finanza"));
@@ -48,6 +48,7 @@ test("un compito per una stanza va all'AD, che lo divide fra i membri", () => {
   assert.equal(r.esperto, "");
   assert.equal(r.chi, "Bandi");
   assert.equal(r.squadra, true);
+  assert.ok(r.richiesta.includes(RIGA_TIMBRO), "il compito di stanza non chiede la riga «Timbro:»");
   assert.match(r.richiesta, /^\[ufficio\] Compito di Nicola per la squadra «Bandi»/);
   assert.match(r.richiesta, /\(grant-writer, finanza-agevolata\)/);
 });
@@ -207,4 +208,11 @@ test("dopo un salto della pagina i tocchi aspettano un attimo, poi tornano a val
   assert.equal(toccoInPausa(t0 + PAUSA_TOCCHI_MS, t0), false); // chi ha guardato e poi tocca
   assert.equal(toccoInPausa(t0, 0), false); // nessun salto: nessuna pausa
   assert.ok(PAUSA_TOCCHI_MS >= 400 && PAUSA_TOCCHI_MS <= 1000, "abbastanza per un tocco doppio, non tanto da sentirlo");
+});
+
+test("anche il turno e la sveglia, che vanno all'AD, chiedono la riga «Timbro:» (quinto collaudo dell'11/12)", async () => {
+  const { preparaTurno } = await import("./ufficio/turno.ts");
+  const { preparaSveglia } = await import("./ufficio/sveglia.ts");
+  assert.ok(preparaTurno(4, [], ADESSO).includes(RIGA_TIMBRO), "il turno non chiede la riga «Timbro:»");
+  assert.ok(preparaSveglia([], ADESSO, []).includes(RIGA_TIMBRO), "la sveglia non chiede la riga «Timbro:»");
 });

@@ -25,6 +25,9 @@ test("dalla riga «Timbro:» escono i nomi, in ordine, senza doppioni", () => {
   assert.deepEqual(nomiDelTimbro("Timbro: @tech @qa, @tech", ROSTER), ["tech", "qa"]);
   assert.deepEqual(nomiDelTimbro("**Timbro:** @seo, @qa-designer.", ROSTER), ["seo", "qa-designer"]);
   assert.deepEqual(nomiDelTimbro("timbro: @Tech, @QA", ROSTER), ["tech", "qa"]);
+  // Come il piede della chat: anche come voce di un elenco o di una citazione, e col grassetto solo sulla parola.
+  assert.deepEqual(nomiDelTimbro("- Timbro: @tech, @qa", ROSTER), ["tech", "qa"]);
+  assert.deepEqual(nomiDelTimbro("> **Timbro**: @seo", ROSTER), ["seo"]);
 });
 
 test("senza la riga «Timbro:» non si timbra nessuno, qualunque cosa dica «Chi ci ha lavorato»", () => {
@@ -55,6 +58,10 @@ test("la riga vuota o assente vale «nessuno», e se le righe sono due vale l'ul
   assert.deepEqual(nomiDelTimbro("Timbro: @seo\naltro testo\nTimbro: @tech, @qa", ROSTER), ["tech", "qa"]);
   // «Timbro» dentro una frase non è la riga: deve cominciare la riga.
   assert.deepEqual(nomiDelTimbro("Ieri ho messo il timbro: @seo", ROSTER), []);
+  // Una riga lunghissima non si guarda: senza il tetto, 80.000 spazi costavano secondi alla regola.
+  const inizio = Date.now();
+  assert.deepEqual(nomiDelTimbro("Timbro: @seo" + " ".repeat(80_000) + "x", ROSTER), []);
+  assert.ok(Date.now() - inizio < 500, `una riga lunga ha impiegato ${Date.now() - inizio} ms`);
 });
 
 test("le timbrature di un compito: una per senior, l'esperto escluso perché lo mostra già la coda", () => {

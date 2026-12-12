@@ -32,8 +32,13 @@ export const MAX_TIMBRATURE = 300;
 
 export type Timbratura = { ts: string; senior: string; cosa: string; lavoro: string };
 
-/** La riga per il Pannello: comincia con «Timbro:», anche in grassetto («**Timbro:**»). */
-const RIGA_TIMBRO = /^\s*(?:\*\*)?timbro\s*:\s*(?:\*\*)?(.*?)(?:\*\*)?\s*$/i;
+/**
+ * La riga per il Pannello: comincia con «Timbro:», anche in grassetto («**Timbro:**», «**Timbro**:») o come voce di un
+ * elenco o di una citazione («- Timbro:», «> Timbro:»), come il piede della chat (quinto collaudo dell'11/12).
+ */
+const RIGA_TIMBRO = /^\s*(?:[-*>]\s+)?(?:\*\*)?timbro(?:\*\*)?\s*:\s*(?:\*\*)?(.*?)(?:\*\*)?\s*$/i;
+/** Una riga di nomi non è lunga: oltre questo non la si guarda (una riga lunghissima costava secondi alla regola). */
+const MAX_RIGA = 2_000;
 const NOME = /^@([a-z0-9][a-z0-9-]*)$/i;
 
 /**
@@ -44,7 +49,7 @@ const NOME = /^@([a-z0-9][a-z0-9-]*)$/i;
 export function nomiDelTimbro(risultato: string, roster: readonly string[]): string[] {
   let contenuto: string | null = null;
   for (const riga of String(risultato || "").split("\n")) {
-    const m = RIGA_TIMBRO.exec(riga);
+    const m = riga.length <= MAX_RIGA ? RIGA_TIMBRO.exec(riga) : null;
     if (m) contenuto = m[1];
   }
   if (contenuto == null) return [];
