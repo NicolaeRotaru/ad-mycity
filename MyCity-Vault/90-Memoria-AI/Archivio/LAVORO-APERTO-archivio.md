@@ -8,6 +8,12 @@ aggiornato: 2026-12-12 08:10
 
 > Qui finiscono le voci di `LAVORO-APERTO.md` segnate FATTO, così la pagina viva resta sotto i 200.000 caratteri che il cancello legge interi. Non si butta niente: si sposta.
 
+## Spostata il 2026-12-12 alle 01:22
+
+La voce sulla casella dei lavori trovati, aggiunta nella notte del 12/12, aveva portato la pagina viva a 200.621 caratteri, oltre il limite di 200.000. Qui il testo intero di una voce chiusa: il lavoro sui 200 difetti del 27/11 è finito il 28/11, con 136 voci chiuse e due richieste unite.
+
+**I 200 difetti del sito del 27/11: non è più ferma (aggiornato 2026-12-05 23:08).** Il lavoro è passato il 28/11 a una sessione sola, che ha chiuso 136 voci: mycity#384 e mycity#385, unite il 28/11 alle 18:23 e alle 19:03. Le lezioni di tutte le campagne sono nella voce del 5/12 in «Il mio lavoro sul sito». Il testo di prima resta qui sotto. *(27/11 02:10, aggiornato 28/11 00:20)* Dodici riparatori hanno finito. Otto sono collaudati senza rompere altro, e sette rami sono pronti per l'unione: l'ottavo, R06, aspetta la tua firma su un'eccezione. Il controllo dei permessi ha rifiutato che la regia apra sessioni sul sito, e anche il collaudatore K01 non riesce a scaricarlo. Restano due strade: scrivi nella sessione «Regia · i 200 · terza» che autorizzi la regia a lavorare sul sito, oppure aggiungi una regola di permesso. Prima di ripartire l'AD ti chiede la percentuale del limite settimanale (carta 275). Spesi circa 300 $ sui 3.000 del tetto. Quaderno: `consegne/riparazioni/2026-11-27-duecento/REGIA.md`.
+
 ## Accorciate il 2026-12-12 01:45
 
 La pagina viva era tornata a 200.000 caratteri, il limite che il cancello legge intero. Qui il testo intero di quattro voci. Due sono chiuse del tutto. Due restano nella pagina viva con una riga corta e quello che tocca a Nicola.
