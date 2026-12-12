@@ -182,10 +182,10 @@ test("lo strato vivo non si ferma se la sede è appena arrivata e i nomi non son
   assert.equal(sede._scelto, null);
 });
 
-test("scegliendo un senior, la pianta non disegna fili verso i colleghi a cui passa il lavoro", () => {
-  // Nicola, 11/12/2026: i fili arancioni tratteggiati sembravano lavoro in corso fra due senior, ma erano solo la
-  // rubrica fissa del mansionario. Sono stati tolti dalla pianta: la rubrica resta, leggibile, nella scheda.
-  // La prova passa i colleghi anche se il guscio non li manda più, così torna rossa se qualcuno ridisegna i fili.
+test("scegliendo un senior, la pianta disegna un filo fermo verso ogni collega a cui ha chiesto lavoro, e verso nessun altro", () => {
+  // Nicola, 11/12/2026: «vorrei che quelle linee collegano i senior che quel senior ha chiesto di lavorare». I colleghi
+  // arrivano dai fili veri (stato.ts); qui si prova il disegno: un filo e un anello su ognuno, il suo nome scritto,
+  // niente su chi non è stato chiamato. E fermo: un filo che scorre sembrava lavoro in corso, e questo è lavoro già chiesto.
   const chiamate: { k: string; a: number[] }[] = [];
   const finto: Record<string, unknown> = { canvas: { width: 1200, height: 800 } };
   const g = new Proxy(finto, {
@@ -201,23 +201,40 @@ test("scegliendo un senior, la pianta non disegna fili verso i colleghi a cui pa
               },
     set: (t, k: string, v) => ((t[k] = v), true),
   });
-  const posti: Record<string, [number, number]> = { dpo: [10, 30], security: [50, 30], "legale-privacy": [30, 6] };
+  const posti: Record<string, [number, number]> = { dpo: [10, 30], security: [50, 30], "legale-privacy": [30, 6], "ai-act": [50, 6] };
   const sede: Record<string, unknown> = { w: 60, h: 40, p: posti, r: [] };
   const o = { sel: "dpo", colleghi: ["security", "legale-privacy"], walkers: [], via: {}, posto: {}, extra: {} };
-  disegnaVivo(g, sede, o, { k: 13, ox: 0, oy: 0 }, 1, 0);
-  // Qualunque segno, in qualunque forma (curva, linea dritta, anello, filo che finisce sopra la testa), che tocchi il
-  // posto di un collega: il collaudo dell'11/12 ha visto passare il filo dritto e quello alto con una prova più stretta.
+  // Al secondo 5 un filo animato avrebbe già spostato i trattini (lineDashOffset diverso da zero).
+  disegnaVivo(g, sede, o, { k: 13, ox: 0, oy: 0 }, 1, 5);
   const vicino = (x: number, y: number, [px, py]: [number, number], r = 2.5) => Math.hypot(x - px, y - py) < r;
   const tocca = (c: { k: string; a: number[] }, posto: [number, number]) => {
     for (let i = 0; i + 1 < c.a.length; i++) if (typeof c.a[i] === "number" && typeof c.a[i + 1] === "number" && vicino(c.a[i], c.a[i + 1], posto)) return true;
     return false;
   };
+  const cartellini = JSON.stringify(sede._cartellini ?? []);
   for (const nome of ["security", "legale-privacy"]) {
-    const verso = chiamate.filter((c) => c.k !== "fillRect" && tocca(c, posti[nome]));
-    assert.equal(verso.length, 0, `la pianta disegna ancora qualcosa su ${nome}: ${verso.map((c) => c.k).join(", ")}`);
-    const cartellini = JSON.stringify(sede._cartellini ?? []);
-    assert.ok(!cartellini.includes(`"${nome}"`), `la pianta mette ancora il cartellino a ${nome}`);
+    // Il filo parte dal senior scelto e finisce sul collega: una curva che arriva lì, non un segno qualunque.
+    const filo = chiamate.filter((c) => c.k === "quadraticCurveTo" && vicino(c.a[2], c.a[3], posti[nome], 1));
+    assert.equal(filo.length, 1, `manca il filo verso ${nome}`);
+    assert.ok(chiamate.some((c) => c.k === "arc" && vicino(c.a[0], c.a[1], posti[nome], 1)), `manca l'anello su ${nome}`);
+    assert.ok(cartellini.includes(`"${nome}"`), `manca il nome di ${nome} sulla pianta`);
   }
-  // La persona scelta resta segnata: l'anello attorno al dpo c'è ancora.
+  const suAiAct = chiamate.filter((c) => c.k !== "fillRect" && tocca(c, posti["ai-act"]));
+  assert.equal(suAiAct.length, 0, `la pianta disegna su ai-act, che non è stato chiamato: ${suAiAct.map((c) => c.k).join(", ")}`);
+  assert.ok(!cartellini.includes('"ai-act"'), "la pianta scrive il nome di chi non è stato chiamato");
+  assert.ok(!finto.lineDashOffset, `il filo scorre (lineDashOffset ${String(finto.lineDashOffset)}): deve stare fermo`);
   assert.ok(chiamate.some((c) => c.k === "arc" && vicino(c.a[0], c.a[1], posti.dpo, 1)), "manca l'anello attorno al senior scelto");
+});
+
+test("senza colleghi chiamati, la pianta non disegna nessun filo", () => {
+  const chiamate: string[] = [];
+  const finto: Record<string, unknown> = { canvas: { width: 1200, height: 800 } };
+  const g = new Proxy(finto, {
+    get: (t, k: string) =>
+      k in t ? t[k] : k === "measureText" ? () => ({ width: 40 }) : /^create.*Gradient$/.test(k) ? () => ({ addColorStop() {} }) : () => void chiamate.push(k),
+    set: (t, k: string, v) => ((t[k] = v), true),
+  });
+  const sede: Record<string, unknown> = { w: 60, h: 40, p: { dpo: [10, 30], security: [50, 30] }, r: [] };
+  disegnaVivo(g, sede, { sel: "dpo", colleghi: [], walkers: [], via: {}, posto: {}, extra: {} }, { k: 13, ox: 0, oy: 0 }, 1, 5);
+  assert.ok(!chiamate.includes("quadraticCurveTo"), "un filo disegnato senza nessun collega chiamato");
 });

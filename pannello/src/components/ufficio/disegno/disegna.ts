@@ -217,14 +217,23 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
   if (L._caffe && scrive) { for (var k = 0; k < 3; k++) { var u = (t * 0.6 + k / 3) % 1; g.globalAlpha = Math.sin(u * Math.PI) * 0.5; g.strokeStyle = '#ffffff'; g.lineWidth = 0.07; g.beginPath(); g.moveTo(L._caffe[0] + (k - 1) * 0.15, L._caffe[1] - u * 1.1); g.quadraticCurveTo(L._caffe[0] + (k - 1) * 0.15 + Math.sin(t * 3 + k) * 0.2, L._caffe[1] - u * 1.1 - 0.25, L._caffe[0] + (k - 1) * 0.15, L._caffe[1] - u * 1.1 - 0.5); g.stroke(); } g.globalAlpha = 1; }
   if (o.match) Object.keys(o.match).forEach(function (nm?: any) { var p: any = doveSta(L, nm, o); if (!p || o.via && o.via[nm]) return; g.beginPath(); g.arc(p[0], p[1] - 0.35, 1.25 + 0.09 * Math.sin(t * 5), 0, 7); g.strokeStyle = '#f4c25b'; g.lineWidth = 2.5 * px; g.stroke(); });
   var tags: any[] = [], scritto: any = {};
-  // La persona scelta con il nome già scritto non riceve il cartellino: il suo nome si colora più giù.
+  // La persona scelta con il nome già scritto non riceve il cartellino: il suo nome si colora più giù. I colleghi
+  // lo tengono, attaccato al loro anello: la loro scritta può stare lontana (ricollaudo del 9/12).
   // I nomi li scrive lo strato fermo: con una sede appena arrivata l'elenco può non esserci ancora.
   (L._nomi || []).forEach(function (n?: any) { scritto[n[4]] = 1; });
   if (o.sel && L.p[o.sel]) {
     var s: any = doveSta(L, o.sel, o);
     var gr = g.createRadialGradient(s[0], s[1] - 0.4, 2, s[0], s[1] - 0.4, 16); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(10,8,6,0.28)'); g.fillStyle = gr; g.fillRect(-1, -1, L.w + 2, L.h + 2);
-    // Niente fili verso i colleghi (Nicola, 11/12/2026): animati su questa pianta sembravano lavoro in corso, ed erano
-    // solo la rubrica fissa del mansionario. «A chi passa il lavoro» si legge per intero nella scheda (Scheda.tsx).
+    // I fili: i colleghi a cui chi è scelto ha chiesto lavoro DAVVERO negli ultimi 30 giorni (Nicola, 11/12/2026: «vorrei
+    // che quelle linee collegano i senior che quel senior ha chiesto di lavorare»). Prima erano la rubrica fissa del
+    // mansionario, e animati sembravano lavoro in corso: ora vengono dal cartellino e stanno fermi, perché raccontano
+    // lavoro già chiesto, non lavoro che scorre adesso.
+    (o.colleghi || []).forEach(function (cn?: any, i?: any) {
+      var d: any = doveSta(L, cn, o); if (!d || cn === o.sel) return;
+      var mx = (s[0] + d[0]) / 2, my = Math.min(s[1], d[1]) - 5 - i * 1.6; if (my < 1) my = Math.max(s[1], d[1]) + 4 + i * 1.6;
+      g.beginPath(); g.moveTo(s[0], s[1] - 0.4); g.quadraticCurveTo(mx, my, d[0], d[1] - 0.4); g.strokeStyle = 'rgba(233,160,132,0.95)'; g.lineWidth = 2.2 * px; g.setLineDash([7 * px, 6 * px]); g.stroke(); g.setLineDash([]);
+      g.beginPath(); g.arc(d[0], d[1] - 0.35, 1.1, 0, 7); g.strokeStyle = '#e9a084'; g.lineWidth = 2 * px; g.stroke(); tags.push([cn, d[0], d[1] - 1.6, 0]);
+    });
     g.beginPath(); g.arc(s[0], s[1] - 0.35, 1.3 + 0.1 * Math.sin(t * 4), 0, 7); g.strokeStyle = '#ffb48f'; g.lineWidth = 3 * px; g.stroke(); if (!scritto[o.sel]) tags.push([o.sel, s[0], s[1] - 1.75, 1]);
   }
   (o.walkers || []).forEach(function (w?: any) {
@@ -260,7 +269,7 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
   var tf: any = o.filtro ? (o.tastoFiltro ? [o.tastoFiltro[0] - 4, o.tastoFiltro[1] - 4, o.tastoFiltro[2] + 8, o.tastoFiltro[3] + 8] : [cw - 293, 8, 285, 48]) : null;
   if (tf) presi.push(tf);
   L._cartellini = []; L._scelto = null;
-  // La persona scelta tiene il suo nome al suo posto, colorato e sopra il suo anello: si legge pulito.
+  // La persona scelta tiene il suo nome al suo posto, colorato e sopra l'anello e i fili: si legge pulito.
   (L._nomi || []).forEach(function (n?: any) {
     if (n[4] !== o.sel) return;
     g.font = '600 12px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -268,7 +277,7 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
     L._scelto = n[4];
     presi.push([n[0], n[1], n[2]]); // i cartellini qui sotto lo scansano invece di coprirlo
   });
-  // I segnalini, sotto ai cartellini: un cartellino (passaggio, chi cammina) li scansa.
+  // I segnalini, sotto ai cartellini: un cartellino (passaggio, colleghi, chi cammina) li scansa.
   L._segnalini = segnalini(g, L, o, cam, t, lav, pillola, presi, dpr, segno);
   // I compiti in viaggio (Nicola, 9/12/2026): sopra chi ha un tuo compito, un fumetto coi puntini e i minuti da quando
   // l'hai dato; un «!» rosso se l'ultimo è andato in errore. Solo dati veri: arrivano dalla coda dei compiti.
