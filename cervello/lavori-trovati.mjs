@@ -17,7 +17,7 @@
  *   node cervello/lavori-trovati.mjs --senior seo          # solo quelli di un senior (il suo rituale d'inizio)
  *   node cervello/lavori-trovati.mjs --tutti               # anche quelli fatti e chiusi
  *   node cervello/lavori-trovati.mjs --json
- *   node cervello/lavori-trovati.mjs trova <senior> "<titolo con un verbo>" --perche "<prova: numero e fonte>" [--cambia "<cosa guadagna MyCity se si fa>"] [--colore verde|giallo|rosso]
+ *   node cervello/lavori-trovati.mjs trova <senior> "<titolo con un verbo>" --perche "<prova: numero e fonte>" [--cambia "<cosa guadagna MyCity se si fa>"] [--semplice "<il problema detto a voce. Perché conta. Propongo: cosa fare>"] [--colore verde|giallo|rosso]
  *   node cervello/lavori-trovati.mjs chiudi <t-xxxxxx> "<fatto: …, oppure perché non va più fatto>" [--senior <chi chiude>] [--dal-compito]
  *   node cervello/lavori-trovati.mjs prendo <t-xxxxxx> --entro 2026-12-12|+3 [--motivo "<perché la data cambia>"] [--senior <chi>]
  *
@@ -183,6 +183,7 @@ async function main(argv) {
       titolo: titolo.join(" "),
       perche: String(opz.perche ?? ""),
       cambia: String(opz.cambia ?? ""),
+      semplice: String(opz.semplice ?? ""),
       colore: String(opz.colore ?? "giallo"),
       quando: oraPiacenza(),
       roster,

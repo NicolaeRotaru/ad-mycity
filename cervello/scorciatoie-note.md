@@ -336,3 +336,16 @@ del sito (`cervello/prediagnosi.mjs`), dove un testo pubblicato per sbaglio non 
     senior su tre, 70 su 202 a 375 punti. Il loro fumetto finiva sul bordo, sopra un'altra persona o un'altra stanza.
     *Cura: un ripiego si prova anche nei casi che la ricerca normale non vede (chi è fuori dallo schermo, un ufficio
     aperto, il bordo). Ogni «stringi dentro i bordi» va col controllo «la cosa è ancora accanto al suo padrone?».*
+52. **La firma che porta l'id dell'esecuzione.** *(Aggiunta dell'11/12, dai due collaudi dell'ingresso unico.)*
+    Il segnale «flusso n8n in errore» aveva per firma «flusso:ultima esecuzione». Il Pannello non risveglia per la
+    stessa firma per 24 ore, ma un flusso che fallisce a ogni giro cambiava firma ogni 15 minuti. Simulate 48 ore:
+    lo stesso guasto si prendeva 3 sveglie gialle su 3 al giorno, e un lavoro vero di mezzogiorno restava fermo
+    due giorni. La prova fissava proprio quel comportamento, perché metteva in scena un errore isolato.
+    *Cura: la firma dice QUALE problema (l'elenco dei flussi rotti), mai QUALE ripetizione. La deduplica si prova
+    col guasto che si ripete, non con quello che capita una volta.*
+53. **Il registro tenuto per nome di file.** *(Stesso collaudo.)* Il passo 9 della sveglia diceva «copia
+    /tmp/piano-N.json nella cartella dei giri in sospeso», e N ripartiva da 1 a ogni sveglia. La sveglia B
+    sovrascriveva il giro della sveglia A. Il controllo sul ramo confrontava per percorso e diceva «c'era già
+    sulla base»; chiuso B, il freno usciva verde e A spariva senza essere mai chiuso. *Cura: il file prende il
+    nome della cosa che contiene (`n-<impronta>`), lo scrive un comando che non sovrascrive, e il confronto con la
+    base si fa per contenuto: una cosa della base che sul ramo sparisce senza chiudersi è rossa.*

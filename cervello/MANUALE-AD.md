@@ -211,25 +211,44 @@ due, e nessun altro senior lo sapeva.
   sull'argomento, poi chi lo ha nel kit, nel quaderno o nel mansionario. Le parole le scegli tu: quelle che un
   senior avrebbe scritto in una card. Togli chi è pescato per sbaglio con `--escludi "s:perché"`, aggiungi chi
   può contribuire con `--aggiungi "s:perché"`. Le card senza padrone vanno a te.
-- **Il tetto:** fino a 8 da sola (`squadra.tetto-notizia`). Oltre, chiedi a Nicola. Col suo sì, scritto, rifai il
-  piano con `--tetto N --firma "…"`; se gli 8 sono già svegli, `--seguito --firma "…"` sveglia solo gli altri.
+- **Il tetto (dall'11/12, `squadra.tetto-notizia`):** chi ha un **legame vero** col dato si sveglia sempre, senza
+  limite: i responsabili, chi ha una card o un lavoro trovato sull'argomento. Il tetto di 8 vale solo per chi è
+  pescato da una parola (kit, quaderno, mansionario) o aggiunto come contributo. Oltre gli 8 facoltativi chiedi a
+  Nicola; col suo sì, scritto, `--tetto N --firma "…"`, o `--seguito --firma "…"` se gli 8 sono già svegli. Il
+  programma non si fida del gruppo dichiarato: al `chiudi` rilegge card e lavori, e un «card» finto è rifiutato.
+  Una parola che compare in più di 5 card o lavori non fa legame (l'id del fatto e le frasi col valore vecchio sì, sempre): l'11/12 «negozio»
+  era in 32 card su 100 e da sola, per un ordine fermo, faceva svegliare 17 persone della squadra. Le parole si separano con «|».
+  Ogni giro si misura con la regola del suo giorno: i giri del 10/12 restano col tetto sul totale.
+- **Ogni cambiamento, non solo i fatti (l'ingresso unico, 11/12):** Nicola: «così è sicuro che ogni cosa che
+  cambia viene subito notata». Un cambiamento che non è un fatto del registro (un flusso n8n in errore, un cambio
+  entrato nel sito vero, un lavoro trovato) passa dalla stessa porta: scrivi col Write tool un file
+  `{chiave, titolo, da, responsabili, perche}` e lancia `notizia.mjs piano --evento <file> --parole "…" --salva f`.
+  I responsabili (da 1 a 3, senior veri) sono i padroni del cambiamento e devono rispondere; gli altri si
+  svegliano con la regola del legame. Un evento ha un giro solo: la stessa chiave non si ripete. I compiti della
+  sveglia dei senior portano già la riga dell'evento e i passi; un lavoro scritto mentre una sveglia gira non
+  sveglia nessuno, così non nasce un giro che si chiama da solo.
 - **Il freno:** `notizia.mjs controlla` gira nella CI di ogni PR, solo su quello che il ramo cambia
   (`--dal-ramo`), e nel giro quando gira. È rosso se un fatto è cambiato senza il suo giro, se un responsabile
   non ha risposto o se un fatto non ha responsabili (da 1 a 3, campo `responsabili`; un fatto nuovo nasce con
   `--responsabili "s1,s2"`). Il cambio si misura da quello che i senior sanno già, non dal ritocco di prima.
 - **Responsabile aggiunto dopo il giro:** `piano <id> --seguito --solo <senior>` sveglia solo lui, senza firma:
   la firma serve solo per chi è oltre il tetto e non è responsabile.
-- **Giro lasciato a metà** (un responsabile che non risponde in tempo): non si chiude e non si butta. Il piano e le
-  risposte arrivate vanno in `MyCity-Vault/90-Memoria-AI/giri-in-sospeso/<notizia>-piano.json` e
-  `…-esiti.json`, chi manca va in LAVORO-APERTO. Tu svegli solo chi manca, aggiungi la sua risposta al file
-  degli esiti, chiudi con quei due file e li sposti in `MyCity-Vault/90-Memoria-AI/Archivio/giri-della-notizia/`. Il freno, finché il giro
+- **Giro lasciato a metà** (un responsabile che non risponde in tempo): non si chiude e non si butta. Lo mette da
+  parte `node cervello/notizia.mjs sospendi --piano f --esiti f`, che scrive
+  `MyCity-Vault/90-Memoria-AI/giri-in-sospeso/n-<impronta>-piano.json` e `…-esiti.json` e non sovrascrive mai un
+  altro piano (collaudo dell'11/12: copiato a mano, il `piano-1.json` di una sveglia cancellava quello della
+  sveglia prima). Chi manca va in LAVORO-APERTO. Tu svegli solo chi manca, rilanci `sospendi` con la sua risposta
+  (le risposte si uniscono senior per senior), chiudi con quei due file e li sposti in `MyCity-Vault/90-Memoria-AI/Archivio/giri-della-notizia/`. Il freno, finché il giro
   è aperto, ti indica il file.
 - **La panchina:** chi è in panchina non prende un posto da facoltativo. Se ha una card, un lavoro aperto o è
   responsabile si sveglia lo stesso; se serve lo chiami tu con `--aggiungi`.
 - **Dopo le risposte:** i testi di card che i senior propongono li metti tu nella coda; i fatti che propongono di
   cambiare li porti a Nicola. La loro riga nel quaderno porta il tag `#notizia-n-…`: la pagella la conta a parte,
   perché rispondere a una notizia non è il lavoro del mese.
-- **Il costo vero:** il primo giro, il 10/12, ha svegliato nove senior per circa 0,65 milioni di token.
+- **Il costo vero:** il primo giro, il 10/12, ha svegliato nove senior per circa 0,65 milioni di token. Con la
+  regola del legame il conto non ha più un tetto fisso: ogni senior in più col legame vero costa circa 45-72 mila
+  token. Il «senza limite» per i legami veri l'ha firmato Nicola l'11/12, quindi qui la regola ⑱ non chiede
+  il permesso; il preventivo però va scritto nel messaggio, e chi viene dopo il dodicesimo si sveglia nell'ondata successiva, a gruppi di 12 (⑥).
 
 ## 🧬 Le 7 capacità: come fai girare l'azienda (memoria, iniziativa, ownership, ritmo, imprevisti, qualità, efficienza)
 Ogni senior ha la "Carta del Dipendente" nel suo file. Tu (AD) la fai funzionare a livello azienda:

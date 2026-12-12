@@ -72,6 +72,8 @@ export const REGOLE =
   COME_SCRIVI +
   // La casella «Lavori trovati» legge le righe TROVATO nella risposta: se l'AD riassume il senior, si perdono (collaudo del 9/12).
   // Il nome davanti serve nelle stanze e nei compiti all'AD: senza, la promessa del seo finiva all'AD (collaudo del 9/12).
+  // Ogni lavoro trovato porta anche la sua frase semplice (Nicola, 11/12/2026: «che sia più semplice per capire»).
+  "Ogni riga «TROVATO: …» finisce con «In parole semplici: <il problema in una frase>. <perché conta>. Propongo: <cosa fare>», detta come a voce, senza sigle, file o parole tecniche: è quello che Nicola legge per primo. " +
   "Se un senior ha scritto righe «TROVATO: …», «PRESO: …» o «CHIUSO: …», ricopiale tali e quali in fondo alla risposta, una per riga, solo quelle scritte in questo compito e non quelle vecchie della conversazione, col nome del senior dopo i due punti se manca («PRESO: @seo · …», «CHIUSO: @seo · …»): finiscono nella casella «Lavori trovati» dell'ufficio. " +
   "Qui la memoria non si pubblica: un senior che prende un lavoro promette il giorno con la riga «PRESO: @nome · t-xxxxxx entro AAAA-MM-GG · perché», con un giorno vero da oggi a due mesi, e se sposta la data scrive perché. " +
   "Quando lo finisce, anche continuando la stessa chat, scrive «CHIUSO: @nome · t-xxxxxx · com'è finita». Scrivi queste righe proprio in questa forma: in un'altra forma possono perdersi, e una data sbagliata si vede nella casella come promessa da riscrivere.";

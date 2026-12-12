@@ -10,6 +10,14 @@
  *
  * Uso:  node cervello/timbra.mjs <senior> FACCIO|FATTO|SERVE "<cosa, in parole semplici>"
  *       node cervello/timbra.mjs <senior> PASSO-A <collega|Nicola> "<cosa passa>"
+ *       node cervello/timbra.mjs <senior> AFFIDA-A <collega> "<cosa gli chiede>"
+ *
+ * AFFIDA-A (Nicola, 11/12/2026: «vorrei che quelle linee collegano i senior che quel senior ha chiesto di
+ * lavorare»): chi chiama un collega a lavorare SUBITO, e il collega lavora nello stesso momento. La scrive da
+ * sola la guardia di prima della mossa (pre-scrittura.mjs) ogni volta che l'AD affida un lavoro a un senior.
+ * Non è un PASSO-A: un passaggio aspetta che il collega lo raccolga, e la caccia dei passaggi caduti nel
+ * vuoto (pannello/src/lib/ufficio/caccia.ts) li conta. Un affido invece è già raccolto quando nasce:
+ * scritto come PASSO-A, ogni chiamata dell'AD diventerebbe un falso «lavoro mai preso».
  *
  * Rifiuta (exit 2) un nome che non è nella squadra: un dipendente inventato non timbra.
  * Il testo si taglia a 160 caratteri: una timbratura dice cosa, il resto sta nella consegna.
@@ -20,8 +28,12 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), "..");
-const FILE = process.env.CARTELLINO_FILE || join(RADICE, "MyCity-Vault", "90-Memoria-AI", "CARTELLINO.md");
-const TIPI = new Set(["FACCIO", "FATTO", "SERVE", "RIVEDI", "PASSO-A"]);
+/** Il cartellino, dalla radice del repo: lo usa anche il collaudo dello Stop per non contarlo come lavoro. */
+export const CARTELLINO_REL = "MyCity-Vault/90-Memoria-AI/CARTELLINO.md";
+const FILE = process.env.CARTELLINO_FILE || join(RADICE, CARTELLINO_REL);
+const TIPI = new Set(["FACCIO", "FATTO", "SERVE", "RIVEDI", "PASSO-A", "AFFIDA-A"]);
+/** Una chiamata dice a chi e cosa in poche parole: il resto sta nel lavoro del senior, non nel cartellino. */
+export const MAX_AFFIDO = 100;
 
 const INTESTAZIONE = `---
 tipo: cartellino-squadra
@@ -78,7 +90,7 @@ export function riga({ senior, tipo, verso, cosa, quando = new Date(), nomi = sq
   const chi = String(senior || "").replace(/^@/, "").trim();
   if (!nomi.has(chi)) throw new Error(`«${chi}» non è nella squadra (.claude/agents): un dipendente inventato non timbra`);
   const t = String(tipo || "").toUpperCase();
-  if (!TIPI.has(t)) throw new Error(`tipo «${tipo}» non valido: usa FACCIO, FATTO, SERVE, RIVEDI o PASSO-A`);
+  if (!TIPI.has(t)) throw new Error(`tipo «${tipo}» non valido: usa FACCIO, FATTO, SERVE, RIVEDI, PASSO-A o AFFIDA-A`);
   // Una riga sola e pulita: niente a capo (righe false), niente «·» (colonne false), niente commenti HTML
   // (il segnaposto della Sala), niente caratteri invisibili o che girano il testo al contrario.
   let testo = String(cosa || "")
@@ -89,15 +101,32 @@ export function riga({ senior, tipo, verso, cosa, quando = new Date(), nomi = sq
     .trim();
   if (!testo) throw new Error("manca cosa: una timbratura vuota non dice niente");
   const lettere = Array.from(testo); // si taglia per caratteri veri: una emoji non si spezza a metà
-  if (lettere.length > 160) testo = lettere.slice(0, 157).join("").trimEnd() + "…";
+  const tetto = t === "AFFIDA-A" ? MAX_AFFIDO : 160;
+  if (lettere.length > tetto) testo = lettere.slice(0, tetto - 3).join("").trimEnd() + "…";
   let tipoScritto = t;
   if (t === "PASSO-A") {
     const a = String(verso || "").replace(/^@/, "").trim();
     if (!a || (!nomi.has(a) && a.toLowerCase() !== "nicola")) throw new Error(`PASSO-A vuole un collega della squadra o Nicola, non «${verso}»`);
     if (a === chi) throw new Error("PASSO-A a se stessi non passa niente: scegli un collega o Nicola");
     tipoScritto = `PASSO-A · ${a.toLowerCase() === "nicola" ? "Nicola" : "@" + a}`;
+  } else if (t === "AFFIDA-A") {
+    // A Nicola non si affida un lavoro: le sue decisioni passano dalla coda delle firme.
+    const a = String(verso || "").replace(/^@/, "").trim();
+    if (!a || a === "AD" || !nomi.has(a)) throw new Error(`AFFIDA-A vuole un collega della squadra, non «${verso}»`);
+    if (a === chi) throw new Error("AFFIDA-A a se stessi non chiama nessuno: scegli un collega");
+    tipoScritto = `AFFIDA-A · @${a}`;
   }
   return `- ${oraPiacenza(quando)} · @${chi} · ${tipoScritto} · ${testo}`;
+}
+
+/**
+ * Scrive la timbratura nel cartellino, dal freno della memoria come ogni scrittura nel vault.
+ * Torna la riga scritta, o null se la memoria è in sola lettura. Lancia se la riga non è valida.
+ */
+export function timbra(campi, env = process.env) {
+  const r = riga(campi);
+  const file = env.CARTELLINO_FILE || join(RADICE, CARTELLINO_REL);
+  return aggiungiRiga(file, r, env, { intestazione: INTESTAZIONE }) == null ? null : r;
 }
 
 const stesso = (a, b) => {
@@ -111,7 +140,7 @@ const stesso = (a, b) => {
 const eseguito = process.argv[1] && stesso(fileURLToPath(import.meta.url), process.argv[1]);
 if (eseguito) {
   const [senior, tipo, ...resto] = process.argv.slice(2);
-  const passo = String(tipo || "").toUpperCase() === "PASSO-A";
+  const passo = ["PASSO-A", "AFFIDA-A"].includes(String(tipo || "").toUpperCase());
   try {
     const r = riga({ senior, tipo, verso: passo ? resto[0] : undefined, cosa: (passo ? resto.slice(1) : resto).join(" ") });
     // Dal freno della memoria, come ogni scrittura nel vault: in sola lettura non si scrive niente, e lo si dice.

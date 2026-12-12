@@ -1,8 +1,16 @@
 ---
 tipo: stato
-aggiornato: 2026-12-11 00:04
+aggiornato: 2026-12-12 00:31
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🔧 **2026-12-12 00:31 — Il cancello delle richieste torna a misurare. La correzione aspetta la tua firma.**
+>
+> Dalle 21:22 di ieri il controllo prima dell'unione diceva «non ho potuto misurare» su ogni richiesta, anche su quelle di sola memoria. La storia tagliata non c'entrava: l'ultima prova da controllare punta al manuale dell'AD, nato il 5 novembre, mentre la sua scheda è nata il 29 luglio. Adesso il guardiano misura dove stava il testo quel giorno, cioè CLAUDE.md. Nella corsa della richiesta il guardiano è verde. Resta una scelta tua: cosa deve dire quando non avrà più prove di quel tipo da controllare. Il dettaglio è in LAVORO-APERTO, voce «Il cancello torna a misurare». Richiesta NicolaeRotaru/ad-mycity#1389.
+
+> 🟡 **2026-12-11 22:37 — L'ingresso unico è pronto: ogni cambiamento sveglia tutti i senior che c'entrano davvero.**
+>
+> Entro le 20:33 hai approvato la regola: chi ha un legame vero col dato si sveglia sempre, gli altri al massimo 8. Adesso il giro della notizia parte anche per un flusso n8n in errore, per un cambio entrato nel sito e per un lavoro trovato. Tre collaudi hanno trovato difetti, e sono tutti riparati con una prova che diventa rossa senza la riparazione. La revisione delle righe toccate ha trovato un grave nato qui: la sveglia poteva risvegliarsi da sola con sei compiti in corso. È riparato. Le due richieste di unione sono aperte. Quella di ad-mycity è la 1384, in bozza. Quella di N8N è la 63. È il terzo rosso, quindi un quarto controllo stretto parte solo se scrivi «continua». Dopo l'unione: incolli il testo nuovo nella routine «Compiti dell'Ufficio» e crei in n8n la chiave «n8n - API (lettura)». La sveglia vera resta ferma alla card #338.
 
 > 🟢 **2026-12-11 00:04 — Stanotte sono entrate tre modifiche della macchina: due aspettano un tuo passo per lavorare davvero.**
 >

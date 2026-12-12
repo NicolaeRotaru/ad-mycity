@@ -1,12 +1,12 @@
 {
-  "data": "2026-12-11 20:13",
+  "data": "2026-12-12 01:21",
   "esito": "ok",
-  "copertura": 3498,
+  "copertura": 3525,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
   "fatti_totali": 111,
-  "cacce_aperte": 224,
-  "file_scansionati": 3498,
+  "cacce_aperte": 226,
+  "file_scansionati": 3525,
   "incoerenze": [],
   "cacce": [
     {
@@ -1309,6 +1309,18 @@
       "fatto": "fiscale.partita-iva",
       "pattern": "Nicola, 11/12/2026 verso le 00:10, in chat con l'AD: «Strada B partita IVA». Finché non apre la partita IVA, MyCity non prende soldi veri: niente canoni dell'abbonamento, niente trattenuta del 10% sugli ordini, i contanti della consegna vanno interi al negozio. I prezzi del listino restano scritti come riferimento (pricing.abbonamento), ma non si incassano. Il 10/12/2026 alle 12:50 Nicola aveva detto che la apre quando MyCity arriva a 5.000 € di fatturato: con la strada B il fatturato resta a zero, quindi la soglia da sola non arriva mai. La partita IVA si apre quando Nicola decide di cominciare a incassare; il commercialista della squadra consiglia di aprirla, in forfettario, prima del primo cliente pronto a pagare. Finché la partita IVA non c'è, MyCity non può emettere fatture: nessun senior scrive o promette «IVA inclusa», «fattura» o un prezzo da pagare adesso. Ancora da chiarire con Nicola: se i 5.000 € sono all'anno, al mese o in tutto, e se SDG ha una partita IVA sua. La conferma della strada B va chiesta a un commercialista abilitato: il parere del 10/12/2026 è di due senior (contabilita e commercialista), non di un professionista.",
       "dal": "2026-12-11 00:22",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "squadra.tetto-notizia",
+      "pattern": "da sola fino a 8 senior",
+      "dal": "2026-12-11 20:33",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "squadra.tetto-notizia",
+      "pattern": "Quando cambia un fatto, l'AD sveglia da sola fino a 8 senior per notizia: i responsabili del fatto, chi ha una card o un lavoro in sospeso su quell'argomento, chi ci lavorerà e chi può dare un contributo. Se ne servono più di 8, chiede prima a Nicola. Il giro lo prepara cervello/notizia.mjs.",
+      "dal": "2026-12-11 20:33",
       "copie_trovate": 0
     },
     {

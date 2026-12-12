@@ -105,3 +105,15 @@ test("i lavori del battito sono quelli dei 60 giorni; una lettura tagliata o fal
   assert.equal(await lavoriPerBattito(async () => pieno, adesso), null, "tante righe quante il tetto: la lettura è tagliata");
   assert.equal(await lavoriPerBattito(async () => null, adesso), null, "la memoria non risponde: non letti");
 });
+
+test("le chiamate scritte dalla guardia (AFFIDA-A) non sono tracce di lavoro nel battito", () => {
+  const sala = leggiSala(
+    "- 2026-12-09 10:00 · @AD · AFFIDA-A · @tech · Collaudo\n- 2026-12-09 10:05 · @AD · AFFIDA-A · @seo · Pagine\n- 2026-12-09 11:00 · @AD · FATTO · consegnato\n",
+    "cartellino",
+  );
+  const b = calcolaBattito({ roster, sala, quaderni: null, lavori: null, aIso, adesso })!;
+  const giorno = b.giorni.indexOf("2026-12-09");
+  assert.ok(giorno >= 0);
+  assert.equal(b.perChi.AD?.[giorno], 1, "conta solo la riga scritta dall'AD, non le due della guardia");
+  assert.ok(!b.perChi.tech?.[giorno] && !b.perChi.seo?.[giorno], "e non le regala ai senior chiamati");
+});

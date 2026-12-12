@@ -375,12 +375,12 @@
   "fonti_non_lette": [],
   "sintesi": "Il problema più grave trovato oggi era una chiave del database leggibile da chiunque, e Nicola l'ha già spenta. Dei difetti nuovi nessuno è bloccante, ma il rimborso di un ordine in contanti va ancora fatto a mano, fuori dal sito.",
   "meta": {
-    "findings": 4241,
+    "findings": 4244,
     "bloccanti": 37,
     "gravi": 788,
-    "minori": 3416,
+    "minori": 3419,
     "agenti": null,
-    "aggiornato": "2026-12-11 03:19"
+    "aggiornato": "2026-12-12 00:30"
   },
   "confronto_precedente": {
     "data": "2026-12-03",
@@ -118555,10 +118555,61 @@
       "stato": "aperto",
       "trovato_il": "2026-12-10 20:22",
       "trovato_da": "costruttore del pulsante «Genera il mio sito» (backend-dev), ottavo giro, sessione AD del 10/12"
+    },
+    {
+      "dimensione": "architettura",
+      "reparto": "Architettura",
+      "severita": "minore",
+      "titolo": "Il sito accetta un solo momento e cambia di nascosto una tavolozza sconosciuta (aperto)",
+      "file": "lib/agenzia/sito-dell-ordine-ad.ts",
+      "descrizione": "Lo schema chiede 3 momenti e una tavolozza dalla lista; sitoDallaRisposta accetta 1 momento e cambia una tavolozza sconosciuta in «crema» senza dirlo. Trovato dal collaudo qa del ritocco (11/12/2026), ereditato.",
+      "impatto": "Un sito o un ritocco può uscire con meno momenti o colori diversi da quelli chiesti.",
+      "fix": "Allineare sitoDallaRisposta a SCHEMA_SITO: rifiutare meno di 3 momenti e una tavolozza fuori lista, invece di ripulire in silenzio.",
+      "verifica": {
+        "tipo": "umano"
+      },
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-11 23:56",
+      "trovato_da": "AD (collaudo qa del ritocco del sito)"
+    },
+    {
+      "dimensione": "architettura",
+      "reparto": "Architettura",
+      "severita": "minore",
+      "titolo": "Un ritocco del sito può restare in corso per sempre se la sua lettura cade per più di 45 minuti (aperto)",
+      "file": "lib/agenzia/sito-dal-pulsante.ts",
+      "descrizione": "Se ritoccoDellaCorsa (riga ~217) va in errore per oltre 45 minuti, la risposta passa dalla strada del sito intero, è rifiutata e la pressione torna, ma la riga del ritocco resta in_corso. Collaudo qa 11/12/2026, solo lettura.",
+      "impatto": "Nessuna pressione persa; una riga sporca nel database.",
+      "fix": "Quando la lettura del ritocco cade oltre i 45 minuti, chiudere anche la riga del ritocco (ritocco_sito_non_partito o simile).",
+      "verifica": {
+        "tipo": "umano"
+      },
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-11 23:56",
+      "trovato_da": "AD (collaudo qa del ritocco del sito)"
+    },
+    {
+      "dimensione": "architettura",
+      "reparto": "Architettura",
+      "severita": "minore",
+      "titolo": "La prova SQL del salvataggio prodotto con le colonne nuove è rossa anche su main (aperto)",
+      "file": "tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql",
+      "descrizione": "Riga 37: ERROR «Solo lo staff di MyCity toglie o rimette in vendita un prodotto dopo una segnalazione.» Riprodotto su database costruito dal solo main c7ddf29 (Postgres 16 locale, 11/12/2026).",
+      "impatto": "Una prova rossa nascosta: o la prova è vecchia o la regola blocca un salvataggio normale.",
+      "fix": "Capire se la prova è vecchia o se la regola della segnalazione blocca un salvataggio normale; poi aggiornare la prova o la regola.",
+      "verifica": {
+        "tipo": "umano"
+      },
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-11 23:56",
+      "trovato_da": "AD (collaudo qa del ritocco del sito)"
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-12-11 12:55",
+    "aggiornato": "2026-12-12 01:36",
     "letto": true,
     "motivo": null,
     "forma": "elenco",

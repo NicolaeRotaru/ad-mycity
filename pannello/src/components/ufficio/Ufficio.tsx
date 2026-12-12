@@ -26,7 +26,7 @@ import Link from "next/link";
 import { Archive, ArchiveRestore, ChevronRight, Menu, Plus, Search, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { costruisciSede, PHI, type Sede, type SquadraIn } from "@/lib/ufficio/sede";
-import { osservazioni, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
+import { colleghiInPianta, filiDi, osservazioni, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
 import { CHAT_LUNGA, chiSeNeOccupa, dopoArchivia, elencoChat, menuDelleChat, partiChat, type GruppoMenuChat } from "@/lib/ufficio/chat";
 import { chatDelCompito, compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
@@ -667,6 +667,8 @@ export default function Ufficio({ cieloIniziale = "notte" }: { cieloIniziale?: "
   const cielo = cieloScelto ?? cieloVero;
   const tempo = useMeteo();
   void minuto;
+  // I fili di chi è scelto: a chi ha chiesto lavoro davvero negli ultimi 30 giorni (Nicola, 11/12/2026).
+  const filiSel = sel ? filiDi(dati?.fili, sel) : null;
   const opzioni: OpzioniPianta = {
     sel,
     match,
@@ -681,6 +683,8 @@ export default function Ufficio({ cieloIniziale = "notte" }: { cieloIniziale?: "
     codaPiu: 0,
     lavori: statiTempo ? {} : lavoriInViaggio,
     posta: statiTempo ? 0 : nuove.length,
+    // Nella macchina del tempo niente fili: contano gli ultimi 30 giorni da adesso, non da quel giorno.
+    colleghi: statiTempo ? [] : colleghiInPianta(filiSel),
   };
   const o = { ...opzioni, via: {} };
 
@@ -1623,6 +1627,7 @@ export default function Ufficio({ cieloIniziale = "notte" }: { cieloIniziale?: "
           nomeDi={nomeDi}
           esiste={(nome) => info.has(nome)}
           chiE={(nome) => info.get(nome)?.descrizione}
+          stanzaDi={(nome) => info.get(nome)?.stanza}
           vaiA={vaiA}
           affida={affidaTrovato}
           rispondi={rispondiTrovato}
@@ -1693,6 +1698,7 @@ export default function Ufficio({ cieloIniziale = "notte" }: { cieloIniziale?: "
       giorni={dp.G}
       dove={dove}
       onCollega={scegli}
+      fili={filiSel}
       onChiudi={() => {
         setSel(null);
         setTab("punto");
