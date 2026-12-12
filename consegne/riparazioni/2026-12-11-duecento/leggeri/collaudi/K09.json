@@ -3,9 +3,11 @@
   "riparatori": [
     "R07",
     "R08",
-    "R03"
+    "R03",
+    "R01",
+    "R04"
   ],
-  "aggiornato": "2026-12-12 02:05",
+  "aggiornato": "2026-12-12 02:55",
   "finita": true,
   "voci": [
     {
@@ -571,20 +573,444 @@
         "comando": "git -C ../wt-d checkout --quiet --detach 5174d120 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-d --base 5174d120^ --file app/api/cron/send-emails/route.ts --prove tests/unit/riparazione-r03-posta-rimandata-ordine-annullato.test.ts --json"
       },
       "nota": "Prova temporanea col modello vero dell email (newOrderSellerTemplate): ordine annullato → non parte; NEW, ACCEPTED, READY, DELIVERED o senza stato → parte; ordine non trovato → parte; lotto misto → parte solo il vivo; lettura degli ordini caduta → la riga si rimanda. Con la base cadono «annullato» e «lotto misto». 20 file di prova sulla rotta verdi (171). Chi mette in coda (app/api/orders/cod/route.ts:2137, lib/stripe/webhook/ordini.ts:457, lib/email/client.ts:336, posta-non-partita.ts:210) non modifica oggetto e corpo. Limite: la prova nuova usa un corpo email inventato (riparazione-r03-posta-rimandata-ordine-annullato.test.ts:~75), non quello vero (vedi nuovi_difetti_visti)."
+    },
+    {
+      "id": "R01-010",
+      "chiave": "stati-ui|senza rete, la pagina prodotti da inserire resta muta: niente caricamento, niente errore, niente «vuoto»",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-e checkout --quiet --detach 076901e0 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-e --base 67bb66f2^ --file app/admin/prodotti-da-inserire/page.tsx --prove tests/unit/riparazione-r01-prodotti-da-inserire-senza-rete.test.tsx --json"
+      },
+      "nota": "Rimessa sulla voce intera (67bb66f2 e 076901e0): uscita 0. Mutanti in app/admin/prodotti-da-inserire/page.tsx: tolto networkMode always → 5 su 5 rossi; tolto refetchOnReconnect → rosso «rete tornata»; rimesso «Failed to fetch» → rosso. La prova riproduce il sito (un solo ritentativo come components/providers/QueryProvider.tsx:95). 3 prove sulla pagina verdi. Fuori voce: il salvataggio senza rete dice ancora «Failed to fetch» (vedi nuovi_difetti_visti)."
+    },
+    {
+      "id": "R01-009",
+      "chiave": "stati-ui|nei daily drops la tendina dei prodotti mostra al massimo 500 prodotti in ordine alfabetico e non dice che ce ne sono altri",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-e checkout --quiet --detach 694f5c2c && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-e --base 694f5c2c^ --file app/admin/daily-drops/page.tsx --prove tests/unit/riparazione-r01-daily-drops-tendina-tagliata.test.tsx --json"
+      },
+      "rimesse_aggiuntive": [
+        {
+          "prova": "R01-009-giro",
+          "uscita": 0,
+          "comando": "git -C ../wt-e checkout --quiet --detach d48df0ac && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-e --base d48df0ac^ --file app/admin/daily-drops/page.tsx --prove tests/unit/riparazione-r01-daily-drops-tendina-tagliata.test.tsx --json"
+        },
+        {
+          "prova": "R01-009-adattata",
+          "uscita": 3,
+          "comando": "git -C ../wt-e checkout --quiet --detach d48df0ac && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-e --base 694f5c2c^ --file app/admin/daily-drops/page.tsx --prove tests/unit/riparazione-r06-giorno-del-drop.test.tsx --json"
+        }
+      ],
+      "nota": "Prova rimessa sulla voce intera con le due prove insieme (base 694f5c2c^, testa d48df0ac): uscita 3, perché la prova esistente adattata riparazione-r06-giorno-del-drop.test.tsx alla base cade per la struttura. Allora rimessa per pezzi con la prova della voce: primo commit 694f5c2c uscita 0, giro d48df0ac uscita 0, rossa sul comportamento. La prova adattata non è più debole: cambia una riga, il finto dei prodotti da [] a {prodotti: [], totale: 0}, verifiche identiche; togliendo la correzione diventa rossa (uscita 3: la pagina della base legge la forma vecchia e cade). Mutanti in app/admin/daily-drops/page.tsx (tolto count exact, avviso mai mostrato, tolto aria-describedby) rossi. 6 prove sulla pagina verdi (18)."
+    },
+    {
+      "id": "R01-001",
+      "chiave": "accessibilita|in prodotti da inserire il bottone che apre «quantità e orari» non dice se è aperto, e «vedi la vetrina» apre un'altra scheda senza avvisare",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-e checkout --quiet --detach 86eb30a7 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-e --base 311d3b71^ --file app/admin/prodotti-da-inserire/page.tsx --prove tests/unit/riparazione-r01-prodotti-da-inserire-accessibile.test.tsx --json"
+      },
+      "nota": "Rimessa sulla voce intera (311d3b71 e 86eb30a7): uscita 0. app/admin/prodotti-da-inserire/page.tsx:198 il bottone ha aria-expanded e aria-controls verso il pannello risposte-<id> (:92); :192 «Vedi la vetrina» ha rel=noopener e il testo nascosto «(si apre in una nuova scheda)», unico target=_blank della pagina; la prova con due negozi verifica un aria-expanded per bottone. Minore: a pannello chiuso aria-controls punta a un id assente (schema ammesso)."
+    },
+    {
+      "id": "R01-004",
+      "chiave": "accessibilita-visiva|le scelte non selezionate di quantità, giorni e momenti non hanno un bordo visibile: sembrano testo, non bottoni",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-e checkout --quiet --detach efc4a862 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-e --base efc4a862^ --file app/admin/prodotti-da-inserire/page.tsx --prove tests/unit/riparazione-r01-prodotti-da-inserire-bordo-scelte.test.tsx --json"
+      },
+      "nota": "app/admin/prodotti-da-inserire/page.tsx:56 le scelte non selezionate passano a border-ink-400 (#74706B, token in tailwind.config.ts:114 e globals.css:48): circa 4,6:1 sul fondo cream-100, sopra 3:1; la scelta selezionata resta distinguibile (bordo primary-700 e fondo). Fuori voce: il tasto «Annulla» dello stesso pannello ha ancora il bordo quasi invisibile (vedi nuovi_difetti_visti)."
+    },
+    {
+      "id": "R01-006",
+      "chiave": "privacy-legale|la pagina dei cookie non dice che la bozza della cassa tiene anche il ritiro e si salva nella scheda quando la sessione scade",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Già riparato prima, confermato sulla BASE 1ec81c9b: app/cookies/page.tsx:87 dichiara già contenuto, cancellazione e il caso «Ho già un account» nella sola scheda. La bozza non tiene il ritiro: lib/bozza-checkout.ts:52-65 (tipo Bozza) e :68-89 (bozzaDaSalvare) non hanno pickupInStore. La bozza si scrive solo in app/checkout/page.tsx:1390 (sessionStorage) e :1395 (localStorage) dentro salvaLaBozzaPerAccesso, chiamata solo da :1477 e :1560; con la sessione scaduta (:1026-1030, :1181-1184) si va al login senza salvare. Quindi la frase che la voce chiede sarebbe falsa. File identici fra base e testa."
+    },
+    {
+      "id": "R01-011",
+      "chiave": "stati-ui|la rotella di «cerca» segue la ricerca sbagliata: si spegne mentre la seconda lavora, e resta accesa quando l'avviso dice di premere cerca",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-e checkout --quiet --detach 7c0d3c9e && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-e --base affec90a^ --file components/StoreLocationPicker.tsx --prove tests/unit/riparazione-r01-rotella-cerca.test.tsx --json"
+      },
+      "nota": "Rimessa sulla voce intera (affec90a e 7c0d3c9e): uscita 0. Mutanti in components/StoreLocationPicker.tsx: rotella spenta da ogni risposta anche vecchia, segnaposto mosso che non la spegne (3), GPS che non la spegne, testo cambiato che non la spegne: tutti rossi. Ricerche sovrapposte in tutti e due gli ordini coperte. 38 prove sul selettore verdi (188). Fuori voce: un GPS che risponde tardi può coprire l indirizzo appena cercato (vedi nuovi_difetti_visti)."
+    },
+    {
+      "id": "R01-003",
+      "chiave": "accessibilita|il nuovo avviso «trascina il segnaposto sul negozio» non ha una strada da tastiera, e il lettore di schermo chiama il segnaposto «marker»",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-e checkout --quiet --detach e756e55c && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-e --base 927961c6^ --file components/StoreLocationPicker.tsx --prove tests/unit/riparazione-r01-segnaposto-da-tastiera.test.tsx --json"
+      },
+      "nota": "Rimessa sulla voce intera (927961c6 ed e756e55c): uscita 0, ma il secondo commit rompe accanto. Fatto: bottone «Metti il segnaposto al centro» (components/StoreLocationPicker.tsx:428-435) con gli stessi controlli di zona di updatePos (:177-181), alt e title «Segnaposto del negozio» (:146-147), aiuto da tastiera (:387, :446). Rotto: e756e55c mette role=\"img\" (:439) sul contenitore di Leaflet, che è focalizzabile e contiene il segnaposto e i bottoni dello zoom: interattivi dentro un img (WCAG 4.1.2, nested-interactive), e per ARIA i figli spariscono al lettore di schermo. Alla base non c era (base :399-401, senza role). Restano anche, dichiarati: il bottone sta prima della mappa e l aiuto non dice di tornarci; senza mappa caricata il bottone non fa niente e non lo dice (:430)."
+    },
+    {
+      "id": "R01-005",
+      "chiave": "microcopy|il campo indirizzo del negozio suggerisce «es. via roma 1, milano», una città dove il selettore rifiuta il negozio",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-e checkout --quiet --detach 9c784879 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-e --base 1495f693^ --file components/StoreLocationPicker.tsx --prove tests/unit/riparazione-r01-esempio-indirizzo-in-zona.test.tsx --json"
+      },
+      "nota": "Rimessa sulla voce intera (1495f693 e 9c784879): uscita 0. L esempio del campo (components/StoreLocationPicker.tsx:363) usa CITTA_DELLA_ZONA = Piacenza, la stessa costante che la ricerca aggiunge quando manca la città (:231). Nessun altro placeholder in app e components con una città fuori zona."
+    },
+    {
+      "id": "R01-002",
+      "chiave": "accessibilita|nella scheda del negozio, aprendo «scrivi la partita iva» il cursore si perde, e invio non salva",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-e checkout --quiet --detach 99d1110e && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-e --base 6e3f5095^ --file components/admin/PartitaIvaDalloStaff.tsx --prove tests/unit/riparazione-r01-partita-iva-staff-tastiera.test.tsx --json"
+      },
+      "nota": "Parziale come dichiarato, cosa_resta onesto; rimessa sulla voce intera (6e3f5095 e 99d1110e): uscita 0. Fatto e regge (components/admin/PartitaIvaDalloStaff.tsx): il cursore va nel campo (:107), Invio salva con la stessa salva() fuori dalla composizione IME e non durante il salvataggio (:119-122), Esc nel campo chiude solo il campo con preventDefault e il Modal lo rispetta (components/ui/Modal.tsx:147), il fuoco torna al bottone dopo Annulla, Esc e salvataggio (:36-45), errore legato al campo. Resta: Esc col fuoco su «Salva» o «Annulla» (:133-136) chiude tutta la scheda col numero scritto (letto nel codice)."
+    },
+    {
+      "id": "R01-007",
+      "chiave": "qa-flussi|nessuna prova automatica apre le liste di admin «da approvare» (aperto)",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-e checkout --quiet --detach 9c308cc1 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-e --base 9ba4c8a8^ --file components/admin/RichiesteDeiNegozi.tsx,components/admin/SchedeDalleFoto.tsx --prove tests/unit/riparazione-r01-da-approvare.test.tsx --json"
+      },
+      "nota": "Rimessa sulla voce intera (9ba4c8a8 e 9c308cc1): uscita 0. La prova monta le due liste della pagina Da approvare (SchedeDalleFoto, RichiesteDeiNegozi) e la pagina, 21 casi: piene, vuote, lettura caduta. 11 mutanti (lista sparita, «Nessuna … da approvare» muta, errore assente in una o nell altra, isLoading && !sezione riportato a isLoading, caricamento fuori sezione, sezione schede persa, «tabella spenta» muta): ognuno fa cadere almeno un caso. Le pagine a sé montano i componenti senza sezione e si comportano come prima. 5 lanci, sempre verdi."
+    },
+    {
+      "id": "R04-001",
+      "chiave": "api-backend|con la posta spenta la campanella della cassa in contanti dice «sono in coda» anche quando la scrittura in email_queue è fallita",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-f checkout --quiet --detach 16b73617 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base 5198d615^ --file app/api/orders/cod/route.ts --prove tests/unit/riparazione-r04-cassa-coda-non-presa.test.ts --json"
+      },
+      "nota": "Rimessa sulla voce intera (5198d615 e 16b73617): uscita 0. Cambiano solo testo e condizione della campanella (app/api/orders/cod/route.ts:206-237, chiamate a :2176 e :2203); ordine, importi e invii identici. La campanella suona solo con esito.inCoda === true (lib/email/client.ts:119, :144); se la coda rifiuta resta l avviso «Email persa» con la sua chiave. Mutanti (tolto || esito.inCoda !== true; testo vecchio «tutte e due in coda») rossi. 81 file sulla rotta verdi (521), compresa la r27 della posta spenta."
+    },
+    {
+      "id": "R04-002",
+      "chiave": "api-backend|«consegna troppo in ritardo» sul pane crea il reso senza l'avviso dei prodotti esclusi dal recesso",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-f checkout --quiet --detach 070e6f10 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base 070e6f10^ --file app/api/returns/create/route.ts --prove tests/unit/riparazione-r04-reso-in-ritardo-sul-pane.test.ts --json"
+      },
+      "nota": "«LATE» entra nel ramo di «Altro» (app/api/returns/create/route.ts:250): il reso nasce sempre e prende la nota degli esclusi dal recesso. Mutante (tolto LATE) → 2 prove rosse. Dubbio da far vedere al legale, fuori dalla voce: la nota non nomina il ritardo, che è un diritto a sé, e può spingere il forno a respingere un reso dovuto (vedi nuovi_difetti_visti)."
+    },
+    {
+      "id": "R04-003",
+      "chiave": "api-backend|se il database non risponde, chi chiede un reso legge «ordine non trovato» o «l'articolo non è di quest'ordine»",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-f checkout --quiet --detach 0a9057d2 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base 0a9057d2^ --file app/api/returns/create/route.ts --prove tests/unit/riparazione-r04-reso-chiesto-database-giu.test.ts,tests/unit/api-returns.test.ts --json"
+      },
+      "rimesse_aggiuntive": [
+        {
+          "prova": "R04-003-adattata",
+          "uscita": 0,
+          "comando": "git -C ../wt-f checkout --quiet --detach 0a9057d2 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base 0a9057d2^ --file app/api/returns/create/route.ts --prove tests/unit/api-returns.test.ts --json"
+        }
+      ],
+      "nota": "Errore diverso da PGRST116 nella lettura dell ordine → 503; «nessuna riga» resta 404, anche per l ordine di un altro utente; verifica dell articolo caduta → 503. Prova comune adattata tests/unit/api-returns.test.ts: rimessa sulla sola lei uscita 0 (torna rossa togliendo la correzione) e non è più debole (il caso 404 usa l errore vero PGRST116 e aspetta sempre 404; caso nuovo 08006 → 503). Mutante (errore della verifica dell articolo ignorato) rosso. Fuori dalle righe del registro resta la lettura dei resi già aperti che ignora l errore (vedi nuovi_difetti_visti)."
+    },
+    {
+      "id": "R04-004",
+      "chiave": "api-backend|se il servizio di posta ha un intoppo, l'email di nuovo reso al negozio e quella di reso rifiutato al cliente si perdono, mentre le altre due email dei resi tornano in coda",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-f checkout --quiet --detach b523cf92 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base b523cf92^ --file app/api/returns/[id]/decide/route.ts,app/api/returns/create/route.ts --prove tests/unit/riparazione-r04-posta-dei-resi-in-coda.test.ts --json"
+      },
+      "nota": "create: chiave reso-richiesto:<id>, l email torna al negozio (rimandaA = order.seller_id); decide: chiave reso-rifiutato:<id>, torna al cliente (rimandaA = ret.buyer_id), come «reso approvato». Mutanti (tolti chiave e destinatario in create; tolti in decide; destinatario sul negozio in decide) rossi. 49 file su create e decide verdi (355)."
+    },
+    {
+      "id": "R04-005",
+      "chiave": "api-backend|se la partita iva entra dal modulo dei bonifici l'avviso a nicola dice «dati fiscali cambiati» e non se il negozio si può approvare",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-f checkout --quiet --detach 4b033df4 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base 4b033df4^ --file app/api/seller/apply/route.ts --prove tests/unit/riparazione-r04-bonifici-piva-in-attesa.test.ts --json"
+      },
+      "nota": "La lettura aggiunge solo colonne già lette dalla rotta della partita IVA (app/api/seller/partita-iva/route.ts:65); l aggiornamento scrive solo IBAN e business_*; il controllo unisce la partita IVA nuova alla riga letta. Per i negozi approvati il testo non cambia. Mutanti (partita IVA non unita; ancora forzato) rossi. 17 file verdi (162)."
+    },
+    {
+      "id": "R04-006",
+      "chiave": "api-backend|con la carta, se il database non risponde, la cassa dice «prodotti non trovati» o «variante non valida»",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-f checkout --quiet --detach abbfa57c && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base abbfa57c^ --file app/api/stripe/checkout/route.ts --prove tests/unit/riparazione-r04-carta-catalogo-non-letto.test.ts --json"
+      },
+      "nota": "Prodotti o varianti non letti → 503 prima del controllo delle righe; carrello vuoto resta 404, incompleto 400; la lettura senza varianti dà error: null (route.ts:323), niente falsi 503; la riapertura di una sessione già aperta passa prima, come alla base. Nessun cambio di importi o addebiti. Mutanti (solo prodErr; solo varianti) rossi. 46 file verdi (346). Lo stesso difetto resta nella cassa in contanti (vedi nuovi_difetti_visti)."
+    },
+    {
+      "id": "R04-007",
+      "chiave": "api-backend|la lettura del prodotto da foto e altre dieci rotte rispondono «dati non validi» a un corpo troppo grande, e la foto dice «formato sbagliato» per qualunque errore",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-f checkout --quiet --detach 96bea2cc && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base d84abac0^ --file app/api/locale/route.ts,app/api/marketplace/import-fetch/route.ts,app/api/newsletter/route.ts,app/api/products/rehost-images/route.ts,app/api/segnalazioni/route.ts,app/api/seller/reviews/[id]/reply/route.ts,app/api/seller/site/route.ts,app/api/sponsored/checkout/route.ts,app/api/support/conversation/route.ts,app/api/vision/extract-product/route.ts --prove tests/unit/riparazione-r04-corpo-troppo-grande-413.test.ts --json"
+      },
+      "nota": "Rimessa sulla voce intera (d84abac0, il ponte 88d358a7, 7e227126, 96bea2cc) sulle dieci rotte: uscita 0. Il perimetro (leggeri/perimetro.json) elenca 10 rotte (extract-product, locale, import-fetch, rehost-images, seller/site, sponsored/checkout, support/conversation, segnalazioni, seller/reviews/[id]/reply, newsletter): tutte hanno nel catch il 413 PAYLOAD_TOO_LARGE e gli altri errori tengono il messaggio di prima parola per parola. lib/api/corpo.ts identico alla base. La foto dice il primo errore in italiano e il media_type sbagliato i formati ammessi (extract-product/route.ts:202, :210). Mutante: riga del 413 tolta da ognuna delle 10 rotte, una alla volta → la prova cade ogni volta. 42 prove sulle rotte verdi (299). Il titolo dice «altre dieci» ma l elenco ne porta dieci in tutto: giudicato sull elenco. Fuori voce: 29 rotte hanno ancora lo stesso difetto (vedi nuovi_difetti_visti)."
+    },
+    {
+      "id": "R04-008",
+      "chiave": "api-backend|le due rotte delle foto chiamano «json non valido» un corpo troppo grande",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-f checkout --quiet --detach c755164b && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base c755164b^ --file app/api/vision/extract-products/route.ts,app/api/vision/photo-order/route.ts --prove tests/unit/riparazione-r04-foto-corpo-troppo-grande.test.ts --json"
+      },
+      "nota": "extract-products/route.ts:204 e photo-order/route.ts:74 rispondono 413 a un corpo troppo grande e 400 a un JSON rotto. Il tetto di photo-order passa a 1 MB, sicuro: l unico chiamante (components/seller/ProductForm.tsx:925-928) manda solo imageUrls. Mutanti (413 tolto in ciascuna rotta) rossi."
+    },
+    {
+      "id": "R04-009",
+      "chiave": "api-backend|con più di otto foto, «ordina le foto con l'ai» dice «foto riordinate» e non riordina niente",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-f checkout --quiet --detach c68c0378 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base 47a57d26^ --file app/api/vision/photo-order/route.ts,components/seller/ProductForm.tsx --prove tests/unit/riparazione-r04-ordina-foto-oltre-otto.test.tsx --json"
+      },
+      "nota": "Rimessa sulla voce intera (47a57d26 e c68c0378): uscita 0. photo-order/route.ts:81 oltre 8 foto risponde 400 «Ordino al massimo 8 foto»; :84-86 una foto fuori dai nostri host lo dice prima di «servono almeno 2 foto», senza chiamare il modello; il server dà sempre un ordine completo (:112-121); il modulo (ProductForm.tsx:936-942) dice «Foto riordinate» solo se ha riordinato. Mutanti (tetto spento, host spento, controllo del modulo forzato) rossi. 75 prove verdi (410). Accanto, nato prima: le foto aggiunte durante l attesa vengono sovrascritte (vedi nuovi_difetti_visti)."
+    },
+    {
+      "id": "R04-010",
+      "chiave": "api-backend|nella ricerca utenti dell'amministratore un asterisco vale «qualunque cosa»",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-f checkout --quiet --detach 4a20b78d && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base 4a20b78d^ --file lib/admin/elenco-utenti.ts --prove tests/unit/riparazione-r04-utenti-asterisco-non-e-jolly.test.ts --json"
+      },
+      "nota": "lib/admin/elenco-utenti.ts:195 l asterisco diventa _; :232 un termine di soli asterischi e spazi non cerca. Sonda su filtroRicercaProfili: «**» e «* *» → non cerca; a*b → %a_b%; mario_rossi, Rossi invariati; 50% → %50_% (il % si trova ancora). Mutanti (asterisco non sostituito; guardia tolta) rossi. 18 prove verdi (170). Resta un buco più largo nato prima: termini di soli %, _ o \\ elencano tutti (vedi nuovi_difetti_visti)."
+    },
+    {
+      "id": "R04-011",
+      "chiave": "api-backend|con n8n giù l'agente vede un elenco di schede vuoto, uguale a «non ne hai»",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-f checkout --quiet --detach cb9aa333 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base cb9aa333^ --file lib/agenti/clienti.ts --prove tests/unit/riparazione-r04-schede-e-agenti-non-letti.test.ts,tests/unit/riparazione-r04-schede-errore-detto.test.ts --json"
+      },
+      "rimesse_aggiuntive": [
+        {
+          "prova": "R04-011",
+          "uscita": 3,
+          "comando": "git -C ../wt-f checkout --quiet --detach cb9aa333 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base cb9aa333^ --file lib/agenti/clienti.ts,lib/agenti/n8n.ts --prove tests/unit/riparazione-r04-schede-e-agenti-non-letti.test.ts,tests/unit/riparazione-r04-schede-errore-detto.test.ts --json"
+        }
+      ],
+      "nota": "Parziale come dichiarato, cosa_resta onesto. Prova rimessa sui due file: uscita 3 (le prove usano il nome nuovo leggiElencoSchede, lib/agenti/n8n.ts alla base cade per la struttura); lib/agenti/clienti.ts da solo: uscita 0. Rimessa a mano su n8n.ts, a cb9aa333: i due return di errore riportati a errore: null (il difetto della voce, «non ne hai» al posto del guasto) → 2 prove rosse su 9 in riparazione-r04-schede-errore-detto, poi file rimesso. Fatto: n8n.ts:119-139 distingue guasto e «nessuna scheda» e lo annota; clienti.ts:270-281 aggiunge AVVISO_AGENTI, che la pagina mostra (app/agente/clienti/page.tsx:211). Resta, verificato: app/api/agente/schede/route.ts:14 usa ancora elencoSchede che butta l errore e app/agente/page.tsx:33-43 non ha stato d errore, quindi a schermo l agente vede ancora l elenco vuoto come «non ne hai»."
+    },
+    {
+      "id": "R04-012",
+      "chiave": "api-backend|due rifiuti che non passano mai rispondono «riprova fra poco», così l'agente e il modulo 12 ritentano all'infinito",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-f checkout --quiet --detach 606525dc && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base 606525dc^ --file app/api/agente/aggiungi/route.ts,app/api/agenzia/nuova-attivita/route.ts,lib/agenzia/nuova-attivita.ts --prove tests/unit/riparazione-r04-iscrizione-conflitto-non-si-ritenta.test.ts,tests/unit/il-modulo-12-iscrive-un-cliente-nuovo-in-mycity.test.ts --json"
+      },
+      "rimesse_aggiuntive": [
+        {
+          "prova": "R04-012-adattata",
+          "uscita": 1,
+          "comando": "git -C ../wt-f checkout --quiet --detach 606525dc && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base 606525dc^ --file lib/agenzia/nuova-attivita.ts,app/api/agenzia/nuova-attivita/route.ts,app/api/agente/aggiungi/route.ts --prove tests/unit/il-modulo-12-iscrive-un-cliente-nuovo-in-mycity.test.ts --json"
+        },
+        {
+          "prova": "R04-012-adattata-2file",
+          "uscita": 0,
+          "comando": "git -C ../wt-f checkout --quiet --detach 606525dc && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base 606525dc^ --file lib/agenzia/nuova-attivita.ts,app/api/agenzia/nuova-attivita/route.ts --prove tests/unit/il-modulo-12-iscrive-un-cliente-nuovo-in-mycity.test.ts --json"
+        }
+      ],
+      "nota": "I due casi (stessa email con altro nome; account non creato dal sito) danno conflitto (lib/agenzia/nuova-attivita.ts:332, :340): il modulo 12 risponde 409 CONFLITTO (route.ts:85-92), il pulsante dell agente 409 «scrivi a Nicola» (aggiungi/route.ts:189-192). Prova comune adattata il-modulo-12-iscrive-un-cliente-nuovo-in-mycity.test.ts: cambia solo due toBe(503) in toBe(409) nei due casi della voce, i controlli «non si scrive nulla» restano; non più debole. Rimessa sulla sola lei coi tre file: uscita 1, perché app/api/agente/aggiungi/route.ts non è guardato da quella prova; coi due file che lei guarda (lib e rotta del modulo 12): uscita 0, torna rossa togliendo la correzione. aggiungi/route.ts lo guarda la prova nuova (rimessa della voce coi tre file: uscita 0). Nota: il 409 non distingue CONFLITTO da GIA_ATTIVA, come prima col 503."
+    },
+    {
+      "id": "R04-014",
+      "chiave": "api-backend|quando la coda della posta rifiuta l'email, gli amministratori ricevono due avvisi per la stessa email persa, e uno in più a ogni ripetizione di stripe",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-f checkout --quiet --detach 02ee30a9 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base 02ee30a9^ --file lib/email/client.ts,lib/stripe/webhook/posta-non-partita.ts --prove tests/unit/riparazione-r04-email-persa-una-campanella.test.ts --json"
+      },
+      "nota": "Parziale come dichiarato, cosa_resta onesto; rimessa uscita 0. Mutanti sulla prova nuova: chiave vecchia in posta-non-partita.ts:65 (3 rossi su 4), ramo posta spenta (~:140) con chiave vecchia (1 rosso), impronta che cambia a ogni chiamata (4 su 4), avviso di client.ts senza chiave (4 su 4), impronta solo sull account (rossa la controprova «due email diverse, due avvisi»). L impronta (account, oggetto, corpo, testo) è stabile sulle ripetizioni di Stripe (createdAt dal database, link di disiscrizione aggiunto dopo). Resta, verificato: notifyAdmins (lib/stripe/webhook/comune.ts:142) scarta il secondo avviso con la stessa chiave, quindi resta quello di client.ts senza numero né link dell ordine. 134 file verdi (629)."
+    },
+    {
+      "id": "R04-015",
+      "chiave": "api-backend|la pagina dello stato servizi smette di aspettare database e pagamenti dopo 3,5 secondi, ma le loro chiamate restano aperte",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-f checkout --quiet --detach 7a6d63de && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base 7a6d63de^ --file lib/health/checks.ts --prove tests/unit/riparazione-r04-stato-servizi-chiamate-chiuse.test.ts,tests/unit/riparazione-r06-salute-dei-servizi.test.ts --json"
+      },
+      "rimesse_aggiuntive": [
+        {
+          "prova": "R04-015-adattata",
+          "uscita": 0,
+          "comando": "git -C ../wt-f checkout --quiet --detach 7a6d63de && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base 7a6d63de^ --file lib/health/checks.ts --prove tests/unit/riparazione-r06-salute-dei-servizi.test.ts --json"
+        }
+      ],
+      "nota": "Mutanti in lib/health/checks.ts (segnale non collegato alla lettura, Stripe senza tempo massimo, Stripe coi ritentativi, timer non cancellato) tutti rossi. Fuori dalla prova: supabase-js vero contro un server locale muto → la lettura si interrompe e il collegamento si chiude; stripe 16.12 vero su server locale (timeout 300, maxNetworkRetries 0) → tempo scaduto dopo ~300 ms, una richiesta, collegamento chiuso. Prova comune adattata riparazione-r06-salute-dei-servizi.test.ts: una riga (il finto creaClientAnonimo ha anche .abortSignal()), verifiche identiche, non più debole; rimessa sulla sola lei uscita 0, torna rossa togliendo la correzione. 5 file su checks.ts verdi (21)."
+    },
+    {
+      "id": "R04-016",
+      "chiave": "api-backend|in sviluppo e nelle prove la partita iva salvata dal negozio risulta sempre non valida",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-f checkout --quiet --detach 6ee5fce7 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-f --base 4e07f06f^ --file lib/kyc/providers.ts --prove tests/unit/riparazione-r04-piva-nel-finto-verificatore.test.ts --json"
+      },
+      "nota": "Rimessa sulla voce intera (4e07f06f e 6ee5fce7): uscita 0. Il diff tocca solo la regola di MockKycProvider (lib/kyc/providers.ts:23); viesVatLookup (~:275-300) e la scelta in getKycProvider (:321-329) identiche alla base; con NODE_ENV=production si usa ManualReviewKycProvider con VIES. Mutanti (regola vecchia /^IT?\\d{11}$/; finto acceso in produzione) rossi. 9 file su kyc/providers verdi (80)."
     }
   ],
   "campione": {
     "R07": {
       "accettato": false,
-      "nota": "tutte le 9 voci hanno il giudizio pieno; il programma conta 7 reggono su 8 minori nel campione (R07-001 parziale, R07-006 parziale per la regola delle voci di sole prove)"
+      "nota": "tutte le voci hanno il giudizio pieno: 2 parziale, 7 regge"
     },
     "R08": {
       "accettato": true,
-      "nota": "tutte le 9 voci hanno il giudizio pieno, tutte reggono"
+      "nota": "tutte le voci hanno il giudizio pieno: 9 regge"
     },
     "R03": {
       "accettato": false,
-      "nota": "tutte le 16 voci hanno il giudizio pieno; 10 reggono, 3 parziali (R03-003, R03-008, R03-010), 3 non reggono per la regola delle prove comuni (R03-011, R03-012, R03-015)"
+      "nota": "tutte le voci hanno il giudizio pieno: 10 regge, 3 parziale, 3 non_regge"
+    },
+    "R01": {
+      "accettato": true,
+      "nota": "tutte le voci hanno il giudizio pieno: 8 regge, 1 rompe_altro, 1 parziale"
+    },
+    "R04": {
+      "accettato": true,
+      "nota": "tutte le voci hanno il giudizio pieno: 13 regge, 2 parziale"
     }
   },
   "nuovi_difetti_visti": [
@@ -692,6 +1118,76 @@
       "severita": "minore",
       "file": "app/api/cron/operational-alerts/route.ts:163",
       "descrizione": "Con 22 ordini fermi in NEW allo stesso created_at (20 «per domani» e 2 veri) la pagina 2 rilegge le stesse 20 righe, nuovi === 0 e la lettura si ferma: i 2 veri non suonano (route.ts:163-186). Improbabile ma possibile: ordini della stessa transazione condividono now(). Provato con una prova temporanea del revisore; le altre cinque letture riordinate da R03-014 non hanno prova."
+    },
+    {
+      "titolo": "Il tasto Annulla del pannello quantità e orari ha un bordo quasi invisibile",
+      "dimensione": "accessibilita-visiva",
+      "severita": "minore",
+      "file": "app/admin/prodotti-da-inserire/page.tsx:130",
+      "descrizione": "border-cream-300 su cream-100, circa 1,24:1 (commento di globals.css:71): sembra testo, non un bottone. Stesso difetto che R01-004 ha chiuso per le scelte."
+    },
+    {
+      "titolo": "Se la sessione scade mentre il cliente conferma la cassa, nome, indirizzo e telefono si perdono",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "app/checkout/page.tsx:1026",
+      "descrizione": "Alle righe 1026-1030 e 1181-1184 si va al login senza salvaLaBozzaPerAccesso: chi era entrato ma ha la sessione scaduta torna a un modulo vuoto (salvo quello che riempie il profilo), con fascia, codice sconto e metodo persi. Letto nel codice, non provato in un browser."
+    },
+    {
+      "titolo": "Salvare quantità e orari senza rete dà un avviso in inglese",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "app/admin/prodotti-da-inserire/page.tsx:72",
+      "descrizione": "La funzione salva di ModificaRisposte (:72-84) è una chiamata di rete semplice senza la traduzione aggiunta da R01-010: senza rete il messaggio dice «Failed to fetch»."
+    },
+    {
+      "titolo": "Il GPS che risponde tardi copre l indirizzo appena cercato",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "components/StoreLocationPicker.tsx:294",
+      "descrizione": "La risposta del GPS (:294-311) non controlla se nel frattempo è arrivata una mossa più recente: «Usa la mia posizione», poi una ricerca che risponde, poi il GPS (fino a 10 secondi) sposta il segnaposto già confermato sopra l indirizzo cercato. Letto nel codice, non fatto girare."
+    },
+    {
+      "titolo": "In contanti, col database giù la cassa dice «Prodotti non trovati»",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "app/api/orders/cod/route.ts:1090",
+      "descrizione": "Gemello di R04-006 sulla cassa in contanti: prodErr dà 404 (:1090-1091) e l errore delle varianti non si legge (~:1066). Il cliente legge che i prodotti non ci sono invece di «riprova»."
+    },
+    {
+      "titolo": "Il controllo del reso già aperto ignora un errore del database",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "app/api/returns/create/route.ts:265",
+      "descrizione": "La lettura dei resi già aperti (:265-272) ignora l errore: se cade, il controllo dei doppioni salta in silenzio. Stesso difetto di R04-003, fuori dalle righe del registro."
+    },
+    {
+      "titolo": "La nota degli esclusi dal recesso sul reso «consegna in ritardo» non parla del ritardo",
+      "dimensione": "privacy-legale",
+      "severita": "minore",
+      "file": "app/api/returns/create/route.ts:262",
+      "descrizione": "Dopo R04-002 il reso LATE sul pane prende la nota «se il cliente ci ha solo ripensato, il reso non è dovuto; per un difetto o un errore la garanzia vale sempre»: non nomina il ritardo, che è un diritto a sé (Codice del consumo, art. 61). Il forno può respingere un reso dovuto. Da far vedere al legale."
+    },
+    {
+      "titolo": "Un corpo troppo grande dà ancora «dati non validi» in 29 rotte",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "app/api/orders/cod/route.ts",
+      "descrizione": "Stessa classe di R04-007 su rotte che usano jsonRichiesta senza mai nominare CorpoTroppoGrande, fra cui auth/signin e signup, orders/cod, stripe/checkout, stripe/payout, gift-cards/checkout, chat/messages, contact, consent, admin/products, admin/cod-incasso-dichiarato: un corpo oltre il tetto risponde «dati non validi» invece di 413. Elenco completo nel log del revisore qa-q4c."
+    },
+    {
+      "titolo": "Nella ricerca utenti un termine fatto solo di jolly elenca ancora tutti",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "lib/admin/elenco-utenti.ts:232",
+      "descrizione": "La guardia guarda solo l asterisco: «*%», «%%», «__» e «\\\\» diventano %__%, che trova chiunque abbia un valore di almeno 2 caratteri, fino al tetto. C era già alla base per %%. La guardia dovrebbe coprire [*%_\\\\\\s]."
+    },
+    {
+      "titolo": "«Ordina le foto» può cancellare le foto aggiunte durante l attesa",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "components/seller/ProductForm.tsx:933",
+      "descrizione": "Le foto sono prese all avvio della chiamata (:933-937): quelle aggiunte o tolte mentre l AI lavora vengono sovrascritte da setImageUrls(reordered). C era già prima di R04-009."
     }
   ]
 }
