@@ -37,3 +37,18 @@
 2026-12-12 00:51 · G01 · FINITA punta 792c85b1 (codice 2efd55f) · 1 riparato su 1, tocca solo i 3 file della scheda + la sua prova · verify verde · 21,40 $ · domanda per Nicola sui testi leciti rari, 1 grave nuovo (controllo-della-scheda.ts:164) · K11 aperto (session_015BmpnYQjUkyQXAyLQX9PSc) con due lenti
 2026-12-12 00:55 · K10 · R06 collaudato, verdetto 0d87bac8, valida-collaudo ✅ · 7 reggono, 1 parziale (007 sole prove), revert puliti · K10 resta aperto per R05 e R09
 2026-12-12 00:58 · K11 · G01-001 rompe_altro (verdetto 9d3d5e11): voce chiusa ma rompe slot leciti, tabaccherie, nome attaccato · 2 gravi nuovi per Nicola · giro di correzione a G01 sulle 3 rotture
+2026-12-12 00:59 · R01 · in lavoro · guardia ✅ · referto ⏳ 11 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R02 · in lavoro FINITA · guardia ✅ · referto 🔴 10 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R03 · in lavoro FINITA · guardia ✅ · referto ✅ 16 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R04 · in lavoro · guardia ✅ · referto ⏳ 16 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R05 · in lavoro · guardia ✅ · referto ⏳ 11 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R06 · in lavoro FINITA · guardia ✅ · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R07 · in lavoro FINITA · guardia 🔴 · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R08 · in lavoro FINITA · guardia ✅ · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R09 · in lavoro FINITA · guardia ✅ · referto 🔴 15 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R10 · in lavoro FINITA · guardia ✅ · referto ✅ 9 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R11 · in lavoro FINITA · guardia ✅ · referto ✅ 14 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · K08 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-12 00:59 · K09 · ramo non ancora spinto · guardia – · collaudo – · nessuna
+2026-12-12 00:59 · K10 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-12 00:59 · onda 1 · prova-unione ✅
