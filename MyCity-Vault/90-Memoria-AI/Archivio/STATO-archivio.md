@@ -15,54 +15,97 @@ stesso ordine. Lo stato vivo continua in `STATO.md`.
 
 ---
 
-> 🔧 **22/8 20:25 — Lotto 49. Il metro sotto-contava di un terzo, e la macchina lo sapeva.**
+> 🧭 **1/9 10:35 — Giro di perlustrazione: quinta foto identica, un buco in più nella CI.** Richiesta tua: «fai un giro».
 >
-> **In parole semplici.** Alcuni strumenti con cui la macchina si misura non potevano bocciare
-> nessuno. Uno contava nove errori e ne vedeva sei. Un altro promuoveva tutti e centoventi i
-> mansionari. Adesso possono dire di no, e infatti lo dicono.
+> **In parole semplici.** Il sensore automatico ha rifatto la lettura diretta poco prima di questo
+> passaggio (10:20-10:27): stesso quadro esatto delle 08:30. 1 negozio vero, 1 ordine mai pagato,
+> 0 clienti nuovi, 5 prodotti, sito ancora HTTP 503 (215 giri ciechi consecutivi). Stallo North
+> Star fermo a **69 giorni**. Il "clienti 7→8" che ha fatto scattare il giro pieno è lo stesso
+> cliente del 21/8 già spiegato nei passaggi precedenti — baseline indietro, non crescita vera.
 >
-> **Cosa cambia per te.** I numeri che leggi nella Cabina sull'apprendimento erano gonfiati: nove
-> esperimenti risultavano «misurati» senza essere mai partiti. Adesso dicono il vero. E il metro dei
-> mansionari, che ti diceva «120 su 120 a posto», ora te ne segnala 82 da sistemare.
+> **L'unica cosa nuova.** La PR #860 (ieri "in corso") ora risulta rossa anche lei: sono **6 PR
+> aperte, tutte e 6 rosse**, tutte "colpa loro" (il guasto è nato sullo stesso ramo, non ereditato
+> da main). Nessuna delle sei sblocca il primo ordine pagato, quindi il gate North-Star vieta di
+> aprirle in questo passaggio: lo segno come rischio, non come azione nuova.
 >
-> **Cosa devi fare.** Guardare la richiesta di unione e decidere se va bene. Nient'altro: nessuna
-> azione sul mondo reale, nessuna spesa, nessun messaggio a nessuno.
+> **Cosa ho fatto io in questo passaggio.** Solo verifica. `coerenza-fatti.mjs` è pulito, 0 copie
+> vecchie. Nessuna carta nuova in coda.
 >
-> **Cosa non ho verificato.** Quante altre prove siano scritte sulla presenza del difetto invece che
-> sulla capacità di riconoscerlo. Per contarle serve prima un guardiano che le sappia vedere, e non
-> c'è. E il typecheck del Pannello qui non gira: manca l'installazione delle librerie.
+> **In coda restano le stesse quattro carte.** #154 e #155: dominio e chiavi Vercel. #182:
+> pagamenti di Pane Quotidiano. #184: migrazioni del database. #185: scadenza del 29/8.
 >
-> ---
+> **Il letargo resta in RISPARMIO** (quota AI al 51%, salute macchina 4 su 100). Niente contenuti
+> pesanti. Niente esperimenti nuovi. Niente radiografia completa. Solo il nucleo vitale.
 >
-> Malattia del lotto: **un metro che non può fallire**. Quattro corsie in parallelo più il lavoro
-> dell'AD, ognuna coi suoi file, nessuna autorizzata a toccare i registri condivisi.
+> **Cosa non ho verificato.** Quattro cose, punto per punto.
+> - Le quattro voci della scadenza del 29/8.
+> - Il sito aperto in un browser vero (ho solo lo stato HTTP dal sensore).
+> - Lo stato Stripe specifico di Pane Quotidiano (riporto la baseline del 24/8).
+> - Consegne, carrelli e recensioni con query dirette: non le ho rifatte in questo passaggio.
 >
-> **Il caso che dà il nome al lotto.** Nel registro degli esperimenti nove schede su dieci dicevano
-> «misurato». La loro stessa nota diceva un'altra cosa: che il cancello non era mai partito. Cioè il
-> volano contava come imparate delle cose mai successe. Esempio vero: EXP-004 diceva «misurato» e
-> sotto scriveva «il post non è mai stato pubblicato».
->
-> **La regola per riconoscerli c'è dal 15 agosto, e ha una casa sola.** Ma il programma che doveva
-> contarli non la chiamava: se n'era scritta una copia in casa propria. Le due non erano d'accordo.
-> La copia ne vedeva **sei**, la casa unica **nove**. Tre esperimenti erano invisibili proprio al metro
-> che doveva contarli. E il metro stampava un numero preciso: è così che un errore del genere
-> sopravvive. La copia privata è stata cancellata, non corretta.
->
-> **Il secondo giro ha trovato il buco vero, e non era nel difetto.** I nove li avevo corretti a mano.
-> Il correttore non lo chiamava nessuno nella macchina viva. Riparare la porta a mano e lasciare
-> aperta quella automatica è il modo più sicuro di far tornare un difetto da solo. Adesso il guardiano
-> degli esperimenti corregge da sé, e **dichiara** quali etichette ha corretto.
->
-> **Il metro dei mansionari, prima, promuoveva tutti: 120 su 120.** Contava quattro titoli che il
-> modello di partenza garantisce per costruzione. Adesso ne passano **38**. Gli 82 bocciati non sono
-> peggiorati stanotte: erano così, e nessuno li poteva vedere.
->
-> **Due difetti nuovi, nati guardando.** ① Ci sono prove verdi **solo finché il difetto c'è**:
-> pretendono che la bugia sia ancora sul disco. Curarla le fa diventare rosse. Il banco puniva chi
-> guarisce. Le tre trovate sono riscritte. ② Il timbro che marca ogni misura scriveva «ho guardato zero
-> cose» su chi non dichiarava quanto aveva guardato. La difesa che impedisce a una sessione cieca di
-> calpestare i numeri veri del server confronta proprio quel numero: confrontava zeri.
+> Briefing completo: [[Briefing/2026-09-01]].
 
+---
+
+> 🧭 **1/9 08:30 — Giro di perlustrazione: quarta foto identica, e un buco di apprendimento chiuso.** Richiesta tua: «fai un giro».
+>
+> **In parole semplici.** Ho riverificato tutto dal vivo di nuovo. Query SQL dirette su ordini,
+> clienti e prodotti. Novità di questo passaggio: ho controllato anche il fascicolo Stripe di Pane
+> Quotidiano riga per riga, non solo il balance generico. Il quadro è identico a quello delle
+> 06:55: 1 negozio vero, 1 ordine mai pagato, 0 clienti nuovi, 5 prodotti, sito ancora HTTP 503.
+> Stallo North Star fermo a **69 giorni**.
+>
+> **L'unica cosa nuova.** C'è un cancello che controlla se ogni reparto chiude il ciclo
+> osserva→impara. Ha trovato un buco: `@intelligence` aveva fatto un lavoro vero stamattina, alle
+> 07:15, un monitoraggio radar. Ma il suo quaderno non aveva la riga ESITO. Era fermo da 11 giorni.
+> L'ho registrata con `node cervello/chiusura-loop.mjs registra intelligence …`. Il gate ora è
+> pulito: 0 inadempienti.
+>
+> **Cosa ho fatto io in questo passaggio.** Solo verifica, più questa singola riscrittura. Nessuna
+> carta nuova: valgono ancora il gate North-Star e il letargo RISPARMIO. In coda restano quattro
+> carte, esattamente come le ho lasciate alle 06:55. #154 e #155 sono dominio e chiavi Vercel.
+> #182 è il pagamento di Pane Quotidiano. #184 sono le migrazioni del database. #185 è la
+> scadenza del 29/8.
+>
+> **Cosa non ho verificato.** Le stesse cose non verificate alle 06:55. Non ho controllato punto
+> per punto le quattro cose della scadenza del 29/8. Non ho aperto il sito in un browser vero:
+> ho solo lo stato HTTP. Non ho rifatto query dirette su consegne, carrelli e recensioni — nessun
+> segnale che siano cambiati, ma non è una misura fresca di questo passaggio.
+>
+> Briefing completo: [[Briefing/2026-09-01]].
+
+---
+
+> 🧭 **1/9 06:55 — Giro di perlustrazione: terza foto identica, nessun numero cambiato.** Richiesta tua: «fai un giro».
+>
+> **In parole semplici.** Ho riverificato tutto dal vivo con query dirette sul database: stessa
+> foto esatta del passaggio delle 22:50 di ieri sera. 1 negozio vero, 1 ordine mai pagato, 0 clienti
+> nuovi, 5 prodotti, sito pubblico ancora giù. Stallo North Star: **69 giorni**.
+>
+> **La cosa buona di oggi arriva dal piano del mattino, non da questo passaggio.** Alle 06:25 la
+> macchina ha trovato la causa precisa del sito giù. Il dominio `mycity-marketplace.com` punta
+> ancora ai vecchi server Render. Render non è più pagato. Su Vercel mancano anche almeno due
+> variabili. Una è `SUPABASE_SERVICE_ROLE_KEY`: senza questa chiave, un pagamento Stripe riuscito
+> non diventa mai un ordine. L'altra è `NEXT_PUBLIC_APP_URL`. Il sito su Vercel, preso da solo,
+> funziona.
+>
+> **Cosa ho fatto io in questo passaggio.** Solo verifica e consolidamento memoria. Il letargo è in
+> RISPARMIO e il gate North-Star è attivo: nessuna carta nuova, nessuna ricerca esterna. Ho
+> aggiornato `OKR-Squadra.md`: lo stallo è salito da 68 a 69 giorni. Ho anche tolto la data della
+> pausa concordata, perché si conclude proprio oggi. Ho verificato la coerenza dei fatti: memoria
+> coerente, 0 copie vecchie.
+>
+> **Una scoperta utile, non mia.** Un processo concorrente ha aggiornato il radar stamattina. Ha
+> trovato un bando nuovo del Comune: 400.000€ per la raccolta differenziata, aperto dal 31/8 al
+> 23/10. Le spese ammesse toccano proprio quello che fa un panificio come Pane Quotidiano. Resta
+> 🟢, solo una nota da girare al fornaio: non avvicina il primo ordine pagato, quindi non l'ho
+> accodata come azione.
+>
+> **Cosa non ho verificato.** Lo stato Stripe specifico di Pane Quotidiano (riporto ancora la
+> baseline del 24/8). Le quattro cose della scadenza del 29/8 (card #185), punto per punto. Il
+> radar l'ho solo riletto, non condotto io in prima persona in questo passaggio.
+>
+> Briefing completo: [[Briefing/2026-09-01]].
 
 > ✅ **20/8 12:27 — Nicola ha unito tutte e due le richieste.** `mycity#227` (le cento riparazioni, 10 commit) e `ad-mycity#777` (registro, referto, coda). La carta **#132 e' chiusa**. Il marketplace si pubblica da solo a ogni unione su `main` (`autoDeploy: true` in `render.yaml`): il codice nuovo e' **gia' in produzione**.
 >
