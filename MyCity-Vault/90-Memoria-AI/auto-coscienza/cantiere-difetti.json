@@ -35069,26 +35069,47 @@
       "id": "AR-1519",
       "nato_come": "scoperta",
       "nato_da": "le unioni di NicolaeRotaru/ad-mycity#1389 (07:47) e #1391 (07:49) del 12/12/2026, tutte e due con una scheda AR-1515",
-      "titolo": "Con due schede dello stesso numero su main, il guardiano dei numeri confronta solo l’ultima e blocca la richiesta che ripara il doppione",
+      "titolo": "Con due schede dello stesso numero su main, due guardiani scambiano la cura del doppione per un errore e la bloccano",
       "gravita": "medio",
       "stato": "chiuso",
       "nato": "2026-12-12 08:05",
-      "origine": "lancio di node cervello/prossimo-ar.mjs --controlla sul ramo della cura, 12/12/2026 08:00: dopo aver rinumerato la seconda AR-1515 in AR-1518, il guardiano diceva ancora «AR-1515 racconta due difetti diversi qui e su main»",
-      "dove": "cervello/prossimo-ar.mjs, funzione sovrascritte(): la mappa id → scheda di main teneva una sola scheda per numero, l’ultima letta",
-      "descrizione": "Quando su main ci sono due schede con lo stesso numero, la mappa ne tiene solo l’ultima. La richiesta che ripara il doppione tiene la prima e dà un numero nuovo alla seconda: confrontata con l’ultima, la prima sembra una storia diversa, e il guardiano esce 1 dicendo «sovrascritta». Cioè blocca proprio la cura, e il doppione resta su main.",
+      "origine": "lancio di node cervello/prossimo-ar.mjs --controlla sul ramo della cura, 12/12/2026 08:00; il caso di forma-json.mjs l’ha trovato il collaudo indipendente della cura, 12/12/2026 08:20",
+      "dove": "cervello/prossimo-ar.mjs, sovrascritte(): la mappa id → scheda di main teneva una sola scheda per numero; cervello/forma-json.mjs, rimescolati(): la fila dei numeri di prima conteneva AR-1515 due volte",
+      "descrizione": "Quando su main ci sono due schede con lo stesso numero, la cura ne tiene una e dà un numero nuovo all’altra. Due guardiani la scambiavano per un errore. Il guardiano dei numeri teneva solo l’ultima scheda di main: confrontata con quella, la prima sembrava una storia diversa, e usciva 1 dicendo «sovrascritta». Il guardiano della forma dei JSON contava AR-1515 due volte nella fila di prima e una in quella di dopo, e diceva «elenco riordinato». Tutti e due bloccavano proprio la cura, e il doppione restava su main.",
       "impatto": "Senza il ritocco, la cura del doppione AR-1515 non poteva passare il cancello, e su main restava rossa la prova «sul cantiere VERO non ci sono numeri usati due volte» per ogni richiesta nuova.",
-      "causa_radice": "La funzione supponeva che su main un numero indicasse una scheda sola; il doppione su main lo segnala già duplicati(), ma la funzione che confronta le due copie non lo prevedeva.",
-      "fix_proposto": "Tenere tutte le schede di main con quel numero: una scheda locale è persa solo se discorda da tutte.",
+      "causa_radice": "I due guardiani supponevano che su main un numero indicasse una scheda sola. Il doppione su main lo segnala già duplicati(), ma le funzioni che confrontano le due copie non lo prevedevano.",
+      "fix_proposto": "sovrascritte(): una scheda locale è persa solo se discorda da tutte le schede di main con quel numero. rimescolati(): ogni identità si conta una volta sola, alla prima posizione.",
       "dimensione": "guardiani-e-guardrail",
       "verifica": {
-        "comando": "node --test cervello/test/prossimo-ar.test.mjs",
-        "nota": "La prova «con due schede dello stesso numero su main, la cura del doppione non è una sovrascrittura» è rossa con la funzione di origin/main (16 su 17) e verde con il ritocco (17 su 17). Misurata il 2026-12-12 08:00. Copre anche l’ordine inverso e il caso di una terza storia, che resta persa."
+        "comando": "node --test cervello/test/prossimo-ar.test.mjs cervello/test/il-guardiano-della-forma-guardava-solo-l-indentazione.test.mjs",
+        "nota": "Due prove nuove. «con due schede dello stesso numero su main, la cura del doppione non è una sovrascrittura»: rossa con la sovrascritte() di origin/main (16 su 17), verde con il ritocco (17 su 17). «la cura di un numero doppio non e’ un elenco riordinato»: rossa con la forma-json.mjs di origin/main (10 su 11), verde con il ritocco (11 su 11). Misurate il 2026-12-12 08:40. Il collaudo ha ucciso 10 mutanti su 10 della sovrascritte()."
       },
       "impatto_crescita": "indiretto: tiene aperto il cancello delle richieste della macchina; nessun effetto diretto sugli incassi",
-      "chiuso_il": "2026-12-12 08:10",
-      "chiuso_come": "corretto dall’AD sul ramo claude/affectionate-ride-uur7n2: sovrascritte() confronta ogni scheda locale con tutte le schede di main che hanno quel numero",
+      "chiuso_il": "2026-12-12 08:40",
+      "chiuso_come": "corretto dall’AD sul ramo claude/numero-doppio-179705869022866: sovrascritte() confronta ogni scheda locale con tutte le schede di main che hanno quel numero; rimescolati() conta ogni identità una volta sola. Il mutante AR-538 di cervello/mutanti.json, che cercava la riga tolta, ora punta alla riga nuova e muore (2 prove rosse).",
       "malattia": "non-pattern-izzabile",
       "malattia_perche": "La forma è una supposizione dentro una funzione (un numero indica una scheda sola), non una riga riconoscibile: un pattern per riga sarebbe una finzione. La difesa è la prova con il caso vero del doppione."
+    },
+    {
+      "id": "AR-1520",
+      "nato_come": "scoperta",
+      "nato_da": "collaudo indipendente della cura del numero doppio AR-1515, 12/12/2026 08:20",
+      "titolo": "Una cura del doppione che cancella la seconda scheda invece di rinumerarla passa tutti i guardiani",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-12 08:40",
+      "origine": "variante scomoda del collaudo: una copia del cantiere con la seconda AR-1515 tolta, invece che rinumerata. prossimo-ar.mjs --controlla esce 0, e anche cantiere-integrita.mjs esce 0",
+      "dove": "cervello/cantiere-integrita.mjs, idsSpariti(): confronta insiemi di numeri, quindi un numero che su main compare due volte e sul ramo una volta sola non risulta sparito",
+      "descrizione": "Se su main lo stesso numero racconta due difetti, chi ripara il doppione può tenerne uno e togliere l’altro. Nessun guardiano se ne accorge: la storia tolta sparisce dal cantiere senza traccia. Il buco c’era già prima della cura: il guardiano dei numeri di prima non lo vedeva, e in più dava rosso anche sulla cura giusta.",
+      "impatto": "Un difetto della macchina può uscire dal cantiere senza essere riparato: il conto dei difetti aperti scende senza motivo.",
+      "causa_radice": "Il controllo delle schede sparite confronta numeri, non storie: due storie sotto lo stesso numero contano come una.",
+      "fix_proposto": "In idsSpariti(), contare quante volte compare ogni numero su main e sul ramo, oppure confrontare le coppie numero + titolo + data di nascita: una storia di main che non si ritrova sul ramo, sotto nessun numero, è sparita.",
+      "dimensione": "guardiani-e-guardrail",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Come mostrarlo oggi: in una copia, togliere da cantiere-difetti.json una delle due schede di un numero doppio di main e lanciare node cervello/cantiere-integrita.mjs: esce 0. La prova che gira va scritta con la riparazione."
+      },
+      "impatto_crescita": "indiretto: un difetto tolto senza riparazione falsa il conto del cantiere; nessun effetto diretto sugli incassi"
     }
   ],
   "meta": {

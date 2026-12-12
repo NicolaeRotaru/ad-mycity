@@ -1949,7 +1949,7 @@
    "lezione": "L-2026-0804-554",
    "nome": "il guardiano torna a guardare dentro una copia sola: la scheda sovrascritta ripassa muta",
    "file": "cervello/prossimo-ar.mjs",
-   "cerca": "    if (natoDiverso && titoloDiverso) perse.push({ id: mio.id, qui: String(mio.titolo), suMain: String(loro.titolo) });",
+   "cerca": "      perse.push({ id: mio.id, qui: String(mio.titolo), suMain: loro.map((l) => String(l.titolo)).join(\" · \") });",
    "sostituisci": "",
    "test": "cervello/test/prossimo-ar.test.mjs"
   },
