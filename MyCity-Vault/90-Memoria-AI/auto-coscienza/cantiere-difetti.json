@@ -34617,6 +34617,48 @@
         "nota": "Comando che la mostra oggi: ln -s /home/user/ad-mycity /tmp/x && echo '{\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Agent\",\"tool_input\":{\"subagent_type\":\"tech\",\"description\":\"prova\"}}' | MYCITY_MEMORIA_ROOT=$(mktemp -d) node /tmp/x/cervello/pre-scrittura.mjs --hook : esce 0 e non scrive nessuna riga. La prova va scritta con la riparazione."
       },
       "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1516",
+      "nato_come": "scoperta",
+      "nato_da": "collaudo breve dei fili dell'Ufficio, 12/12/2026 (sessione dell'AD, commit 255550966)",
+      "titolo": "Quando le fonti non si leggono, l'Ufficio scrive «Mai usato» e «nessuna traccia» per tutti i senior",
+      "gravita": "medio",
+      "stato": "aperto",
+      "nato": "2026-12-12 01:40",
+      "origine": "collaudo breve del 12/12/2026: Pannello vero con un token GitHub finto, tutte le letture del vault in errore 401",
+      "dove": "pannello/src/lib/ufficio/stato.ts (scheda dei senior, stato «mai») e la riga «Le ultime 21 mosse vere, dal registro e dal cartellino» in pannello/src/components/ufficio/Ufficio.tsx",
+      "descrizione": "Con registro, cartellino, lavori e quaderni illeggibili, la scheda dell'AD dice «Mai usato» e «Ultima mossa: mai · nessuna traccia», e la pianta segna tutti come mai usati. In alto compare «non leggo: sala, lavori, quaderni, cartellino», ma le schede affermano lo stesso un negativo che non hanno misurato. La riga in basso dice «dal registro e dal cartellino» anche quando il cartellino non si legge.",
+      "impatto": "Se GitHub non risponde o il token scade, Nicola vede l'intera squadra «mai usata» invece di «non so». È lo stesso errore tolto dai fili il 12/12 (Nicola, «Togli la frase»), su altri campi.",
+      "causa_radice": "Lo stato «mai» si ricava dall'assenza di segnali, senza chiedere se le fonti dei segnali sono state lette.",
+      "fix_proposto": "Con fonti spente, le schede dicono «non so» (o tacciono) invece di «mai»; la riga delle mosse nomina solo le fonti lette. Prova: calcolaUfficio con sala, lavori e quaderni nulli non deve dare stato «mai» a nessuno.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Comando che lo mostra oggi: avviare pannello/ con OBSIDIAN_REPO_OWNER, OBSIDIAN_REPO e un OBSIDIAN_TOKEN finti, aprire /ufficio, scegliere l'AD: la scheda dice «Mai usato». Schermata del collaudo: /tmp/claude-0/s/896218518540/scratchpad/shots/gh-auth-AD.png (cartella temporanea della sessione). La prova automatica va scritta con la riparazione."
+      },
+      "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1517",
+      "nato_come": "scoperta",
+      "nato_da": "collaudo breve dei fili dell'Ufficio, 12/12/2026 (sessione dell'AD, commit 255550966)",
+      "titolo": "La rotta dell'Ufficio non ha prove: si può rompere il «cartellino non letto» e restano tutte verdi",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-12 01:40",
+      "origine": "collaudo breve del 12/12/2026: tre mutazioni sulla rotta rimaste verdi",
+      "dove": "pannello/src/app/api/ufficio/route.ts (cartellinoLetto, salaLetta, il catch della lettura del cartellino)",
+      "descrizione": "Le regole sono provate in stato.ts (letturaRiuscita, fili null), ma il collegamento nella rotta no. Il collaudatore ha messo cartellinoLetto = true fisso, ha tolto il passaggio a calcolaUfficio e ha trattato l'errore come «assente»: le prove sono rimaste verdi tutte e tre le volte.",
+      "impatto": "Oggi la rotta fa giusto: provata col server di sviluppo vero e un finto GitHub (cartellino 503, 401, troppo grande, errore di rete: fili null). Una modifica distratta riporterebbe i fili contati a metà senza un rosso.",
+      "causa_radice": "La rotta legge GitHub e Supabase: nessuna prova la chiama con letture finte.",
+      "fix_proposto": "Una prova che chiama GET con readVaultFileEsito finto («github-giu» per il cartellino, poi per la SALA) e controlla fili === null e fonti.cartellino === false.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Comando che lo mostra oggi: in route.ts mettere const cartellinoLetto = true; e lanciare node cervello/test-pannello.mjs: resta verde. La prova va scritta con la riparazione."
+      },
+      "impatto_crescita": "nessuno diretto"
     }
   ],
   "meta": {

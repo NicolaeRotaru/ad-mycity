@@ -204,6 +204,11 @@ export function calcolaUfficio(input: {
   adesso: number;
   /** false se la lettura del cartellino è fallita: allora i fili non si calcolano. Assente = letto. */
   cartellinoLetto?: boolean;
+  /**
+   * false se il registro (SALA) non si legge mentre il cartellino sì: `sala` porta solo le righe del cartellino, e i fili
+   * sarebbero a metà (collaudo del 12/12: la porta gemella di quella del cartellino).
+   */
+  salaLetta?: boolean;
 }): Ufficio {
   const { roster, aIso, adesso } = input;
   const rosterSet = new Set(roster);
@@ -355,7 +360,7 @@ export function calcolaUfficio(input: {
     registro: { righe: (input.sala ?? []).filter((r) => !eAffido(r.tipo)).length, perChi, ultima: ultimaSala?.iso ?? null },
     eventi: mosse,
     fili:
-      input.sala == null || input.cartellinoLetto === false
+      input.sala == null || input.cartellinoLetto === false || input.salaLetta === false
         ? null
         : Object.fromEntries(
             [...fili].map(([chi, miei]) => [

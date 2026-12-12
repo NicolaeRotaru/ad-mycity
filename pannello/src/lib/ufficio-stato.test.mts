@@ -414,6 +414,11 @@ test("la scheda scrive solo gli elenchi pieni, e con il registro o il cartellino
   assert.deepEqual(sezioniFili(filiDi(cieco.fili, "AD")), []);
   assert.deepEqual(colleghiInPianta(filiDi(cieco.fili, "AD")), [], "e la pianta non disegna fili");
 
+  // Registro non letto e cartellino sì: le righe sono solo quelle del cartellino, e i fili sarebbero a metà.
+  const salaCieca = calcolaUfficio({ roster, sala: affidi, lavori: [], quaderni: [], aIso, adesso, salaLetta: false });
+  assert.equal(salaCieca.fili, null, "con il registro non letto i fili non si calcolano");
+  assert.deepEqual(sezioniFili(filiDi(salaCieca.fili, "AD")), []);
+
   // Né registro né cartellino: stesso silenzio.
   const spento = calcolaUfficio({ roster, sala: null, lavori: [], quaderni: [], aIso, adesso });
   assert.equal(spento.fili, null);

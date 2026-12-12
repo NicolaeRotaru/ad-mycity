@@ -84,6 +84,7 @@ export async function GET(req: NextRequest) {
     aIso: vaultToIso,
     adesso,
     cartellinoLetto,
+    salaLetta: salaRaw != null,
   });
   // Il battito dei 60 giorni (9/12/2026): le stesse fonti, contate per giorno. Registro e cartellino sono già qui, gli
   // esiti per giorno li scrive chiusura-loop.mjs nello stesso file dei quaderni; i lavori sono quelli dei 60 giorni.
