@@ -56,6 +56,7 @@ L'AD le ha prese per non fermare il lavoro. Nicola può cambiarle con una parola
 - Bocciato, 2026-12-12 00:26: un secondo collaudo ha trovato un'altra strada per lo stesso difetto grave. Se la lettura dei ritocchi cade per un attimo, la pagina crede il ritocco spento, e un clic rifà tutto il sito.
 - Riparato, 2026-12-12 00:55: l'AD ha corretto il grave e due minori. Adesso un guasto mostra «Riprova», e il messaggio parla del pezzo, non del sito. Cinque prove nuove lo controllano. Il secondo collaudo può ripartire sul commit `34b30d2`.
 - Promosso, 2026-12-12 01:10: il secondo collaudo regge. Ha trovato solo una cosa piccola. Dopo un guasto nostro sul ritocco, il pulsante diceva «Riprova», ma riprovare non serve. Corretta alle 01:20 nel commit `3231133`, con la sua prova. Ora la modifica aspetta solo l'unione di Nicola.
+- Entrato, 2026-12-12 07:55: la sessione delle richieste ha unito il sito, come Nicola le aveva chiesto alle 07:43. La memoria è entrata alle 07:56. Restano a Nicola la migrazione `999zu` e un «Rifai» vero.
 
 ---
 Dettagli tecnici: sessione del lavoro `session_015BmpnY56mf8sn4n43cv9ZF` · costruttore `lib/agenzia/sito-finito/costruisci.ts` (striscia con almeno 4 foto, `latoDisegnato` su foto[2]) · foto da `store_media` in `leggi.ts`.
