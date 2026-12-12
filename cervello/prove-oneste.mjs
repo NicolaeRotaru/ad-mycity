@@ -149,7 +149,12 @@ export function testoDaMisurare(d, run = git, storia = null, allora = null) {
 /** Dove sta la scelta che manca: la si nomina, così chi legge l'uscita la trova senza cercarla. */
 const SCELTA_DI_NICOLA =
   "Cosa debba dire il guardiano quando le prove a pattern sono finite lo sceglie Nicola: LAVORO-APERTO.md, sezione «La macchina», voce «Il cancello torna a misurare»";
-const ULTIMA_PROVA = `Chiuderla o cambiarla in un comando lascia il guardiano senza niente da misurare, e il cancello esce 2 su ogni richiesta. ${SCELTA_DI_NICOLA}.`;
+/** Cosa succede chiudendo le ultime prove a pattern: al singolare per una, al plurale per più. */
+function ultimeProve(n) {
+  const la = n === 1 ? "Chiuderla o cambiarla" : "Chiuderle o cambiarle";
+  return `${la} in un comando lascia il guardiano senza niente da misurare, e il cancello esce 2 su ogni richiesta. ${SCELTA_DI_NICOLA}.`;
+}
+const conta = (n, una, tante) => `${n} ${n === 1 ? una : tante}`;
 
 /**
  * Il consiglio quando il verdetto è cieco, scelto dalla causa MISURATA (AR-1515, collaudo del 12/12).
@@ -163,18 +168,35 @@ export function consiglioDelCieco({ controllate = 0, intera = false, ciechi = []
   if (controllate === 0) {
     return `Non c'è nessuna prova a pattern aperta, quindi non c'è niente da misurare: né un fetch né una prova comportamentale cambiano questa uscita. ${SCELTA_DI_NICOLA}.`;
   }
-  if (!intera) return "Per misurare davvero: git fetch --unshallow.";
+  if (!intera) return "La storia di git qui è tagliata: per misurare serve quella intera (git fetch --unshallow, o fetch-depth: 0 nel checkout).";
   const nascita = ciechi.filter((c) => c.causa === "nascita").length;
   const file = ciechi.length - nascita;
   const frasi = ["La storia è intera, quindi un fetch non aiuta."];
-  if (nascita) frasi.push(`${nascita} schede non hanno una nascita leggibile: il campo «nato» vuole la forma "AAAA-MM-GG HH:MM".`);
+  if (nascita) {
+    frasi.push(`${conta(nascita, "scheda non ha", "schede non hanno")} una nascita leggibile: il campo «nato» vuole una data vera nella forma "AAAA-MM-GG HH:MM".`);
+  }
   if (file) {
     frasi.push(
-      `${file} prove puntano a un file che alla nascita della scheda non c'era, e la storia del cantiere non dice dove guardavano quel giorno. Si curano con una prova comportamentale, {"comando": …}.`,
+      `${conta(file, "prova punta", "prove puntano")} a un file che alla nascita della scheda non c'era, e la storia del cantiere non dice dove guardava quel giorno. Si cura con una prova comportamentale, {"comando": …}.`,
     );
-    if (file === controllate) frasi.push(`Attenzione: sono tutte le prove a pattern aperte. ${ULTIMA_PROVA}`);
+    if (file === controllate) frasi.push(`Attenzione: ${file === 1 ? "è l'unica prova a pattern aperta" : "sono tutte le prove a pattern aperte"}. ${ultimeProve(file)}`);
   }
   return frasi.join(" ");
+}
+
+/**
+ * L'avviso prima di chiudere (AR-1515, collaudi del 12/12). Se chiudere UNA delle prove misurate basta a rendere
+ * cieco il guardiano, lo si dice qui, col verde e col rosso: è l'uscita che legge chi sta per chiuderla.
+ * Prima guardava solo «una prova controllata»: con una misurata e una cieca (50%) taceva, e chiudendo la misurata
+ * il cancello andava a 2. La regola è quella del verdetto (verdettoCopertura): nessuna soglia ripetuta a mano.
+ */
+export function avvisoPrimaDiChiudere({ controllate = 0, misurate = [] } = {}) {
+  if (!misurate.length) return "";
+  const dopo = verdettoCopertura({ controllate: controllate - 1, misurate: misurate.length - 1, violazioni: 0 });
+  if (dopo.esito !== "cieco") return "";
+  if (controllate === 1) return `${misurate[0]} è l'ultima prova a pattern aperta. ${ultimeProve(1)}`;
+  const quali = misurate.length === 1 ? `${misurate[0]} è l'unica prova misurata` : `${misurate.join(", ")} sono le sole prove misurate`;
+  return `${quali} su ${controllate}: chiuderne una o cambiarla in un comando lascia il guardiano sotto la metà, e il cancello esce 2 su ogni richiesta. ${SCELTA_DI_NICOLA}.`;
 }
 
 function main() {
@@ -260,11 +282,12 @@ function main() {
     for (const x of spostate.slice(0, 5)) console.log(`  · ${x.d.id}: ${x.d.verifica.file} → misurata su ${x.file}`);
     if (spostate.length > 5) console.log(`  · …e altre ${spostate.length - 5}`);
   }
-  if (!storia.intera) {
+  if (!storia.intera && controllate > 0) {
+    // Con zero prove la storia non c'entra: dirlo farebbe cercare la cura in un fetch (AR-1515, collaudo del 12/12).
     // AR-419: dirlo UNA volta, in cima all'elenco dei ciechi, invece di lasciare che ogni riga
     // suggerisca «file nato dopo». Il motivo cambia cosa deve fare chi legge.
     console.log(`\n⚪ NESSUNA prova è ricostruibile in questa sessione — ${storia.motivo}.`);
-    console.log(`   Non è che i file siano nati dopo: è che il passato non c'è. Per misurare: git fetch --unshallow.`);
+    console.log(`   Non è che i file siano nati dopo: è che il passato non c'è.`);
   }
   if (ciechi.length) {
     console.log(`\n👁️  ${ciechi.length} non misurabili (file nato dopo, o storia non ricostruibile): non contano come verdi né come rossi.`);
@@ -278,9 +301,11 @@ function main() {
   }
   if (verdetto.esito === "cieco") {
     console.log(`\n→ Copertura ${Math.round(verdetto.copertura * 100)}%: esco 2 (cieco), non 0. ${consiglioDelCieco({ controllate, intera: storia.intera, ciechi })}`);
-  } else if (controllate === 1 && verdetto.esito === "ok") {
-    // AR-1515, collaudo del 12/12: la trappola va detta dove agisce chi chiude, non solo nella memoria.
-    console.log(`\n⚠️  ${daMisurare[0].id} è l'ultima prova a pattern aperta. ${ULTIMA_PROVA}`);
+  } else {
+    // AR-1515, collaudi del 12/12: la trappola va detta dove agisce chi chiude, non solo nella memoria.
+    const cieche = new Set(ciechi.map((c) => c.d.id));
+    const avviso = avvisoPrimaDiChiudere({ controllate, misurate: daMisurare.map((d) => d.id).filter((id) => !cieche.has(id)) });
+    if (avviso) console.log(`\n⚠️  ${avviso}`);
   }
   process.exit(verdetto.codice);
 }
