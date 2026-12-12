@@ -1,12 +1,30 @@
 ---
 tipo: archivio-lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-11 20:49
+aggiornato: 2026-12-12 01:45
 ---
 
 # 🗄️ Archivio — le voci chiuse del lavoro aperto
 
 > Qui finiscono le voci di `LAVORO-APERTO.md` segnate FATTO, così la pagina viva resta sotto i 200.000 caratteri che il cancello legge interi. Non si butta niente: si sposta.
+
+## Spostata il 2026-12-12 alle 01:22
+
+La voce sulla casella dei lavori trovati, aggiunta nella notte del 12/12, aveva portato la pagina viva a 200.621 caratteri, oltre il limite di 200.000. Qui il testo intero di una voce chiusa: il lavoro sui 200 difetti del 27/11 è finito il 28/11, con 136 voci chiuse e due richieste unite.
+
+**I 200 difetti del sito del 27/11: non è più ferma (aggiornato 2026-12-05 23:08).** Il lavoro è passato il 28/11 a una sessione sola, che ha chiuso 136 voci: mycity#384 e mycity#385, unite il 28/11 alle 18:23 e alle 19:03. Le lezioni di tutte le campagne sono nella voce del 5/12 in «Il mio lavoro sul sito». Il testo di prima resta qui sotto. *(27/11 02:10, aggiornato 28/11 00:20)* Dodici riparatori hanno finito. Otto sono collaudati senza rompere altro, e sette rami sono pronti per l'unione: l'ottavo, R06, aspetta la tua firma su un'eccezione. Il controllo dei permessi ha rifiutato che la regia apra sessioni sul sito, e anche il collaudatore K01 non riesce a scaricarlo. Restano due strade: scrivi nella sessione «Regia · i 200 · terza» che autorizzi la regia a lavorare sul sito, oppure aggiungi una regola di permesso. Prima di ripartire l'AD ti chiede la percentuale del limite settimanale (carta 275). Spesi circa 300 $ sui 3.000 del tetto. Quaderno: `consegne/riparazioni/2026-11-27-duecento/REGIA.md`.
+
+## Accorciate il 2026-12-12 01:45
+
+La pagina viva era tornata a 200.000 caratteri, il limite che il cancello legge intero. Qui il testo intero di quattro voci. Due sono chiuse del tutto. Due restano nella pagina viva con una riga corta e quello che tocca a Nicola.
+
+**I fili arancioni dell'Ufficio sono tolti: unito il 2026-12-11 alle 21:10 con la richiesta d'insieme.** La richiesta è NicolaeRotaru/ad-mycity#1379, aperta il 2026-12-11 alle 18:09 ed entrata con la richiesta d'insieme della sera. Quando scegli un senior, la pianta non disegna più i fili verso i colleghi. La scheda dice per intero a chi passa il lavoro, e perché. Un collaudatore separato l'ha provata col Pannello vero: regge. Su un telefono vero non l'ha provata nessuno. Resta un difetto minore: nessuna prova guarda la scheda (AR-1495).
+
+**Rifare il registro dei difetti del sito non cancella più il lavoro scritto dopo la radiografia** (06/11 alle 09:54, unito da te: richiesta NicolaeRotaru/ad-mycity#937). Il digest teneva sei campi e il resto tornava quello della radiografia: 357 voci su 444 perdevano campi. Adesso vince il registro, e una correzione fatta solo nel referto viene nominata. Da fare dopo: quattro minori nel cantiere, il più serio è la copertura che resta muta quando arriva una radiografia nuova.
+
+**La regia dei video AI è unita (aperto 2026-12-11 17:06, unita il 2026-12-11 alle 21:10 con la richiesta d'insieme).** L'hai chiesta tu alle 16:32: tutti i senior del video sanno fare il filmato AI pensato come un regista. Skill `regia-ai`, programma `creativi/generatore/regia.mjs`, colonna `creativi/generatore/suono/colonna-regia.py`, 16 mansionari. Quando vuoi: il filmato di prova del reparto in `creativi/generatore/piani/prova-regia-serranda/` costa circa 2,7 $ e 3 ore, e serve la tua firma; la frase finale «Teniamo su le saracinesche. Insieme.» non è decisa. Tocca a te anche una scelta (2026-12-11 17:08): il filtro delle scene con più persone è al terzo collaudo rosso. Le strade sono restringere, semplificare o contare le persone sull'immagine chiave; io raccomando restringere. Referto del collaudo: `consegne/video/2026-12-11-regia-ai/collaudo.md`.
+
+**La radiografia completa del sito è chiusa: 61 difetti nuovi nel registro** (aperto 2026-12-02 14:26, chiuso 2026-12-03 22:50). Il ricontrollo del 2/12 ha chiuso 17 voci su 175. La ricerca nuova, in 18 sessioni e quattro onde, ha trovato 61 difetti: 53 gravi, 8 minori, nessun bloccante. Le voci aperte passano da 310 a 374, i gravi aperti da 32 a 86. La ricerca è costata 799 $ contro 600 attesi. **Tocca a Nicola**, quando vuole, cinque cose. ① Le 30 domande lasciate nei referti. ② Se riscrivere anche fuori dal registro il testo delle due voci nascoste, R343 e R344. Oggi resta nei file della ricerca e in una riga della bacheca delle sessioni. ③ Le quattro voci che si decidono solo guardando la produzione. ④ Il collaudo del cambio del programma del registro. È entrato in main con la NicolaeRotaru/ad-mycity#1197 prima del verdetto. ⑤ Dal 2/12, se non è già fatto: le migrazioni 916 e 999q in produzione. **Dopo:** riparare gli 86 gravi aperti con la skill `riparazione`. Referto: `consegne/audit/2026-12-03-radiografia.md`; quaderno: `consegne/radiografia/2026-12-02-tutto/REGIA.md`.
 
 ## Accorciate il 2026-12-11 20:12
 
@@ -186,3 +204,13 @@ Queste tre voci restano nel lavoro aperto in forma corta. Lì è rimasto, parola
 ## Spostata il 2026-12-11 alle 16:53
 
 **L'elenco delle chat dell'Ufficio è un menu dal tasto con tre righe: FATTO. l'hai unito tu alle 09:56 dell'11/12 (ad-mycity#1325), ed è online sul Pannello dalle 09:58, senza errori.** Dalla tua foto delle 23:33 del 10/12. Nel menu ci sono la ricerca, i gruppi, le archiviate in fondo e su ogni riga il tasto per archiviare. Il senior qa l'ha collaudato due volte: 10 difetti, tutti corretti. La pagina Ufficio rifatta dall'altra sessione è entrata il 2026-12-11 alle 12:14 (ad-mycity#1333), con il menu dentro: prima l'ho provato nel browser, 24 controlli su 24. La prova su un telefono vero sta nella voce della #1333. La memoria di questa voce è entrata con la ad-mycity#1329.
+
+## Accorciate il 2026-12-12 01:34
+
+La pagina viva era salita a 201.316 caratteri con le voci dei fili dell'Ufficio, oltre il limite di 200.000 che il controllo legge interi. Qui il testo intero di tre voci. Due restano vive nella pagina in una riga corta, con il pezzo ancora aperto. La terza, quella dei fili arancioni tolti, è chiusa: la prova sul telefono vero sta nella voce dell'Ufficio nuovo, il difetto minore è AR-1495 nel cantiere.
+
+- **Il link del preventivo dice al titolare che la sua email ha già un account: unito con la NicolaeRotaru/mycity#359 col sì di Nicola (2026-11-28 01:08).** Nicola ha provato Luna Rossa il 27/11 alle 23:34: codice dell'email giusto, ma la pagina diceva solo «non sono riuscito a collegare questa email». Il motivo: agenzia.social.n8n@gmail.com era già un account cliente, creato il 27/11 alle 00:24, senza ordini. Supabase risponde con un errore generico e il sito non lo riconosceva. La correzione dice al titolare cosa fare e manda un avviso a Nicola. Collaudo: bocciato al primo giro, promosso al secondo. `npm run verify` verde. Il preventivo di Luna Rossa è tornato aperto, col Business: per finire la prova serve un'email mai usata su MyCity. Domanda aperta per Nicola: quando il titolare dimostra col codice che l'email è sua e l'account da cliente non ha ordini, il sito deve spostare l'email da solo sulla pagina dell'attività?
+
+- **Il link del preventivo apre i tre abbonamenti, e il titolare entra col codice dell'email: unito con la NicolaeRotaru/mycity#349 col sì di Nicola (27/11 17:56).** Nicola l'ha chiesto alle 15:06, con la foto del link di Grida Caffè. Al posto del pannello di prova, chi apre il link vede le tre fasce, quella detta al venditore già segnata, e il titolare può toccarne un'altra. Preme «Confermo», gli arriva un codice di 6 cifre per email, lo scrive nella stessa pagina ed entra nella pagina del suo abbonamento con la fascia sbloccata. Il codice l'ha scelto Nicola dopo il primo collaudo della sicurezza. Il collaudo ha bocciato due volte e la terza ha retto. Il controllo completo del sito è verde: 2.341 file di prove. Tre minori sono nel registro del sito. **Tocca a Nicola:** unire la mycity#349. **Da guardare al primo giro vero:** che il codice arrivi, che l'ingresso funzioni sul Supabase vero e che Upstash conti i tentativi in produzione. (aggiornato 2026-11-27 17:40).
+
+- **I fili arancioni dell'Ufficio sono tolti: unito il 2026-12-11 alle 21:10 con la richiesta d'insieme.** La richiesta è NicolaeRotaru/ad-mycity#1379, aperta il 2026-12-11 alle 18:09 ed entrata con la richiesta d'insieme della sera. Quando scegli un senior, la pianta non disegna più i fili verso i colleghi. La scheda dice per intero a chi passa il lavoro, e perché. Un collaudatore separato l'ha provata col Pannello vero: regge. Su un telefono vero non l'ha provata nessuno. Resta un difetto minore: nessuna prova guarda la scheda (AR-1495).

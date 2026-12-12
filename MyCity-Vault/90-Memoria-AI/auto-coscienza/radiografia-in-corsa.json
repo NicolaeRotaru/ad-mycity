@@ -1,114 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 23:55",
+  "aggiornato": "2026-12-12 07:53",
   "scansioni": [
-    {
-      "quando": "2026-11-23 02:09",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/seller/preventivo/page.tsx": "20a8e5798888",
-        "app/seller/preventivo/[servizio]/page.tsx": "613fc673de12",
-        "components/seller/servizi-nel-menu.ts": "e00b260bfbd9",
-        "components/seller/SellerShell.tsx": "555ad467ae0e",
-        "components/seller/preventivo-agenzia.ts": "4c58c38a0f57"
-      }
-    },
-    {
-      "quando": "2026-11-23 02:09",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "lib/agenzia/preventivo.ts": "572e6e6641e0"
-      }
-    },
-    {
-      "quando": "2026-11-24 21:33",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "Riguardata l'esenzione di register_repo_root (commit 1fb1d6705): regge, perché lo strumento si usa solo dopo add_repo, che passa da approvazione e permessi, e qui il deposito è il sito di Nicola. Da sapere: il deposito registrato porta con sé CLAUDE.md, skill e plugin, e un plugin può avere comandi automatici; con un deposito non fidato l'esenzione non basterebbe.",
-      "file": {
-        "cervello/mappa-copertura.mjs": "26c836850ce3"
-      }
-    },
-    {
-      "quando": "2026-11-24 22:50",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/radiografia-sessioni.mjs": "67c80b640402",
-        "cervello/riparazione/freno-subagenti.mjs": "f7121ba59eae"
-      }
-    },
-    {
-      "quando": "2026-11-24 22:50",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/radiografia-sessioni/SKILL.md": "4d3df050697c"
-      }
-    },
-    {
-      "quando": "2026-11-24 22:53",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "lib/agenzia/etichetta-piano.ts": "57e09402f8b1"
-      }
-    },
-    {
-      "quando": "2026-11-24 22:53",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/seller/profile/page.tsx": "b335ce40578f",
-        "components/seller/MenuAccount.tsx": "9f295b094dbd",
-        "components/seller/PianoNelProfilo.tsx": "878e565e1ad8",
-        "components/seller/SellerShell.tsx": "56d8f79e8b3b",
-        "components/seller/servizi-nel-menu.ts": "da670db5e08b"
-      }
-    },
     {
       "quando": "2026-11-24 23:10",
       "casa": "marketplace",
@@ -7864,6 +7757,130 @@
         "lib/agenzia/sito-finito/costruisci.ts": "5b7aae23d03c",
         "lib/agenzia/sito-finito/leggi.ts": "b933f36747ba",
         "lib/database.types.ts": "531f8d92795e"
+      }
+    },
+    {
+      "quando": "2026-12-12 00:49",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "5a363fc054fc",
+        "pannello/src/components/ufficio/Ufficio.tsx": "fc8e1f631611",
+        "pannello/src/lib/ufficio/caccia-server.ts": "0a557826513f",
+        "pannello/src/lib/ufficio/caccia.ts": "4355dd001c0b",
+        "pannello/src/lib/ufficio/compito.ts": "0f22ba4c6e59",
+        "pannello/src/lib/ufficio/ruoli.ts": "21d80aba4952",
+        "pannello/src/lib/ufficio/turno.ts": "c19691a6f4f6"
+      }
+    },
+    {
+      "quando": "2026-12-12 00:49",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/lavori-trovati.mjs": "25c4e51e992a"
+      }
+    },
+    {
+      "quando": "2026-12-12 01:20",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1515"
+      ],
+      "nota": "",
+      "file": {
+        "cervello/collaudo.mjs": "eb23e42cbc62",
+        "cervello/pre-scrittura.mjs": "4c7a45f69788",
+        "cervello/timbra.mjs": "e8ea3c45f6e9"
+      }
+    },
+    {
+      "quando": "2026-12-12 01:20",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 2,
+      "schede": [
+        "AR-1516",
+        "AR-1517"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Pianta.tsx": "88a2c392affd",
+        "pannello/src/components/ufficio/Scheda.tsx": "995e7290e320",
+        "pannello/src/components/ufficio/Ufficio.tsx": "09fc2df1398a",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "ed83bb754c2e",
+        "pannello/src/lib/ufficio/battito.ts": "270750fd80ff",
+        "pannello/src/lib/ufficio/posti-veri.ts": "8c6891278a12",
+        "pannello/src/lib/ufficio/stato.ts": "1335a81fd3c8"
+      }
+    },
+    {
+      "quando": "2026-12-12 01:20",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/route.ts": "bea295d5fc61"
+      }
+    },
+    {
+      "quando": "2026-12-12 01:33",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/prove-oneste.mjs": "90e8c38b50b4",
+        "cervello/prove-regole.mjs": "540c9bfc0f77"
+      }
+    },
+    {
+      "quando": "2026-12-12 07:53",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "5a363fc054fc",
+        "pannello/src/components/ufficio/Ufficio.tsx": "51f8b66f0706",
+        "pannello/src/lib/ufficio/caccia-server.ts": "0a557826513f",
+        "pannello/src/lib/ufficio/caccia.ts": "4355dd001c0b",
+        "pannello/src/lib/ufficio/compito.ts": "0f22ba4c6e59",
+        "pannello/src/lib/ufficio/ruoli.ts": "21d80aba4952",
+        "pannello/src/lib/ufficio/turno.ts": "c19691a6f4f6"
       }
     }
   ]

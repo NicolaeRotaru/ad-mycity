@@ -2,7 +2,8 @@
  * I POSTI VERI — dove si alza un senior quando succede qualcosa di vero (anteprima approvata da Nicola il 9/12/2026).
  *
  *   K  il caffè in piazza: ha consegnato un lavoro nell'ultima ora;
- *   R  la sala riunioni: due senior si sono passati un lavoro nell'ultima ora (ci vanno tutti e due);
+ *   R  la sala riunioni: due senior si sono passati un lavoro nell'ultima ora (ci vanno tutti e due); un affido
+ *      dell'AD (AFFIDA-A) non conta, il senior chiamato lavora alla sua scrivania;
  *   I  l'ingresso: il suo primo lavoro in assoluto (un esito solo), nelle ultime 24 ore;
  *   T  le cabine: ha un messaggio pronto per una persona vera. Si accende solo se il dato arriva:
  *      senza dato le cabine restano vuote e la colonna dice «il dato è da collegare».
@@ -35,6 +36,9 @@ export function postiVeri(input: {
   for (const e of eventi) {
     const t = Date.parse(e.quando);
     if (!(adesso - t < UN_ORA) || t > adesso + 60_000 || !haPosto(e.chi)) continue;
+    // Un affido (l'AD chiama un senior) non porta in sala riunioni: il senior lavora alla sua scrivania, e i fili
+    // della pianta devono collegare due scrivanie, non due sedie vicine (collaudo dell'11/12/2026).
+    if (e.tipo === "affida") continue;
     if (e.verso && haPosto(e.verso) && e.verso !== e.chi) {
       pv[e.chi] = "R";
       pv[e.verso] = "R";

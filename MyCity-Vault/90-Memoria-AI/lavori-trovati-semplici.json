@@ -1,0 +1,1335 @@
+{
+ "_nota": "I lavori trovati dai senior detti in parole semplici (Nicola, 11/12/2026: «parla una lingua diversa dalla mia, … che sia più semplice per capire»). Il Pannello li attacca ai lavori con lo stesso id: titolo, spiega e propone vincono sulla riga del senior, che resta sotto in «Dettagli per chi lo fa». «originale» è il titolo scritto dal senior, per chi rilegge. Una voce nuova si aggiunge in fondo; la stessa id più sotto vince su quella sopra. Niente si cancella.",
+ "voci": [
+  {
+   "id": "t-95d18b",
+   "senior": "dpo",
+   "originale": "Scrivere la base giuridica e l'informativa per le 671 attività prese da OpenStreetMap",
+   "titolo": "Chiamiamo attività prese da una mappa senza dire come usiamo i dati",
+   "spiega": "Molte delle 671 attività prese da una mappa pubblica sono ditte individuali, e le chiamiamo senza il foglio sulla privacy. Il senior non ha visto il motivo legale scritto, né controllato se il registro privacy lo prevede già.",
+   "propone": "Scrivere il motivo legale e il foglio sulla privacy per le 671 attività prese dalla mappa pubblica.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-d1705b",
+   "senior": "innovation-lab",
+   "originale": "Prova a mano con Pane Quotidiano la prenotazione del pane del sabato su WhatsApp",
+   "titolo": "Il sito non ha mai consegnato un ordine: proviamo il pane su WhatsApp",
+   "spiega": "Dall’apertura il sito ha ricevuto 6 ordini per 91,60 euro, e nessuno è stato consegnato. Una prova a mano con Pane Quotidiano dice se prenotare su WhatsApp funziona meglio.",
+   "propone": "Provare a mano con Pane Quotidiano la prenotazione del pane del sabato su WhatsApp.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-96aa14",
+   "senior": "customer-success",
+   "originale": "Chiama il fornaio di Pane Quotidiano per sapere se i cinque ordini aperti sono stati consegnati",
+   "titolo": "Cinque ordini di Pane Quotidiano sono aperti da settimane",
+   "spiega": "Su 6 ordini nessuno risulta consegnato: 5 sono aperti dal 13/11 al 1/12, per 72,55 euro in contanti mai registrati. Non sappiamo se il cliente ha avuto la merce e se il negozio ha incassato.",
+   "propone": "Chiamare il fornaio di Pane Quotidiano per sapere se i cinque ordini aperti sono stati consegnati.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-cdaa47",
+   "senior": "customer-success",
+   "originale": "Telefona al cliente dei sei ordini per scusarti e chiedergli com'è andata",
+   "titolo": "Al nostro unico cliente non risulta arrivato nessun ordine",
+   "spiega": "È l’unico dei 7 iscritti che ha ordinato, 5 volte in 18 giorni, e nessun ordine risulta arrivato. Non sono partiti nemmeno i due avvisi «ordine pronto» del 13/11 e del 23/11.",
+   "propone": "Telefonare al cliente dei sei ordini per scusarsi e chiedergli com’è andata.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-72591d",
+   "senior": "onboarding-negozi",
+   "originale": "Metti in vetrina il Caffè di Piacenza, che ha già un abbonamento attivo",
+   "titolo": "Il Caffè di Piacenza ha l’abbonamento attivo ma la vetrina è vuota",
+   "spiega": "L’abbonamento da 200 € al mese è attivo dal 27/11, ma la vetrina non è approvata e ha 0 prodotti. Aspetta da circa 297 ore, contro le 48 che ci siamo dati.",
+   "propone": "Mettere in vetrina il Caffè di Piacenza, che ha già un abbonamento attivo.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-592b39",
+   "senior": "contabilita",
+   "originale": "Chiedi a Nicola con che regime fiscale fattura MyCity e se il Caffè di Piacenza ha già pagato il canone da 200 €, per documentarlo entro 12…",
+   "titolo": "Non è scritto da nessuna parte come MyCity fa le fatture",
+   "spiega": "Il regime fiscale non è scritto, e la frase sull’IVA da mettere in fattura aspetta il parere del commercialista. Il canone del Caffè di Piacenza risulta attivo dal 27/11 in contanti, ma il sito non tiene fatture.",
+   "propone": "Chiedere a Nicola il regime fiscale di MyCity e se il Caffè di Piacenza ha già pagato i 200 €.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-103b31",
+   "senior": "dpo",
+   "originale": "Far firmare agli agenti un impegno di riservatezza prima che vedano la fila delle attività",
+   "titolo": "Gli agenti vedono 671 attività senza un patto di riservatezza",
+   "spiega": "Oggi per entrare basta spuntare le condizioni generali del sito, e si vedono 671 attività, 89 con il telefono. Sono dati che la legge sulla privacy ci chiede di proteggere.",
+   "propone": "Far firmare agli agenti un impegno di riservatezza prima che vedano l’elenco delle attività.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-97e8c3",
+   "senior": "dispatch",
+   "originale": "Fai decidere a Nicola in una volta sola i cinque ordini aperti, fermi da 8 a 26 giorni",
+   "titolo": "Solo uno dei cinque ordini fermi è nel Pannello da decidere",
+   "spiega": "I 5 ordini aperti sono fermi da 8 a 26 giorni, ma la scheda da approvare c’è solo per quello del 13/11. Mancano l’ordine pronto del 21/11 e i tre mai accettati del 16/11, 23/11 e 1/12.",
+   "propone": "Far decidere a Nicola in una volta sola tutti e cinque gli ordini aperti.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-8f21d4",
+   "senior": "scadenzario",
+   "originale": "Scrivi la data del primo incasso del Caffè di Piacenza e correggi il canone",
+   "titolo": "Manca la data del primo incasso del Caffè e il canone è sbagliato",
+   "spiega": "L’abbonamento è nato il 27/11 col primo mese gratis, quindi il primo incasso cade verso il 27/12. La data di rinnovo è vuota in 4 abbonamenti su 4, e il canone segnato è 200 euro contro i 100 del listino.",
+   "propone": "Scrivere la data del primo incasso del Caffè di Piacenza e correggere il canone.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-cbc3e8",
+   "senior": "cro",
+   "originale": "Richiama i 5 carrelli abbandonati che non hanno mai avuto l'email",
+   "titolo": "Cinque carrelli lasciati a metà non hanno mai ricevuto un promemoria",
+   "spiega": "Su 6 carrelli abbandonati, 5 non hanno mai avuto l’email di richiamo: 38,70 € in tutto, l’ultimo del 4/12, nessuno recuperato. Sono soldi che un messaggio potrebbe riportare.",
+   "propone": "Richiamare con un’email i 5 carrelli abbandonati che non l’hanno mai ricevuta.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-85f9a0",
+   "senior": "operations",
+   "originale": "Annullare i 5 ordini fermi di Pane Quotidiano dopo aver confermato che sono prove",
+   "titolo": "Cinque ordini di Pane Quotidiano sono fermi, forse sono solo prove",
+   "spiega": "Ci sono 5 ordini per 72,55 € fermi da 9 a 27 giorni, e nessuno dei 6 ordini totali è stato consegnato. Se sono prove, sporcano i nostri numeri e vanno chiusi.",
+   "propone": "Annullare i 5 ordini fermi di Pane Quotidiano dopo aver confermato che sono prove.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-e72e3e",
+   "senior": "supporto-negozi",
+   "originale": "Chiama Pane Quotidiano per mostrargli i tre ordini nuovi che aspettano nel pannello, appena Nicola dice se sono prove",
+   "titolo": "Pane Quotidiano non ha mai accettato tre ordini e non legge gli avvisi",
+   "spiega": "Tre ordini del 16/11, 23/11 e 1/12 aspettano da 8 a 23 giorni, e 4 avvisi di nuovo ordine non sono mai stati letti. Vengono tutti dallo stesso cliente, forse una prova.",
+   "propone": "Chiamare Pane Quotidiano per mostrargli i tre ordini in attesa, appena Nicola dice se sono prove.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-040deb",
+   "senior": "seo",
+   "originale": "Aggiorna la descrizione di Pane Quotidiano sul marketplace, pronta dal 20/7 e mai messa online",
+   "titolo": "Su Google Pane Quotidiano parla di pane e miele, ma vende altro",
+   "spiega": "La descrizione online cita pane e miele, mentre i 5 prodotti in vendita sono kefir, pesto, hummus e pudding. È il testo che Google mostra, e quella nuova è pronta dal 20/7.",
+   "propone": "Mettere online la nuova descrizione di Pane Quotidiano, pronta dal 20/7.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-2cf295",
+   "senior": "data-engineer",
+   "originale": "Ricollega repository, GitHub e database alla routine dell'Ufficio",
+   "titolo": "Il lavoro programmato dell’Ufficio gira senza codice e senza dati",
+   "spiega": "La sessione della notte dell’11/12 è partita senza il codice del sito, con l’accesso al codice non valido e senza l’archivio del sito. Così i senior non lavorano sui dati veri e non salvano le modifiche.",
+   "propone": "Ricollegare il codice del sito, il suo archivio e i permessi al lavoro programmato dell’Ufficio.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-32dc6f",
+   "senior": "revops",
+   "originale": "Contare la consegna dal server, come già si fa per l'acquisto",
+   "titolo": "Le consegne si contano solo se il fattorino accetta i cookie",
+   "spiega": "Dal 21/8 gli acquisti li conta il nostro sistema centrale, perché il telefono del cliente li perdeva. La consegna invece la segna solo il telefono del fattorino, e solo se ha accettato i cookie.",
+   "propone": "Far contare le consegne al nostro sistema centrale, come già si fa per gli acquisti.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-0c32bf",
+   "senior": "finanza-agevolata",
+   "originale": "Verifica se MyCity può chiedere il voucher cloud e sicurezza entro il 20 gennaio",
+   "titolo": "Un contributo può pagare metà delle spese del sito, fino al 20 gennaio",
+   "spiega": "Lo sportello del ministero è aperto fino alle 12 del 20/1/2027 e paga il 50% delle spese, fino a 20.000 euro, anche agli autonomi. Il primo giorno sono già stati chiesti 90 milioni su 150.",
+   "propone": "Verificare se MyCity può chiedere il contributo per servizi online e sicurezza entro il 20 gennaio.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-a10aad",
+   "senior": "dpo",
+   "originale": "Preparare la valutazione d'impatto (DPIA) sulla verifica d'identità con selfie prima del primo documento caricato",
+   "titolo": "Il controllo d’identità con selfie può toccare dati molto delicati",
+   "spiega": "Oggi nessun documento è stato caricato, su 14 negozi e 1 fattorino. Confrontare il selfie col documento può diventare un dato del viso, tra i più protetti dalla legge sulla privacy.",
+   "propone": "Preparare la valutazione dei rischi per la privacy sul selfie prima che arrivi il primo documento.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-8567c2",
+   "senior": "dpo",
+   "originale": "Controllare i 160 dossier dell'AI per togliere i dati sulla persona del titolare",
+   "titolo": "Le schede scritte dall’intelligenza artificiale hanno dati personali?",
+   "spiega": "L’intelligenza artificiale ha scritto 160 schede su 671 attività, lunghe fino a 4000 caratteri, mai rilette pensando alla privacy. Dentro potrebbero esserci notizie personali sui titolari.",
+   "propone": "Controllare le 160 schede dell’intelligenza artificiale e togliere i dati personali dei titolari.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-c539be",
+   "senior": "dpo",
+   "originale": "Aggiungere lo stato «opposta» alla fila delle attività e spegnere «Chiama» sui numeri non controllati",
+   "titolo": "Chi chiede di non essere più chiamato viene richiamato dopo un anno",
+   "spiega": "Nell’elenco delle attività da contattare nessuno dei 6 stati possibili registra chi chiede di non essere più chiamato: finisce sotto «no» e dopo 12 mesi verrebbe richiamato. La legge sulla privacy chiede di rispettarlo.",
+   "propone": "Aggiungere lo stato «si è opposta» e spegnere il tasto «Chiama» sui numeri non controllati.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-5a4007",
+   "senior": "finanza-agevolata",
+   "originale": "Controlla se Nicola può chiedere il voucher Autoimpiego prima di aprire la partita IVA",
+   "titolo": "Forse Nicola può avere fino a 40.000 euro prima della partita IVA",
+   "spiega": "La misura Autoimpiego Centro-Nord dà fino a 30.000 euro, 40.000 per spese digitali, a chi ha meno di 35 anni e non lavora. Una guida dice che vale solo se l’attività è nata al massimo un mese prima della domanda.",
+   "propone": "Controllare se Nicola può chiedere il contributo Autoimpiego prima di aprire la partita IVA.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-6b0245",
+   "senior": "finanza-agevolata",
+   "originale": "Togli dal piano dei soldi il prestito a tasso zero chiuso dal primo dicembre",
+   "titolo": "Il nostro piano dei soldi conta su un prestito che non esiste più",
+   "spiega": "Il piano conta su 120-180.000 euro da un prestito a tasso zero, con fino al 20% da non restituire. Il ministero però ha chiuso lo sportello il 1/12/2026, quindi quei soldi non arriveranno.",
+   "propone": "Togliere dal piano dei soldi il prestito a tasso zero chiuso dal primo dicembre.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-9ce9c6",
+   "senior": "seo",
+   "originale": "Riparare `npm ci` nel repo mycity",
+   "titolo": "Le prove automatiche del sito non partono: l’installazione si blocca",
+   "spiega": "Il comando che installa i pezzi del codice del sito si ferma con un errore. Finché resta così non gira nessuna prova automatica, e ogni modifica arriva senza controllo.",
+   "propone": "Riparare l’installazione dei pezzi del codice del sito, così le prove automatiche ripartono.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-f20891",
+   "senior": "seo",
+   "originale": "Allineare NEXT_PUBLIC_APP_URL su Vercel",
+   "titolo": "Il sito potrebbe presentarsi con un indirizzo diverso da quello vero",
+   "spiega": "Senza un’impostazione sul servizio che tiene online il sito, il sito si presenta come mycity-marketplace.com. Non è ancora verificato quale indirizzo sia quello giusto.",
+   "propone": "Sistemare l’indirizzo del sito nelle impostazioni del servizio che lo tiene online.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-41a437",
+   "senior": "seo",
+   "originale": "Correggere i dati strutturati della pagina negozio con via, CAP, provincia e paese in campi separati",
+   "titolo": "Google legge male l’indirizzo dei nostri negozi",
+   "spiega": "Nella pagina negozio l’indirizzo «Via Calzolai, 25, 29100 Piacenza PC» finisce tutto nella casella della via, e il CAP manca. Succede nell’unica pagina di negozio reale.",
+   "propone": "Separare via, CAP, provincia e paese nelle informazioni che la pagina negozio passa a Google.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-e9d2b4",
+   "senior": "seo",
+   "originale": "Inviare a Google la pagina di Pane Quotidiano appena il sensore la legge, se risulta non indicizzata",
+   "titolo": "Non sappiamo se Google conosce la pagina di Pane Quotidiano",
+   "spiega": "È una delle 3 pagine più importanti, ma il controllo che legge Google non è ancora collegato. Se Google non la conosce, chi cerca il negozio non la trova.",
+   "propone": "Segnalare a Google la pagina di Pane Quotidiano appena il controllo la legge, se risulta assente.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-854478",
+   "senior": "seo",
+   "originale": "Tenere il segno «ce n'è un'altra pagina» anche sui prodotti che arrivano dal server",
+   "titolo": "Il tasto «Carica altri» potrebbe sparire anche con altri prodotti",
+   "spiega": "Il segno «ci sono altri prodotti» potrebbe perdersi nel passaggio verso il telefono del cliente, quando alcuni negozi vengono esclusi. È un sospetto non ancora provato.",
+   "propone": "Tenere il segno «c’è un’altra pagina» anche sui prodotti che il sito prepara prima di mandarli.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-929ea1",
+   "senior": "seo",
+   "originale": "Rendi identico l'indirizzo di Pane Quotidiano su marketplace, scheda Google, sito e social",
+   "titolo": "L’indirizzo di Pane Quotidiano potrebbe avere il CAP sbagliato",
+   "spiega": "Sul nostro sito il CAP è 29100, ma le 2 attività della stessa via trovate negli elenchi online usano 29121. Se l’indirizzo cambia da un posto all’altro, Google si fida meno del negozio.",
+   "propone": "Rendere identico l’indirizzo di Pane Quotidiano sul nostro sito, sulla scheda Google, sul suo sito e sui social.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-5ac86d",
+   "senior": "guide-e-aiuto",
+   "originale": "togliere il «10%» dalla frase del prezzo ai negozi (FAQ, home, /sell, aiuto del pannello a app/seller/help/domande.ts:85)",
+   "titolo": "Il sito parla ancora ai negozi del 10%, sospeso dall’11/12",
+   "spiega": "Dall’11/12 la frase sul 10% è sospesa nel nostro registro dei fatti. Il sito però la mostra ancora nelle domande frequenti, nella pagina iniziale, in quella per chi vende e nell’aiuto ai negozi.",
+   "propone": "Togliere il «10%» dalla frase sul prezzo per i negozi in tutte le pagine dove compare.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-96de44",
+   "senior": "frontend-dev",
+   "originale": "mettere noindex sulle versioni di /search con parametri, con un piccolo involucro lato server (la pagina è 'use client'). /search è nella…",
+   "titolo": "Le ricerche fatte sul sito possono finire su Google come pagine a sé",
+   "spiega": "Ogni ricerca sul nostro sito crea un indirizzo diverso, e oggi nulla dice a Google di ignorarlo. Tante pagine quasi uguali possono confondere Google e togliere spazio a quelle vere.",
+   "propone": "Dire a Google di ignorare le pagine di ricerca che hanno le parole cercate dentro l’indirizzo.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-c273fd",
+   "senior": "ai-copywriter",
+   "originale": "aggiungere un layout.tsx con titolo e descrizione a piu-venduti e piccoli-prezzi",
+   "titolo": "Le pagine «Più venduti» e «Piccoli prezzi» non hanno titolo per Google",
+   "spiega": "Oggi queste due pagine non danno a Google né un titolo né una descrizione. Così su Google compaiono male, e chi cerca ha meno motivi per cliccare.",
+   "propone": "Dare un titolo e una descrizione per Google alle pagine «Più venduti» e «Piccoli prezzi».",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-dae794",
+   "senior": "seo",
+   "originale": "scrivere spedizione e resi veri nell'etichetta prodotto",
+   "titolo": "Su Google i nostri prodotti non dicono costi di consegna né resi",
+   "spiega": "Le informazioni che ogni prodotto passa a Google non dicono quanto costa la consegna né come funzionano i resi. Prima servono tariffe e regole dei resi confermate dai senior legali e operativi.",
+   "propone": "Scrivere costi di consegna e regole dei resi veri nelle informazioni di ogni prodotto.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-3243b9",
+   "senior": "operations",
+   "originale": "Verificare se i lavori a orario sono fermi in produzione (LAVORI_A_ORARIO)",
+   "titolo": "Il programma che chiude gli ordini scaduti forse non sta girando",
+   "spiega": "Tre ordini nuovi, scaduti da 9 a 25 giorni, non sono stati annullati dal programma che dovrebbe passare ogni 30 minuti. Se è fermo, gli ordini vecchi restano aperti per sempre.",
+   "propone": "Verificare se i lavori automatici a orario del sito online sono fermi.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-6e2544",
+   "senior": "seo",
+   "originale": "Far avvisare Bing in automatico con IndexNow quando nasce una pagina",
+   "titolo": "Bing non sa quando nascono pagine nuove sul nostro sito",
+   "spiega": "La mappa del sito non dice quando una pagina è cambiata, e oggi nessun avviso parte verso Bing. Così le pagine nuove ci mettono di più a farsi trovare; va fatto entro il 15/01/2027.",
+   "propone": "Far avvisare Bing in automatico ogni volta che nasce una pagina nuova sul sito.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-10250d",
+   "senior": "builder-automazioni",
+   "originale": "Riportare nella coda vera le 41 voci rimaste ferme in AZIONI-PRONTE.md",
+   "titolo": "41 azioni pronte non sono mai arrivate a Nicola",
+   "spiega": "Sono ferme in un elenco a parte, con date dal 1/7 al 24/8/2026, e Nicola non le ha mai viste. Finché non entrano nella coda da approvare, nessuna può partire.",
+   "propone": "Riportare nella coda da approvare le 41 azioni rimaste ferme nell’elenco a parte.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-d228f7",
+   "senior": "backend-dev",
+   "originale": "Riordinare le copie di lavoro ferme nel repository del sito",
+   "titolo": "Undici copie vecchie del codice del sito confondono le ricerche",
+   "spiega": "Nel codice del sito restano 11 cartelle con copie di lavoro ferme. Chi cerca nel codice le trova insieme a quello vero, e deve escluderle a mano ogni volta.",
+   "propone": "Riordinare le 11 copie di lavoro ferme nel codice del sito.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-7cfd9d",
+   "senior": "seo",
+   "originale": "Preparare sul server i prodotti della pagina negozio",
+   "titolo": "Google vede la pagina di un negozio senza nessun prodotto",
+   "spiega": "Quando Google apre la pagina negozio trova 0 prodotti, perché arrivano solo dopo, sul telefono di chi guarda. Per Pane Quotidiano è il problema che pesa di più.",
+   "propone": "Preparare i prodotti della pagina negozio prima di mandarla, così Google li vede subito.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-e73b2f",
+   "senior": "AD",
+   "originale": "Il pulsante SEO del Pannello mette le azioni nel file delle azioni pronte e non nella coda da approvare",
+   "titolo": "Il pulsante del Pannello per Google manda le azioni nel posto errato",
+   "spiega": "Le azioni create dal pulsante «farsi trovare su Google» finiscono tra le azioni pronte, non nella coda da approvare. Lo stesso errore c’è in 3 punti, e così Nicola non le vede.",
+   "propone": "Sistemare il pulsante del Pannello perché mandi le azioni nella coda da approvare.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-fc50f2",
+   "senior": "seo",
+   "originale": "Correggere l'id del negozio di prova nella mappa del sito e nella pagina «Chi siamo»",
+   "titolo": "Il negozio di prova resta nella mappa del sito e in «Chi siamo»",
+   "spiega": "La correzione del 5/12 nasconde un negozio di prova, ma quello visibile a tutti è un altro. Così il negozio finto resta nella mappa per Google e nella pagina «Chi siamo».",
+   "propone": "Correggere il codice del negozio di prova nella mappa del sito e nella pagina «Chi siamo».",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-23fe56",
+   "senior": "backend-dev",
+   "originale": "Insegnare all'elenco «Bozze del sito» dell'admin a riconoscere il sito del pulsante e i nostri indirizzi",
+   "titolo": "Un negozio col sito fatto da noi può risultare «senza sito»",
+   "spiega": "L’elenco «Bozze del sito» dell’area admin non riconosce i nostri indirizzi né i siti fatti col pulsante: nessuna delle sue 2 parti li controlla. Così un negozio che ha già il sito può risultare senza.",
+   "propone": "Insegnare all’elenco «Bozze del sito» a riconoscere i siti fatti col pulsante e i nostri indirizzi.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-91c8a3",
+   "senior": "backend-dev",
+   "originale": "Riconoscere come nostro anche l'indirizzo nome.vercel.app dei siti fatti da SDG con l'ordine",
+   "titolo": "Rischiamo di proporre un sito nuovo a chi l’ha già avuto da SDG",
+   "spiega": "Il sito fatto da SDG con l’ordine ha anche un secondo indirizzo che finisce con vercel.app, e il sistema non lo riconosce come nostro. Se il negozio lo usa, la pagina gli propone «Rifacciamo il tuo sito».",
+   "propone": "Riconoscere come nostro anche il secondo indirizzo dei siti fatti da SDG con l’ordine.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-14d318",
+   "senior": "fotografo-sul-posto",
+   "originale": "Far fissare al traffic-manager la data della prima visita al Caffè di Piacenza",
+   "titolo": "Il Caffè di Piacenza paga, ma nessuno ha fissato la visita per le foto",
+   "spiega": "Il Caffè paga 200 € in contanti da 13 giorni, dal 27/11, e il suo sito promette «foto nuove nei prossimi giorni». La visita non ha data e in coda nessuno la chiede: è l’unico cliente SDG che paga.",
+   "propone": "Far fissare al traffic manager la data della prima visita al Caffè di Piacenza.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-325e63",
+   "senior": "custode-memoria",
+   "originale": "Copiare nel registro dei lavori trovati e nei quaderni le righe TROVATO e IMPARATO dei compiti dell'Ufficio",
+   "titolo": "Quello che i senior scoprono nell’Ufficio non arriva nella memoria",
+   "spiega": "Nell’archivio ci sono 68 scoperte dei senior, ma nel registro dei lavori trovati ne risultano 0. Anche quello che imparano resta nei compiti dell’Ufficio e non arriva nei loro quaderni.",
+   "propone": "Copiare nel registro dei lavori trovati e nei quaderni le scoperte e le lezioni dei compiti dell’Ufficio.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-2469f4",
+   "senior": "onboarding-negozi",
+   "originale": "Riconosci i negozi di prova dall'identificativo e non solo dal nome",
+   "titolo": "Il sito riconosce i negozi di prova solo dal nome",
+   "spiega": "Oggi 2 abbonamenti attivi su 4 sono di prova, per 200 e 600 € al mese, e il filtro li riconosce solo dal nome. Se un nome cambia, una prova può sembrare un incasso vero.",
+   "propone": "Riconoscere i negozi di prova dal loro codice e non solo dal nome.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-9d1054",
+   "senior": "sdet",
+   "originale": "Accendi in CI la prova dell'ordine in contanti con una sola variabile",
+   "titolo": "La prova automatica dell’ordine in contanti non gira mai",
+   "spiega": "Negli ultimi 5 controlli su 5, dell’8 e 9/12, la prova del pagamento in contanti è stata saltata, anche se non servono chiavi. La richiesta del 26/11 per accenderla non è mai entrata in coda.",
+   "propone": "Accendere nel controllo automatico la prova dell’ordine in contanti con una sola impostazione.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-ba5c69",
+   "senior": "sdet",
+   "originale": "Fai smettere al cancello di main di contare come passate le prove che non hanno girato",
+   "titolo": "Il controllo automatico dà per passate prove che non sono mai partite",
+   "spiega": "In 5 controlli su 5 la prova generale del sito risulta verde anche con 3 passi saltati, e viene contata tra le riuscite. Così crediamo che il sito funzioni senza averlo davvero provato.",
+   "propone": "Fare in modo che il controllo automatico non conti come passate le prove mai partite.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-4a524f",
+   "senior": "innovation-lab",
+   "originale": "Chiedi a Pane Quotidiano dieci foto dei pani e dei dolci del sabato",
+   "titolo": "Il nostro unico negozio vero non ha ancora schede fatte dalle foto",
+   "spiega": "Pane Quotidiano è l’unico negozio vero fra i 3 approvati e ha solo 5 prodotti in vetrina. Le schede fatte dalle foto sono ancora zero, e così la vetrina resta povera.",
+   "propone": "Chiedere a Pane Quotidiano dieci foto dei pani e dei dolci del sabato.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-96b587",
+   "senior": "platform-infra",
+   "originale": "Fai rileggere gli ordini al Pannello ogni cinque minuti, non ogni minuto",
+   "titolo": "Quasi tutte le letture degli ordini le fa il Pannello, non i clienti",
+   "spiega": "In 24 ore gli ordini sono stati letti 1.476 volte, e 1.407 letture vengono da un nostro programma. Sono richieste inutili che pesano sul sito.",
+   "propone": "Far rileggere gli ordini al Pannello ogni cinque minuti, invece che ogni minuto.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-57ca0b",
+   "senior": "mobile-app",
+   "originale": "Mettere l'invito \"avvisami sul telefono\" nel pannello ordini del negozio e del fattorino, dopo aver controllato che le chiavi delle…",
+   "titolo": "Nessun negozio riceve gli avvisi degli ordini sul telefono",
+   "spiega": "Nessuno dei 23 profili, fra cui 14 negozi, ha attivato gli avvisi sul telefono, e 4 avvisi d’ordine su 5 restano non letti. Eppure 182 accessi su 240 arrivano proprio dal telefono.",
+   "propone": "Mettere l’invito «avvisami sul telefono» negli ordini di negozi e fattorini, dopo aver controllato le chiavi di accesso.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-4cda02",
+   "senior": "prompt-engineer",
+   "originale": "Scegli il modello giusto per i senior assunti il 9 dicembre",
+   "titolo": "I 66 senior assunti il 9 dicembre usano tutti il modello più grande",
+   "spiega": "Tutti e 66 i senior assunti il 9 dicembre lavorano sul modello grande, senza che nessuno l’abbia scelto. Così consumano più quota anche dove basterebbe un modello leggero.",
+   "propone": "Scegliere il modello giusto per ognuno dei senior assunti il 9 dicembre.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-6c2308",
+   "senior": "prompt-engineer",
+   "originale": "Riscrivi l'obiettivo del mio numero sulla quota del piano Max",
+   "titolo": "Il nostro numero sui costi dei senior misura la cosa sbagliata",
+   "spiega": "Il numero conta quanti euro costa ogni compito dei senior. Ma il piano Max ha un costo fisso, quindi conta di più quanta parte della quota usiamo.",
+   "propone": "Riscrivere l’obiettivo di quel numero sulla quota del piano Max.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-c59879",
+   "senior": "prompt-engineer",
+   "originale": "Rimetti in moto il contatore del consumo della squadra",
+   "titolo": "Il contatore di quanto consumano i senior è fermo da 100 giorni",
+   "spiega": "Il contatore del consumo della squadra non si aggiorna dal 1° settembre, cioè da 100 giorni. Senza, non sappiamo quanta della nostra quota usano i senior.",
+   "propone": "Rimettere in moto il contatore del consumo della squadra.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-71d334",
+   "senior": "legale-privacy",
+   "originale": "Far accettare le condizioni al titolare prima che parta l'abbonamento in contanti, e salvarle nel registro con la versione",
+   "titolo": "3 abbonamenti su 4 non hanno nessuna prova scritta delle condizioni",
+   "spiega": "Su 4 abbonamenti, 3 non hanno una prova scritta che il titolare ha accettato le condizioni. Uno dei 3 è già attivo (27/11), e in caso di lite non avremmo nulla in mano.",
+   "propone": "Far accettare le condizioni al titolare prima che parta l’abbonamento in contanti, e salvarle con la loro versione.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-b44576",
+   "senior": "onboarding-negozi",
+   "originale": "Completa la vetrina di Frolla Couture e portala all'approvazione",
+   "titolo": "Frolla Couture ha accettato il preventivo, ma la vetrina è vuota",
+   "spiega": "Ha accettato il preventivo il 3/12 alle 12:50 e aspetta da circa 157 ore, contro le 48 che ci diamo come limite. Ha ancora 0 prodotti, quindi non può vendere niente.",
+   "propone": "Completare la vetrina di Frolla Couture e portarla all’approvazione.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-2dc529",
+   "senior": "contabilita",
+   "originale": "Fai correggere da tech il riquadro «Payout ai negozi» nella Home del Pannello, che dice 62,54 € già pagati con l'etichetta «fonte: Stripe»",
+   "titolo": "Il Pannello dice che abbiamo pagato 62,54 € ai negozi, ma è 0 €",
+   "spiega": "Il riquadro dei pagamenti ai negozi segna 62,54 € già versati e dice che il dato viene dal sistema dei pagamenti con carta. I bonifici fatti sono invece 0 €: il numero esce dagli ordini.",
+   "propone": "Far correggere ai tecnici il riquadro dei pagamenti ai negozi nella pagina iniziale del Pannello.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-acb868",
+   "senior": "dpo",
+   "originale": "Spiegare nell'informativa chi riceve la fila delle attività e da dove la prendiamo",
+   "titolo": "La pagina privacy non dice da dove prendiamo i dati delle attività",
+   "spiega": "L’1 e il 2 dicembre abbiamo caricato 671 attività da una mappa pubblica, ma la pagina privacy non lo dice. Non nomina nemmeno gli agenti che ricevono quella lista, e la legge chiede di dirlo.",
+   "propone": "Spiegare nel foglio sulla privacy chi riceve la lista delle attività e da dove la prendiamo.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-fbf8f2",
+   "senior": "dpo",
+   "originale": "Scrivere il registro dei trattamenti di MyCity",
+   "titolo": "Ci manca l’elenco scritto di quali dati teniamo e perché",
+   "spiega": "Il sito tiene i dati di 23 account, 39 visitatori seguiti e 671 attività, ma questo elenco non esiste. La legge sulla privacy chiede di tenerlo per iscritto.",
+   "propone": "Scrivere l’elenco di quali dati tiene MyCity e per cosa li usa.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-66d8bf",
+   "senior": "ai-designer",
+   "originale": "Preparare il biglietto «manda una foto e l'AD prepara la scheda» da lasciare nei negozi alimentari, per chi li visita al posto di Nicola",
+   "titolo": "12 negozi su 14 hanno la vetrina vuota e non sanno mandarci le foto",
+   "spiega": "Su 14 negozi iscritti solo 2 hanno prodotti, gli altri 12 sono a zero. Nessun negoziante nuovo sa ancora come mandare le foto, e da lì parte la prima ondata.",
+   "propone": "Preparare un biglietto «manda una foto e l’AD prepara la scheda» da lasciare nei negozi alimentari.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-b5a994",
+   "senior": "dispatch",
+   "originale": "Fai salvare su ogni ordine il giorno vero della consegna, accanto alla fascia scritta",
+   "titolo": "Sugli ordini c’è scritto «Oggi» o «Domani», ma non il giorno vero",
+   "spiega": "Su tutti e 6 gli ordini la consegna è segnata solo come «Oggi» o «Domani», senza data. Così non possiamo sapere quanti ordini cadono nello stesso giro di consegne.",
+   "propone": "Salvare su ogni ordine il giorno vero della consegna, accanto alla fascia oraria scritta.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-c9b8d4",
+   "senior": "finanza-agevolata",
+   "originale": "Aggiorna il piano dei finanziamenti, perché il prestito Invitalia per giovani e donne non ha più la parte a fondo perduto",
+   "titolo": "Il prestito Invitalia «ON» non ha più la parte a fondo perduto",
+   "spiega": "Dal 1/7/2026 dà solo prestiti a tasso zero, fino al 90% delle spese, da restituire in 10 anni. Il nostro piano dice ancora «fondo perduto fino al 20%», e conta soldi che non arriveranno.",
+   "propone": "Aggiornare il piano dei finanziamenti togliendo la parte a fondo perduto del prestito Invitalia.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-ff50ce",
+   "senior": "finanza-agevolata",
+   "originale": "Verifica col commercialista se Nicola può chiedere il voucher a fondo perduto per i giovani prima di aprire la partita IVA",
+   "titolo": "Un contributo fino a 30.000 € per chi apre un’attività sotto i 35 anni",
+   "spiega": "L’Autoimpiego Centro-Nord dà fino a 30.000 € a chi ha meno di 35 anni ed è senza lavoro, anche in Emilia-Romagna. Si chiede finché ci sono fondi, e non sappiamo se Nicola ha i requisiti.",
+   "propone": "Chiedere al commercialista se Nicola può avere il contributo prima di aprire la partita IVA.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-01427f",
+   "senior": "scadenzario",
+   "originale": "Metti il bando Hub urbano nel calendario delle scadenze, con avvisi a 30, 14, 7 e 1 giorno",
+   "titolo": "Il bando Hub urbano scade l’11 gennaio e nessuno ce lo ricorda",
+   "spiega": "La domanda va presentata entro le 18 di lunedì 11 gennaio 2027, fra 32 giorni. Il nostro calendario delle scadenze ha una sola voce, già chiusa, e questo bando non c’è.",
+   "propone": "Mettere il bando Hub urbano nel calendario delle scadenze, con avvisi a 30, 14, 7 e 1 giorno.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-289007",
+   "senior": "scadenzario",
+   "originale": "Scrivi nel calendario la data di scadenza del dominio mycity-marketplace.com, con avvisi a 60, 30, 14, 7 e 1 giorno",
+   "titolo": "Non sappiamo quando scade l’indirizzo del nostro sito",
+   "spiega": "Da 45 giorni, cioè dal 26/10, manca la data di scadenza di mycity-marketplace.com, comprato su Netsons. Se scade senza rinnovo, il sito sparisce da internet.",
+   "propone": "Scrivere nel calendario quando scade l’indirizzo del sito, con avvisi a 60, 30, 14, 7 e 1 giorno.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-8e1252",
+   "senior": "cro",
+   "originale": "Togli dai carrelli salvati i prodotti che non si vendono più",
+   "titolo": "Nei carrelli dei clienti restano prodotti che non vendiamo più",
+   "spiega": "In almeno 3 dei 6 carrelli pieni ci sono 3 prodotti ritirati: miele di acacia, semi d’insalata e tinta Color Erbe. Il cliente li ritrova lì ma non può comprarli.",
+   "propone": "Togliere dai carrelli salvati i prodotti che non si vendono più.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-eaac27",
+   "senior": "cro",
+   "originale": "Riaccendi il registro delle visite, fermo dal 3 dicembre",
+   "titolo": "Il sito non conta più le visite dal 3 dicembre",
+   "spiega": "Dopo le 8:04 del 3/12 non è stata registrata nessuna visita, ma la gente continua a entrare: 11 accessi il 5/12, uno il 10/12. Senza questo conto non sappiamo come va il sito.",
+   "propone": "Riaccendere il registro delle visite, fermo dal 3 dicembre.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-c1e084",
+   "senior": "operations",
+   "originale": "Far girare a mano solo la scadenza degli ordini vecchi, un solo lavoro e non tutti e undici",
+   "titolo": "Per far scadere 3 ordini vecchi basta lanciare un solo programma",
+   "spiega": "Il programma che fa scadere gli ordini vecchi copre 3 dei 5 ordini aperti, quelli mai presi in carico. È l’unico degli undici programmi automatici che sposta questo numero.",
+   "propone": "Far partire a mano solo il programma che fa scadere gli ordini vecchi, non tutti e undici.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-4faf79",
+   "senior": "pr-stampa",
+   "originale": "Proporre a Nicola di riscrivere l'obiettivo stampa fermo dal 1/9",
+   "titolo": "L’obiettivo sulle uscite nei giornali è fermo dal 1° settembre",
+   "spiega": "Gli obiettivi dicono «comunicato più lista di 5 giornalisti». La lista c’è dal 24/6, ma per il comunicato non abbiamo ancora nessun fatto vero da raccontare.",
+   "propone": "Proporre a Nicola di riscrivere l’obiettivo sulle uscite nei giornali.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-1bc061",
+   "senior": "security",
+   "originale": "Fai diventare rosso il controllo di sicurezza di Supabase quando supera i 7 giorni",
+   "titolo": "Il controllo di sicurezza dell’archivio non gira da 24 giorni",
+   "spiega": "L’ultimo controllo di sicurezza sull’archivio del sito è del 16/11. Nel frattempo le funzioni che può usare chi ha un account sono salite da 42 a 51, senza nessun allarme.",
+   "propone": "Far diventare rosso il controllo di sicurezza quando resta fermo più di 7 giorni.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-c4fd74",
+   "senior": "security",
+   "originale": "Estendi ai loggati il freno che oggi ferma le funzioni nuove aperte agli anonimi",
+   "titolo": "Chiunque abbia un account può usare 51 funzioni potenti del sito",
+   "spiega": "Sono 51 funzioni che lavorano coi permessi pieni del sito, e 9 sono nuove negli ultimi 24 giorni. Oggi un freno blocca le funzioni nuove aperte a chi non ha account, ma non quelle per gli iscritti.",
+   "propone": "Estendere agli iscritti il freno che oggi blocca le funzioni nuove aperte a chi non ha un account.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-ec3672",
+   "senior": "security",
+   "originale": "Imponi il secondo codice all'amministratore, nell'area admin e nelle funzioni dei soldi",
+   "titolo": "L’amministratore entra con la sola password, senza secondo codice",
+   "spiega": "L’unico amministratore non ha attivato il secondo codice, e nessuna pagina del sito lo chiede. Se qualcuno ruba la password, può entrare anche dove si muovono i soldi.",
+   "propone": "Imporre il secondo codice all’amministratore, nell’area di gestione e dove si muovono i soldi.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-a66e89",
+   "senior": "rider-fleet",
+   "originale": "Accendi nel carrello solo le fasce a domicilio scritte nel contratto col partner, e finché il contratto non c'è offri solo il ritiro dal…",
+   "titolo": "Il carrello offre consegne a casa che nessuno garantisce di fare",
+   "spiega": "5 ordini a domicilio su 6 sono ancora aperti e nessuno è stato consegnato. Il carrello non controlla se qualcuno copre davvero le fasce di consegna scelte dal cliente.",
+   "propone": "Offrire solo le fasce scritte nel contratto col partner e, finché non c’è, solo il ritiro in negozio.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-e3e4b7",
+   "senior": "rider-fleet",
+   "originale": "Riscrivi l'obiettivo della flotta e le tre frasi che parlano ancora di assumere fattorini o di consegne fatte in proprio",
+   "titolo": "Alcuni nostri documenti parlano ancora di assumere fattorini",
+   "spiega": "Il 28/11 Nicola ha scelto di non avere mai dipendenti. Eppure due nostri registri dicono ancora che oltre una soglia si assume, e che faremo consegne in proprio fino a circa 30 al giorno.",
+   "propone": "Riscrivere l’obiettivo dei fattorini e le tre frasi che parlano ancora di assumere o consegnare in proprio.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-3b7da7",
+   "senior": "account-negozi",
+   "originale": "Chiama Pane Quotidiano per far consegnare o ritirare i 5 ordini fermi",
+   "titolo": "Pane Quotidiano ha 5 ordini fermi, il più vecchio da 26 giorni",
+   "spiega": "Ci sono 5 ordini aperti e nessuno è stato consegnato. Il più vecchio è pronto dal 13/11: un cliente che aspetta da quasi un mese rischia di non tornare.",
+   "propone": "Chiamare Pane Quotidiano per far consegnare o ritirare i 5 ordini fermi.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-47c570",
+   "senior": "analista",
+   "originale": "Contare i clienti diversi dietro i 5 ordini e lo stato di ognuno",
+   "titolo": "Non sappiamo quante persone diverse ci sono dietro i nostri ordini",
+   "spiega": "5 ordini su 6 sono degli ultimi 30 giorni, ma nessuno è consegnato, e quello del 13/11 viene dallo stesso cliente del 24/6. Se sono 1 o 2 persone, dire che gli ordini crescono non regge.",
+   "propone": "Contare i clienti diversi dietro i 5 ordini e lo stato di ognuno.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-94bc1f",
+   "senior": "operatore-automazioni",
+   "originale": "Sollecitare a Nicola la firma della card 267, ferma dal 27/11 alle 15:21",
+   "titolo": "Un post già pubblicato per un cliente rischia di uscire due volte",
+   "spiega": "Una richiesta aspetta la firma di Nicola dal 27/11 alle 15:21. Un solo tocco su Approva può far uscire due volte un post già pubblicato sulle pagine vere di un cliente.",
+   "propone": "Sollecitare Nicola a firmare la richiesta ferma dal 27/11 alle 15:21.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-d9d3e7",
+   "senior": "content-social",
+   "originale": "Ripianifica le date dei 27 pezzi social di MyCity sul giorno del collegamento Meta",
+   "titolo": "8 dei 27 contenuti social di MyCity hanno già la data scaduta",
+   "spiega": "Dei 27 contenuti social preparati per MyCity, 8 avevano una data che al 10/12 è già passata. Le date vanno legate al giorno in cui colleghiamo Facebook e Instagram.",
+   "propone": "Spostare le date dei 27 contenuti social a partire dal giorno in cui colleghiamo Facebook e Instagram.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-08764d",
+   "senior": "tech",
+   "originale": "il negozio di prova Raquel Cafè (ffb27af9) è nella sitemap e indicizzabile, perché l'esclusione punta a un id che non esiste più",
+   "titolo": "Il negozio di prova Raquel Cafè si può trovare su Google",
+   "spiega": "Il negozio finto Raquel Cafè è nella mappa del sito che diamo a Google. Il codice doveva escluderlo, ma indica un negozio che non esiste più, così quello finto resta dentro.",
+   "propone": "Correggere l’esclusione, così che il negozio di prova Raquel Cafè esca dalla mappa per Google.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-5f6b96",
+   "senior": "seo",
+   "originale": "Togliere dalla vetrina pubblica e dalla mappa del sito per Google il negozio di prova in Piazza Duomo 23",
+   "titolo": "Uno dei nostri 3 negozi in vetrina è un negozio di prova",
+   "spiega": "Il negozio di prova in Piazza Duomo 23 è uno dei 3 negozi visibili a tutti e ha 0 prodotti. La mappa per Google ne esclude solo un altro, quindi questo resta dentro.",
+   "propone": "Togliere il negozio di prova di Piazza Duomo 23 dalla vetrina pubblica e dalla mappa del sito per Google.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-8d0959",
+   "senior": "qualita-schede",
+   "originale": "Mettere «non indicizzare» automatico sulle vetrine con 0 prodotti o con «PROVA» nel nome",
+   "titolo": "Le vetrine vuote o di prova restano nella mappa che diamo a Google",
+   "spiega": "Raquel Cafè ha 0 prodotti ed è nella mappa per Google. Succede perché l’elenco dei negozi di prova da escludere ne contiene uno solo, scritto a mano nel codice.",
+   "propone": "Nascondere da Google, in automatico, le vetrine con 0 prodotti o con «PROVA» nel nome.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-a174b4",
+   "senior": "tech",
+   "originale": "/admin, /seller, /rider senza barra finale, /favorites e /shared-cart non sono bloccate in robots",
+   "titolo": "Alcune pagine riservate del sito non sono chiuse ai motori di ricerca",
+   "spiega": "Le pagine d’ingresso di gestione, negozi e fattorini, i preferiti e il carrello condiviso non sono escluse dalle istruzioni per Google. Così possono finire nei risultati di ricerca.",
+   "propone": "Bloccare per Google le pagine di gestione, negozi, fattorini, preferiti e carrello condiviso.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-a510a4",
+   "senior": "frontend-dev",
+   "originale": "Togliere dalle pagine pubbliche il negozio di prova «PROVA - Raquel Cafè»",
+   "titolo": "Il negozio finto Raquel Cafè si presenta a Google come un negozio vero",
+   "spiega": "Uno dei 3 negozi visibili a tutti è finto, ma manda a Google i dati come se fosse un negozio vero. Chi lo trova può pensare che esista davvero.",
+   "propone": "Togliere dalle pagine pubbliche il negozio di prova «PROVA - Raquel Cafè».",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-9f887a",
+   "senior": "seo",
+   "originale": "Fai leggere alla macchina i numeri di Search Console del sito",
+   "titolo": "Non sappiamo quali pagine del nostro sito conosce Google",
+   "spiega": "Pane Quotidiano è online da 177 giorni, dal 15/6, ma non abbiamo mai letto i dati di Google sulle nostre pagine. Così non possiamo misurare l’obiettivo di farci trovare su Google.",
+   "propone": "Far leggere alla macchina i numeri che Google dà sulle pagine del nostro sito.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-3c6c4e",
+   "senior": "revops",
+   "originale": "Correggere la nota che dice che l'acquisto va a Google solo dal browser",
+   "titolo": "Una nostra nota spiega male come contiamo gli acquisti per Google",
+   "spiega": "La nota dice che l’acquisto arriva a Google solo dalla pagina del cliente, ma dal 30/8 lo manda anche il nostro sistema. Chi la legge potrebbe spegnerlo per sbaglio e falsare i numeri delle campagne.",
+   "propone": "Correggere la nota che dice che l’acquisto va a Google solo dalla pagina del cliente.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-84720b",
+   "senior": "revops",
+   "originale": "Mappare il funnel dall'annuncio all'ordine consegnato, stadio per stadio",
+   "titolo": "Non abbiamo una mappa di dove si perdono i clienti prima di ordinare",
+   "spiega": "Il sito conta già 6 passi, dalla vista del prodotto alla consegna, ma nessun documento li spiega uno per uno. Con questa mappa, al primo ordine vedremmo subito dove la gente si ferma.",
+   "propone": "Disegnare il percorso dall’annuncio all’ordine consegnato, passo per passo.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-d6ff24",
+   "senior": "finanza-agevolata",
+   "originale": "Prepara la domanda pronta per il voucher camerale bolognese 2027",
+   "titolo": "Possiamo arrivare pronti al bando 2027 della Camera di Bologna",
+   "spiega": "L’edizione 2026 metteva 600.000 €, con spesa minima di 5.000 € e precedenza alle imprese guidate da giovani, a luglio e settembre. Con le carte pronte non lo perdiamo come quello da 10.000 €.",
+   "propone": "Preparare già adesso la domanda per il contributo 2027 della Camera di commercio di Bologna.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-ea089d",
+   "senior": "finanza-agevolata",
+   "originale": "Scrivi per i negozi una scheda sul prossimo bando regionale del commercio",
+   "titolo": "Il prossimo bando regionale può aiutare i negozi a digitalizzarsi",
+   "spiega": "Il bando 2026 copriva il 40% delle spese, fino a 50.000 € per negozio, ed è finito presto dopo circa 350 domande. Per i negozi è un motivo concreto per venire su MyCity.",
+   "propone": "Scrivere per i negozi una scheda semplice sul prossimo bando regionale del commercio.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-3736b3",
+   "senior": "cfo",
+   "originale": "Scrivi il conto di cassa mese per mese fino al primo ordine pagato",
+   "titolo": "Spendiamo 282-302 € al mese senza ancora un ordine pagato e consegnato",
+   "spiega": "Le spese fisse vanno da 282 a 302 € al mese e nessun ordine è ancora pagato e consegnato. Un conto mese per mese dice a Nicola quanti mesi può pagare di tasca sua.",
+   "propone": "Scrivere il conto di cassa mese per mese fino al primo ordine pagato.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-77fec7",
+   "senior": "cfo",
+   "originale": "Elenca le spese fisse che si possono sospendere fino al primo ordine",
+   "titolo": "Alcune spese fisse forse si possono sospendere fino al primo ordine",
+   "spiega": "Le spese fisse vanno da 282 a 302 € al mese, contro 2 clienti veri. Sospendere quelle che non servono subito ci fa bruciare meno soldi in attesa del primo ordine pagato.",
+   "propone": "Elencare le spese fisse che si possono sospendere fino al primo ordine.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-5bb8e8",
+   "senior": "dpo",
+   "originale": "Scrivere una scadenza per coda email, notifiche e schede SDG",
+   "titolo": "Alcuni dati dei clienti non si cancellano mai",
+   "spiega": "Nell'archivio ci sono 12 email, 47 avvisi e 12 schede di SDG senza una data per cancellarsi: restano lì per sempre. La legge sulla privacy chiede di tenerli solo per il tempo che serve.",
+   "propone": "Decidere dopo quanto tempo si cancellano da soli.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-a6e9eb",
+   "senior": "cfo",
+   "originale": "Calcola quanto costa il primo anno con la partita IVA prima di aprirla",
+   "titolo": "Con la partita IVA servono 6-7 negozi paganti per coprire le spese",
+   "spiega": "Spese fisse e contributi minimi da commerciante fanno da 6.400 a 8.200 € l’anno, cioè 6-7 negozi da 100 € al mese. Oggi i clienti veri sono 2, e la cifra dei contributi è indicativa.",
+   "propone": "Calcolare quanto costa il primo anno con la partita IVA, prima di aprirla.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-e5c958",
+   "senior": "seo",
+   "originale": "Allineare a 29121 la proposta di postalCode nella consegna del 7/11 dopo la conferma del negozio",
+   "titolo": "In un nostro documento per Google c’è il CAP vecchio di Piacenza",
+   "spiega": "Il lavoro consegnato il 7/11 propone il CAP 29100, quello generico vecchio, invece di 29121. Un indirizzo sbagliato rende il negozio più difficile da trovare su Google.",
+   "propone": "Correggere il CAP in 29121 in quel documento, dopo la conferma del negozio.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-136ace",
+   "senior": "seo",
+   "originale": "Verificare se MyCity ha diritto a una scheda Google prima di aprirla",
+   "titolo": "Non sappiamo se MyCity può avere una scheda su Google",
+   "spiega": "Google dà la scheda solo a chi incontra i clienti di persona. La decisione del 9/12 chiede già gli orari per la scheda, ma nessuno ha controllato questo requisito.",
+   "propone": "Controllare se MyCity ha diritto a una scheda Google prima di aprirla.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-d8e454",
+   "senior": "seo",
+   "originale": "Evitare che il browser rilegga subito i prodotti appena arrivati dal server",
+   "titolo": "La pagina dei prodotti li richiede due volte appena si apre",
+   "spiega": "Appena si apre la griglia, il sito rilegge subito i primi 96 prodotti appena arrivati. È lavoro inutile che può rallentare la pagina, ma va ancora misurato.",
+   "propone": "Evitare che il sito rilegga subito i prodotti appena arrivati, dopo averlo misurato col senior delle pagine.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-2553a7",
+   "senior": "seo",
+   "originale": "aggiungere un'etichetta WebSite col nome «MyCity» alla home e allineare il nome «MyCity Piacenza»",
+   "titolo": "Google non sa con certezza come si chiama il nostro sito",
+   "spiega": "La home dice a Google solo il suo indirizzo ufficiale, non il nome del sito. In un altro punto del codice usiamo un nome diverso dai titoli delle pagine.",
+   "propone": "Dire a Google nella home che il sito si chiama «MyCity» e allineare ovunque il nome «MyCity Piacenza».",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-3a8a5b",
+   "senior": "seo",
+   "originale": "dare l'indirizzo ufficiale al profilo pubblico /u/{handle}",
+   "titolo": "Le pagine dei profili pubblici non dicono a Google il loro indirizzo",
+   "spiega": "Quando un profilo pubblico esiste, la sua pagina non dichiara qual è il suo indirizzo ufficiale. Così Google può confondersi e farla trovare peggio.",
+   "propone": "Dare l'indirizzo ufficiale alle pagine dei profili pubblici.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-529d71",
+   "senior": "attribuzione-marketing",
+   "originale": "mostrare in admin/activity da dove arrivano le visite, raggruppate per motore",
+   "titolo": "Non vediamo da dove arrivano le visite al sito",
+   "spiega": "Il sito legge già da dove arriva ogni visita, ma la pagina delle attività dell'amministrazione non lo mostra mai. Senza questo dato non sappiamo quali canali portano gente.",
+   "propone": "Mostrare nella pagina delle attività da dove arrivano le visite, raggruppate per motore di ricerca.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-6fceac",
+   "senior": "guide-e-aiuto",
+   "originale": "aprire il registro delle domande contate con @supporto e @supporto-negozi",
+   "titolo": "Non teniamo il conto delle domande che riceviamo",
+   "spiega": "Oggi non esiste un registro delle domande contate. Così nessuna guida può dimostrare di aver fatto calare una domanda.",
+   "propone": "Aprire il registro delle domande contate insieme ai senior dell'assistenza a clienti e negozi.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-98ed15",
+   "senior": "intelligence",
+   "originale": "Ripetere le 8 ricerche dopo il collegamento di Search Console",
+   "titolo": "Le nostre 8 ricerche su Google per ora sono solo indicative",
+   "spiega": "Le 8 ricerche fatte danno una lettura indicativa. Quando collegheremo lo strumento ufficiale di Google, avremo i numeri veri: quante volte compariamo e in che posizione.",
+   "propone": "Ripetere le 8 ricerche dopo aver collegato lo strumento ufficiale di Google per le ricerche.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-f3cf23",
+   "senior": "frontend-dev",
+   "originale": "togliere il canonical /lists che le liste condivise ereditano",
+   "titolo": "Le liste condivise dicono a Google un indirizzo sbagliato",
+   "spiega": "Ogni lista condivisa eredita come indirizzo ufficiale quello della pagina generale delle liste. Così Google può trattarle tutte come la stessa pagina.",
+   "propone": "Togliere alle liste condivise l'indirizzo ufficiale della pagina generale che ereditano.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-f7f176",
+   "senior": "attribuzione-marketing",
+   "originale": "far controllare a @legale-privacy che venga tenuto utm_term, la parola comprata negli annunci",
+   "titolo": "Teniamo la parola comprata negli annunci: va bene per la privacy?",
+   "spiega": "Quando qualcuno arriva da un annuncio, il sito conserva la parola di ricerca che abbiamo comprato. Va controllato che questo rispetti la legge sulla privacy.",
+   "propone": "Far controllare al senior della privacy se possiamo tenere la parola comprata negli annunci.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-5b2c25",
+   "senior": "seo",
+   "originale": "Chiudere o fermare il lavoro t-seo-gbp, citato nella card 345",
+   "titolo": "Un vecchio lavoro sulla scheda Google per le mappe è ancora aperto",
+   "spiega": "Una card del Pannello cita ancora un lavoro sulla scheda Google per le mappe, ma le mappe non sono quello che ci è stato chiesto. Il senior non lo trova nell'elenco: deve chiuderlo l'AD.",
+   "propone": "Chiudere o fermare il vecchio lavoro sulla scheda Google per le mappe.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-8783aa",
+   "senior": "frontend-dev",
+   "originale": "Rifare il controllo del 9/12 su tutto il testo mandato dal server, non solo sul primo pezzo",
+   "titolo": "Il controllo del 9/12 può sbagliare: legge solo un pezzo di pagina",
+   "spiega": "Il sito manda le pagine a pezzi, ma il controllo del 9/12 si ferma al primo. Così può contare zero anche dopo che il problema è stato curato.",
+   "propone": "Rifare il controllo del 9/12 su tutta la pagina mandata dal sito, non solo sul primo pezzo.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-e20a48",
+   "senior": "fotografo-sul-posto",
+   "originale": "Scrivere la lista delle riprese per Pane Quotidiano, clip e foto prodotto",
+   "titolo": "Pane Quotidiano non sa come fare le riprese che gli abbiamo chiesto",
+   "spiega": "Al titolare abbiamo chiesto 3 riprese verticali, ma nessuna lista dice come farle. Nella prova del catalogo con l’AI abbiamo scartato 2 foto su 5: l’AI rovinava il testo piccolo delle etichette.",
+   "propone": "Scrivere per Pane Quotidiano la lista delle riprese: clip video e foto dei prodotti.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-f3a823",
+   "senior": "fotografo-sul-posto",
+   "originale": "Scrivere la lista delle inquadrature per la prima visita al Caffè di Piacenza",
+   "titolo": "Per la prima visita al Caffè di Piacenza manca la lista delle foto",
+   "spiega": "Abbiamo 14 foto prese dal suo sito e 3 disegni, ma nessuna dice a cosa serve. Con una lista, in un'ora sul posto portiamo a casa foto già pronte, prima del buio delle 17.",
+   "propone": "Scrivere la lista delle inquadrature per la prima visita al Caffè di Piacenza.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-5e8306",
+   "senior": "custode-memoria",
+   "originale": "Far leggere i compiti dell'Ufficio a scrivania.mjs e lavori-trovati.mjs",
+   "titolo": "La scrivania dei senior mostra date di lavoro sbagliate",
+   "spiega": "Per il senior che ci fa trovare su Google segna «ultimo lavoro 136 giorni fa», ma lui ha lavorato fra l'8 e il 10/12. Così sembra fermo un senior che invece lavora.",
+   "propone": "Far leggere i compiti dell'Ufficio ai programmi della scrivania e dei lavori trovati.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-a212f6",
+   "senior": "sdet",
+   "originale": "Scrivi la prova che porta un ordine in contanti dal carrello fino al negozio pagato, passando dal sito",
+   "titolo": "Nessuna prova segue un ordine in contanti fino al negozio pagato",
+   "spiega": "Tutti e 6 gli ordini veri sono in contanti e nessuno è mai uscito dallo stato «in attesa della rimessa». L'unica prova automatica sul sito si ferma alla nascita dell'ordine.",
+   "propone": "Scrivere la prova automatica che porta un ordine in contanti dal carrello fino al negozio pagato.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-2e4428",
+   "senior": "platform-infra",
+   "originale": "Fatti dare le fatture di Supabase e Vercel per calcolare il costo cloud per ordine",
+   "titolo": "Non sappiamo quanto ci costano i servizi del sito per ogni ordine",
+   "spiega": "Da luglio non abbiamo il costo dei servizi che tengono in piedi il sito, quindi il costo per ordine resta vuoto. Negli ultimi 30 giorni gli ordini sono stati 5.",
+   "propone": "Farsi dare le fatture dell'archivio del sito e del servizio che lo tiene online.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-f7c76a",
+   "senior": "platform-infra",
+   "originale": "Scrivi la misura della velocità vista dai soli clienti, senza il traffico della macchina",
+   "titolo": "La velocità del sito che misuriamo mescola clienti e macchina",
+   "spiega": "Oggi 95 richieste su 100 rispondono entro 787 millesimi di secondo, ma il conto include la macchina. Da sola fa almeno 1.414 richieste su 6.680, il 21%.",
+   "propone": "Scrivere la misura della velocità vista dai soli clienti, senza il traffico della macchina.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-54cf79",
+   "senior": "mobile-app",
+   "originale": "Preparare il piano dell'app Android che suona finché il negozio accetta l'ordine, con costi, date e cosa serve da Nicola",
+   "titolo": "L'app che avvisa il negozio dei nuovi ordini non è ancora partita",
+   "spiega": "Nicola l’ha decisa il 1/11 per dopo il 15/11, ma oggi, 25 giorni dopo il 15/11, non c’è né codice né piano. Negli ultimi 90 giorni il negozio ha letto 1 avviso d’ordine su 5.",
+   "propone": "Preparare il piano dell'app Android che suona finché il negozio accetta, con costi, date e cosa serve da Nicola.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-a96c77",
+   "senior": "legale-privacy",
+   "originale": "Preparare le regole scritte per gli agenti e un'informativa breve per le attività che visitano",
+   "titolo": "I nostri 4 agenti che visitano le attività non hanno regole scritte",
+   "spiega": "I 4 agenti attivi hanno accettato solo le condizioni pensate per i clienti. Eppure oggi un loro «Sì» basta a far partire un abbonamento.",
+   "propone": "Preparare le regole scritte per gli agenti e un foglio breve sui dati per le attività che visitano.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-ad4264",
+   "senior": "legale-privacy",
+   "originale": "Scrivere in una pagina le condizioni dei servizi in abbonamento, compreso chi rilascia il documento per ogni pagamento in contanti",
+   "titolo": "Due abbonamenti incassano senza condizioni scritte",
+   "spiega": "Abbiamo 2 abbonamenti attivi che incassano, ma non ci sono condizioni scritte né un documento per i pagamenti. Davanti alla legge e al cliente non abbiamo niente in mano.",
+   "propone": "Scrivere in una pagina le condizioni degli abbonamenti e chi rilascia il documento per i contanti.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-a03289",
+   "senior": "customer-success",
+   "originale": "Prepara la proposta per far arrivare il primo ordine a «consegnato» con il ritiro in negozio",
+   "titolo": "Il primo ordine «consegnato» può arrivare col ritiro in negozio",
+   "spiega": "Un ordine a domicilio lo chiude solo il fattorino, e i fattorini approvati sono 0 su 1. Il ritiro in negozio lo chiude il fornaio con un codice di 6 cifre, ed è già attivo.",
+   "propone": "Preparare la proposta per far arrivare il primo ordine a «consegnato» con il ritiro in negozio.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-5aa7c3",
+   "senior": "onboarding-negozi",
+   "originale": "Chiedi a Nicola chi è l'unico compratore dei 6 ordini del fornaio",
+   "titolo": "I 6 ordini del fornaio vengono tutti dalla stessa persona",
+   "spiega": "Tutti e 6 gli ordini di Pane Quotidiano arrivano da un account creato il 24/5, prima che il negozio entrasse il 15/6. Consegnati: 0 su 6.",
+   "propone": "Chiedere a Nicola chi è l'unico cliente che ha fatto i 6 ordini del fornaio.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-1fd063",
+   "senior": "contabilita",
+   "originale": "Scrivi il prospetto dei canoni separando le prove dai clienti veri, con ogni importo letto come totale IVA compresa",
+   "titolo": "600 € degli 800 € di canoni al mese vengono da una prova",
+   "spiega": "Dei canoni attivi, 600 € su 800 € al mese sono di «PROVA - Raquel Cafè». Le decisioni del 28/11 lo descrivono come un bar vero che non è nostro cliente.",
+   "propone": "Scrivere il prospetto dei canoni separando prove e clienti veri, con ogni importo IVA compresa.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-a29f8a",
+   "senior": "trust-safety",
+   "originale": "Ricostruisci una per una le 11 cancellazioni di account fatte dopo la regola «non si cancella, si archivia»",
+   "titolo": "Abbiamo cancellato 11 account dopo la regola «si archivia»",
+   "spiega": "Nel registro delle azioni dell'amministrazione ci sono 11 cancellazioni dopo il 26/11 alle 15, l'ultima il 3/12. Le archiviazioni sono solo 8: va capito cosa è andato perso.",
+   "propone": "Ricostruire una per una le 11 cancellazioni di account fatte dopo la regola «non si cancella, si archivia».",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-ca2055",
+   "senior": "trust-safety",
+   "originale": "Prepara il controllo minimo per gli 11 negozi in coda, prima che qualcuno li approvi",
+   "titolo": "11 negozi in attesa si possono approvare senza nessun controllo",
+   "spiega": "11 negozi su 14 sono entrati fra il 27/11 e il 3/12, e nessuno ha documento, codice fiscale o coordinate bancarie. Il pulsante «Approva» del sito non controlla niente.",
+   "propone": "Preparare un controllo minimo per gli 11 negozi in coda, prima che qualcuno li approvi.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-d7096a",
+   "senior": "trust-safety",
+   "originale": "Controlla se i 5 ordini fermi dello stesso cliente sono una prova o una persona vera che aspetta da quasi un mese",
+   "titolo": "5 ordini dello stesso cliente sono fermi, il più vecchio da 27 giorni",
+   "spiega": "Su 6 ordini, 5 sono aperti, tutti dello stesso cliente e dello stesso negozio. L’unico fattorino risulta sospeso. Se il cliente è una persona vera, aspetta da quasi un mese.",
+   "propone": "Controllare se i 5 ordini fermi sono una prova o una persona vera che aspetta.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-691f99",
+   "senior": "ai-copywriter",
+   "originale": "Prepara le bozze dei testi per le due schede nuove, versione gratis e abbonamento da 100 € al mese col primo mese gratis",
+   "titolo": "Sul sito ci sono ancora tre offerte che non vendiamo più",
+   "spiega": "Dal 5/12 sul sito restano le fasce da 100, 200 e 300 € al mese, che non vendiamo più. Chi le legge vede offerte e prezzi che non esistono.",
+   "propone": "Preparare i testi delle due offerte nuove: gratis e 100 € al mese col primo mese gratis.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-7b5d8f",
+   "senior": "ai-copywriter",
+   "originale": "Scrivi il modello di stile e lunghezza delle descrizioni prodotto per il giro «schede dalle foto»",
+   "titolo": "Manca un modello per le descrizioni dei prodotti scritte dalle foto",
+   "spiega": "Dal 9/12 il giro «schede dalle foto» non ha ancora scritto nessuna scheda. I 5 prodotti del negozio faro hanno descrizioni lunghe in media 218 caratteri.",
+   "propone": "Scrivere il modello di stile e lunghezza delle descrizioni per il giro «schede dalle foto».",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-fa37ff",
+   "senior": "ai-copywriter",
+   "originale": "Scrivi la descrizione breve per il campo vetrina in tre modelli (bar, forno, boutique)",
+   "titolo": "Quasi nessun negozio ha la descrizione breve in vetrina",
+   "spiega": "13 negozi su 14 hanno vuoto lo spazio della descrizione breve in vetrina. Chi apre il negozio sul sito non capisce subito cosa vende.",
+   "propone": "Scrivere la descrizione breve per la vetrina in tre modelli: bar, forno e boutique.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-2f717b",
+   "senior": "ai-designer",
+   "originale": "Preparare la card del nuovo listino di SDG Agenzia (immagine 1080×1080)",
+   "titolo": "Le offerte di SDG sul sito hanno i vecchi prezzi e nessuna foto",
+   "spiega": "Sul sito ci sono ancora le 3 offerte vecchie di SDG, da 100, 200 e 300 euro, tutte senza foto. Il listino nuovo è gratis con un limite al mese, o 100 € al mese per 10 volte tanto.",
+   "propone": "Preparare l'immagine quadrata del nuovo listino di SDG Agenzia, 1080×1080.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-ba0f34",
+   "senior": "dispatch",
+   "originale": "Proponi di cambiare il mio obiettivo da «giro del sabato ottimizzato» a «ordini pronti ritirati entro la fascia promessa»",
+   "titolo": "Le consegne puntano sul sabato, ma di sabato non ordina quasi nessuno",
+   "spiega": "Di sabato è arrivato 1 ordine su 6 in sei mesi, e i consegnati sono 0 su 6. Il foglio degli obiettivi è fermo dal 1/9 e punta ancora sul giro del sabato.",
+   "propone": "Cambiare l'obiettivo delle consegne in «ordini pronti ritirati entro la fascia promessa».",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-667632",
+   "senior": "finanza-agevolata",
+   "originale": "Prepara la carta d'identità di MyCity come impresa, con i dati che ogni bando chiede per primi",
+   "titolo": "I dati di MyCity come impresa mancano nel nostro registro dei fatti",
+   "spiega": "Mancano forma, partita IVA, data di apertura, sede e codice attività, e la risposta del commercialista del 2/11 è ancora da leggere. Un bando della Camera di commercio da 10.000 € è già sfumato perché non eravamo idonei.",
+   "propone": "Preparare la carta d'identità di MyCity come impresa, con i dati che ogni bando chiede per primi.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-2ea286",
+   "senior": "pr-stampa",
+   "originale": "Tenere in cassetto la bozza di comunicato che scatta al primo ordine pagato e consegnato di Pane Quotidiano, con i punti da riempire",
+   "titolo": "Il primo ordine pagato e consegnato sarà una notizia per i giornali",
+   "spiega": "Oggi abbiamo 6 ordini, ma 0 pagati e 0 consegnati. Quando Pane Quotidiano chiuderà il primo, con la bozza pronta potremo scrivere subito ai giornali.",
+   "propone": "Tenere pronta la bozza di comunicato per il primo ordine pagato e consegnato di Pane Quotidiano.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-61a78b",
+   "senior": "pr-stampa",
+   "originale": "Controllare che i 5 contatti dei giornalisti di giugno siano ancora validi",
+   "titolo": "I contatti dei giornalisti non li controlliamo da giugno",
+   "spiega": "Abbiamo 5 contatti di giornalisti, ma nessuno è stato verificato dal 24/6, cioè da circa 5 mesi e mezzo. Alla prima notizia potremmo scrivere a indirizzi sbagliati.",
+   "propone": "Controllare che i 5 contatti dei giornalisti di giugno siano ancora validi.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-7716ff",
+   "senior": "intelligence",
+   "originale": "Telefonare all'ufficio turistico per avere il programma vero di Santa Lucia e di Natale 2026",
+   "titolo": "Non conosciamo il programma vero di Santa Lucia e del Natale in piazza",
+   "spiega": "Il Natale in Piazza Cavalli va dal 21/11 al 6/1, ma sul sito turistico il programma è «in aggiornamento». Per Santa Lucia, il 13/12, online c'è solo quello del 2023.",
+   "propone": "Telefonare all'ufficio turistico per avere il programma vero di Santa Lucia e del Natale 2026.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-e3e046",
+   "senior": "intelligence",
+   "originale": "Preparare una bozza neutra \"regali di Natale da botteghe di Piacenza\" per la fila delle 65 attività regali",
+   "titolo": "A Natale possiamo proporre i regali delle botteghe di Piacenza",
+   "spiega": "Mancano 15 giorni a Natale e in lista abbiamo 65 attività da regalo, fra cui 15 gioiellerie e 9 cartolerie. Ma su 671 attività in lista solo 1 è prenotata.",
+   "propone": "Preparare una bozza neutra «regali di Natale dalle botteghe di Piacenza» per le 65 attività da regalo.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-e5784c",
+   "senior": "rider-fleet",
+   "originale": "Confronta quanto chiedono per una consegna tre aziende di consegne di Piacenza, rispetto a quanto MyCity può davvero pagare",
+   "titolo": "Non sappiamo se le aziende di consegna di Piacenza costano troppo",
+   "spiega": "Su un ordine da 11,95 € possiamo pagare una consegna al massimo circa 3,20 € in contanti e 3,60 € con carta. Con i costi fissi, a 100 ordini al mese, scende a circa 0,20 €.",
+   "propone": "Confrontare i prezzi di tre aziende di consegna di Piacenza con quanto MyCity può davvero pagare.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-d98241",
+   "senior": "supporto-negozi",
+   "originale": "Apri il registro delle domande dei negozianti, così il mio numero si può contare",
+   "titolo": "Le domande dei negozianti non restano scritte da nessuna parte",
+   "spiega": "Il modulo contatti non ha ricevuto niente e manca un archivio delle richieste dei negozianti. Email e WhatsApp, due delle tre strade del Centro venditori, non finiscono nell’archivio del sito.",
+   "propone": "Aprire il registro delle domande dei negozianti, così si possono contare.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-0b6265",
+   "senior": "qualita-schede",
+   "originale": "Chiedere al negozio peso, ingredienti e allergeni di pudding e hummus",
+   "titolo": "Pudding e hummus non hanno peso, ingredienti e allergeni",
+   "spiega": "Secondo le bozze del 7/11, 2 prodotti su 5 non hanno questi dati. Senza, le loro pagine restano povere e i clienti non sanno cosa comprano.",
+   "propone": "Chiedere al negozio peso, ingredienti e allergeni di pudding e hummus.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-22d950",
+   "senior": "seo",
+   "originale": "Proteggere il nome «MyCity Piacenza»",
+   "titolo": "Chi cerca «MyCity Piacenza» online non trova il nostro sito",
+   "spiega": "Nelle ricerche del 9/12 il sito non compare in 3 ricerche su 3 col nostro nome. Almeno 5 omonimi si prendono il nome «MyCity».",
+   "propone": "Proteggere il nome «MyCity Piacenza».",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-2cb8da",
+   "senior": "tech",
+   "originale": "da verificare se il dominio vero ha il www: canonical e sitemap dipendono da NEXT_PUBLIC_APP_URL",
+   "titolo": "Non sappiamo se l'indirizzo vero del sito ha il «www» davanti",
+   "spiega": "Due punti del codice sembrano scrivere l’indirizzo del sito in modo diverso. Da un’impostazione sul servizio che tiene online il sito dipendono l’indirizzo ufficiale delle pagine e l’elenco per Google.",
+   "propone": "Verificare se l'indirizzo vero del sito ha il «www» davanti.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-3219cf",
+   "senior": "frontend-dev",
+   "originale": "Valutare i dati Product sui 3 abbonamenti SDG da 100/200/300 € al mese",
+   "titolo": "Gli abbonamenti di SDG appaiono a Google come prodotti a prezzo secco",
+   "spiega": "I 3 abbonamenti di SDG da 100, 200 e 300 € al mese sono servizi, ma li presentiamo a Google come prodotti. Google potrebbe considerarli fuorvianti.",
+   "propone": "Valutare cosa diciamo a Google sui 3 abbonamenti di SDG da 100, 200 e 300 € al mese.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  },
+  {
+   "id": "t-b2a5a7",
+   "senior": "seo",
+   "originale": "Controlla a mano la scheda Google di Pane Quotidiano e delle due botteghe dove il sistema non la trova",
+   "titolo": "Il nostro sistema non è mai riuscito a leggere una scheda Google",
+   "spiega": "Su 12 negozi analizzati il 9/12, il programma automatico dice «non disponibile» per 10 e «non trovato» per 2. Così non sappiamo come appaiono i negozi su Google.",
+   "propone": "Controllare a mano la scheda Google di Pane Quotidiano e delle due botteghe dove il sistema non la trova.",
+   "scritto": "2026-12-12 00:47",
+   "da": "AD"
+  }
+ ]
+}

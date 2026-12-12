@@ -127,7 +127,9 @@ test("sui dati veri: ogni scheda con chiusura bloccata resta aperta anche con la
   assert.ok(bloccate.length > 0, "il cantiere deve portare almeno una dichiarazione umana, o questa difesa non e' in uso");
   for (const d of bloccate) {
     assert.equal(M.verdettoChiusura(d, "risolto").chiude, false, `${d.id} deve restare aperto`);
-    assert.equal(d.stato, "aperto", `${d.id} e' dichiarato bloccato ma risulta gia' chiuso`);
+    // «Resta aperta» vuol dire ancora da fare: aperta, in corso o da riverificare (AR-1515, 12/12/2026: AR-352 è da
+    // riverificare, e il blocco serve proprio perché nessuna porta automatica la chiuda prima della scelta di Nicola).
+    assert.ok(["aperto", "in-corso", "da-riverificare"].includes(d.stato), `${d.id} e' dichiarato bloccato ma risulta in stato «${d.stato}»`);
     assert.ok((d.chiusura_motivo || "").trim().length > 10, `${d.id} deve dire PERCHE' resta aperto`);
   }
 });

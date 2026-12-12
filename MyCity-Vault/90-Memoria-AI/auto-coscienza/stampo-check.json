@@ -1,12 +1,12 @@
 {
   "_cosa_e": "Guardiano stampo senior: legge il CONTENUTO di mansionario, kit e quaderno di ogni agente e lo confronta col debito dichiarato in cervello/stampo-baseline.json.",
   "_cosa_NON_prova": "Non prova che un kit sia BUONO né che un ESITO sia vero: misura spessore relativo, fotocopie, struttura e presenza di righe ESITO datate. Un kit lungo e originale può essere sbagliato, e una riga ESITO può contenere un numero inventato — quella parte la giudicano il direttore-creativo e la calibrazione, non questo controllo.",
-  "aggiornato": "2026-12-11 12:55",
+  "aggiornato": "2026-12-12 01:36",
   "origine": "cloud",
   "copertura": 201,
   "scritto_da": "stampo-check.mjs",
   "totale_agenti": 201,
-  "soglia_sottile_byte": 6055,
+  "soglia_sottile_byte": 6056,
   "quaderni": {
     "vivi": 121,
     "vuoti": 61,
@@ -314,9 +314,41 @@
       "nome": "scadenzario",
       "difetto": "quaderno_vuoto",
       "azione": "togli-e-scrivi-data",
-      "testo": "e scrivi in ultimo_esito \"scadenzario\": \"2026-11-16\""
+      "testo": "e scrivi in ultimo_esito \"scadenzario\": \"2026-12-11\""
     }
   ],
   "baseline_cieca": [],
-  "baseline_letta": true
+  "baseline_letta": true,
+  "rientro_fuori": [],
+  "rientro_dichiarato": {
+    "quaderno_vuoto": {
+      "owner": "capo-del-personale",
+      "rivedere_entro": "2027-03-31 18:00"
+    },
+    "loop_senza_varianti": {
+      "owner": "prompt-engineer",
+      "rivedere_entro": "2027-03-31 18:00"
+    },
+    "kit_sottile": {
+      "owner": "prompt-engineer",
+      "rivedere_entro": "2027-01-29 18:00"
+    },
+    "kit_fotocopia": {
+      "owner": "prompt-engineer",
+      "rivedere_entro": "2027-01-29 18:00"
+    },
+    "kit_struttura_rotta": {
+      "owner": "prompt-engineer",
+      "rivedere_entro": "2027-01-29 18:00"
+    },
+    "galleria_senza_perche": {
+      "owner": "prompt-engineer",
+      "rivedere_entro": "2027-02-26 18:00"
+    },
+    "modelli_mentali_poveri": {
+      "owner": "prompt-engineer",
+      "rivedere_entro": "2027-02-26 18:00"
+    }
+  },
+  "archetipi_letti": true
 }

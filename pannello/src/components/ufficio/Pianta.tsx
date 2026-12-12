@@ -59,6 +59,8 @@ export type OpzioniPianta = {
   lavori?: Record<string, { s: "attesa" | "corso" | "errore"; da: number }>;
   /** Le risposte arrivate e non ancora aperte: la busta sulla scrivania di Nicola. */
   posta?: number;
+  /** I colleghi a cui chi è scelto ha chiesto lavoro davvero negli ultimi 30 giorni (stato.ts, `fili`): un filo per ognuno. */
+  colleghi?: string[];
 };
 
 export type PiantaHandle = {
@@ -420,6 +422,7 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
           s.versione,
           JSON.stringify(o.lavori ?? null),
           o.posta ?? 0,
+          (o.colleghi ?? []).join(),
           Math.floor(Date.now() / 60000), // i minuti nei fumetti
         ].join("|");
         if (viva !== s.chiaveViva || !s.chiave) {
