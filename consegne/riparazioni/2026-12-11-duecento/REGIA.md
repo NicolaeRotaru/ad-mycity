@@ -90,3 +90,4 @@ Passaggi di mano: regia 1 a 626 mila token, secondo a 272 mila, terzo a 377 mila
   - K11 ha trovato che G01 rompe altro. G01, D02 e D11 sono riaperte per un giro di correzione.
   - Main è unita nel ramo (e0fa89b3f). C'è una fermata legale da portare a Nicola: i gravi nuovi trovati da K11.
   - Passaggio a 340 mila token: `leggeri/passaggio-regia-12.md`.
+- 02:07-02:40 regia quattordicesimo (session_015BmpnZZgGEWf8NHAf54rr8): ricollaudo R09-007 chiesto a K10 (regge, d240b3c), unione fatta dalla regia dodicesimo sul sito (bf9af882, base 1ec81c9b, revert R03-011/012/015 e R11-004, g01 fuori, verify 19647 verdi, harness 172/172). conti: 82 si chiudono, 6 già riparate, 38 aperte, 78 nati. Lavoro dell'onda circa 323 $ (tetto 430), circa 3,9 $ a chiuso, circa 11% della settimana. C03 aperto (session_015BmpnYN9CaiXA2QFmCkhPb). Fermata di fine onda all'AD alle 02:40, con le tre strade di G01, la firma delle prove comuni e le voci di sole prove.
