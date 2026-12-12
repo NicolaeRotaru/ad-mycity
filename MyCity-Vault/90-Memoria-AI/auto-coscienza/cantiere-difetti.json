@@ -35131,6 +35131,31 @@
         "nota": "Come mostrarlo: da una copia con l’ultimo fetch vecchio, un’altra copia spinge un ramo con la scheda del numero libero; node cervello/prossimo-ar.mjs nella prima ridà lo stesso numero. La prova che gira va scritta con la riparazione."
       },
       "impatto_crescita": "indiretto: due schede con lo stesso numero costano un giro di rinumerazione o una storia persa nel cantiere; nessun effetto diretto sugli incassi"
+    },
+    {
+      "id": "AR-1525",
+      "nato_come": "scoperta",
+      "nato_da": "il controllo «prove, guardiani e typecheck» della NicolaeRotaru/ad-mycity#1394, uscito 2 il 12/12/2026 alle 10:10 dopo l'unione",
+      "titolo": "Quando il guardiano delle due case non riesce a misurare, il cancello taglia proprio le righe che dicono perché",
+      "gravita": "medio",
+      "stato": "chiuso",
+      "nato": "2026-12-12 10:55",
+      "origine": "lettura del log del controllo «prove, guardiani e typecheck» della #1394 il 12/12/2026 alle 10:55, poi riprodotto con DUE_CASE_BUDGET=1 su una copia con il commit di unione di quella richiesta",
+      "dove": "cervello/due-case.mjs, main(): l'ordine delle righe stampate; cervello/cancello-lotto.mjs, righeMotivo(): tiene le ultime sei righe che aprono con un ⚪",
+      "descrizione": "Il cancello del lotto non stampa tutta l'uscita di un guardiano: tiene le ultime sei righe che aprono con un pallino bianco. Il guardiano delle due case stampava per primi i motivi dei passi che non era riuscito a misurare, e dopo sette righe col pallino che non cambiano mai: quattro passi sotto il tetto, la riga su se stesso, il conto finale e la riga di AR-511. I motivi veri uscivano dalla finestra. Sulla #1394 il guardiano ha speso 235 secondi sul server di GitHub, e il log diceva solo «2 passo/i non l'ho potuto misurare», senza dire quali né perché.",
+      "impatto": "Ogni volta che il guardiano delle due case esce 2, chi legge il log non sa quale passo è rimasto fuori né perché: deve riprodurre tutto da capo. Il 12/12/2026 è costata un'indagine intera, e la causa dei 235 secondi della #1394 resta sconosciuta proprio perché il log l'ha tagliata.",
+      "causa_radice": "Due pezzi giusti da soli non si parlano: righeMotivo() tiene le ultime sei righe col pallino, per non affogare chi legge; il guardiano delle due case metteva le righe che spiegano prima di quelle che non cambiano mai.",
+      "fix_proposto": "Il guardiano stampa i motivi dei passi non misurati dopo le righe sotto il tetto e la riga su se stesso, appena prima del conto finale: così restano dentro le sei righe che il cancello tiene.",
+      "dimensione": "guardiani-e-guardrail",
+      "verifica": {
+        "comando": "node --test --test-name-pattern=AR-1525 cervello/test/due-case.test.mjs",
+        "nota": "Prova nuova «AR-1525: i motivi del ⚪ arrivano fino al log del cancello, anche con cinque passi sotto il tetto»: costruisce un cancello finto con cinque passi sotto il tetto e due passi nuovi, finisce il budget con DUE_CASE_BUDGET=1 e passa l'uscita vera a righeMotivo(). Rossa con la due-case.mjs di origin/main (0 su 1), verde con la cura (1 su 1). Misurata il 2026-12-12 11:00."
+      },
+      "impatto_crescita": "indiretto: fa leggere subito perché il cancello delle richieste della macchina è uscito 2; nessun effetto diretto sugli incassi",
+      "chiuso_il": "2026-12-12 11:05",
+      "chiuso_come": "corretto dall'AD sul ramo claude/motivo-tagliato-179706963712274: in cervello/due-case.mjs la riga che stampa i motivi dei passi non misurati scende sotto le righe sotto il tetto e la riga su se stesso. Un mutante con difetto AR-1525 in cervello/mutanti.json rimette l'ordine vecchio, e la prova nuova lo uccide.",
+      "malattia": "non-pattern-izzabile",
+      "malattia_perche": "Il difetto è un ordine di stampa che si scontra con una finestra di sei righe in un altro file: una riga riconoscibile non c'è. La difesa è la prova che passa l'uscita vera dentro la finestra vera."
     }
   ],
   "meta": {

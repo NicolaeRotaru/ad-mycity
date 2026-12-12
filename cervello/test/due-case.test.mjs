@@ -45,6 +45,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { censimentoDelCancello, costruisciCasaSpoglia, esitoFinale, maiProvabile, misuraIlPasso, passiDelCancello, percorsoDiMe, piano, quantoPosso, statoDelPasso, tettoDaScrivere, verdettoDueCase, verdettoTetto } from "../due-case.mjs";
+import { righeMotivo } from "../cancello-lotto.mjs";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const MOTORE = join(REPO, "cervello/due-case.mjs");
@@ -592,6 +593,38 @@ test("il budget della corsa: il passo che non ci sta dentro è ⚪ con nome e co
   assert.equal(v.status, 2, `finito il budget il verdetto è ⚪, invece:\n${tutto(v)}`);
   assert.ok(tutto(v).includes("ho finito il mio budget"), `e il passo rimasto fuori si deve leggere per nome:\n${tutto(v)}`);
   assert.ok(tutto(v).includes("spia dell albero"), `col suo nome:\n${tutto(v)}`);
+  rmSync(r, { recursive: true, force: true });
+});
+
+test("AR-1525: i motivi del ⚪ arrivano fino al log del cancello, anche con cinque passi sotto il tetto", () => {
+  // Il cancello non stampa tutta la mia uscita: `righeMotivo()` tiene le ULTIME sei righe che aprono
+  // con un ⚪. Sul cancello vero le righe sotto il tetto sono quattro, più «io», il conto finale e la
+  // riga di AR-511. Se i motivi dei passi non misurati escono per primi, cadono fuori dalla finestra.
+  // È successo il 12/12/2026 sulla NicolaeRotaru/ad-mycity#1394: exit 2 dopo 235 secondi, e nel log
+  // nessuna riga diceva quale passo era rimasto fuori né perché.
+  const r = radiceNuova();
+  const sottoIlTetto = [1, 2, 3, 4, 5].map((n) => ({ nome: `passo npx ${n}`, comando: "npx", argomenti: ["tsc", `--progetto-${n}`] }));
+  scriviCancello(r, sottoIlTetto);
+  scriviTetto(r, sottoIlTetto.length);
+  commit(r);
+  writeFileSync(join(r, "cervello/sorvegliato.mjs"), SORVEGLIATO, "utf8");
+  writeFileSync(join(r, "cervello/spia-albero.mjs"), SPIA_ALBERO, "utf8");
+  writeFileSync(join(r, "cervello/spia-seconda.mjs"), SPIA_ALBERO, "utf8");
+  scriviCancello(r, [
+    ...sottoIlTetto,
+    { nome: "spia dell albero", argomenti: ["cervello/spia-albero.mjs"] },
+    { nome: "seconda spia", argomenti: ["cervello/spia-seconda.mjs"] },
+  ]);
+  const v = lancia(r, [], { DUE_CASE_BUDGET: "1" });
+  assert.equal(v.status, 2, `finito il budget il verdetto è ⚪, invece:\n${tutto(v)}`);
+  const righe = tutto(v).trim().split("\n").filter(Boolean);
+  const stampate = righeMotivo(righe);
+  for (const nome of ["spia dell albero", "seconda spia"]) {
+    assert.ok(
+      stampate.some((riga) => riga.includes(nome) && riga.includes("ho finito il mio budget")),
+      `il cancello deve stampare il motivo di «${nome}», e invece stampa solo:\n${stampate.join("\n")}`,
+    );
+  }
   rmSync(r, { recursive: true, force: true });
 });
 

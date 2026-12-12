@@ -1261,7 +1261,6 @@ function main() {
     for (const v of maiProvabili) console.log(`        · ${v.passo.nome}: ${v.perche}`);
     console.log("");
   }
-  for (const m of nonMisurati) console.log(`  ⚪ ${m.passo} — ${m.motivo}`);
   // I passi contati sotto il tetto si STAMPANO uno per uno: un passo che nessuno rilancerà mai è un
   // ⚪ dichiarato, e un ⚪ che non si legge da nessuna parte è indistinguibile da un passo provato.
   for (const v of maiProvabili) console.log(`  ⚪ ${v.passo.nome} — NON LO RILANCIO (sotto il tetto): ${v.perche}`);
@@ -1269,6 +1268,14 @@ function main() {
   // provato, e questa è l'unica esclusione del freno che nasconde un bloccante (l'albero di processi
   // che non torna). Il banco pretende questa riga: toglila e il caso diventa rosso.
   for (const v of ilPiano.filter((x) => x.stato === "io")) console.log(`  ⚪ ${v.passo.nome} — NON MI PROVO DA SOLA: ${v.perche}. Chi mi giudica è cervello/test/due-case.test.mjs.`);
+  // AR-1525 — I MOTIVI DEL ⚪ VANNO DOPO LE RIGHE SOTTO IL TETTO, NON PRIMA.
+  // Il cancello del lotto non stampa tutta la mia uscita: `righeMotivo()` tiene le ULTIME sei righe
+  // che aprono con un ⚪. Sopra ci sono quattro passi sotto il tetto, la riga «io», il conto finale e
+  // la riga di AR-511: sette righe col ⚪ che non cambiano mai. Stampati per primi, i motivi veri
+  // uscivano dalla finestra. Il 12/12/2026 la NicolaeRotaru/ad-mycity#1394 è uscita 2 dopo 235
+  // secondi, e il log diceva «2 passo/i non l'ho potuto misurare» senza dire quali né perché.
+  // Qui sotto restano dentro le sei righe, per nome e col motivo.
+  for (const m of nonMisurati) console.log(`  ⚪ ${m.passo} — ${m.motivo}`);
   for (const m of misure.filter((x) => x.esito === "gia-rosso-in-casa")) console.log(`  ℹ️  ${m.passo} — ${m.motivo}`);
   for (const m of misure.filter((x) => x.esito === "ok")) console.log(`  ✅ ${m.passo} — ${m.motivo}`);
   if (tetto.esito === "sceso") console.log(`  ⚠️  ${tetto.motivo}`);
