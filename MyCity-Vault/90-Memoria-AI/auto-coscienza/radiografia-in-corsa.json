@@ -3,67 +3,6 @@
   "aggiornato": "2026-12-12 07:53",
   "scansioni": [
     {
-      "quando": "2026-11-24 22:50",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/radiografia-sessioni.mjs": "67c80b640402",
-        "cervello/riparazione/freno-subagenti.mjs": "f7121ba59eae"
-      }
-    },
-    {
-      "quando": "2026-11-24 22:50",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/radiografia-sessioni/SKILL.md": "4d3df050697c"
-      }
-    },
-    {
-      "quando": "2026-11-24 22:53",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "lib/agenzia/etichetta-piano.ts": "57e09402f8b1"
-      }
-    },
-    {
-      "quando": "2026-11-24 22:53",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/seller/profile/page.tsx": "b335ce40578f",
-        "components/seller/MenuAccount.tsx": "9f295b094dbd",
-        "components/seller/PianoNelProfilo.tsx": "878e565e1ad8",
-        "components/seller/SellerShell.tsx": "56d8f79e8b3b",
-        "components/seller/servizi-nel-menu.ts": "da670db5e08b"
-      }
-    },
-    {
       "quando": "2026-11-24 23:10",
       "casa": "marketplace",
       "dimensione": "frontend-ux",
@@ -7751,6 +7690,73 @@
       "nota": "",
       "file": {
         "pannello/src/app/api/ufficio/sveglia/route.ts": "4e300dd68374"
+      }
+    },
+    {
+      "quando": "2026-12-11 23:54",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/account/export/route.ts": "275b07a493b8",
+        "app/api/seller/sito-generato/ritocco/route.ts": "39929f9f5855"
+      }
+    },
+    {
+      "quando": "2026-12-11 23:54",
+      "casa": "marketplace",
+      "dimensione": "rls-database",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "migrations/999zu_il_ritocco_di_un_pezzo_del_sito.sql": "ea609b623960"
+      }
+    },
+    {
+      "quando": "2026-12-11 23:55",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "components/seller/GeneraIlSito.tsx": "1dc01761a3c3",
+        "components/seller/RitoccoDelSito.tsx": "a5a061b899ff"
+      }
+    },
+    {
+      "quando": "2026-12-11 23:55",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 2,
+      "schede": [
+        "Il sito accetta un solo momento e cambia di nascosto una tavolozza sconosciuta (aperto)",
+        "Un ritocco del sito può restare in corso per sempre se la sua lettura cade per più di 45 minuti (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "lib/agenzia/ritocco-del-sito-pagina.ts": "3618f53d9237",
+        "lib/agenzia/ritocco-del-sito.ts": "f2e53b22ac1e",
+        "lib/agenzia/sito-dal-pulsante-pagina.ts": "039bd3504dd4",
+        "lib/agenzia/sito-dal-pulsante.ts": "ef9072da0bee",
+        "lib/agenzia/sito-finito/costruisci.ts": "5b7aae23d03c",
+        "lib/agenzia/sito-finito/leggi.ts": "b933f36747ba",
+        "lib/database.types.ts": "531f8d92795e"
       }
     },
     {
