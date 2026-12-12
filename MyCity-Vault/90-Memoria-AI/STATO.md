@@ -1,8 +1,10 @@
 ---
 tipo: stato
-aggiornato: 2026-12-12 02:45
+aggiornato: 2026-12-12 14:05
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🔧 **2026-12-12 14:05 — La campagna dei difetti del sito è chiusa.** Reggono 162 difetti più 11 già a posto, cioè 173 su 280, dopo il controllo finale. La richiesta di unione è aperta e aspetta le prove e poi Nicola. Tre onde e la chiusura sono costate circa 890 $, dentro il tetto di 2.400 $. Targhe: mycity#449.
 
 > 🔧 **2026-12-12 02:45 — La terza onda del sito chiude 82 difetti.**
 > È il doppio del previsto. Le voci date ai riparatori erano 126, e 6 erano già a posto. Il lavoro è unito sul ramo di prova del sito, con le prove tutte verdi. L'onda è costata circa 323 $, circa 3,9 $ per difetto chiuso. Con le onde 1 e 2 sul sito i difetti chiusi sono 164. Aspettano Nicola tre scelte: il gioco d'azzardo nei testi dei negozi, la firma delle prove comuni e le voci fatte solo di prove. Il controllore dell'onda è partito alle 02:34.
