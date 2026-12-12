@@ -1,59 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 22:39",
+  "aggiornato": "2026-12-12 01:20",
   "scansioni": [
-    {
-      "quando": "2026-11-23 01:27",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "La nota su foto e video compariva anche senza la voce foto e video",
-        "Il riquadro del preventivo in dashboard non sparisce mai, nemmeno dopo l'accettazione"
-      ],
-      "nota": "",
-      "file": {
-        "app/sell/page.tsx": "a4d12d7937b1",
-        "app/seller/dashboard/page.tsx": "1958a1edc6bc",
-        "app/seller/preventivo/page.tsx": "d38128e16bb0",
-        "components/SellerApplicationForm.tsx": "ec47209368a0",
-        "components/seller/PreventivoAgenziaCard.tsx": "c450e8996559",
-        "components/seller/SellerShell.tsx": "78c986003d0f",
-        "components/seller/preventivo-agenzia.ts": "1843ad6b6d25"
-      }
-    },
-    {
-      "quando": "2026-11-23 01:42",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "lib/agenzia/flusso-n8n.ts": "75e185165cf4",
-        "lib/agenzia/preventivo.ts": "331181112fd0"
-      }
-    },
-    {
-      "quando": "2026-11-23 01:42",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/seller/preventivo/page.tsx": "4b240efe553c"
-      }
-    },
     {
       "quando": "2026-11-23 01:42",
       "casa": "marketplace",
@@ -7863,6 +7811,61 @@
       "nota": "",
       "file": {
         "pannello/src/app/api/ufficio/sveglia/route.ts": "4e300dd68374"
+      }
+    },
+    {
+      "quando": "2026-12-12 01:20",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1515"
+      ],
+      "nota": "",
+      "file": {
+        "cervello/collaudo.mjs": "eb23e42cbc62",
+        "cervello/pre-scrittura.mjs": "4c7a45f69788",
+        "cervello/timbra.mjs": "e8ea3c45f6e9"
+      }
+    },
+    {
+      "quando": "2026-12-12 01:20",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 2,
+      "schede": [
+        "AR-1516",
+        "AR-1517"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Pianta.tsx": "88a2c392affd",
+        "pannello/src/components/ufficio/Scheda.tsx": "995e7290e320",
+        "pannello/src/components/ufficio/Ufficio.tsx": "09fc2df1398a",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "ed83bb754c2e",
+        "pannello/src/lib/ufficio/battito.ts": "270750fd80ff",
+        "pannello/src/lib/ufficio/posti-veri.ts": "8c6891278a12",
+        "pannello/src/lib/ufficio/stato.ts": "1335a81fd3c8"
+      }
+    },
+    {
+      "quando": "2026-12-12 01:20",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/route.ts": "bea295d5fc61"
       }
     }
   ]
