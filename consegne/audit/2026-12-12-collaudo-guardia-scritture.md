@@ -92,7 +92,7 @@ Una guardia che non si carica, o che si carica ma non intercetta, rende rossa la
 - **Pulizia:** dopo un'uscita normale nessuna `/tmp/guardia-scritture-*` resta. Dopo un SIGTERM sì, vedi m5.
 
 ### Legge 4 — le 9 mutazioni
-`node cervello/non-vacuita.mjs --difetti AR-1516` → `✅ tutte e 9 le mutazioni rendono rosso il loro test.` Tempo: 55 s.
+`node cervello/non-vacuita.mjs --difetti AR-1521` → `✅ tutte e 9 le mutazioni rendono rosso il loro test.` Tempo: 55 s.
 
 ### I minori, che non bloccano
 - **m1 — Il registro del ricontrollo non è tra i vietati.**

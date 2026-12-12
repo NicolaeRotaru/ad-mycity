@@ -777,7 +777,7 @@ export function partiEseguite(comando) {
  * Guarda solo la POSIZIONE DI COMANDO delle parti eseguite: l'inizio, dopo ; & | ( $( ` o un a-capo, dopo le
  * assegnazioni FOO=x e i prefissi (env, exec, nohup, sudo, timeout N, xargs, npx…). Prima guardava la parola
  * ovunque e fermava «grep "colleghi.mjs capo"», «git log --author claude -p», un heredoc che scrive una nota
- * (collaudo dell'11/12, AR-1517). Conosce le parole della shell davanti a un comando (if, then, do, else, {, !, i
+ * (collaudo dell'11/12, AR-1522). Conosce le parole della shell davanti a un comando (if, then, do, else, {, !, i
  * rami di case), i prefissi rari (env -u, /usr/bin/env, sudo -u, nice -10, timeout -k, watch -n, exec -a, ionice -c,
  * flock FILE, screen, tmux new, bunx/pnpx/pnpm dlx/npm exec) e i $( ) e i backtick di un heredoc senza virgolette,
  * che la shell esegue davvero. Il testo fra virgolette dato a watch, su -c, tmux, screen e flock è codice, non

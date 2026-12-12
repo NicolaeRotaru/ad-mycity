@@ -191,7 +191,7 @@ function main() {
   const hook = argv.includes("--hook");
 
   if (argv.includes("--chiudi")) {
-    // Il battito è della sessione madre: archiviarlo anche alla fine del capo lo conterebbe due volte (AR-1516).
+    // Il battito è della sessione madre: archiviarlo anche alla fine del capo lo conterebbe due volte (AR-1521).
     if (hook && dentroUnCapo()) process.exit(0);
     const b = leggiJson(BATTITO);
     const sessione = riassuntoSessione(b, new Date().toISOString());
@@ -228,7 +228,7 @@ function main() {
   }
 
   if (argv.includes("--consegna")) {
-    // Il capo che comprime il suo contesto non scrive la consegna della madre: lei non ha compresso niente (AR-1516).
+    // Il capo che comprime il suo contesto non scrive la consegna della madre: lei non ha compresso niente (AR-1521).
     if (hook && dentroUnCapo()) process.exit(0);
     const b = leggiJson(BATTITO);
     const file = Object.values(b?.viste || {})

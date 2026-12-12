@@ -1,4 +1,4 @@
-// Collaudo della guardia delle scritture (AR-1516): applica una mutazione alla volta, lancia la suite,
+// Collaudo della guardia delle scritture (AR-1521): applica una mutazione alla volta, lancia la suite,
 // stampa QUALI prove diventano rosse e il motivo (la riga dell'assert), poi rimette il file com'era.
 // Uso: node consegne/audit/2026-12-12-collaudo-guardia-scritture-mutanti.mjs <file> <cerca-json> <sostituisci-json>
 import { readFileSync, writeFileSync } from "node:fs";

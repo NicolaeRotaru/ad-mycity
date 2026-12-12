@@ -1324,7 +1324,7 @@ async function leggiStdin() {
 async function main() {
   const argv = process.argv.slice(2);
   const hook = argv.includes("--hook");
-  // Dentro un capo reparto (AR-1516) questo controllo si fa da parte: non pianta l'ancora della sessione madre
+  // Dentro un capo reparto (AR-1521) questo controllo si fa da parte: non pianta l'ancora della sessione madre
   // e non ferma il capo sui file che la madre ha lasciato aperti. Il lavoro del capo resta nella stessa cartella:
   // lo misura il controllo di fine lavoro della madre, perché i file non salvati sono nel suo perimetro.
   if (hook && dentroUnCapo()) process.exit(0);

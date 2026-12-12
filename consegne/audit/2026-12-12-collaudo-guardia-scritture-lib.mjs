@@ -1,4 +1,4 @@
-// Collaudo AR-1516 — si lancia dalla radice della copia: node consegne/audit/2026-12-12-collaudo-guardia-scritture-lib.mjs non serve da solo, lo importano gli altri.
+// Collaudo AR-1521 — si lancia dalla radice della copia: node consegne/audit/2026-12-12-collaudo-guardia-scritture-lib.mjs non serve da solo, lo importano gli altri.
 // Ricostruisce `sottoGuardia` della suite usando la GUARDIA_SRC vera, estratta dal file di prova.
 import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { spawnSync } from "node:child_process";

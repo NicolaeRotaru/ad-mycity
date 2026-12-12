@@ -1,5 +1,5 @@
 #!/bin/bash
-# Collaudo AR-1516 — la suite sotto strace, tre copie in parallelo per giro, insieme alle suite che toccano
+# Collaudo AR-1521 — la suite sotto strace, tre copie in parallelo per giro, insieme alle suite che toccano
 # gli stessi file e a uno scrittore che riscrive i quattro file della madre ogni 10 ms. Tre giri.
 # Uso (dalla radice della copia): bash consegne/audit/2026-12-12-collaudo-guardia-scritture-disturbo.sh
 set -u

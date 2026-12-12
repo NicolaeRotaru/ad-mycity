@@ -401,7 +401,7 @@ await prova("il capo dei video nomina chi serve per un reel: regista, parole, gr
 const leggi = (testo) => C.estraiRichieste(testo, { da: "capo", parco: parcoFinto, tetto: 5 });
 const nominatiNelloScarto = (r) => new Set(r.scartate.flatMap((x) => [...`${x.riga} ${x.motivo}`.matchAll(/@([a-z0-9-]+)/g)].map((m) => m[1])));
 
-await prova("le quattro forme che il terzo collaudo perdeva in silenzio: si sveglia solo il collega per primo sulla riga, gli altri sono avvisi (AR-1515)", () => {
+await prova("le quattro forme che il terzo collaudo perdeva in silenzio: si sveglia solo il collega per primo sulla riga, gli altri sono avvisi (AR-1520)", () => {
   const a = leggi("  🤝 CHIEDO A: @lettore · la grafica · creativi/a.png\n               @scrittore · il testo · consegne/b.md\n  🙋 SERVE DA NICOLA: niente");
   assert.deepEqual(a.valide.map((v) => v.senior), ["lettore"], `A: ${JSON.stringify(a)}`);
   assert.deepEqual(a.scartate.map((x) => x.riga), ["@scrittore · il testo · consegne/b.md"], `A: ${JSON.stringify(a)}`);
@@ -688,7 +688,7 @@ await prova("quarto collaudo: l'elenco largo con le spiegazioni sotto le voci no
   assert.deepEqual([note.valide.map((v) => v.senior), note.scartate], [["lettore"], []], JSON.stringify(note));
 });
 
-// ── il freno guarda solo i comandi che partono davvero (AR-1517) ──────────────
+// ── il freno guarda solo i comandi che partono davvero (AR-1522) ──────────────
 await prova("ottavo collaudo: la @ scritta male non fa crollare il lettore, l'esempio nel blocco di codice non sveglia, il secondo collega non finisce nel lavoro del primo", () => {
   // il modello riempito senza togliere le parentesi, lo spazio, le quadre, l'apice inverso: la richiesta giusta sopra si legge
   for (const storta of ["@<scrittore> · <il margine> · <m.md>", "@ scrittore · il margine · m.md", "(@ scrittore · il margine)", "@`scrittore` · il margine", "@[scrittore] · il margine", "@ · il margine", "@"]) {
@@ -884,7 +884,7 @@ await prova("il freno ferma i lanci veri in ogni forma e lascia passare la parol
   assert.equal(C.decisioneFreno({ env: capoEnv(), ingresso: ingresso('bash -c "claude -p x"'), prendiPosto: () => true, tettoRegistro: 5 }).nega, true);
 });
 
-// ── dentro un capo i controlli di sessione non toccano lo stato della madre (AR-1516) ──
+// ── dentro un capo i controlli di sessione non toccano lo stato della madre (AR-1521) ──
 //
 // LA GUARDIA DELLE SCRITTURE. Fino al 12/12 queste prove fotografavano i file veri della madre
 // (`_tmp_intento-turno.json`, `_tmp_stop-ancora.json`…), lanciavano il controllo e confrontavano la

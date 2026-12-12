@@ -14741,7 +14741,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "«non serve nessuno, ho già sentito:» torna a svegliare i colleghi elencati: «nessuno» non è più riconosciuto",
   "file": "cervello/colleghi.mjs",
   "cerca": "const corpoNessuno = (c) => !c.startsWith(\"@\") &&",
@@ -14751,7 +14751,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "sulla riga «CHIEDO A» i due punti («@finanza: controlla il margine») tornano a valere come la forma del modello e svegliano il senior",
   "file": "cervello/colleghi.mjs",
   "cerca": "[.,;!?)\\]]*\\s*(·|[—–](?=\\s))\\s*(.*)$/i;",
@@ -14761,7 +14761,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "un collega nominato con @ sotto la riga «CHIEDO A» torna a sparire senza avviso",
   "file": "cervello/colleghi.mjs",
   "cerca": "if (nominati.length) {\n        colleghiSotto = true;",
@@ -14771,7 +14771,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "una richiesta nella forma del modello fuori dalla riga «CHIEDO A» torna a sparire in silenzio",
   "file": "cervello/colleghi.mjs",
   "cerca": "if (nominati.length) avvisa(k, `${elenco(nominati)} è scritto come una richiesta",
@@ -14781,7 +14781,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "gli avvisi tornano a essere tolti per nome: un collega citato sopra fa sparire la sua richiesta vera più sotto",
   "file": "cervello/colleghi.mjs",
   "cerca": "      if (nominati.length) {\n        colleghiSotto = true;",
@@ -14791,7 +14791,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "un secondo collega sulla stessa riga «CHIEDO A» torna a sparire senza avviso",
   "file": "cervello/colleghi.mjs",
   "cerca": "if (chiesti.length) motivi.push(",
@@ -14801,7 +14801,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "una riga «CHIEDO A» con la @ scritta male («@<finanza>», «@ finanza») torna a far crollare il lettore, e si perde anche la richiesta giusta della riga sopra",
   "file": "cervello/colleghi.mjs",
   "cerca": "const chi = IN_TESTA.exec(pezzo)?.[1]?.toLowerCase();",
@@ -14811,7 +14811,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "l'esempio di una riga «CHIEDO A» dentro un blocco di codice torna a svegliare il collega",
   "file": "cervello/colleghi.mjs",
   "cerca": "if (inCodice[k]) avvisa(k,",
@@ -14821,7 +14821,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "il nome di un senior dentro il lavoro senza separatore («poi fallo vedere a @scrittore · …») torna a troncare il lavoro e a finire in un secondo incarico",
   "file": "cervello/colleghi.mjs",
   "cerca": "const taglia = forte ? parco.has(n) || forma : SEP_PRIMA.test(prima) && forma && !soloConsegna;",
@@ -14831,7 +14831,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "il freno torna a guardare la parola claude ovunque nel comando, anche citata in un grep",
   "file": "cervello/colleghi.mjs",
   "cerca": "`|${POSIZIONE}(?:(?:\\\\S*\\\\/)?claude",
@@ -14841,7 +14841,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "il freno non vede più il testo fra virgolette dato a watch, su -c, tmux, screen o flock",
   "file": "cervello/colleghi.mjs",
   "cerca": "|| A_UN_PROGRAMMA.test(out)) out +=",
@@ -14851,7 +14851,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "il freno non vede più il lancio col nome sostituito dalla shell, $(which claude) -p",
   "file": "cervello/colleghi.mjs",
   "cerca": "|\\\\$\\\\((?:which|command\\\\s+-v|type\\\\s+-[pP])\\\\s+claude(?:-code)?\\\\)",
@@ -14861,7 +14861,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1516",
+  "difetto": "AR-1521",
   "nome": "dentro un capo i controlli di sessione tornano a scrivere lo stato della sessione madre",
   "file": "cervello/dentro-un-capo.mjs",
   "cerca": "  return capo || null;\n}",
@@ -14871,7 +14871,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "una @ che non è un collega nella forma del modello («passalo a @ad · consegne/b.md») torna a troncare il lavoro e a togliere la consegna, in silenzio",
   "file": "cervello/colleghi.mjs",
   "cerca": "const taglia = forte ? parco.has(n) || forma : SEP_PRIMA.test(prima) && forma && !soloConsegna;",
@@ -14881,7 +14881,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "una @ che non è un collega dopo un separatore («il testo; poi @ad lo firma») torna a troncare il lavoro, in silenzio",
   "file": "cervello/colleghi.mjs",
   "cerca": "const taglia = forte ? parco.has(n) || forma : SEP_PRIMA.test(prima) && forma && !soloConsegna;",
@@ -14891,7 +14891,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "il nome di un senior dopo una virgola in un elenco («orari, prezzi, prenotazioni · …») torna a troncare il lavoro e a togliere la consegna",
   "file": "cervello/colleghi.mjs",
   "cerca": "if (m[0].startsWith(\";\")) { tagliati.push(n);",
@@ -14901,7 +14901,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "un secondo collega scritto male dopo un separatore («, @lgale · rivedi i claim») torna a sparire senza avviso",
   "file": "cervello/colleghi.mjs",
   "cerca": "if (ignoti.length) motivi.push(",
@@ -14911,7 +14911,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "il nome di un senior dopo una virgola sulla riga di un altro torna a non avere avviso",
   "file": "cervello/colleghi.mjs",
   "cerca": "if (virgola.length) motivi.push(",
@@ -14921,7 +14921,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "la parentesi che chiude «(@x · cosa · dove)» torna a finire nella consegna o nel lavoro",
   "file": "cervello/colleghi.mjs",
   "cerca": "const pezzo = tra ? letto.pezzo.replace(/[)\\]]+$/, \"\") : letto.pezzo;",
@@ -14931,7 +14931,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "una riga che apre e chiude tre apici («```npm test```») torna ad aprire un blocco di codice che nasconde la richiesta sotto",
   "file": "cervello/colleghi.mjs",
   "cerca": "const recinto = f && !(f[1][0] === \"`\" && f[2].includes(\"`\")) ? f : null;",
@@ -14941,7 +14941,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "in un blocco a quattro apici un esempio a tre apici torna a chiudere il blocco e a svegliare il collega",
   "file": "cervello/colleghi.mjs",
   "cerca": "if (recinto && recinto[1][0] === aperto[0] && recinto[1].length >= aperto.length && !recinto[2].trim()) aperto = null;",
@@ -14951,7 +14951,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "il recinto ~~~ torna a non aprire il blocco di codice: l'esempio sveglia il collega",
   "file": "cervello/colleghi.mjs",
   "cerca": "const f = /^\\s*(`{3,}|~{3,})(.*)$/.exec(r);",
@@ -14961,7 +14961,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "fuori dalla chiusura la @ fra virgolette caporali («@«finanza» · margine») torna a non avere avviso",
   "file": "cervello/colleghi.mjs",
   "cerca": "(?:[ \\t]+|[<\\[(\\x60_*«]+[ \\t]*)?",
@@ -14971,7 +14971,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "«🤝 CHIEDO A: — nessuno» torna a essere uno scarto «manca il collega»",
   "file": "cervello/colleghi.mjs",
   "cerca": "c.replace(/^[(\\[\\s—–-]+/, \"\")",
@@ -14981,7 +14981,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "«no», «none», «n/a» tornano a essere scarti invece di «nessuno»",
   "file": "cervello/colleghi.mjs",
   "cerca": "|| /^(?:no|nope|none|n\\/a|n\\.\\s?a)[.!]?$/i.test(primoPezzo(c).trim())",
@@ -14991,7 +14991,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1516",
+  "difetto": "AR-1521",
   "nome": "il lanciatore torna a montare i gestori del «fermati» dopo aver scritto il capo sul posto: un segnale in quell'attimo lascia il posto occupato e il capo acceso",
   "file": "cervello/colleghi.mjs",
   "cerca": "    for (const s of [\"SIGINT\", \"SIGTERM\", \"SIGHUP\"]) process.once(s, fermaAnche);\n    try {\n      p = spawn(cmd, argv, { cwd: RADICE, env: { ...process.env, MYCITY_CAPO: senior, MYCITY_TETTO_COLLEGHI: String(tetto), MYCITY_CORSA: `${nomeFile}-${process.pid}` }, stdio: [\"ignore\", \"pipe\", \"pipe\"] });\n    } catch (e) { smonta(); throw e; }\n    segnaIlCapoSulPosto(posto, p.pid);\n",
@@ -15001,7 +15001,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "il -c di un grep dopo flock torna a essere letto come quello di flock: «flock -n l grep -c \"claude -p\" f» è fermato a torto",
   "file": "cervello/colleghi.mjs",
   "cerca": "|flock(?:${S}+(?:-[wE]${S}*${P}+|--(?:timeout|wait|conflict-exit-code)[= ]${P}+|-${P}+))*?(?:${S}+[^\\s;&|()\\-]${P}*)?${S}+(?:-c|--command=?)",
@@ -15011,7 +15011,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "la riga continuata con la barra rovescia torna a non essere uno spazio: «flock l \\ -c 'claude -p x'» passa il freno",
   "file": "cervello/colleghi.mjs",
   "cerca": "if (c === \"\\\\\") { out += s[i + 1] === \"\\n\" ? \" \" :",
@@ -15021,7 +15021,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "«screen -dmS lavoro claude -p x», l'opzione col nome attaccata alle altre, torna a passare il freno",
   "file": "cervello/colleghi.mjs",
   "cerca": "screen(?:\\s+(?:-[a-zA-Z]*[SLcpTe]\\s*\\S+|-\\S+))*",
@@ -15031,7 +15031,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "il testo mandato a screen con «-X stuff» torna a non essere un comando",
   "file": "cervello/colleghi.mjs",
   "cerca": "(?:\\s+stuff)?` +",
@@ -15041,7 +15041,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "«tmux new -ds lavoro claude -p x» torna a passare il freno",
   "file": "cervello/colleghi.mjs",
   "cerca": "(?:\\s+(?:-[a-zA-Z]*[stncF]\\s*\\S+|-\\S+))*|chrt",
@@ -15051,7 +15051,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "un secondo collega dopo un separatore («…; @scrittore · …») torna a restare dentro il lavoro del primo, senza troncare",
   "file": "cervello/colleghi.mjs",
   "cerca": "const taglia = forte ? parco.has(n) || forma : SEP_PRIMA.test(prima) && forma && !soloConsegna;",
@@ -15061,7 +15061,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "due colleghi in prosa uniti da «e», «o», «poi» tornano a troncare il lavoro chiesto e a perdere la consegna",
   "file": "cervello/colleghi.mjs",
   "cerca": "const taglia = forte ? parco.has(n) || forma : SEP_PRIMA.test(prima) && forma && !soloConsegna;",
@@ -15071,7 +15071,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "la virgola davanti a un collega torna a tagliare sempre: un elenco in prosa («@A, @B e @C») tronca il lavoro",
   "file": "cervello/colleghi.mjs",
   "cerca": "const SEGNO_FORTE = /(?:[;·]|\\s[—–])\\s*$/;",
@@ -15081,7 +15081,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "un collega in prosa subito prima della consegna («… e @dpo · consegne/v.md») torna a prendersi la consegna del primo",
   "file": "cervello/colleghi.mjs",
   "cerca": "const soloConsegna = forma && SOLO_CONSEGNA.test(tutto.slice(FORMA_QUI.lastIndex));",
@@ -15091,7 +15091,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "dopo la consegna un «;» con un'altra richiesta torna a far tagliare il lavoro al collega in prosa",
   "file": "cervello/colleghi.mjs",
   "cerca": "[)\\]]*\\s*(?:;|$)/i;",
@@ -15101,7 +15101,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1516",
+  "difetto": "AR-1521",
   "nome": "il lanciatore torna a gestire solo SIGTERM: Ctrl-C lascia il capo acceso da solo",
   "file": "cervello/colleghi.mjs",
   "cerca": "    for (const s of [\"SIGINT\", \"SIGTERM\", \"SIGHUP\"]) process.once(s, fermaAnche);\n    try {",
@@ -15111,7 +15111,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "«nulla» dopo «CHIEDO A:» torna a essere uno scarto invece di «nessuno»",
   "file": "cervello/colleghi.mjs",
   "cerca": "nessun[oa]?|niente|nulla|non\\s+serve",
@@ -15121,7 +15121,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "«tmux send», il nome corto di send-keys, torna a passare il freno",
   "file": "cervello/colleghi.mjs",
   "cerca": "|respawn-pane|respawnp|send-keys|send)",
@@ -15131,7 +15131,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "«screen -r» e «-x» con «-X stuff» tornano a passare il freno",
   "file": "cervello/colleghi.mjs",
   "cerca": "[SLcpTerx]",
@@ -15141,7 +15141,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "il testo fra $'…' mandato a screen torna a non essere un comando",
   "file": "cervello/colleghi.mjs",
   "cerca": "    String.raw`)\\s*\\$?$`);",
@@ -15151,7 +15151,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "«setsid -f claude -p x» torna a passare il freno",
   "file": "cervello/colleghi.mjs",
   "cerca": "|nohup|setsid(?:\\s+-\\S+)*|(?:sudo|doas)",
@@ -15161,7 +15161,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "il testo di bash -c non si ripulisce dalle sue virgolette: «bash -c '\"claude\" -p x'» passa il freno",
   "file": "cervello/colleghi.mjs",
   "cerca": "A_UN_PROGRAMMA.test(out)) out += `;${partiEseguite(dentro)};`;",
@@ -15171,7 +15171,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "la tilde torna a chiudere un blocco aperto con gli apici: l'esempio dentro sveglia il collega",
   "file": "cervello/colleghi.mjs",
   "cerca": "recinto[1][0] === aperto[0] && ",
@@ -15181,7 +15181,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "una riga «```js» dentro un blocco torna a chiuderlo: l'esempio dentro sveglia il collega",
   "file": "cervello/colleghi.mjs",
   "cerca": " && !recinto[2].trim()) aperto = null;",
@@ -15191,7 +15191,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "le caporali dopo il nome tornano a rompere la forma «@«x» ·» in mezzo alla riga",
   "file": "cervello/colleghi.mjs",
   "cerca": "[>\\])\\x60_*»]*[.,;!?)\\]]*\\s*(?:·|[—–](?=\\s))",
@@ -15201,7 +15201,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "fuori dalla chiusura la @ staccata in testa e fuori forma torna a non avere avviso",
   "file": "cervello/colleghi.mjs",
   "cerca": "const inTesta = veri([IN_TESTA.exec(t)?.[1] ?? \"\"]",
@@ -15211,7 +15211,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "il grave del decimo solo dopo «ed», «più», «+», «&» (undicesimo collaudo, U5)",
   "file": "cervello/colleghi.mjs",
   "cerca": "SEP_PRIMA.test(prima) && forma && !soloConsegna;",
@@ -15221,7 +15221,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "«&» e «+» diventano segni forti (un senior dopo «&» o «+» taglia sempre) (undicesimo collaudo, U5b)",
   "file": "cervello/colleghi.mjs",
   "cerca": "const SEGNO_FORTE = /(?:[;·]|\\s[—–])\\s*$/;",
@@ -15231,7 +15231,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "la consegna nuda senza la parentesi chiusa (undicesimo collaudo, U14)",
   "file": "cervello/colleghi.mjs",
   "cerca": "{1,5})[)\\]]*\\s*(?:;|$)",
@@ -15241,7 +15241,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "dopo «;» un senior fuori dalla forma non taglia (undicesimo collaudo, U16)",
   "file": "cervello/colleghi.mjs",
   "cerca": "const taglia = forte ? parco.has(n) || forma : SEP_PRIMA.test(prima) && forma && !soloConsegna;",
@@ -15251,7 +15251,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "«·» non è più un segno forte (undicesimo collaudo, U17)",
   "file": "cervello/colleghi.mjs",
   "cerca": "const SEGNO_FORTE = /(?:[;·]|\\s[—–])\\s*$/;",
@@ -15261,7 +15261,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "« —» non è più un segno forte (undicesimo collaudo, U18)",
   "file": "cervello/colleghi.mjs",
   "cerca": "const SEGNO_FORTE = /(?:[;·]|\\s[—–])\\s*$/;",
@@ -15271,7 +15271,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "«o» e «oppure» non uniscono più (la seconda richiesta dopo «o» resta nel lavoro) (undicesimo collaudo, U19)",
   "file": "cervello/colleghi.mjs",
   "cerca": "(?:e|ed|poi|and|oppure|o|più|\\+|&))\\s*$/i;\n  const SEGNO",
@@ -15281,7 +15281,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1515",
+  "difetto": "AR-1520",
   "nome": "«più», «+», «&» non uniscono più (undicesimo collaudo, U20)",
   "file": "cervello/colleghi.mjs",
   "cerca": "(?:e|ed|poi|and|oppure|o|più|\\+|&))\\s*$/i;\n  const SEGNO",
@@ -15291,7 +15291,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1516",
+  "difetto": "AR-1521",
   "nome": "solo SIGINT e SIGTERM: la finestra chiusa (SIGHUP) lascia il capo orfano (undicesimo collaudo, S10)",
   "file": "cervello/colleghi.mjs",
   "cerca": "    for (const s of [\"SIGINT\", \"SIGTERM\", \"SIGHUP\"]) process.once(s, fermaAnche);\n",
@@ -15301,7 +15301,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1516",
+  "difetto": "AR-1521",
   "nome": "Ctrl-C esce con 143 invece di 130 (undicesimo collaudo, S12)",
   "file": "cervello/colleghi.mjs",
   "cerca": "process.exit(segnale === \"SIGINT\" ? 130 : 143)",
@@ -15311,7 +15311,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "tmux splitw non si riconosce (undicesimo collaudo, F11)",
   "file": "cervello/colleghi.mjs",
   "cerca": "|split-window|splitw|respawn-pane",
@@ -15321,7 +15321,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "tmux respawnp non si riconosce (undicesimo collaudo, F12)",
   "file": "cervello/colleghi.mjs",
   "cerca": "|respawn-pane|respawnp|",
@@ -15331,7 +15331,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "tmux neww col testo fra virgolette non si riconosce (undicesimo collaudo, F13)",
   "file": "cervello/colleghi.mjs",
   "cerca": "|neww|split-window|splitw|respawn-pane",
@@ -15341,7 +15341,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1517",
+  "difetto": "AR-1522",
   "nome": "setsid con le opzioni davanti a screen/tmux non si riconosce (undicesimo collaudo, F15)",
   "file": "cervello/colleghi.mjs",
   "cerca": "nohup|setsid(?:\\s+-\\S+)*|exec)",
@@ -15351,7 +15351,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1516",
+  "difetto": "AR-1521",
   "file": "cervello/intento-turno.mjs",
   "nome": "l'intento del turno non si fa più da parte dentro un capo: riscrive l'intento della madre",
   "cerca": "  if (hook && dentroUnCapo()) process.exit(0);",
@@ -15361,7 +15361,7 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1516",
+  "difetto": "AR-1521",
   "file": "cervello/cancello-stop.mjs",
   "nome": "il cancello di stop non si fa più da parte dentro un capo: pianta l'ancora della madre o ferma il capo",
   "cerca": "  if (hook && dentroUnCapo()) process.exit(0);",
@@ -15371,21 +15371,21 @@
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1516",
+  "difetto": "AR-1521",
   "file": "cervello/memoria-guardia.mjs",
   "nome": "la fine della sessione dentro un capo torna ad archiviare il battito della madre",
-  "cerca": "    // Il battito è della sessione madre: archiviarlo anche alla fine del capo lo conterebbe due volte (AR-1516).\n    if (hook && dentroUnCapo()) process.exit(0);",
-  "sostituisci": "    // Il battito è della sessione madre: archiviarlo anche alla fine del capo lo conterebbe due volte (AR-1516).",
+  "cerca": "    // Il battito è della sessione madre: archiviarlo anche alla fine del capo lo conterebbe due volte (AR-1521).\n    if (hook && dentroUnCapo()) process.exit(0);",
+  "sostituisci": "    // Il battito è della sessione madre: archiviarlo anche alla fine del capo lo conterebbe due volte (AR-1521).",
   "test": "cervello/test/i-senior-chiamano-i-colleghi.test.mjs",
   "perche_conta": "Verificato il 12/12/2026 alle 03:13: col difetto messo apposta la guardia delle scritture vede il tentativo e la prova è rossa, col codice vero è verde, anche con un altro processo che riscrive gli stessi file."
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
-  "difetto": "AR-1516",
+  "difetto": "AR-1521",
   "file": "cervello/memoria-guardia.mjs",
   "nome": "la compressione del contesto dentro un capo torna a riscrivere la consegna della madre",
-  "cerca": "    // Il capo che comprime il suo contesto non scrive la consegna della madre: lei non ha compresso niente (AR-1516).\n    if (hook && dentroUnCapo()) process.exit(0);",
-  "sostituisci": "    // Il capo che comprime il suo contesto non scrive la consegna della madre: lei non ha compresso niente (AR-1516).",
+  "cerca": "    // Il capo che comprime il suo contesto non scrive la consegna della madre: lei non ha compresso niente (AR-1521).\n    if (hook && dentroUnCapo()) process.exit(0);",
+  "sostituisci": "    // Il capo che comprime il suo contesto non scrive la consegna della madre: lei non ha compresso niente (AR-1521).",
   "test": "cervello/test/i-senior-chiamano-i-colleghi.test.mjs",
   "perche_conta": "Verificato il 12/12/2026 alle 03:13: col difetto messo apposta la guardia delle scritture vede il tentativo e la prova è rossa, col codice vero è verde, anche con un altro processo che riscrive gli stessi file."
  }

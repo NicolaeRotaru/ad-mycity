@@ -33210,7 +33210,7 @@
       "stato": "chiuso",
       "nato": "2026-12-11 18:16",
       "dimensione": "rischio-sicurezza-se",
-      "id": "AR-1515",
+      "id": "AR-1520",
       "nato_da": "terzo collaudo lente A di cervello/colleghi.mjs, 2026-12-11",
       "titolo": "Il lettore delle richieste perde il secondo collega scritto sotto una riga «CHIEDO A» già piena",
       "gravita": "grave",
@@ -33223,7 +33223,7 @@
       "verifica": {
         "tipo": "comando",
         "comando": "node cervello/test/i-senior-chiamano-i-colleghi.test.mjs",
-        "nota": "Ristretto con la delega di Nicola («vedi tu qual è la scelta migliore»): si legge solo la riga «🤝 CHIEDO A: @collega · cosa · dove», una per collega; sotto la riga non si legge niente e ogni collega nominato è un avviso, uno per riga. Il secondo collega sotto una riga piena, o sulla stessa riga, esce fra gli scarti col motivo invece di sparire. Prove: la suite, il fuzz che sa cosa ha scritto (3000 testi nella suite, 200.000 fuori), le mutazioni in cervello/mutanti.json. Undici collaudi indipendenti: il decimo ha bocciato («e», «o», «poi» tagliavano il lavoro), l'undicesimo regge senza gravi nuovi (referto consegne/audit/2026-12-12-collaudo-colleghi-r11.md). Le 61 mutazioni rendono rossa la prova (non-vacuita.mjs --difetti AR-1515,AR-1516,AR-1517, exit 0). I minori restano dichiarati nel referto."
+        "nota": "Ristretto con la delega di Nicola («vedi tu qual è la scelta migliore»): si legge solo la riga «🤝 CHIEDO A: @collega · cosa · dove», una per collega; sotto la riga non si legge niente e ogni collega nominato è un avviso, uno per riga. Il secondo collega sotto una riga piena, o sulla stessa riga, esce fra gli scarti col motivo invece di sparire. Prove: la suite, il fuzz che sa cosa ha scritto (3000 testi nella suite, 200.000 fuori), le mutazioni in cervello/mutanti.json. Undici collaudi indipendenti: il decimo ha bocciato («e», «o», «poi» tagliavano il lavoro), l'undicesimo regge senza gravi nuovi (referto consegne/audit/2026-12-12-collaudo-colleghi-r11.md). Le 61 mutazioni rendono rossa la prova (non-vacuita.mjs --difetti AR-1520,AR-1521,AR-1522, exit 0). I minori restano dichiarati nel referto."
       },
       "impatto_crescita": "indiretto: è debito della macchina, nessun negozio ne risente oggi; un collega chiesto e perso fa rifare un giro a mano",
       "chiuso_il": "2026-12-12 02:30",
@@ -33234,7 +33234,7 @@
       "stato": "chiuso",
       "nato": "2026-12-11 18:16",
       "dimensione": "rischio-sicurezza-se",
-      "id": "AR-1516",
+      "id": "AR-1521",
       "nato_da": "secondo collaudo lente B di cervello/colleghi.mjs, 2026-12-11",
       "titolo": "Il capo reparto eredita i controlli di fine lavoro della cartella e forse sposta l'ancora dell'AD",
       "gravita": "minore",
@@ -33247,7 +33247,7 @@
       "verifica": {
         "tipo": "comando",
         "comando": "node cervello/test/i-senior-chiamano-i-colleghi.test.mjs",
-        "nota": "cervello/dentro-un-capo.mjs: dentro un capo (MYCITY_CAPO) l'intento del turno, il cancello di stop e la memoria-guardia non toccano i file della sessione madre; le tre prove «dentro un capo…» li lanciano con una guardia delle scritture: ogni scrittura sui file della madre è intercettata, registrata e non eseguita. Le prove pretendono zero tentativi dentro un capo. Fuori da un capo l'intento e la consegna si scrivono e la prova lo vede; la fine della sessione si riconosce dall'uscita 2 della sola lettura. Il collaudo della guardia (12/12 03:50) regge, con sei minori dichiarati nel suo referto. Nessun file vero si tocca, quindi le prove vicine del banco non le disturbano più. Il 12/12 alle 03:15 la versione con la foto cadeva sotto disturbo, questa regge. Il lanciatore (corriCapoAlPosto in cervello/colleghi.mjs) monta i gestori di SIGINT, SIGTERM e SIGHUP prima di scrivere il capo sul posto: col segnale spegne il figlio, libera il posto ed esce con 130 o 143 (prova «il lanciatore spegne il capo e libera il posto» per i tre segnali). Mutazioni AR-1516 in cervello/mutanti.json. Undici collaudi indipendenti: il decimo ha bocciato («e», «o», «poi» tagliavano il lavoro), l'undicesimo regge senza gravi nuovi (referto consegne/audit/2026-12-12-collaudo-colleghi-r11.md). Le 61 mutazioni rendono rossa la prova (non-vacuita.mjs --difetti AR-1515,AR-1516,AR-1517, exit 0). I minori restano dichiarati nel referto."
+        "nota": "cervello/dentro-un-capo.mjs: dentro un capo (MYCITY_CAPO) l'intento del turno, il cancello di stop e la memoria-guardia non toccano i file della sessione madre; le tre prove «dentro un capo…» li lanciano con una guardia delle scritture: ogni scrittura sui file della madre è intercettata, registrata e non eseguita. Le prove pretendono zero tentativi dentro un capo. Fuori da un capo l'intento e la consegna si scrivono e la prova lo vede; la fine della sessione si riconosce dall'uscita 2 della sola lettura. Il collaudo della guardia (12/12 03:50) regge, con sei minori dichiarati nel suo referto. Nessun file vero si tocca, quindi le prove vicine del banco non le disturbano più. Il 12/12 alle 03:15 la versione con la foto cadeva sotto disturbo, questa regge. Il lanciatore (corriCapoAlPosto in cervello/colleghi.mjs) monta i gestori di SIGINT, SIGTERM e SIGHUP prima di scrivere il capo sul posto: col segnale spegne il figlio, libera il posto ed esce con 130 o 143 (prova «il lanciatore spegne il capo e libera il posto» per i tre segnali). Mutazioni AR-1521 in cervello/mutanti.json. Undici collaudi indipendenti: il decimo ha bocciato («e», «o», «poi» tagliavano il lavoro), l'undicesimo regge senza gravi nuovi (referto consegne/audit/2026-12-12-collaudo-colleghi-r11.md). Le 61 mutazioni rendono rossa la prova (non-vacuita.mjs --difetti AR-1520,AR-1521,AR-1522, exit 0). I minori restano dichiarati nel referto."
       },
       "impatto_crescita": "indiretto: è debito della macchina, tocca solo i file di lavoro del cervello",
       "chiuso_il": "2026-12-12 02:30",
@@ -33258,7 +33258,7 @@
       "stato": "chiuso",
       "nato": "2026-12-11 18:16",
       "dimensione": "rischio-sicurezza-se",
-      "id": "AR-1517",
+      "id": "AR-1522",
       "nato_da": "collaudi lente A e B di cervello/colleghi.mjs, 2026-12-11",
       "titolo": "Il freno del capo ferma anche comandi innocui che contengono la parola claude e -p",
       "gravita": "minore",
@@ -33271,7 +33271,7 @@
       "verifica": {
         "tipo": "comando",
         "comando": "node cervello/test/i-senior-chiamano-i-colleghi.test.mjs",
-        "nota": "LANCIA_UN_CAPO guarda solo la posizione di comando delle parti che la shell esegue (partiEseguite): grep, echo fra virgolette, git log --author claude -p, heredoc con apice passano; i lanci veri in ogni forma degli undici collaudi, anche da tmux, screen e setsid, si fermano (liste ferma/passa nella suite). Mutazioni AR-1517 in cervello/mutanti.json. Undici collaudi indipendenti: il decimo ha bocciato («e», «o», «poi» tagliavano il lavoro), l'undicesimo regge senza gravi nuovi (referto consegne/audit/2026-12-12-collaudo-colleghi-r11.md). Le 61 mutazioni rendono rossa la prova (non-vacuita.mjs --difetti AR-1515,AR-1516,AR-1517, exit 0). I minori restano dichiarati nel referto."
+        "nota": "LANCIA_UN_CAPO guarda solo la posizione di comando delle parti che la shell esegue (partiEseguite): grep, echo fra virgolette, git log --author claude -p, heredoc con apice passano; i lanci veri in ogni forma degli undici collaudi, anche da tmux, screen e setsid, si fermano (liste ferma/passa nella suite). Mutazioni AR-1522 in cervello/mutanti.json. Undici collaudi indipendenti: il decimo ha bocciato («e», «o», «poi» tagliavano il lavoro), l'undicesimo regge senza gravi nuovi (referto consegne/audit/2026-12-12-collaudo-colleghi-r11.md). Le 61 mutazioni rendono rossa la prova (non-vacuita.mjs --difetti AR-1520,AR-1521,AR-1522, exit 0). I minori restano dichiarati nel referto."
       },
       "impatto_crescita": "indiretto: è debito della macchina, al massimo un comando innocuo viene fermato e il capo lo rifà",
       "chiuso_il": "2026-12-12 02:30",
