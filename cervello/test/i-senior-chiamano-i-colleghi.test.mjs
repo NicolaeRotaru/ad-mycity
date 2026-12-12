@@ -27,7 +27,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const S = await import(join(REPO, "cervello/senior-sola-lettura.mjs"));
@@ -885,48 +885,111 @@ await prova("il freno ferma i lanci veri in ogni forma e lascia passare la parol
 });
 
 // ── dentro un capo i controlli di sessione non toccano lo stato della madre (AR-1516) ──
-const fotografa = (rel) => { try { return readFileSync(join(REPO, rel), "utf8"); } catch { return null; } };
-const rimetti = (rel, prima) => { const abs = join(REPO, rel); if (prima === null) rmSync(abs, { force: true }); else writeFileSync(abs, prima); };
+//
+// LA GUARDIA DELLE SCRITTURE. Fino al 12/12 queste prove fotografavano i file veri della madre
+// (`_tmp_intento-turno.json`, `_tmp_stop-ancora.json`…), lanciavano il controllo e confrontavano la
+// foto. Nel banco, però, una ventina di altre prove scrivono gli stessi file nello stesso momento:
+// la foto a volte non tornava (rossa nella suite, verde da sola, cancello delle 03:20), e il
+// «rimetti com'era» finale poteva cancellare il lavoro di una prova vicina. Adesso i file veri non
+// si toccano mai: il controllo gira con un modulo caricato prima di lui che intercetta ogni
+// scrittura sui file della madre, la registra e non la esegue. La prova pretende zero tentativi
+// dentro un capo, e almeno uno fuori (la prova sa diventare rossa).
+const GUARDIA_SRC = `
+import fs from "node:fs";
+import fsp from "node:fs/promises";
+import { devNull } from "node:os";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { syncBuiltinESMExports } from "node:module";
+const VIETATI = new Set(JSON.parse(process.env.MYCITY_PROVA_VIETATI || "[]"));
+const FINTI = JSON.parse(process.env.MYCITY_PROVA_FINTI || "{}");
+const LOG = process.env.MYCITY_PROVA_LOG;
+const vero = { ...fs };
+const verop = { ...fsp };
+const assoluto = (p) => (typeof p === "string" ? resolve(p) : p instanceof URL ? fileURLToPath(p) : Buffer.isBuffer(p) ? resolve(p.toString()) : null);
+const vietato = (p) => VIETATI.has(assoluto(p));
+const segna = (op, p) => vero.appendFileSync(LOG, op + " " + assoluto(p) + "\\n");
+for (const op of ["writeFileSync", "appendFileSync", "rmSync", "unlinkSync", "truncateSync"]) {
+  fs[op] = (p, ...resto) => (vietato(p) ? segna(op, p) : vero[op](p, ...resto));
+}
+fs.copyFileSync = (a, b, ...resto) => (vietato(b) ? segna("copyFileSync", b) : vero.copyFileSync(a, b, ...resto));
+fs.renameSync = (a, b) => (vietato(a) || vietato(b) ? segna("renameSync", vietato(b) ? b : a) : vero.renameSync(a, b));
+fs.openSync = (p, flags = "r", ...resto) => {
+  const scrive = typeof flags === "number" ? (flags & (fs.constants.O_WRONLY | fs.constants.O_RDWR)) !== 0 : /[wa+]/.test(flags);
+  if (scrive && vietato(p)) { segna("openSync", p); return vero.openSync(devNull, flags, ...resto); }
+  return vero.openSync(p, flags, ...resto);
+};
+for (const op of ["writeFile", "appendFile", "rm", "unlink"]) {
+  fs[op] = (p, ...resto) => { if (!vietato(p)) return vero[op](p, ...resto); segna(op, p); const cb = resto.at(-1); if (typeof cb === "function") cb(null); };
+  fsp[op] = (p, ...resto) => (vietato(p) ? Promise.resolve(segna(op, p)) : verop[op](p, ...resto));
+}
+fs.rename = (a, b, cb) => (vietato(a) || vietato(b) ? (segna("rename", vietato(b) ? b : a), cb(null)) : vero.rename(a, b, cb));
+fsp.rename = (a, b) => (vietato(a) || vietato(b) ? Promise.resolve(segna("rename", vietato(b) ? b : a)) : verop.rename(a, b));
+fs.readFileSync = (p, ...resto) => {
+  const finto = FINTI[assoluto(p)];
+  if (finto === undefined) return vero.readFileSync(p, ...resto);
+  const codifica = typeof resto[0] === "string" ? resto[0] : resto[0]?.encoding;
+  return codifica ? finto : Buffer.from(finto);
+};
+fs.existsSync = (p) => (FINTI[assoluto(p)] !== undefined ? true : vero.existsSync(p));
+syncBuiltinESMExports();
+`;
+const CARTELLA_GUARDIA = mkdtempSync(join(tmpdir(), "guardia-scritture-"));
+writeFileSync(join(CARTELLA_GUARDIA, "guardia.mjs"), GUARDIA_SRC);
+process.on("exit", () => rmSync(CARTELLA_GUARDIA, { recursive: true, force: true }));
+let corseSottoGuardia = 0;
+/** Lancia un controllo con la guardia: torna l'esito e i tentativi di scrittura sui file vietati (che non sono avvenuti). */
+function sottoGuardia(script, argomenti, { env, vietati, finti = {}, input } = {}) {
+  const log = join(CARTELLA_GUARDIA, `tentativi-${++corseSottoGuardia}.txt`);
+  writeFileSync(log, "");
+  const r = spawnSync(process.execPath, [join(REPO, script), ...argomenti], {
+    cwd: REPO, encoding: "utf8", input, timeout: 60_000,
+    env: {
+      ...env,
+      NODE_OPTIONS: `${env.NODE_OPTIONS ?? ""} --import=${pathToFileURL(join(CARTELLA_GUARDIA, "guardia.mjs")).href}`.trim(),
+      MYCITY_PROVA_VIETATI: JSON.stringify(vietati.map((v) => join(REPO, v))),
+      MYCITY_PROVA_FINTI: JSON.stringify(Object.fromEntries(Object.entries(finti).map(([k, v]) => [join(REPO, k), v]))),
+      MYCITY_PROVA_LOG: log,
+    },
+  });
+  return { ...r, tentativi: readFileSync(log, "utf8").split("\n").filter(Boolean) };
+}
 const dentroCapo = { ...ENV, MYCITY_CAPO: "designer" };
+const fuoriCapo = { ...ENV };
+delete fuoriCapo.MYCITY_CAPO;
 
 await prova("dentro un capo l'intento del turno e l'ancora della madre restano com'erano (misurato l'11/12: la corsa delle 17:16 li sovrascriveva)", () => {
-  const file = ["cervello/_tmp_intento-turno.json", "cervello/_tmp_stop-ancora.json"];
-  const prima = file.map(fotografa);
-  try {
-    const r = spawnSync(process.execPath, [join(REPO, "cervello/intento-turno.mjs"), "--hook"], { cwd: REPO, env: dentroCapo, input: JSON.stringify({ prompt: "Sei @designer e per questo lavoro sei il CAPO REPARTO" }), encoding: "utf8" });
-    assert.equal(r.status, 0, r.stderr);
-    file.forEach((f, i) => assert.equal(fotografa(f), prima[i], `${f} è cambiato dentro un capo`));
-    const s = spawnSync(process.execPath, [join(REPO, "cervello/cancello-stop.mjs"), "--hook"], { cwd: REPO, env: dentroCapo, input: "{}", encoding: "utf8", timeout: 60_000 });
-    assert.equal(s.status, 0, `il controllo di fine lavoro non deve fermare il capo: ${s.stdout}${s.stderr}`);
-    assert.equal(s.stdout.trim(), "", "e non gli chiede niente");
-    file.forEach((f, i) => assert.equal(fotografa(f), prima[i], `${f} è cambiato dentro un capo`));
-  } finally { file.forEach((f, i) => rimetti(f, prima[i])); }
+  const vietati = ["cervello/_tmp_intento-turno.json", "cervello/_tmp_stop-ancora.json"];
+  const input = JSON.stringify({ prompt: "Sei @designer e per questo lavoro sei il CAPO REPARTO" });
+  const r = sottoGuardia("cervello/intento-turno.mjs", ["--hook"], { env: dentroCapo, vietati, input });
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(r.tentativi, [], "dentro un capo l'intento del turno ha provato a scrivere i file della madre");
+  const s = sottoGuardia("cervello/cancello-stop.mjs", ["--hook"], { env: dentroCapo, vietati, input: "{}" });
+  assert.equal(s.status, 0, `il controllo di fine lavoro non deve fermare il capo: ${s.stdout}${s.stderr}`);
+  assert.equal(s.stdout.trim(), "", "e non gli chiede niente");
+  assert.deepEqual(s.tentativi, [], "dentro un capo il cancello di stop ha provato a scrivere i file della madre");
+  const fuori = sottoGuardia("cervello/intento-turno.mjs", ["--hook"], { env: fuoriCapo, vietati, input });
+  assert.ok(fuori.tentativi.some((t) => t.endsWith("cervello/_tmp_intento-turno.json")), `fuori da un capo l'intento si scrive: la prova sa diventare rossa (${fuori.tentativi.join(" · ")}${fuori.stderr})`);
 });
 
 await prova("dentro un capo la fine della sessione non archivia il battito della madre (lo conterebbe due volte)", () => {
-  const BATTITO = "cervello/_tmp_sorvegliante-battito.json";
-  const battito = fotografa(BATTITO);
-  try {
-    if (battito === null) writeFileSync(join(REPO, BATTITO), JSON.stringify({ viste: {}, scatto: 0 }));
-    // In sola lettura la memoria vera non si scrive: se il capo provasse ad archiviare uscirebbe 2 («non ho archiviato»).
-    const r = spawnSync(process.execPath, [join(REPO, "cervello/memoria-guardia.mjs"), "--chiudi", "--hook"], { cwd: REPO, env: { ...dentroCapo, MYCITY_MEMORIA_SOLA_LETTURA: "1" }, encoding: "utf8" });
-    assert.equal(r.status, 0, `ha provato ad archiviare: ${r.stderr}`);
-    const fuori = spawnSync(process.execPath, [join(REPO, "cervello/memoria-guardia.mjs"), "--chiudi", "--hook"], { cwd: REPO, env: { ...ENV, MYCITY_MEMORIA_SOLA_LETTURA: "1" }, encoding: "utf8" });
-    assert.equal(fuori.status, 2, "fuori da un capo invece archivia (e la sola lettura lo ferma): la prova sa diventare rossa");
-  } finally { rimetti(BATTITO, battito); }
+  // Il battito è finto (dato dalla guardia), così la prova non dipende da quello vero né lo crea.
+  const opzioni = { vietati: ["cervello/_tmp_sorvegliante-battito.json"], finti: { "cervello/_tmp_sorvegliante-battito.json": JSON.stringify({ viste: {}, scatto: 0 }) } };
+  // In sola lettura la memoria vera non si scrive: se il capo provasse ad archiviare uscirebbe 2 («non ho archiviato»).
+  const r = sottoGuardia("cervello/memoria-guardia.mjs", ["--chiudi", "--hook"], { ...opzioni, env: { ...dentroCapo, MYCITY_MEMORIA_SOLA_LETTURA: "1" } });
+  assert.equal(r.status, 0, `ha provato ad archiviare: ${r.stderr}`);
+  assert.deepEqual(r.tentativi, []);
+  const fuori = sottoGuardia("cervello/memoria-guardia.mjs", ["--chiudi", "--hook"], { ...opzioni, env: { ...fuoriCapo, MYCITY_MEMORIA_SOLA_LETTURA: "1" } });
+  assert.equal(fuori.status, 2, `fuori da un capo invece archivia (e la sola lettura lo ferma): la prova sa diventare rossa ${fuori.stderr}`);
 });
 
 await prova("dentro un capo la compressione del contesto non riscrive la consegna della madre", () => {
-  const CONSEGNA = "cervello/_tmp_consegna-contesto.json";
-  const prima = fotografa(CONSEGNA);
-  try {
-    writeFileSync(join(REPO, CONSEGNA), "{\"segno\":\"della madre\"}");
-    const r = spawnSync(process.execPath, [join(REPO, "cervello/memoria-guardia.mjs"), "--consegna", "--hook"], { cwd: REPO, env: dentroCapo, encoding: "utf8" });
-    assert.equal(r.status, 0, r.stderr);
-    assert.equal(fotografa(CONSEGNA), "{\"segno\":\"della madre\"}", "il capo ha riscritto la consegna della madre");
-    spawnSync(process.execPath, [join(REPO, "cervello/memoria-guardia.mjs"), "--consegna", "--hook"], { cwd: REPO, env: ENV, encoding: "utf8" });
-    assert.notEqual(fotografa(CONSEGNA), "{\"segno\":\"della madre\"}", "fuori da un capo la scrive: la prova sa diventare rossa");
-  } finally { rimetti(CONSEGNA, prima); }
+  const vietati = ["cervello/_tmp_consegna-contesto.json"];
+  const r = sottoGuardia("cervello/memoria-guardia.mjs", ["--consegna", "--hook"], { env: dentroCapo, vietati });
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(r.tentativi, [], "il capo ha provato a riscrivere la consegna della madre");
+  const fuori = sottoGuardia("cervello/memoria-guardia.mjs", ["--consegna", "--hook"], { env: fuoriCapo, vietati });
+  assert.ok(fuori.tentativi.some((t) => t.endsWith("cervello/_tmp_consegna-contesto.json")), `fuori da un capo la scrive: la prova sa diventare rossa (${fuori.tentativi.join(" · ")})`);
 });
 
 // ── un capo alla volta (Nicola, 11/12 19:55: «vedi tu») ─────────────────────────
