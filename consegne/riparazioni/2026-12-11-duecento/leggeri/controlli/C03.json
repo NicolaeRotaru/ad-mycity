@@ -19,14 +19,14 @@
     {
       "titolo": "Una mail persa uguale a una già segnalata non avvisa più nessuno, per sempre",
       "dimensione": "api-backend",
-      "severita": "medio",
+      "severita": "grave",
       "file": "lib/email/client.ts:302",
       "descrizione": "La riparazione «email persa = una campanella» (R04) dà all'avviso, quando manca la chiave dell'invio, un'impronta fissa di account, oggetto e corpo, senza data. notifyAdmins (lib/stripe/webhook/comune.ts:170-176) usa quella chiave come id della notifica e scarta per sempre la seconda (23505 → «già mandato»). Scenario: un promemoria con lo stesso testo allo stesso venditore si perde a novembre e l'amministratore viene avvisato; si perde di nuovo a dicembre e non arriva nessun avviso, mentre il messaggio dice «nessuno la rimanda, avvisa tu». Rimedio: mettere nell'impronta il giorno o l'id dell'ordine. Letto nel codice, non provato."
     },
     {
       "titolo": "Altre due rotte dell'AI scrivono ancora il registro delle modifiche senza aspettarlo",
       "dimensione": "api-backend",
-      "severita": "medio",
+      "severita": "minore",
       "file": "app/api/ai/catalog-apply/route.ts:233",
       "descrizione": "Come le tre rotte riparate da R03-010, catalog-apply/route.ts:233 e catalog-apply-bulk/route.ts:318 hanno ancora `if (voce) void writeAudit(voce)`. Su Vercel la funzione può spegnersi appena risponde: il catalogo cambia ma la riga del registro «chi ha cambiato cosa» si perde."
     },
