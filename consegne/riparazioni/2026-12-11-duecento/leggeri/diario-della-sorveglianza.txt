@@ -72,3 +72,4 @@
 2026-12-12 01:39 · K08 · ricollaudo R02 (b251711): R02-003 parziale, rompe_altro chiuso; R02-004 regge · R02 3 reggono, 5 parziali · K08 finito: R02, R10, R11 pronti per l'unione
 2026-12-12 01:40 · K10 · R05 e R09 collaudati (78f77d5), valida-collaudo ✅ · R05 6 reggono, 1 parziale · R09 6 reggono, 1 parziale, R09-007 rompe_altro (apply.sh crea un superutente postgres con accesso senza password) · giro di correzione a D09
 2026-12-12 01:46 · K09 · R01 e R04 collaudati (179914f), valida-collaudo ✅ · R01 8 reggono, 1 parziale, R01-003 rompe_altro (role=img su mappa interattiva) · R04 13 reggono, 2 parziali · giro di correzione a D01 · R09-007: scelta la strada B (LOGIN + avviso su stderr) perché NOLOGIN dà un rosso falso sulla prova r05 del lucchetto
+2026-12-12 02:03 · D01 giro di correzione finito (punta 6d4cfce0, testa 8fed1ac7): R01-003 e R01-002 riparate, ricollaudo chiesto a K09 · regia tredicesimo sbloccata, mano passata
