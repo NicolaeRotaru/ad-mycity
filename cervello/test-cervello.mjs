@@ -599,7 +599,7 @@ function eseguiTest(dir, f) {
     // tutto quello che toccava, e sembrava un difetto del codice sotto misura.
     // Si toglie QUI e non nella singola prova, perché vale per chiunque lanci il banco da dentro un
     // test — la stessa lezione di sempre: il freno va sul dato, non dentro il comando che ha bruciato.
-    // Dentro un capo i controlli di sessione si fanno da parte: le prove li devono vedere come fuori (AR-1496).
+    // Dentro un capo i controlli di sessione si fanno da parte: le prove li devono vedere come fuori (AR-1516).
     const ambiente = fuoriDaUnCapo(process.env);
     delete ambiente.NODE_TEST_CONTEXT;
     // 🔒 E IL FRENO CHE VA CON LA CURA, perché senza è una bomba. Togliere `NODE_TEST_CONTEXT` era

@@ -1,5 +1,5 @@
 /**
- * 🤝 DENTRO UN CAPO REPARTO (AR-1496) — la porta sola da cui i controlli di sessione sanno se stanno girando
+ * 🤝 DENTRO UN CAPO REPARTO (AR-1516) — la porta sola da cui i controlli di sessione sanno se stanno girando
  * dentro un capo lanciato da `node cervello/colleghi.mjs capo`.
  *
  * PERCHÉ. Il capo è una sessione di Claude Code nella STESSA cartella della sessione che lo lancia, con gli

@@ -684,7 +684,7 @@ await prova("quarto collaudo: l'elenco largo con le spiegazioni sotto le voci no
   assert.deepEqual([note.valide.map((v) => v.senior), note.scartate], [["lettore"], []], JSON.stringify(note));
 });
 
-// ── il freno guarda solo i comandi che partono davvero (AR-1497) ──────────────
+// ── il freno guarda solo i comandi che partono davvero (AR-1517) ──────────────
 await prova("ottavo collaudo: la @ scritta male non fa crollare il lettore, l'esempio nel blocco di codice non sveglia, il secondo collega non finisce nel lavoro del primo", () => {
   // il modello riempito senza togliere le parentesi, lo spazio, le quadre, l'apice inverso: la richiesta giusta sopra si legge
   for (const storta of ["@<scrittore> · <il margine> · <m.md>", "@ scrittore · il margine · m.md", "(@ scrittore · il margine)", "@`scrittore` · il margine", "@[scrittore] · il margine", "@ · il margine", "@"]) {
@@ -823,7 +823,7 @@ await prova("il freno ferma i lanci veri in ogni forma e lascia passare la parol
   assert.equal(C.decisioneFreno({ env: capoEnv(), ingresso: ingresso('bash -c "claude -p x"'), prendiPosto: () => true, tettoRegistro: 5 }).nega, true);
 });
 
-// ── dentro un capo i controlli di sessione non toccano lo stato della madre (AR-1496) ──
+// ── dentro un capo i controlli di sessione non toccano lo stato della madre (AR-1516) ──
 const fotografa = (rel) => { try { return readFileSync(join(REPO, rel), "utf8"); } catch { return null; } };
 const rimetti = (rel, prima) => { const abs = join(REPO, rel); if (prima === null) rmSync(abs, { force: true }); else writeFileSync(abs, prima); };
 const dentroCapo = { ...ENV, MYCITY_CAPO: "designer" };
