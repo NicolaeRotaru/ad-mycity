@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { COME_LAVORA_AD, MARCA, MAX_TESTO, NOTA_TAGLIO, PAUSA_TOCCHI_MS, TETTO_RISPOSTA, TIMBRO, compitoDaFinire, ideePronte, leggiCompito, preparaCompito, quandoRoma, testoPerSessione, toccoInPausa } from "./ufficio/compito.ts";
+import { COME_LAVORA_AD, RIGA_TIMBRO, MARCA, MAX_TESTO, NOTA_TAGLIO, PAUSA_TOCCHI_MS, TETTO_RISPOSTA, TIMBRO, compitoDaFinire, ideePronte, leggiCompito, preparaCompito, quandoRoma, testoPerSessione, toccoInPausa } from "./ufficio/compito.ts";
 
 const SQUADRA = {
   stanze: [
@@ -34,6 +34,8 @@ test("un compito per un senior: lavoro col suo nome, affidato a lui, col cartell
   assert.match(r.richiesta, /subagent_type: "grant-writer"/);
   // Il cartellino lo timbra il Pannello dalla riga «Chi ci ha lavorato»: la routine non conserva file (11/12/2026).
   assert.ok(r.richiesta.includes(TIMBRO));
+  // La riga per il Pannello col suo formato: senza, nessun compito timbra più nessuno.
+  assert.ok(TIMBRO.includes(RIGA_TIMBRO) && RIGA_TIMBRO.includes("Timbro: @contabilita, @finanza"));
   assert.doesNotMatch(r.richiesta, /node cervello\/timbra\.mjs grant-writer/);
   assert.match(r.richiesta, /AZIONI-IN-ATTESA, senza eseguirlo/);
   assert.ok(r.richiesta.endsWith("\nIl compito:\nLeggi il bando Hub urbano e dimmi se ci serve."));
@@ -59,6 +61,7 @@ test("l'AD non fa il lavoro da solo: lo dà al senior, controlla la risposta e d
   const r = preparaCompito({ senior: "AD", testo: "Inserisci i 12 che hai detto" }, SQUADRA, ADESSO);
   assert.ok(r.ok);
   assert.ok(r.richiesta.includes(COME_LAVORA_AD), "le istruzioni dell'AD non sono nella richiesta");
+  assert.ok(r.richiesta.includes(RIGA_TIMBRO), "il compito dato all'AD non chiede la riga «Timbro:»");
   assert.doesNotMatch(r.richiesta, /se è breve fallo tu/, "con le risposte brevi all'AD, «se è breve fallo tu» gli fa fare tutto da solo");
   assert.match(r.richiesta, /il lavoro lo fa un senior, non tu/);
   assert.match(r.richiesta, /strumento Task/);

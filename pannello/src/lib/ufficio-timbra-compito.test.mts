@@ -1,12 +1,14 @@
 // La prova di lib/ufficio/timbra-compito.ts: il cartellino dei compiti dell'Ufficio lo timbra il Pannello.
 // Il caso vero: la risposta di contabilita del 10/12/2026 alle 01:31, tornata con «Cartellino non timbrato».
+// Dal 12/12 (scelta di Nicola dopo il quarto collaudo) si timbra solo dalla riga «Timbro: @nome, @nome»: i nomi cercati
+// nella frase libera «Chi ci ha lavorato» timbravano anche parole del lavoro fatto («dispute», «marketing»).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chiHaLavorato, timbratureCompito, unisciTimbrature, righeCartellinoCompiti, MAX_TIMBRATURE } from "./ufficio/timbra-compito.ts";
+import { nomiDelTimbro, timbratureCompito, unisciTimbrature, righeCartellinoCompiti, MAX_TIMBRATURE } from "./ufficio/timbra-compito.ts";
 
 const ROSTER = [
   "contabilita", "finanza", "commercialista", "marketing", "attribuzione-marketing", "designer", "ux-designer",
-  "qa", "qa-designer", "seo", "tech", "supporto", "operations", "dispute", "prenotazioni", "analista",
+  "qa", "qa-designer", "seo", "tech", "supporto", "operations", "dispute", "prenotazioni", "analista", "legale-privacy",
 ];
 
 const RISPOSTA_10_12 = [
@@ -15,100 +17,44 @@ const RISPOSTA_10_12 = [
   "",
   "Chi ci ha lavorato: contabilita (la caccia e le tre righe), finanza e commercialista (un parere ciascuno), l'AD (lettura del database e controllo del codice).",
   "Colleghi sentiti: finanza, il numero sbagliato finisce nella card della Home; commercialista, il regime fiscale non è scritto, e il marketing non lo sa.",
-  "",
-  "Avvisi dell'AD:",
-  "- Cartellino non timbrato e nessun file salvato: questa sessione non li conserva.",
+  "Timbro: @contabilita, @finanza, @commercialista",
 ].join("\n");
 
-test("dalla risposta del 10/12 escono contabilita, finanza e commercialista, non il marketing citato nel parere", () => {
-  assert.deepEqual(chiHaLavorato(RISPOSTA_10_12, ROSTER), ["contabilita", "finanza", "commercialista"]);
+test("dalla riga «Timbro:» escono i nomi, in ordine, senza doppioni", () => {
+  assert.deepEqual(nomiDelTimbro(RISPOSTA_10_12, ROSTER), ["contabilita", "finanza", "commercialista"]);
+  assert.deepEqual(nomiDelTimbro("Timbro: @tech @qa, @tech", ROSTER), ["tech", "qa"]);
+  assert.deepEqual(nomiDelTimbro("**Timbro:** @seo, @qa-designer.", ROSTER), ["seo", "qa-designer"]);
+  assert.deepEqual(nomiDelTimbro("timbro: @Tech, @QA", ROSTER), ["tech", "qa"]);
 });
 
-test("quello che sta fra parentesi è la descrizione, non un nome", () => {
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: seo (con un parere di marketing (via tech))", ROSTER), ["seo"]);
+test("senza la riga «Timbro:» non si timbra nessuno, qualunque cosa dica «Chi ci ha lavorato»", () => {
+  const senza = RISPOSTA_10_12.split("\n").slice(0, -1).join("\n");
+  assert.deepEqual(nomiDelTimbro(senza, ROSTER), []);
+  assert.deepEqual(nomiDelTimbro("Chi ci ha lavorato: @contabilita, @finanza", ROSTER), []);
+  assert.deepEqual(nomiDelTimbro("Fatto. Finanza ha controllato.", ROSTER), []);
 });
 
-test("un nome intero: «qa» non vale dentro «qa-designer», e la chiocciola va bene", () => {
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: @qa-designer", ROSTER), ["qa-designer"]);
-  assert.deepEqual(chiHaLavorato("**Chi ci ha lavorato:** @qa e @seo", ROSTER), ["qa", "seo"]);
-});
-
-test("una parola della squadra dentro una frase non timbra (collaudo dell'11/12)", () => {
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: tech e qa; il marketing non è stato coinvolto", ROSTER), ["tech", "qa"]);
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: solo l'AD, senza il supporto di altri senior", ROSTER), []);
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: tech, per le operations di cassa", ROSTER), ["tech"]);
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: l'AD, sulle dispute e le prenotazioni", ROSTER), []);
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: seo, con l'analista di turno", ROSTER), ["seo"]);
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato:\n- seo: titoli scritti per il marketing\n- tech", ROSTER), ["seo", "tech"]);
-});
-
-test("un nome che contiene un altro nome vale intero", () => {
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: ux-designer, attribuzione-marketing", ROSTER), ["ux-designer", "attribuzione-marketing"]);
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: @ux-designer e @attribuzione-marketing", ROSTER), ["ux-designer", "attribuzione-marketing"]);
-});
-
-test("maiuscole, accenti, titoli, elenchi numerati e citazioni", () => {
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: Contabilità, Finanza", ROSTER), ["contabilita", "finanza"]);
-  assert.deepEqual(chiHaLavorato("## Chi ci ha lavorato\n1. seo\n2. tech", ROSTER), ["seo", "tech"]);
-  assert.deepEqual(chiHaLavorato("## Chi ci ha lavorato:\n- seo", ROSTER), ["seo"]);
-  assert.deepEqual(chiHaLavorato("> Chi ci ha lavorato: seo, tech", ROSTER), ["seo", "tech"]);
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: contabilita, con il parere di finanza.", ROSTER), ["contabilita", "finanza"]);
-});
-
-test("con la chiocciola valgono solo i nomi con la chiocciola", () => {
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: @contabilita, @finanza — il marketing lo leggerà dopo", ROSTER), ["contabilita", "finanza"]);
-});
-
-test("dopo i due punti o il trattino c'è il lavoro fatto, non le persone (secondo collaudo dell'11/12)", () => {
-  const casi: [string, string[]][] = [
-    ["Chi ci ha lavorato: supporto: risposte ai clienti e dispute", ["supporto"]],
-    ["Chi ci ha lavorato: contabilita — scadenze e dispute", ["contabilita"]],
-    ["Chi ci ha lavorato: seo: titoli e marketing", ["seo"]],
-    ["Chi ci ha lavorato: tech - diagnosi e analista di turno", ["tech"]],
-    ["Chi ci ha lavorato: l'AD: lettura del database e operations", []],
-    ["Chi ci ha lavorato: tech — diagnosi e fix; qa — collaudo", ["tech", "qa"]],
-    ["Chi ci ha lavorato: tech: diagnosi, qa: verifica", ["tech", "qa"]],
-    ["Chi ci ha lavorato: tech e qa: verifica", ["tech", "qa"]],
-    ["Chi ci ha lavorato: qa-designer e ux-designer", ["qa-designer", "ux-designer"]],
-    ["Chi ci ha lavorato:\n1. tech: diagnosi e seo\n2. qa — collaudo e dispute", ["tech", "qa"]],
+test("una parola che non è un nome con la chiocciola annulla tutta la riga: mai un nome falso (quarto collaudo dell'11/12)", () => {
+  const nulle = [
+    "Timbro: @contabilita e @finanza",
+    "Timbro: @contabilita — payout (da confermare), rimborsi e dispute",
+    "Timbro: @supporto — risposte ai clienti, dispute e rimborsi",
+    "Timbro: @seo, marketing",
+    "Timbro: contabilita, finanza",
+    "Timbro: @contabilita; @finanza non è servita",
+    "Timbro: @contabilita (sentito @finanza)",
+    "Timbro: @contabilita, @grant-writer",
+    "Timbro: @contabilita, @",
+    "Timbro: solo l'AD",
   ];
-  for (const [riga, attesi] of casi) assert.deepEqual(chiHaLavorato(riga, ROSTER), attesi, riga);
+  for (const riga of nulle) assert.deepEqual(nomiDelTimbro(riga, ROSTER), [], riga);
 });
 
-test("i modi normali di scrivere un nome: fine frase, riga vuota sotto il titolo, codice e virgolette, «solo», «sentita»", () => {
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: tech e qa. Nessun altro.", ROSTER), ["tech", "qa"]);
-  assert.deepEqual(chiHaLavorato("## Chi ci ha lavorato\n\n- tech\n- qa", ROSTER), ["tech", "qa"]);
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: `tech`, *qa*, «seo»", ROSTER), ["tech", "qa", "seo"]);
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: solo contabilita, sentita finanza", ROSTER), ["contabilita", "finanza"]);
-});
-
-test("la chiocciola vale anche fra parentesi, e allora contano solo i nomi con la chiocciola", () => {
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: @contabilita (sentito @finanza)", ROSTER), ["contabilita", "finanza"]);
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: @tech, seo e marketing per i titoli", ROSTER), ["tech"]);
-});
-
-test("dopo il trattino anche più cose divise da virgole sono lavoro, non persone (terzo collaudo dell'11/12)", () => {
-  const casi: [string, string[]][] = [
-    ["Chi ci ha lavorato: contabilita — payout, rimborsi e dispute", ["contabilita"]],
-    ["Chi ci ha lavorato: supporto — risposte ai clienti, dispute e rimborsi", ["supporto"]],
-    ["Chi ci ha lavorato: seo — titoli, schede e marketing", ["seo"]],
-    ["Chi ci ha lavorato: tech: diagnosi, prova, fix; qa: collaudo, dispute", ["tech", "qa"]],
-    ["Chi ci ha lavorato: tech: diagnosi, qa: verifica, seo: titoli", ["tech", "qa", "seo"]],
-    ["Chi ci ha lavorato: @contabilita — PASSO-A @supporto per la revisione", ["contabilita"]],
-    ["Chi ci ha lavorato: @contabilita; @finanza non è servita", ["contabilita"]],
-    ["Chi ci ha lavorato: contabilita, finanza (da sentire domani)", ["contabilita"]],
-    ["Chi ci ha lavorato: @contabilita, @finanza (da sentire domani)", ["contabilita"]],
-  ];
-  for (const [riga, attesi] of casi) assert.deepEqual(chiHaLavorato(riga, ROSTER), attesi, riga);
-});
-
-test("la forma con l'elenco sotto", () => {
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato:\n- seo\n- tech\n\nAltro testo con finanza", ROSTER), ["seo", "tech"]);
-});
-
-test("solo l'AD, o nessuna riga: nessuna timbratura", () => {
-  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: solo l'AD", ROSTER), []);
-  assert.deepEqual(chiHaLavorato("Fatto. Finanza ha controllato.", ROSTER), []);
+test("la riga vuota o assente vale «nessuno», e se le righe sono due vale l'ultima", () => {
+  assert.deepEqual(nomiDelTimbro("Fatto.\nTimbro:", ROSTER), []);
+  assert.deepEqual(nomiDelTimbro("Timbro: @seo\naltro testo\nTimbro: @tech, @qa", ROSTER), ["tech", "qa"]);
+  // «Timbro» dentro una frase non è la riga: deve cominciare la riga.
+  assert.deepEqual(nomiDelTimbro("Ieri ho messo il timbro: @seo", ROSTER), []);
 });
 
 test("le timbrature di un compito: una per senior, l'esperto escluso perché lo mostra già la coda", () => {
@@ -126,7 +72,7 @@ test("le timbrature di un compito: una per senior, l'esperto escluso perché lo 
 
 test("la stessa risposta arrivata due volte non timbra due volte, e il tetto tiene le più recenti", () => {
   const quando = new Date("2026-12-10T00:39:39Z");
-  const t = timbratureCompito({ id: "a", esperto: "", risultato: "Chi ci ha lavorato: seo, tech", quando, roster: ROSTER });
+  const t = timbratureCompito({ id: "a", esperto: "", risultato: "Timbro: @seo, @tech", quando, roster: ROSTER });
   const una = unisciTimbrature(null, t);
   const due = unisciTimbrature(una, t);
   assert.equal(JSON.parse(due).length, 2);

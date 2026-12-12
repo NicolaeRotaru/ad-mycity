@@ -74,16 +74,24 @@ const timbrati = () => scritture.filter((s) => s.chiave === CHIAVE).flatMap((s) 
 test("la risposta arriva e il Pannello timbra i colleghi, non chi ha ricevuto il compito", async () => {
   memoria = { valore: null, letturaGiu: false };
   scritture.length = 0;
-  const r = await esito({ lavoro_id: ID, ok: true, risultato: "Fatto.\n\nChi ci ha lavorato: @contabilita, @finanza, @commercialista" });
+  const r = await esito({ lavoro_id: ID, ok: true, risultato: "Fatto.\n\nTimbro: @contabilita, @finanza, @commercialista" });
   assert.equal(r.status, 200);
   assert.equal(r.j.stato, "fatto");
   assert.deepEqual([...new Set(timbrati())].sort(), ["commercialista", "finanza"]);
 });
 
-test("una risposta più lunga del taglio timbra lo stesso: la riga «Chi ci ha lavorato» sta in fondo", async () => {
+test("la riga libera «Chi ci ha lavorato» senza «Timbro:» non timbra nessuno", async () => {
   memoria = { valore: null, letturaGiu: false };
   scritture.length = 0;
-  const lunga = "Il punto adesso\n\n" + "parola ".repeat(12_000) + "\n\nChi ci ha lavorato: @contabilita, @seo";
+  const r = await esito({ lavoro_id: ID, ok: true, risultato: "Fatto.\n\nChi ci ha lavorato: contabilita — payout, rimborsi e dispute" });
+  assert.equal(r.status, 200);
+  assert.equal(scritture.filter((s) => s.chiave === CHIAVE).length, 0);
+});
+
+test("una risposta più lunga del taglio timbra lo stesso: la riga «Timbro:» sta in fondo", async () => {
+  memoria = { valore: null, letturaGiu: false };
+  scritture.length = 0;
+  const lunga = "Il punto adesso\n\n" + "parola ".repeat(12_000) + "\n\nTimbro: @contabilita, @seo";
   assert.ok(lunga.length > 60_000);
   const r = await esito({ lavoro_id: ID, ok: true, risultato: lunga });
   assert.equal(r.status, 200);
@@ -94,7 +102,7 @@ test("se la memoria non si legge non si riscrive: le timbrature vecchie restano,
   const vecchie = JSON.stringify([{ ts: "2026-12-10T10:00:00.000Z", senior: "tech", cosa: "x", lavoro: "aaa" }]);
   memoria = { valore: vecchie, letturaGiu: true };
   scritture.length = 0;
-  const r = await esito({ lavoro_id: ID, ok: true, risultato: "Fatto.\n\nChi ci ha lavorato: @contabilita, @finanza" });
+  const r = await esito({ lavoro_id: ID, ok: true, risultato: "Fatto.\n\nTimbro: @contabilita, @finanza" });
   assert.equal(r.status, 200);
   assert.equal(scritture.filter((s) => s.chiave === CHIAVE).length, 0, "ha riscritto il cartellino senza averlo letto");
   assert.equal(memoria.valore, vecchie);
@@ -104,7 +112,7 @@ test("le timbrature vecchie restano: la nuova si aggiunge, non le sostituisce", 
   const vecchie = JSON.stringify([{ ts: "2026-12-10T10:00:00.000Z", senior: "tech", cosa: "x", lavoro: "aaa" }]);
   memoria = { valore: vecchie, letturaGiu: false };
   scritture.length = 0;
-  const r = await esito({ lavoro_id: ID, ok: true, risultato: "Fatto.\n\nChi ci ha lavorato: @contabilita, @finanza" });
+  const r = await esito({ lavoro_id: ID, ok: true, risultato: "Fatto.\n\nTimbro: @contabilita, @finanza" });
   assert.equal(r.status, 200);
   assert.deepEqual(timbrati(), ["tech", "finanza"]);
 });
@@ -114,7 +122,7 @@ test("la stessa risposta arrivata due volte: la riga è già chiusa, non si timb
   scritture.length = 0;
   rigaChiusa = true;
   try {
-    const r = await esito({ lavoro_id: ID, ok: true, risultato: "Fatto.\n\nChi ci ha lavorato: @contabilita, @finanza" });
+    const r = await esito({ lavoro_id: ID, ok: true, risultato: "Fatto.\n\nTimbro: @contabilita, @finanza" });
     assert.ok(r.status < 500, `la porta è caduta: ${r.status}`);
     assert.equal(scritture.filter((s) => s.chiave === CHIAVE).length, 0);
   } finally {
@@ -125,7 +133,7 @@ test("la stessa risposta arrivata due volte: la riga è già chiusa, non si timb
 test("una risposta con errore non timbra nessuno", async () => {
   memoria = { valore: null, letturaGiu: false };
   scritture.length = 0;
-  const r = await esito({ lavoro_id: ID, ok: false, errore: "la sessione è caduta", risultato: "Chi ci ha lavorato: @finanza" });
+  const r = await esito({ lavoro_id: ID, ok: false, errore: "la sessione è caduta", risultato: "Timbro: @finanza" });
   assert.equal(r.status, 200);
   assert.equal(r.j.stato, "errore");
   assert.equal(timbrati().length, 0);
