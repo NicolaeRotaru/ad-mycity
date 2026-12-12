@@ -1,0 +1,25 @@
+{
+ "collaudatore": "K12",
+ "riparatori": [
+  "R04"
+ ],
+ "aggiornato": "2026-12-12 08:45",
+ "finita": true,
+ "voci": [
+  {
+   "id": "R04-001-bis",
+   "chiave": "pagamenti-stripe|l'avviso «email persa» agli amministratori aveva una chiave fissa: la stessa mail persa un altro giorno non avvisava più nessuno",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../marketplace-k12 worktree add ../wt-R04 --detach 12a25f8fced7e9226f4b42145635605c73a87c65 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R04 --base bf9af8824bea4d793041e3c1de5eb71c143476b0 --file lib/email/client.ts --prove tests/unit/riparazione-r04-email-persa-una-campanella.test.ts --json"
+   },
+   "nota": "Rimessa 0: «② lib/email/client.ts alla base: rossa, sul comportamento» (AssertionError: admin-1: la perdita di un altro giorno è stata scartata come doppione: expected length 2 but got 1), verde con la correzione (5/5). R04-001 intatto: le altre 4 prove del file restano verdi (un avviso solo per lo stesso giorno, anche alle 23:59; controprova due email diverse → due avvisi); il ramo idempotencyKey ritorna prima del giorno ed è invariato; il ripiego posta-non-partita:<cosa>:<riferimento> non è toccato. Chiamanti: chiaveDellAvvisoDellaCoda solo in client.ts:293 (esito.avvisoDellaCoda → posta-non-partita.ts:46/65) e client.ts:441 (notifyAdmins). Nessun altro usa la chiave (avvisoGiaScritto la usa solo payout.ts con chiave sua). Prove vicine (422 file che toccano la posta): 2432/2432 verdi. npm run verify al commit: uscita 0, typecheck ok, lint 0 errori (58 avvisi), 3142 file / 19648 prove passate. Appunto minore, non bloccante: la chiave ora si calcola due volte (client.ts:441 dentro rimettiInCoda e poi client.ts:293); se la mezzanotte UTC cade nei millisecondi fra le due, le chiavi differiscono e partono due campanelle per la stessa perdita. Prima il calcolo era deterministico. Rimedio volendo: calcolare la chiave una volta sola e passarla."
+  }
+ ]
+}
