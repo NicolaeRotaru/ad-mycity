@@ -101,3 +101,4 @@ Passaggi di mano: regia 1 a 626 mila token, secondo a 272 mila, terzo a 377 mila
   - Nessuna migrazione nuova. Testo della richiesta di unione: richiesta-di-unione-sito.md. K12 spostato in leggeri/collaudi-aggiuntivi.
   - Registro NON scritto: le chiusure dopo l'unione di Nicola. I 6 nati del CF sono in tutte e due le cartelle: si scrivono una volta sola.
   - Sessioni: regia session_015BmpnYpt3XtESicXMj4s6i, CF session_015BmpnZd5fTigTE81xFbVHh.
+- 12:48-13:05 main unito nel ramo del sito su richiesta dell'AD: commit 9f4801c5, un solo conflitto (app/near/page.tsx), verify verde con 19743 prove. Costo 0,95 $. Richiesta di unione: mycity#449. Chiusura in tutto 13,86 $ su 40.
