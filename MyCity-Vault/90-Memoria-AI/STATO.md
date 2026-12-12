@@ -1,8 +1,18 @@
 ---
 tipo: stato
-aggiornato: 2026-12-11 22:37
+aggiornato: 2026-12-12 02:45
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🔧 **2026-12-12 02:45 — La terza onda del sito chiude 82 difetti.**
+> È il doppio del previsto. Le voci date ai riparatori erano 126, e 6 erano già a posto. Il lavoro è unito sul ramo di prova del sito, con le prove tutte verdi. L'onda è costata circa 323 $, circa 3,9 $ per difetto chiuso. Con le onde 1 e 2 sul sito i difetti chiusi sono 164. Aspettano Nicola tre scelte: il gioco d'azzardo nei testi dei negozi, la firma delle prove comuni e le voci fatte solo di prove. Il controllore dell'onda è partito alle 02:34.
+
+> 🔧 **2026-12-12 01:00 — I collaudi della notte sono finiti: quattro reggono, tre bocciati.**
+> Regge anche il sito finito con il pulsante «Rifai», al terzo collaudo. Bocciati consegna e reso nella scheda prodotto e la pagina privacy delle attività. Le migrazioni sono bocciate per la quarta volta, con due rossi piccoli: decide Nicola come andare avanti. La campagna dei difetti del sito è di nuovo unita con main, e il limite di lettura della memoria torna a reggere.
+
+> 🔧 **2026-12-12 00:15 — Ieri sono stati risolti 113 difetti fra sito e macchina.**
+>
+> Sul sito sono 82. La campagna ne aveva dati 188 ai riparatori, e altri 5 erano già a posto. Sono passati dal collaudo e dal controllo finale. Vanno online solo quando unisci la richiesta della campagna. Mentre riparavano, le sessioni hanno trovato 140 difetti nuovi, quasi tutti minori. La campagna è costata circa 540 $, circa il 18% della settimana. Alle 23:18 hai scelto la terza onda: 126 dei 165 difetti delicati leggeri sono al lavoro, e se ne attendono fra 32 e 67. Sulla macchina, alle 21:22 è entrata la riparazione di 50 difetti: 31 per intero e 19 a metà. Alle 00:03 hai fatto partire tutti i collaudi in sospeso, in sei sessioni nuove. Il primo verdetto è arrivato: il tetto tolto a «Chiedi all'AD» regge.
 
 > 🟡 **2026-12-11 22:37 — L'ingresso unico è pronto: ogni cambiamento sveglia tutti i senior che c'entrano davvero.**
 >
