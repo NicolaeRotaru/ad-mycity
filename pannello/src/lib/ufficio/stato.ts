@@ -48,7 +48,14 @@ export type SchedaSenior = {
   verso?: string | null; // a chi ha passato il lavoro (nome del collega o «nicola»)
 };
 
-export type TipoEvento = "inizia" | "consegna" | "passa" | "chiede" | "errore" | "annullato" | "in-coda" | "nota";
+export type TipoEvento = "inizia" | "consegna" | "passa" | "affida" | "chiede" | "errore" | "annullato" | "in-coda" | "nota";
+
+/**
+ * Una riga AFFIDA-A: la scrive da sola la guardia di prima della mossa quando l'AD chiama un senior (dall'11/12/2026).
+ * Conta per i fili e per le ultime mosse. NON conta come riga scritta a mano nel registro, né come traccia nel battito:
+ * chi conta tutte le righe la scambierebbe per lavoro segnato dall'AD (collaudo dell'11/12, catalogo I-36).
+ */
+export const eAffido = (tipo: string) => /^AFFIDA/i.test(String(tipo ?? "").trim());
 export type Evento = { quando: string; chi: string; tipo: TipoEvento; verso: string | null; testo: string; fonte: "sala" | "cartellino" | "lavori" };
 
 export type Coda = {
@@ -61,6 +68,9 @@ export type Coda = {
   annullati_7g: number | null;
 };
 
+/** Un filo della pianta: a chi ha chiesto lavoro, quante volte e l'ultima volta (ISO). */
+export type Filo = { a: string; volte: number; ultima: string };
+
 export type Ufficio = {
   ora: string;
   senior: SchedaSenior[];
@@ -68,7 +78,20 @@ export type Ufficio = {
   /** Chi scrive nel registro della squadra: righe per autore, e l'ultima riga. */
   registro: { righe: number; perChi: Record<string, number>; ultima: string | null };
   eventi: Evento[];
-  fonti: { sala: boolean; lavori: boolean; quaderni: boolean };
+  /**
+   * Chi ha chiesto lavoro a chi negli ultimi GIORNI_FILI giorni (Nicola, 11/12/2026): la chiave è chi chiede, i fili
+   * sono i colleghi, dal più recente. Contano gli affidi (AFFIDA-A, scritti da soli a ogni chiamata dell'AD), i
+   * passaggi (PASSO-A) e le richieste d'aiuto o di revisione a un collega (SERVE, RIVEDI). Nicola non è un filo:
+   * le richieste a lui stanno nella coda delle firme.
+   */
+  /**
+   * null quando il registro o il cartellino non si leggono: un elenco fatto con metà delle righe direbbe meno chiamate
+   * di quelle vere (ricollaudo dell'11/12, terzo giro). Vuoto non vuol dire «nessuno»: la scheda mostra solo gli elenchi
+   * pieni e non scrive mai un negativo (Nicola, 12/12/2026 00:57, «Togli la frase»).
+   */
+  fili: Record<string, Filo[]> | null;
+  /** cartellino: false solo se la lettura è FALLITA (rete, permesso); un cartellino che non esiste ancora è letto. */
+  fonti: { sala: boolean; lavori: boolean; quaderni: boolean; cartellino: boolean };
 };
 
 const ORA = 3_600_000;
@@ -77,6 +100,8 @@ const GIORNO = 24 * ORA;
 export const SOGLIE = { lavora: 6 * ORA, aspetta: 3 * GIORNO, consegnato: GIORNO, errore: GIORNO, sveglio: 7 * GIORNO };
 /** Quante mosse rivede la riproduzione: 21, un numero della serie di Fibonacci (8-13-21-34). */
 export const MOSSE_DA_RIVEDERE = 21;
+/** I fili guardano un mese: chi ha chiesto lavoro a chi negli ultimi 30 giorni, non da sempre. */
+export const GIORNI_FILI = 30;
 
 /**
  * Il worker (il programma sul server che prende i lavori dalla coda) è vivo se ha battuto negli ultimi
@@ -177,6 +202,13 @@ export function calcolaUfficio(input: {
   /** Converte una data del vault («2026-11-16 01:41», ora di Piacenza) in un istante ISO. */
   aIso: (vault: string) => string;
   adesso: number;
+  /** false se la lettura del cartellino è fallita: allora i fili non si calcolano. Assente = letto. */
+  cartellinoLetto?: boolean;
+  /**
+   * false se il registro (SALA) non si legge mentre il cartellino sì: `sala` porta solo le righe del cartellino, e i fili
+   * sarebbero a metà (collaudo del 12/12: la porta gemella di quella del cartellino).
+   */
+  salaLetta?: boolean;
 }): Ufficio {
   const { roster, aIso, adesso } = input;
   const rosterSet = new Set(roster);
@@ -185,6 +217,7 @@ export function calcolaUfficio(input: {
   let n = 0;
   const perChi: Record<string, number> = {};
   let ultimaSala: { t: number; iso: string } | null = null;
+  const fili = new Map<string, Map<string, { volte: number; t: number; iso: string }>>();
   const aggiungi = (chi: string, s: Omit<Segnale, "n">) => {
     if (chi === "nicola") return;
     if (!segnali.has(chi)) segnali.set(chi, []);
@@ -198,24 +231,44 @@ export function calcolaUfficio(input: {
     const chi = normalizzaChi(r.reparto, rosterSet);
     let tipo: TipoEvento = "nota";
     let verso: string | null = null;
+    let versoFilo: string | null = null;
     let testo = r.msg;
     if (r.tipo.startsWith("FACCIO")) tipo = "inizia";
     else if (r.tipo.startsWith("FATTO")) tipo = "consegna";
-    else if (r.tipo.startsWith("PASSO")) {
+    else if (r.tipo.startsWith("PASSO") || eAffido(r.tipo)) {
       const [primo, ...resto] = r.msg.split("·");
       verso = normalizzaChi(primo, rosterSet);
       // «PASSO-A @collega» che non è nella squadra: resta un passaggio all'AD, non un omino inventato.
-      tipo = verso === "nicola" ? "chiede" : "passa";
+      // Un affido non è un passaggio: il collega lavora subito, nessuno dei due va in sala riunioni, chi chiama
+      // non «ha consegnato» (collaudo dell'11/12: con «passa» tutti finivano in sala e i fili sparivano).
+      tipo = eAffido(r.tipo) ? "affida" : verso === "nicola" ? "chiede" : "passa";
       testo = resto.join("·").trim() || r.msg;
+      // Per i fili vale solo un AD scritto davvero: un nome fuori squadra non diventa un filo verso l'AD.
+      if (verso === "AD" && !/^\s*@?ad\s*$/i.test(primo)) versoFilo = null;
+      else versoFilo = verso;
     } else if (r.tipo.startsWith("SERVE") || r.tipo.startsWith("RIVEDI")) {
       // Aiuto o revisione: in fila da Nicola solo se è a lui che lo si chiede; a un collega si va alla scrivania.
       verso = destinatario(r.msg, rosterSet);
       tipo = verso ? "chiede" : "nota";
+      versoFilo = verso;
     }
     const fonte = r.fonte ?? "sala";
+    if (versoFilo && versoFilo !== "nicola" && versoFilo !== chi && t >= adesso - GIORNI_FILI * GIORNO && t <= adesso + 10 * 60_000) {
+      const miei = fili.get(chi) ?? new Map<string, { volte: number; t: number; iso: string }>();
+      const f = miei.get(versoFilo);
+      if (!f) miei.set(versoFilo, { volte: 1, t, iso });
+      else {
+        f.volte++;
+        if (t > f.t) Object.assign(f, { t, iso });
+      }
+      fili.set(chi, miei);
+    }
     aggiungi(chi, { t, quando: iso, cosa: testo, fonte, tipo, verso });
-    perChi[chi] = (perChi[chi] ?? 0) + 1;
-    if (!ultimaSala || t > ultimaSala.t) ultimaSala = { t, iso };
+    if (!eAffido(r.tipo)) {
+      // Chi scrive nel registro: solo le righe scritte da qualcuno, non quelle della guardia.
+      perChi[chi] = (perChi[chi] ?? 0) + 1;
+      if (!ultimaSala || t > ultimaSala.t) ultimaSala = { t, iso };
+    }
     eventi.push({ t, n: n++, quando: iso, chi, tipo, verso, testo, fonte });
   }
 
@@ -304,10 +357,65 @@ export function calcolaUfficio(input: {
     ora: new Date(adesso).toISOString(),
     senior: ["AD", ...roster].map(scheda),
     coda,
-    registro: { righe: (input.sala ?? []).length, perChi, ultima: ultimaSala?.iso ?? null },
+    registro: { righe: (input.sala ?? []).filter((r) => !eAffido(r.tipo)).length, perChi, ultima: ultimaSala?.iso ?? null },
     eventi: mosse,
-    fonti: { sala: input.sala != null, lavori: input.lavori != null, quaderni: input.quaderni != null },
+    fili:
+      input.sala == null || input.cartellinoLetto === false || input.salaLetta === false
+        ? null
+        : Object.fromEntries(
+            [...fili].map(([chi, miei]) => [
+              chi,
+              [...miei]
+                .sort(([, x], [, y]) => y.t - x.t || y.volte - x.volte)
+                .map(([a, f]) => ({ a, volte: f.volte, ultima: f.iso })),
+            ]),
+          ),
+    fonti: { sala: input.sala != null, lavori: input.lavori != null, quaderni: input.quaderni != null, cartellino: input.cartellinoLetto !== false },
   };
+}
+
+/** Quanti fili disegna la pianta: oltre, il quadro diventa un groviglio. L'elenco intero sta nella scheda. */
+export const FILI_IN_PIANTA = 8;
+
+/**
+ * Una lettura del vault è riuscita? «ok» sì, e anche «assente»: un file che non esiste ancora è un dato (il cartellino
+ * nasce alla prima timbratura). «github-giu», «auth», «troppo-grande» no: lì il dato c'è ma non è arrivato.
+ */
+export const letturaRiuscita = (stato: string | null | undefined) => stato === "ok" || stato === "assente";
+
+/** I fili di un senior come li legge la scheda. */
+export type FiliDi = { chiesti: Filo[]; daChi: Filo[] };
+
+/**
+ * I fili di un senior, nei due versi: a chi ha chiesto lavoro (`chiesti`, sono i fili della pianta) e chi l'ha chiesto
+ * a lui (`daChi`, dove `a` è chi chiedeva). Dal più recente. Senza dati (porta vecchia, registro o cartellino non letti)
+ * torna null, e la scheda tace.
+ */
+export function filiDi(fili: Record<string, Filo[]> | null | undefined, nome: string): FiliDi | null {
+  if (!fili) return null;
+  const daChi = Object.entries(fili)
+    .flatMap(([da, lista]) => (da === nome ? [] : lista.filter((f) => f.a === nome).map((f) => ({ a: da, volte: f.volte, ultima: f.ultima }))))
+    .sort((x, y) => Date.parse(y.ultima) - Date.parse(x.ultima) || y.volte - x.volte);
+  return { chiesti: (fili[nome] ?? []).filter((f) => f.a !== nome), daChi };
+}
+
+/**
+ * Cosa scrive la scheda sui fili: solo gli elenchi pieni, col loro titolo. Un elenco vuoto non diventa una frase.
+ * «Nessuna chiamata» non si può misurare: il cartellino è nato l'11/12/2026 e non tutte le sessioni annotano le
+ * chiamate. Per tre giri di collaudo ogni frase negativa ha trovato un caso in cui mentiva, e Nicola il 12/12/2026
+ * alle 00:57 ha scelto di toglierla: la scheda tace, la pianta non disegna fili.
+ */
+export function sezioniFili(f: FiliDi | null | undefined): { titolo: string; lista: Filo[] }[] {
+  if (!f) return [];
+  return [
+    { titolo: `Ha chiesto lavoro a · ultimi ${GIORNI_FILI} giorni`, lista: f.chiesti },
+    { titolo: `Gli hanno chiesto lavoro · ultimi ${GIORNI_FILI} giorni`, lista: f.daChi },
+  ].filter((x) => x.lista.length > 0);
+}
+
+/** I colleghi che la pianta collega a chi è scelto: i più recenti, al massimo FILI_IN_PIANTA. */
+export function colleghiInPianta(f: { chiesti: Filo[] } | null | undefined): string[] {
+  return (f?.chiesti ?? []).slice(0, FILI_IN_PIANTA).map((x) => x.a);
 }
 
 // ── COSA DICE L'UFFICIO ─────────────────────────────────────────────────────────────────────────────

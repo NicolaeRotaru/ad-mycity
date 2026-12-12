@@ -190,6 +190,11 @@ export function istanteNascita(nato) {
   const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/.exec(s);
   if (!m) return null;
   const [, y, mo, d, h, mi, se] = m;
+  // Una data impossibile non è una nascita (AR-1515, collaudo del 12/12): git legge «2026-13-45» come «adesso»,
+  // e il guardiano misurerebbe sul file di oggi dichiarando onesta una prova che non ha mai guardato il passato.
+  const [Y, MO, D, H, MI, SE] = [y, mo, d, h ?? "0", mi ?? "0", se ?? "0"].map(Number);
+  const giorni = new Date(Date.UTC(Y, MO, 0)).getUTCDate();
+  if (MO < 1 || MO > 12 || D < 1 || D > giorni || H > 23 || MI > 59 || SE > 59) return null;
   return `${y}-${mo}-${d}T${h ?? "00"}:${mi ?? "00"}:${se ?? "00"}`;
 }
 

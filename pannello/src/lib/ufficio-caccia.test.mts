@@ -1383,3 +1383,20 @@ test("il file delle frasi semplici nella memoria si legge tutto, e ogni frase è
       assert.doesNotMatch(t, /\bAR-\d|\bt-[0-9a-f]{6}\b|\.(?:ts|tsx|mjs|md|json|sql)\b|\bUTC\b|\bGDPR\b|\bRLS\b|\bAPI\b|\bPR\b/, `${v.id}: «${t}»`);
   }
 });
+
+test("una chiamata dell'AD (AFFIDA-A) non diventa mai un passaggio caduto nel vuoto", () => {
+  // Dall'11/12/2026 la guardia di prima della mossa scrive una riga AFFIDA-A ogni volta che l'AD chiama un senior. Il
+  // senior lavora subito e quasi mai timbra: se la caccia la leggesse come un PASSO-A, ogni chiamata diventerebbe un
+  // falso «lavoro mai preso» nella lista di Nicola. Il PASSO-A accanto resta un passaggio, per provare che la caccia guarda.
+  const sala = leggiSala(
+    [
+      "- 2026-12-05 10:00 · @AD · AFFIDA-A · @tech · Collaudo dei fili",
+      "- 2026-12-05 10:01 · @AD · AFFIDA-A · @finanza · Conto del forno",
+      "- 2026-12-05 10:02 · @seo · PASSO-A · @vendite · il titolo della home",
+    ].join("\n"),
+    "cartellino",
+  );
+  assert.deepEqual(passaggiNelVuoto(sala, roster, aIso, adesso).map((x) => `${x.da}→${x.a}`), ["seo→vendite"]);
+  const c = cacciaLavori({ roster: ROSTER, registro: "", sala, compiti: [], marketplace: null, aIso, adesso });
+  assert.deepEqual(c.lavori.filter((l) => l.fonte === "passaggio").map((l) => l.senior), ["vendite"]);
+});

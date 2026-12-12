@@ -29,6 +29,7 @@ import {
   ancoraAllaBaseVera,
   baseDelCollaudo,
   collaudoAlloStop,
+  statoDelLavoro,
   verdettoCollaudo,
 } from "../collaudo.mjs";
 
@@ -265,6 +266,42 @@ test("AR-1018 — nel deposito vero: tre correzioni sullo stesso lavoro, il tett
     assert.equal(stop(false).testo, "", "sullo stesso lavoro il cancello non ripete né il tetto né il giro");
     d.scrivi("cervello/altro.mjs", "export const nuovo = 1;\n");
     assert.match(stop(false).testo, /giro 1,/, "il lavoro nuovo dopo il tetto ha il suo collaudo");
+  } finally {
+    d.via();
+  }
+});
+
+// ── Il cartellino non è lavoro da collaudare (11/12/2026) ─────────────────────────────────────────────
+
+test("una riga nel cartellino, scritta dalla guardia a ogni chiamata di un senior, non chiede un collaudo e non cambia l'impronta", () => {
+  const d = deposito();
+  try {
+    const cart = "MyCity-Vault/90-Memoria-AI/CARTELLINO.md";
+    d.scrivi(cart, "# Il cartellino\n\n- 2026-12-11 20:00 · @dpo · FATTO · prima\n");
+    d.commit("il cartellino c'è già");
+    const prima = statoDelLavoro(null, d.dir);
+    assert.equal(prima.lavoro, false);
+    // L'AD chiama un senior che legge e basta: la guardia scrive la sua riga, e nient'altro cambia.
+    d.scrivi(cart, "# Il cartellino\n\n- 2026-12-11 20:00 · @dpo · FATTO · prima\n- 2026-12-11 23:43 · @AD · AFFIDA-A · @tech · Collaudo\n");
+    const dopo = statoDelLavoro(null, d.dir);
+    assert.equal(dopo.lavoro, false, "la sola riga del cartellino è stata contata come lavoro");
+    assert.equal(dopo.impronta, prima.impronta, "la riga del cartellino ha cambiato l'impronta del lavoro");
+    assert.deepEqual(collaudoAlloStop({ cwd: d.dir, delta: senzaSorvegliante }).righe, [], "lo Stop chiede un collaudo per una riga del cartellino");
+    // Il lavoro vero accanto si conta ancora, e la riga in più dopo non lo cambia.
+    d.scrivi("cervello/mio.mjs", "export const mio = 1;\n");
+    const conLavoro = statoDelLavoro(null, d.dir);
+    assert.equal(conLavoro.lavoro, true);
+    assert.equal(conLavoro.nFile, 1, "solo il file di lavoro, non il cartellino");
+    d.scrivi(cart, readFileSync(join(d.dir, cart), "utf8") + "- 2026-12-11 23:50 · @AD · AFFIDA-A · @qa · Ricollaudo\n");
+    assert.equal(statoDelLavoro(null, d.dir).impronta, conLavoro.impronta, "chiamare il collaudatore ha cambiato il lavoro da collaudare");
+    // Un cartellino nato in questo turno (file nuovo) non è lavoro neanche lui.
+    const e = deposito();
+    try {
+      e.scrivi(cart, "- 2026-12-11 23:43 · @AD · AFFIDA-A · @tech · x\n");
+      assert.equal(statoDelLavoro(null, e.dir).lavoro, false);
+    } finally {
+      e.via();
+    }
   } finally {
     d.via();
   }

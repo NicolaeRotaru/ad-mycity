@@ -15,6 +15,7 @@
 
 # Log append-only della memoria: niente conflitti, nessuna riga persa.
 MyCity-Vault/90-Memoria-AI/SALA-OPERATIVA.md   merge=union
+MyCity-Vault/90-Memoria-AI/CARTELLINO.md       merge=union
 MyCity-Vault/90-Memoria-AI/DECISIONI.md        merge=union
 MyCity-Vault/90-Memoria-AI/Briefing/*.md       merge=union
 MyCity-Vault/memoria-squadra/**               merge=union

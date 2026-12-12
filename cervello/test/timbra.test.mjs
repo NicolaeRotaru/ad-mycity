@@ -7,7 +7,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { riga } from "../timbra.mjs";
+import { riga, MAX_AFFIDO } from "../timbra.mjs";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 const SCRIPT = join(QUI, "..", "timbra.mjs");
@@ -81,4 +81,33 @@ test("il cartellino passa dal freno della memoria: deviato scrive altrove, in so
   );
   const dopo = existsSync(vero) ? readFileSync(vero, "utf8") : null;
   assert.equal(dopo, prima, "il cartellino vero non deve cambiare");
+});
+
+test("AFFIDA-A porta il collega chiamato, e si taglia più corto delle altre timbrature", () => {
+  // Nicola, 11/12/2026: i fili della pianta vengono da queste righe. La forma è quella che l'ufficio legge (stato.ts).
+  const r = riga({ senior: "AD", tipo: "affida-a", verso: "@dpo", cosa: "Registro dei trattamenti", quando: new Date("2026-12-11T20:30:00Z"), nomi });
+  assert.equal(r, "- 2026-12-11 21:30 · @AD · AFFIDA-A · @dpo · Registro dei trattamenti");
+  const lunga = riga({ senior: "AD", tipo: "AFFIDA-A", verso: "dpo", cosa: "x".repeat(300), nomi });
+  const testo = lunga.split(" · ").pop();
+  const n = Array.from(testo).length;
+  assert.ok(n <= MAX_AFFIDO && n > MAX_AFFIDO - 5, `${n} caratteri: il tetto è ${MAX_AFFIDO}`);
+  assert.ok(testo.endsWith("…"));
+  // Le altre timbrature tengono il loro tetto di 160.
+  const faccio = riga({ senior: "AD", tipo: "FACCIO", cosa: "x".repeat(300), nomi }).split(" · ").pop();
+  assert.ok(Array.from(faccio).length > MAX_AFFIDO);
+});
+
+test("AFFIDA-A non si fa a Nicola, all'AD, a sé stessi o a un nome fuori squadra", () => {
+  assert.throws(() => riga({ senior: "AD", tipo: "AFFIDA-A", verso: "Nicola", cosa: "x", nomi }), /AFFIDA-A vuole un collega/);
+  assert.throws(() => riga({ senior: "tech", tipo: "AFFIDA-A", verso: "AD", cosa: "x", nomi }), /AFFIDA-A vuole un collega/);
+  assert.throws(() => riga({ senior: "tech", tipo: "AFFIDA-A", verso: "inventato", cosa: "x", nomi }), /AFFIDA-A vuole un collega/);
+  assert.throws(() => riga({ senior: "tech", tipo: "AFFIDA-A", verso: "tech", cosa: "x", nomi }), /a se stessi/);
+});
+
+test("il comando timbra anche AFFIDA-A, col collega come per PASSO-A", () => {
+  const file = join(mkdtempSync(join(tmpdir(), "cartellino-")), "C.md");
+  execFileSync("node", [SCRIPT, "AD", "AFFIDA-A", "tech", "Collaudo", "dei", "fili"], { env: { ...process.env, CARTELLINO_FILE: file } });
+  const righe = readFileSync(file, "utf8").split("\n").filter((l) => l.startsWith("- 2"));
+  assert.equal(righe.length, 1);
+  assert.match(righe[0], / · @AD · AFFIDA-A · @tech · Collaudo dei fili$/);
 });
