@@ -45,6 +45,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { censimentoDelCancello, costruisciCasaSpoglia, esitoFinale, maiProvabile, misuraIlPasso, passiDelCancello, percorsoDiMe, piano, quantoPosso, statoDelPasso, tettoDaScrivere, verdettoDueCase, verdettoTetto } from "../due-case.mjs";
+import { righeMotivo } from "../cancello-lotto.mjs";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const MOTORE = join(REPO, "cervello/due-case.mjs");
@@ -592,6 +593,87 @@ test("il budget della corsa: il passo che non ci sta dentro è ⚪ con nome e co
   assert.equal(v.status, 2, `finito il budget il verdetto è ⚪, invece:\n${tutto(v)}`);
   assert.ok(tutto(v).includes("ho finito il mio budget"), `e il passo rimasto fuori si deve leggere per nome:\n${tutto(v)}`);
   assert.ok(tutto(v).includes("spia dell albero"), `col suo nome:\n${tutto(v)}`);
+  rmSync(r, { recursive: true, force: true });
+});
+
+/**
+ * AR-1525 — il cancello del lotto non stampa tutta l'uscita del freno: `righeMotivo()` tiene le
+ * ULTIME sei righe che aprono con ⚪, ❌ o ⛔. Sul cancello vero quattro passi stanno sotto il tetto e
+ * c'è la riga «io»: cinque righe col ⚪ a ogni corsa. Questo albero ha la stessa forma, col freno vero
+ * dentro, e passa l'uscita vera alla finestra vera.
+ */
+const SOTTO_IL_TETTO = [1, 2, 3, 4].map((n) => ({ nome: `passo npx ${n}`, comando: "npx", argomenti: ["tsc", `--progetto-${n}`] }));
+const PASSO_IO = { nome: "passi nuovi che nascono rotti sul runner", argomenti: ["cervello/due-case.mjs"] };
+function alberoComeIlCancelloVero() {
+  const r = radiceNuova();
+  copiaIlFreno(r);
+  scriviCancello(r, [...SOTTO_IL_TETTO, PASSO_IO]);
+  scriviTetto(r, SOTTO_IL_TETTO.length);
+  commit(r);
+  return r;
+}
+const freno = (r, env = {}) => spawnSync(process.execPath, [join(r, "cervello/due-case.mjs")], { cwd: r, encoding: "utf8", timeout: 120_000, env: envPulito(env) });
+const finestra = (v) => righeMotivo(tutto(v).trim().split("\n").filter(Boolean));
+
+test("AR-1525: i motivi del ⚪ arrivano fino al log del cancello, con quattro passi sotto il tetto e la riga «io»", () => {
+  // Il 12/12/2026 la NicolaeRotaru/ad-mycity#1394 è uscita 2 dopo 235 secondi, e nel log nessuna
+  // riga diceva quale passo era rimasto fuori né perché: i motivi erano stampati prima delle righe fisse.
+  const r = alberoComeIlCancelloVero();
+  writeFileSync(join(r, "cervello/sorvegliato.mjs"), SORVEGLIATO, "utf8");
+  writeFileSync(join(r, "cervello/spia-albero.mjs"), SPIA_ALBERO, "utf8");
+  writeFileSync(join(r, "cervello/spia-seconda.mjs"), SPIA_ALBERO, "utf8");
+  scriviCancello(r, [
+    ...SOTTO_IL_TETTO,
+    PASSO_IO,
+    { nome: "spia dell albero", argomenti: ["cervello/spia-albero.mjs"] },
+    { nome: "seconda spia", argomenti: ["cervello/spia-seconda.mjs"] },
+  ]);
+  const v = freno(r, { DUE_CASE_BUDGET: "1" });
+  assert.equal(v.status, 2, `finito il budget il verdetto è ⚪, invece:\n${tutto(v)}`);
+  assert.ok(tutto(v).includes("NON MI PROVO DA SOLA"), `l'albero deve avere la riga «io», come il cancello vero:\n${tutto(v)}`);
+  const stampate = finestra(v);
+  for (const nome of ["spia dell albero", "seconda spia"]) {
+    assert.ok(
+      stampate.some((riga) => riga.includes(nome) && riga.includes("ho finito il mio budget")),
+      `il cancello deve stampare il motivo di «${nome}», e invece stampa solo:\n${stampate.join("\n")}`,
+    );
+  }
+  rmSync(r, { recursive: true, force: true });
+});
+
+test("AR-1525: il rosso di un passo che nasce rotto arriva fino al log del cancello col suo nome", () => {
+  // Il gemello del caso sopra, trovato dal collaudo: il blocco «NASCE ROTTO» era stampato prima delle
+  // stesse righe fisse, e il cancello mostrava «una cosa da sistemare» senza dire quale.
+  const r = alberoComeIlCancelloVero();
+  writeFileSync(join(r, "cervello/_tmp_stop-ancora.json"), '{"turno":7}\n', "utf8");
+  writeFileSync(join(r, "cervello/cancello-stop.mjs"), SPIA_ANCORA, "utf8");
+  scriviCancello(r, [...SOTTO_IL_TETTO, PASSO_IO, { nome: "verdetti senza lettore", argomenti: ["cervello/cancello-stop.mjs"] }]);
+  const v = freno(r);
+  assert.equal(v.status, 1, `il passo che legge un file fuori da git nasce rotto (AR-506):\n${tutto(v)}`);
+  assert.ok(tutto(v).includes("NON MI PROVO DA SOLA"), `l'albero deve avere la riga «io», come il cancello vero:\n${tutto(v)}`);
+  const stampate = finestra(v);
+  assert.ok(
+    stampate.some((riga) => riga.includes("verdetti senza lettore") && riga.includes("NASCE ROTTO")),
+    `il cancello deve stampare la riga «NASCE ROTTO» col nome del passo, e invece stampa solo:\n${stampate.join("\n")}`,
+  );
+  rmSync(r, { recursive: true, force: true });
+});
+
+test("AR-1525: il verdetto finale porta il nome dei passi, anche quando le spiegazioni non ci stanno", () => {
+  // La finestra del cancello lascia quattro posti alle spiegazioni. Il verdetto finale c'è sempre:
+  // con i nomi dentro, il nome del passo arriva anche con cinque passi rimasti fuori.
+  assert.match(esitoFinale({ censiti: 9, nonMisurati: [{ passo: "uno" }, { passo: "due" }] }).riga, /non l'ho potuto misurare \(uno; due\)/);
+  assert.match(esitoFinale({ censiti: 9, rossi: [{ passo: "tre" }] }).riga, /^una cosa da sistemare prima di consegnare: «tre» nasce rotto\.$/);
+  assert.match(esitoFinale({ censiti: 9, rossi: [{ passo: "tre" }], tetto: { esito: "salito" } }).riga, /2 cose da sistemare prima di consegnare: «tre» nasce rotto; il tetto dei passi mai provabili è salito\./);
+  const r = alberoComeIlCancelloVero();
+  writeFileSync(join(r, "cervello/sorvegliato.mjs"), SORVEGLIATO, "utf8");
+  const nuovi = [1, 2, 3, 4, 5].map((n) => ({ nome: `spia numero ${n}`, argomenti: [`cervello/spia-${n}.mjs`] }));
+  for (let n = 1; n <= 5; n++) writeFileSync(join(r, `cervello/spia-${n}.mjs`), SPIA_ALBERO, "utf8");
+  scriviCancello(r, [...SOTTO_IL_TETTO, PASSO_IO, ...nuovi]);
+  const v = freno(r, { DUE_CASE_BUDGET: "1" });
+  assert.equal(v.status, 2, `finito il budget il verdetto è ⚪, invece:\n${tutto(v)}`);
+  const stampate = finestra(v).join("\n");
+  for (const p of nuovi) assert.ok(stampate.includes(p.nome), `«${p.nome}» deve arrivare al log del cancello almeno per nome:\n${stampate}`);
   rmSync(r, { recursive: true, force: true });
 });
 

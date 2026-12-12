@@ -596,6 +596,11 @@ export function tettoDaScrivere({ quanti, tetto }) {
   return Math.min(quanti, tetto);
 }
 
+/** I nomi dei passi di un elenco di misure, per il verdetto finale (AR-1525). */
+export function nomiDeiPassi(voci = []) {
+  return voci.map((v) => v?.passo).filter(Boolean).map(String);
+}
+
 /**
  * L'ESITO FINALE, e la regola contro il VERDE MUTO.
  *
@@ -608,9 +613,12 @@ export function esitoFinale({ censiti = 0, rossi = [], nonMisurati = [], tetto =
   if (!censiti) return { codice: CODICE.cieco, riga: "non ho riconosciuto nessun passo dentro cancello-lotto.mjs: o è cambiata la forma di `esegui(…)`, o non ho guardato niente. Non chiamo verde questo." };
   if (rossi.length || tetto.esito === "salito" || tetto.esito === "senza-tetto") {
     const quanti = rossi.length + (tetto.esito === "salito" || tetto.esito === "senza-tetto" ? 1 : 0);
-    return { codice: CODICE.rosso, riga: `${quanti === 1 ? "una cosa" : `${quanti} cose`} da sistemare prima di consegnare.` };
+    // AR-1525: i nomi stanno nel verdetto, che il cancello stampa sempre. Le righe che spiegano
+    // possono uscire dalla sua finestra di sei; questa no.
+    const quali = [...nomiDeiPassi(rossi).map((n) => `«${n}» nasce rotto`), ...(quanti > rossi.length ? ["il tetto dei passi mai provabili è salito"] : [])];
+    return { codice: CODICE.rosso, riga: `${quanti === 1 ? "una cosa" : `${quanti} cose`} da sistemare prima di consegnare: ${quali.join("; ")}.` };
   }
-  if (nonMisurati.length) return { codice: CODICE.cieco, riga: `${nonMisurati.length} passo/i non l'ho potuto misurare: il verde non copre quella parte.` };
+  if (nonMisurati.length) return { codice: CODICE.cieco, riga: `${nonMisurati.length} passo/i non l'ho potuto misurare (${nomiDeiPassi(nonMisurati).join("; ")}): il verde non copre quella parte.` };
   return { codice: CODICE.verde, riga: `${censiti} passi censiti, nessuno di quelli nuovi nasce rotto nella casa del runner.` };
 }
 
@@ -1245,6 +1253,27 @@ function main() {
   const riscritti = ilPiano.filter((v) => v.stato === "riscritto");
   console.log(`   nati in questo lotto: ${nati.length} · riscritti: ${riscritti.length} · rilanciati nella casa spoglia: ${misure.length}\n`);
 
+  // AR-1525 — PRIMA LE RIGHE CHE NON SPIEGANO NIENTE, POI QUELLE CHE SPIEGANO.
+  // Il cancello del lotto non stampa tutta la mia uscita: `righeMotivo()` tiene le ULTIME sei righe
+  // che aprono con ⚪, ❌ o ⛔. Sul cancello vero quattro passi stanno sotto il tetto, e con la riga
+  // «io» fanno cinque righe col ⚪ che ci sono a ogni corsa. Stampate DOPO le righe che spiegano, le
+  // spingevano fuori dalla finestra: il 12/12/2026 la NicolaeRotaru/ad-mycity#1394 è uscita 2 dopo
+  // 235 secondi, e il log diceva «2 passo/i non l'ho potuto misurare» senza dire quali né perché. Il
+  // blocco «NASCE ROTTO» stava nello stesso posto, quindi anche il rosso perdeva il nome del passo.
+  // Adesso queste righe escono per prime. Sotto le righe che spiegano restano solo il verdetto finale
+  // e la riga di AR-511: alle spiegazioni restano quattro posti su sei. Il verdetto finale porta il
+  // NOME dei passi, così il nome arriva anche quando le spiegazioni sono più di quattro.
+  // I passi contati sotto il tetto si STAMPANO uno per uno: un passo che nessuno rilancerà mai è un
+  // ⚪ dichiarato, e un ⚪ che non si legge da nessuna parte è indistinguibile da un passo provato.
+  for (const v of maiProvabili) console.log(`  ⚪ ${v.passo.nome} — NON LO RILANCIO (sotto il tetto): ${v.perche}`);
+  // La riga anti-ricorsione si STAMPA: un'esclusione che nessuno vede è indistinguibile da un passo
+  // provato, e questa è l'unica esclusione del freno che nasconde un bloccante (l'albero di processi
+  // che non torna). Il banco pretende questa riga: toglila e il caso diventa rosso.
+  for (const v of ilPiano.filter((x) => x.stato === "io")) console.log(`  ⚪ ${v.passo.nome} — NON MI PROVO DA SOLA: ${v.perche}. Chi mi giudica è cervello/test/due-case.test.mjs.`);
+  // Il ⚪ del tetto che non garantisco sta quassù per la stessa ragione: non spiega un verdetto, lo
+  // accompagna. Il ✅ resta giù (vedi sotto): non apre con un ⚪ e non occupa posti.
+  if (tetto.esito === "ok" && passiOra.length && !censimento.tornaIlConto) console.log("  ⚪ tetto dei passi mai provabili — non lo garantisco: i passi che non so leggere non li ho contati.");
+
   for (const m of misure.filter((x) => x.esito === "nasce-rotto")) {
     console.log(`  ❌ ${m.passo} — NASCE ROTTO (${m.script})`);
     console.log(`     ${m.motivo}`);
@@ -1262,13 +1291,6 @@ function main() {
     console.log("");
   }
   for (const m of nonMisurati) console.log(`  ⚪ ${m.passo} — ${m.motivo}`);
-  // I passi contati sotto il tetto si STAMPANO uno per uno: un passo che nessuno rilancerà mai è un
-  // ⚪ dichiarato, e un ⚪ che non si legge da nessuna parte è indistinguibile da un passo provato.
-  for (const v of maiProvabili) console.log(`  ⚪ ${v.passo.nome} — NON LO RILANCIO (sotto il tetto): ${v.perche}`);
-  // La riga anti-ricorsione si STAMPA: un'esclusione che nessuno vede è indistinguibile da un passo
-  // provato, e questa è l'unica esclusione del freno che nasconde un bloccante (l'albero di processi
-  // che non torna). Il banco pretende questa riga: toglila e il caso diventa rosso.
-  for (const v of ilPiano.filter((x) => x.stato === "io")) console.log(`  ⚪ ${v.passo.nome} — NON MI PROVO DA SOLA: ${v.perche}. Chi mi giudica è cervello/test/due-case.test.mjs.`);
   for (const m of misure.filter((x) => x.esito === "gia-rosso-in-casa")) console.log(`  ℹ️  ${m.passo} — ${m.motivo}`);
   for (const m of misure.filter((x) => x.esito === "ok")) console.log(`  ✅ ${m.passo} — ${m.motivo}`);
   if (tetto.esito === "sceso") console.log(`  ⚠️  ${tetto.motivo}`);
@@ -1277,7 +1299,6 @@ function main() {
   // quando il censimento non torna: quel numero sarebbe un sottoconto, cioè un verde su una misura
   // che non ho.
   if (tetto.esito === "ok" && passiOra.length && censimento.tornaIlConto) console.log(`  ✅ tetto dei passi mai provabili — ${tetto.motivo}`);
-  else if (tetto.esito === "ok" && passiOra.length) console.log("  ⚪ tetto dei passi mai provabili — non lo garantisco: i passi che non so leggere non li ho contati.");
 
   const quiPerConfronto = misure.filter((m) => m.rilanciatoQui);
   if (quiPerConfronto.length)
