@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-12 08:00
+aggiornato: 2026-12-12 11:19
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-12 11:19 | AD (`session_015BmpnUrZdc8y6gYFW9ACsd`) | **Chiusura della campagna sul sito.** Nicola: «Chiudi adesso la campagna». Regia quindicesimo: togliere `.riparazione/`, controllore finale CF su tutta la campagna, `applica`, testo della richiesta di unione; l'AD apre la richiesta su mycity. |
 | 2026-12-12 08:00 | AD (`session_015BmpnUrZdc8y6gYFW9ACsd`) | **Gioco d'azzardo fuori dalla campagna.** Nicola: «A». La voce G01 dell'onda 3 resta fuori dall'unione; si fa un lavoro a parte con la lista dei marchi decisa da Nicola. Detto alla regia quattordicesimo. |
 | 2026-12-12 00:03 | AD (`session_015BmpnUrZdc8y6gYFW9ACsd`) | **Tutti i collaudi in sospeso.** «fai il quarto collaudo delle migrazioni», poi «fai tutti i collaudi che puoi fare». Sei sessioni nuove, tag `collaudi-2026-12-11`: ad-mycity#1364, ad-mycity#1384, ad-mycity#1315 (già unita), mycity#448, mycity#443-444-447, N8N#64. Verdetti all'AD e un commento su ogni richiesta. |
 | 2026-12-11 23:58 | AD (`session_015BmpnZCgxdM1tpRgv45Yxq`) | **«Voglio spostarlo su questo account».** La routine dell'Ufficio passa dall'account SDG a questo. La routine nuova è `trig_01Xc6QszCL9nxZFwxQaqNYQa`, e la credenziale vuota in n8n è `Xh4lG0oh42JWvIu0`. Il flusso 90b lo cambia solo l'AD, dopo che Nicola ha incollato la chiave: nessuna sessione tocchi la routine o la chiave del 90b nel frattempo. Chi rimanda il 90b con `costruisci.mjs --manda` non passi `--routine` né `--chiave`: così tiene quelli vivi. Dettagli in [[DECISIONI]] alle 23:58. |
