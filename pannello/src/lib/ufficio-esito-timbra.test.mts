@@ -15,6 +15,8 @@ const ID = "11111111-2222-4333-8444-555555555555";
 const CHIAVE = "cartellino_compiti";
 
 let memoria: { valore: string | null; letturaGiu: boolean } = { valore: null, letturaGiu: false };
+/** La riga del compito è già chiusa: la stessa risposta arriva una seconda volta. */
+let rigaChiusa = false;
 const scritture: { chiave: string; valore: string }[] = [];
 const veroFetch = globalThis.fetch;
 
@@ -32,7 +34,8 @@ before(() => {
     const json = (corpo: unknown, status = 200) =>
       new Response(JSON.stringify(corpo), { status, headers: { "content-type": "application/json", "content-range": "0-0/0" } });
     if (u.pathname === "/rest/v1/lavori" && metodo === "PATCH") {
-      // La riga del compito cambiata adesso, come la restituisce `return=representation`.
+      // La riga del compito cambiata adesso, come la restituisce `return=representation`; nessuna se è già chiusa.
+      if (rigaChiusa) return json([]);
       const patch = JSON.parse(String(opzioni.body));
       return json([{ id: ID, stato: patch.stato, risultato: patch.risultato, richiesta: "[ufficio] Compito di Nicola per «contabilita»", esperto: "contabilita" }]);
     }
@@ -95,6 +98,28 @@ test("se la memoria non si legge non si riscrive: le timbrature vecchie restano,
   assert.equal(r.status, 200);
   assert.equal(scritture.filter((s) => s.chiave === CHIAVE).length, 0, "ha riscritto il cartellino senza averlo letto");
   assert.equal(memoria.valore, vecchie);
+});
+
+test("le timbrature vecchie restano: la nuova si aggiunge, non le sostituisce", async () => {
+  const vecchie = JSON.stringify([{ ts: "2026-12-10T10:00:00.000Z", senior: "tech", cosa: "x", lavoro: "aaa" }]);
+  memoria = { valore: vecchie, letturaGiu: false };
+  scritture.length = 0;
+  const r = await esito({ lavoro_id: ID, ok: true, risultato: "Fatto.\n\nChi ci ha lavorato: @contabilita, @finanza" });
+  assert.equal(r.status, 200);
+  assert.deepEqual(timbrati(), ["tech", "finanza"]);
+});
+
+test("la stessa risposta arrivata due volte: la riga è già chiusa, non si timbra e la porta non cade", async () => {
+  memoria = { valore: null, letturaGiu: false };
+  scritture.length = 0;
+  rigaChiusa = true;
+  try {
+    const r = await esito({ lavoro_id: ID, ok: true, risultato: "Fatto.\n\nChi ci ha lavorato: @contabilita, @finanza" });
+    assert.ok(r.status < 500, `la porta è caduta: ${r.status}`);
+    assert.equal(scritture.filter((s) => s.chiave === CHIAVE).length, 0);
+  } finally {
+    rigaChiusa = false;
+  }
 });
 
 test("una risposta con errore non timbra nessuno", async () => {

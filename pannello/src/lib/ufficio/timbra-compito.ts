@@ -45,9 +45,9 @@ const senzaAccenti = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/
  * di altri», «per le operations di cassa» non timbrano nessuno (collaudo dell'11/12). Per questo:
  * - se la riga porta nomi con la chiocciola («@finanza»), valgono solo quelli;
  * - altrimenti la riga si divide in voci (virgole, punto e virgola, fine frase) e si toglie quello che sta fra
- *   parentesi; in ogni voce conta solo quello che sta prima dei due punti o del trattino, perché dopo c'è il lavoro
- *   fatto e non le persone («supporto: risposte ai clienti e dispute» è solo supporto, secondo collaudo dell'11/12);
- *   quel pezzo si divide ancora sulla «e», e un nome vale solo se, tolte le parole di raccordo davanti, è
+ *   parentesi; dopo i due punti o il trattino c'è il lavoro fatto e non le persone, anche oltre le virgole
+ *   («supporto: risposte ai clienti, dispute e rimborsi» è solo supporto: secondo e terzo collaudo dell'11/12);
+ *   quello che resta si divide ancora sulla «e», e un nome vale solo se, tolte le parole di raccordo davanti, è
  *   esattamente un nome della squadra.
  * Vale anche la forma con l'elenco sotto («Chi ci ha lavorato:» e poi «- seo», «1. tech»). «contabilità» con
  * l'accento vale «contabilita». Un nome che non è nella squadra non timbra: un dipendente inventato non compare.
@@ -77,10 +77,14 @@ export function chiHaLavorato(risultato: string, roster: readonly string[]): str
     if (n && !trovati.includes(n)) trovati.push(n);
   };
   // La chiocciola si cerca prima di togliere le parentesi: «@contabilita (sentito @finanza)» sono due persone.
-  const grezzo = testi.join(" , ");
-  const conChiocciola = [...grezzo.matchAll(/@([\p{L}\p{N}_-]+)/gu)].map((m) => m[1]);
-  if (conChiocciola.some((x) => perNome.has(senzaAccenti(x).toLowerCase()))) {
-    conChiocciola.forEach(aggiungi);
+  // Ogni pezzo letto (la riga, o una voce dell'elenco sotto) è una frase a sé: la descrizione di una non passa all'altra.
+  // Un nome con accanto un lavoro ancora da fare non ha lavorato: «finanza (da sentire domani)» si toglie intero.
+  const grezzo = testi.join(" ; ").replace(/[^,;·(]*\(\s*da\s+\p{L}+(?:are|ere|ire)\b[^)]*\)/giu, " ");
+  const chiocciole = (t: string) => [...t.matchAll(/@([\p{L}\p{N}_-]+)/gu)].map((m) => m[1]);
+  if (chiocciole(grezzo).some((x) => perNome.has(senzaAccenti(x).toLowerCase()))) {
+    // Anche qui la descrizione dopo il trattino non conta («@contabilita — PASSO-A @legale-privacy» è solo
+    // contabilita), e un nome negato nemmeno («@finanza non è servita»).
+    for (const nomi of partiNomi(grezzo)) if (!/\b(?:non|senza)\b/i.test(nomi)) chiocciole(nomi).forEach(aggiungi);
     return trovati;
   }
   // Le parentesi anche annidate: «contabilita (la caccia (tre righe))» lascia solo «contabilita».
@@ -91,14 +95,33 @@ export function chiHaLavorato(risultato: string, roster: readonly string[]): str
   }
   // Grassetto, corsivo, codice e virgolette intorno a un nome non lo cambiano: «`tech`», «*qa*», «"seo"».
   testo = testo.replace(/[*_`«»"“”]/g, " ");
-  for (const voce of testo.split(/[,;·]|\.(?:\s|$)/)) {
-    const nomi = voce.split(DESCRIZIONE)[0];
+  for (const nomi of partiNomi(testo))
     for (const pezzo of nomi.split(/\s+(?:e|ed)\s+/i)) {
       const nome = pezzo.trim().replace(/[.!?]+$/, "").replace(DAVANTI, "").trim();
       if (nome) aggiungi(nome);
     }
-  }
   return trovati;
+}
+
+/**
+ * I pezzi di una riga dove possono stare dei nomi. Prima le frasi (punto e virgola, fine frase), poi le virgole.
+ * Dopo i due punti o il trattino comincia il lavoro fatto, e continua anche oltre le virgole finché un pezzo non
+ * porta i suoi due punti: «contabilita — payout, rimborsi e dispute» è solo contabilita (terzo collaudo dell'11/12),
+ * «tech: diagnosi, qa: verifica» sono due. Il prezzo, scelto apposta: «contabilita — scadenze, finanza» perde
+ * finanza. Meglio un nome in meno che uno falso.
+ */
+function partiNomi(testo: string): string[] {
+  const parti: string[] = [];
+  for (const frase of testo.split(/[;·]|\.(?:\s|$)/)) {
+    let descrizione = false;
+    for (const voce of frase.split(",")) {
+      const conDescrizione = DESCRIZIONE.test(voce);
+      if (descrizione && !conDescrizione) continue;
+      descrizione = descrizione || conDescrizione;
+      parti.push(voce.split(DESCRIZIONE)[0]);
+    }
+  }
+  return parti;
 }
 
 /** Le timbrature di un compito finito: una per senior nominato, esperto escluso. */

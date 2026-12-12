@@ -87,6 +87,21 @@ test("la chiocciola vale anche fra parentesi, e allora contano solo i nomi con l
   assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: @tech, seo e marketing per i titoli", ROSTER), ["tech"]);
 });
 
+test("dopo il trattino anche più cose divise da virgole sono lavoro, non persone (terzo collaudo dell'11/12)", () => {
+  const casi: [string, string[]][] = [
+    ["Chi ci ha lavorato: contabilita — payout, rimborsi e dispute", ["contabilita"]],
+    ["Chi ci ha lavorato: supporto — risposte ai clienti, dispute e rimborsi", ["supporto"]],
+    ["Chi ci ha lavorato: seo — titoli, schede e marketing", ["seo"]],
+    ["Chi ci ha lavorato: tech: diagnosi, prova, fix; qa: collaudo, dispute", ["tech", "qa"]],
+    ["Chi ci ha lavorato: tech: diagnosi, qa: verifica, seo: titoli", ["tech", "qa", "seo"]],
+    ["Chi ci ha lavorato: @contabilita — PASSO-A @supporto per la revisione", ["contabilita"]],
+    ["Chi ci ha lavorato: @contabilita; @finanza non è servita", ["contabilita"]],
+    ["Chi ci ha lavorato: contabilita, finanza (da sentire domani)", ["contabilita"]],
+    ["Chi ci ha lavorato: @contabilita, @finanza (da sentire domani)", ["contabilita"]],
+  ];
+  for (const [riga, attesi] of casi) assert.deepEqual(chiHaLavorato(riga, ROSTER), attesi, riga);
+});
+
 test("la forma con l'elenco sotto", () => {
   assert.deepEqual(chiHaLavorato("Chi ci ha lavorato:\n- seo\n- tech\n\nAltro testo con finanza", ROSTER), ["seo", "tech"]);
 });
