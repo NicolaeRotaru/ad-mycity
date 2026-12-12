@@ -1,0 +1,76 @@
+{
+  "controllore": "C03",
+  "onda": 3,
+  "finita": true,
+  "aggiornato": "2026-12-12 03:05",
+  "testa": "bf9af8824bea4d793041e3c1de5eb71c143476b0",
+  "base": "1ec81c9b760d8339d682024c0f575489200afeba",
+  "verify": {
+    "comando": "npm run verify && tests/sql/harness/apply.sh && tests/sql/harness/run.sh",
+    "esito": "verde",
+    "nota": "typecheck 0, lint 0; vitest 3142 file passati e 1 saltato (3143), 19647 prove passate e 3 saltate; apply.sh 302 migrazioni applicate, 0 fallite; run.sh 172 file, tutti verdi. Girato su PostgreSQL 16 usa e getta, mai la produzione."
+  },
+  "ci_postgres_r09_007": {
+    "esito": "regge",
+    "perche": "ci.yml (job unit-tests, righe 119-138) installa postgresql con apt e si ferma rosso se /usr/lib/postgresql/*/bin/initdb manca o il server non risponde: BIN_POSTGRES di tests/unit/postgres-usa-e-getta.ts cerca proprio in /usr/lib/postgresql/<v>/bin, quindi in CI la prova di f99a27e1 trova initdb. La prova accende un server suo con socket nella sua cartella e listen_addresses vuoto, e sovrascrive PGHOST/PGUSER/PGPORT del job: niente conflitto col PostgreSQL di sistema. Il runner non è root, quindi initdb gira come utente del job. In locale la prova è verde dentro la batteria intera. Rischio residuo, non verificato: due ricostruzioni da ~300 migrazioni con tetto 240 s ciascuna mentre la batteria gira in parallelo su una macchina lenta di CI."
+  },
+  "voci_rosse": [],
+  "nuovi_difetti_visti": [
+    {
+      "titolo": "Una mail persa uguale a una già segnalata non avvisa più nessuno, per sempre",
+      "dimensione": "api-backend",
+      "severita": "grave",
+      "file": "lib/email/client.ts:302",
+      "descrizione": "La riparazione «email persa = una campanella» (R04) dà all'avviso, quando manca la chiave dell'invio, un'impronta fissa di account, oggetto e corpo, senza data. notifyAdmins (lib/stripe/webhook/comune.ts:170-176) usa quella chiave come id della notifica e scarta per sempre la seconda (23505 → «già mandato»). Scenario: un promemoria con lo stesso testo allo stesso venditore si perde a novembre e l'amministratore viene avvisato; si perde di nuovo a dicembre e non arriva nessun avviso, mentre il messaggio dice «nessuno la rimanda, avvisa tu». Rimedio: mettere nell'impronta il giorno o l'id dell'ordine. Letto nel codice, non provato."
+    },
+    {
+      "titolo": "Altre due rotte dell'AI scrivono ancora il registro delle modifiche senza aspettarlo",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "app/api/ai/catalog-apply/route.ts:233",
+      "descrizione": "Come le tre rotte riparate da R03-010, catalog-apply/route.ts:233 e catalog-apply-bulk/route.ts:318 hanno ancora `if (voce) void writeAudit(voce)`. Su Vercel la funzione può spegnersi appena risponde: il catalogo cambia ma la riga del registro «chi ha cambiato cosa» si perde."
+    },
+    {
+      "titolo": "In blocco e nel lotto il motivo lungo del rifiuto non è accorciato",
+      "dimensione": "ai-endpoints",
+      "severita": "minore",
+      "file": "app/api/ai/catalog-apply-bulk/route.ts:202",
+      "descrizione": "R02-001 accorcia i motivi sotto i 190 caratteri solo in catalog-apply. catalog-apply-bulk/route.ts:202 e catalog-batch/apply/route.ts:401 uniscono ancora i motivi con join('; ') senza limite: con due motivi insieme la chat può dire «Qualcosa non ha funzionato». Pezzo già dichiarato nell'esito parziale di R02-001."
+    },
+    {
+      "titolo": "Un corpo troppo grande dà ancora «dati non validi» su molte altre rotte",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "app/api/contact/route.ts:49",
+      "descrizione": "Fuori dalle 12 rotte riparate da R04, jsonRichiesta finisce ancora in un catch generico che risponde 400 (contact, orders/cod, stripe/checkout, chat/messages, auth/signup e altre): il cliente vede «dati non validi» invece di 413."
+    },
+    {
+      "titolo": "La rotta delle foto risponde in inglese se manca la foto",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "app/api/vision/extract-product/route.ts:246",
+      "descrizione": "L'errore ora è issues[0].message dello schema: per image_base64 vuoto o più di 4 foto esce il testo di zod in inglese («Required», «Array must contain at most 4 element(s)»)."
+    },
+    {
+      "titolo": "Nel carrello l'avviso «non siamo riusciti a controllare» resta dopo averlo svuotato",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "app/cart/page.tsx:270",
+      "descrizione": "L'effetto delle letture esce con `if (ids.length === 0) return` prima di spegnere lettureMancate: se una lettura è caduta e il cliente toglie tutto, l'avviso con «Riprova» resta sul carrello vuoto. Solo estetico."
+    },
+    {
+      "titolo": "Il bottone «quantità e orari» punta a un pannello che da chiuso non c'è",
+      "dimensione": "accessibilita",
+      "severita": "minore",
+      "file": "app/admin/prodotti-da-inserire/page.tsx:198",
+      "descrizione": "aria-controls punta a risposte-<sellerId>, che esiste solo quando il pannello è aperto (riga 200). aria-expanded, il punto della voce, funziona."
+    }
+  ],
+  "file_toccati": 236,
+  "file_guardati": 220,
+  "nota_file": "Dei 236 file toccati, 97 sono prove nuove e referti .riparazione (le prove girate tutte nella batteria, verdi; i referti sono dati). I 139 file di codice sono andati a sei subagenti: ne dichiarano guardati 123 (gruppo R07+R08 17 su 24, gruppo R09+R10+R11 31 su 33, gli altri tutti). Fino a 16 file di codice di quei due gruppi possono essere rimasti senza occhi: lo dico, non lo nascondo.",
+  "conto": {
+    "subagenti": 6,
+    "token_stimati": 420000
+  }
+}
