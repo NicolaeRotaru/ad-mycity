@@ -1,7 +1,7 @@
 ---
 tipo: archivio-lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-12 01:45
+aggiornato: 2026-12-12 08:10
 ---
 
 # 🗄️ Archivio — le voci chiuse del lavoro aperto
@@ -208,3 +208,7 @@ La pagina viva era salita a 201.316 caratteri con le voci dei fili dell'Ufficio,
 - **Il link del preventivo apre i tre abbonamenti, e il titolare entra col codice dell'email: unito con la NicolaeRotaru/mycity#349 col sì di Nicola (27/11 17:56).** Nicola l'ha chiesto alle 15:06, con la foto del link di Grida Caffè. Al posto del pannello di prova, chi apre il link vede le tre fasce, quella detta al venditore già segnata, e il titolare può toccarne un'altra. Preme «Confermo», gli arriva un codice di 6 cifre per email, lo scrive nella stessa pagina ed entra nella pagina del suo abbonamento con la fascia sbloccata. Il codice l'ha scelto Nicola dopo il primo collaudo della sicurezza. Il collaudo ha bocciato due volte e la terza ha retto. Il controllo completo del sito è verde: 2.341 file di prove. Tre minori sono nel registro del sito. **Tocca a Nicola:** unire la mycity#349. **Da guardare al primo giro vero:** che il codice arrivi, che l'ingresso funzioni sul Supabase vero e che Upstash conti i tentativi in produzione. (aggiornato 2026-11-27 17:40).
 
 - **I fili arancioni dell'Ufficio sono tolti: unito il 2026-12-11 alle 21:10 con la richiesta d'insieme.** La richiesta è NicolaeRotaru/ad-mycity#1379, aperta il 2026-12-11 alle 18:09 ed entrata con la richiesta d'insieme della sera. Quando scegli un senior, la pianta non disegna più i fili verso i colleghi. La scheda dice per intero a chi passa il lavoro, e perché. Un collaudatore separato l'ha provata col Pannello vero: regge. Su un telefono vero non l'ha provata nessuno. Resta un difetto minore: nessuna prova guarda la scheda (AR-1495).
+
+## Chiusa il 2026-12-12 08:10
+
+- **I fili dell'Ufficio, sul lavoro chiesto davvero: unita il 2026-12-12 alle 07:49 (aperto 2026-12-11 23:49).** FATTO. La richiesta è NicolaeRotaru/ad-mycity#1391, aperta il 2026-12-12 alle 01:55. Quando l'AD chiama un senior, la guardia lo scrive nel cartellino, e la pianta e la scheda lo mostrano. La frase sugli elenchi vuoti è tolta per tua scelta (12/12, 00:57). Finché la guardia parte solo nelle sessioni con il solo progetto dell'AD, i fili restano quasi vuoti.

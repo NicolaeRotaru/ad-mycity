@@ -35003,7 +35003,7 @@
       "impatto_crescita": "basso"
     },
     {
-      "id": "AR-1515",
+      "id": "AR-1518",
       "nato_come": "scoperta",
       "nato_da": "prova della guardia per le sessioni con più progetti, 12/12/2026 (sessione dell'AD)",
       "titolo": "La guardia prima della mossa, lanciata da un collegamento, esce senza fare niente e senza dirlo",
@@ -35064,6 +35064,31 @@
         "nota": "Comando che lo mostra oggi: in route.ts mettere const cartellinoLetto = true; e lanciare node cervello/test-pannello.mjs: resta verde. La prova va scritta con la riparazione."
       },
       "impatto_crescita": "basso: nessun effetto sugli incassi; manca una prova, mentre la rotta oggi si comporta giusto"
+    },
+    {
+      "id": "AR-1519",
+      "nato_come": "scoperta",
+      "nato_da": "le unioni di NicolaeRotaru/ad-mycity#1389 (07:47) e #1391 (07:49) del 12/12/2026, tutte e due con una scheda AR-1515",
+      "titolo": "Con due schede dello stesso numero su main, il guardiano dei numeri confronta solo l’ultima e blocca la richiesta che ripara il doppione",
+      "gravita": "medio",
+      "stato": "chiuso",
+      "nato": "2026-12-12 08:05",
+      "origine": "lancio di node cervello/prossimo-ar.mjs --controlla sul ramo della cura, 12/12/2026 08:00: dopo aver rinumerato la seconda AR-1515 in AR-1518, il guardiano diceva ancora «AR-1515 racconta due difetti diversi qui e su main»",
+      "dove": "cervello/prossimo-ar.mjs, funzione sovrascritte(): la mappa id → scheda di main teneva una sola scheda per numero, l’ultima letta",
+      "descrizione": "Quando su main ci sono due schede con lo stesso numero, la mappa ne tiene solo l’ultima. La richiesta che ripara il doppione tiene la prima e dà un numero nuovo alla seconda: confrontata con l’ultima, la prima sembra una storia diversa, e il guardiano esce 1 dicendo «sovrascritta». Cioè blocca proprio la cura, e il doppione resta su main.",
+      "impatto": "Senza il ritocco, la cura del doppione AR-1515 non poteva passare il cancello, e su main restava rossa la prova «sul cantiere VERO non ci sono numeri usati due volte» per ogni richiesta nuova.",
+      "causa_radice": "La funzione supponeva che su main un numero indicasse una scheda sola; il doppione su main lo segnala già duplicati(), ma la funzione che confronta le due copie non lo prevedeva.",
+      "fix_proposto": "Tenere tutte le schede di main con quel numero: una scheda locale è persa solo se discorda da tutte.",
+      "dimensione": "guardiani-e-guardrail",
+      "verifica": {
+        "comando": "node --test cervello/test/prossimo-ar.test.mjs",
+        "nota": "La prova «con due schede dello stesso numero su main, la cura del doppione non è una sovrascrittura» è rossa con la funzione di origin/main (16 su 17) e verde con il ritocco (17 su 17). Misurata il 2026-12-12 08:00. Copre anche l’ordine inverso e il caso di una terza storia, che resta persa."
+      },
+      "impatto_crescita": "indiretto: tiene aperto il cancello delle richieste della macchina; nessun effetto diretto sugli incassi",
+      "chiuso_il": "2026-12-12 08:10",
+      "chiuso_come": "corretto dall’AD sul ramo claude/affectionate-ride-uur7n2: sovrascritte() confronta ogni scheda locale con tutte le schede di main che hanno quel numero",
+      "malattia": "non-pattern-izzabile",
+      "malattia_perche": "La forma è una supposizione dentro una funzione (un numero indica una scheda sola), non una riga riconoscibile: un pattern per riga sarebbe una finzione. La difesa è la prova con il caso vero del doppione."
     }
   ],
   "meta": {
