@@ -35003,7 +35003,8 @@
       "impatto_crescita": "basso"
     },
     {
-      "id": "AR-1515",
+      "id": "AR-1518",
+      "nota_rinumero": "Nato come AR-1515 il 2026-12-12 01:15; rinumerato AR-1518 il 2026-12-12 08:25 perché un’altra sessione aveva già pubblicato AR-1515 su main (il cancello che si blocca sull’ultima prova, richiesta #1389) e le due richieste unite avevano lasciato due difetti con lo stesso numero.",
       "nato_come": "scoperta",
       "nato_da": "prova della guardia per le sessioni con più progetti, 12/12/2026 (sessione dell'AD)",
       "titolo": "La guardia prima della mossa, lanciata da un collegamento, esce senza fare niente e senza dirlo",
