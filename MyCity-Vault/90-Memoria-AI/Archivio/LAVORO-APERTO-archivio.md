@@ -1,12 +1,24 @@
 ---
 tipo: archivio-lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-11 20:49
+aggiornato: 2026-12-12 01:45
 ---
 
 # 🗄️ Archivio — le voci chiuse del lavoro aperto
 
 > Qui finiscono le voci di `LAVORO-APERTO.md` segnate FATTO, così la pagina viva resta sotto i 200.000 caratteri che il cancello legge interi. Non si butta niente: si sposta.
+
+## Accorciate il 2026-12-12 01:45
+
+La pagina viva era tornata a 200.000 caratteri, il limite che il cancello legge intero. Qui il testo intero di quattro voci. Due sono chiuse del tutto. Due restano nella pagina viva con una riga corta e quello che tocca a Nicola.
+
+**I fili arancioni dell'Ufficio sono tolti: unito il 2026-12-11 alle 21:10 con la richiesta d'insieme.** La richiesta è NicolaeRotaru/ad-mycity#1379, aperta il 2026-12-11 alle 18:09 ed entrata con la richiesta d'insieme della sera. Quando scegli un senior, la pianta non disegna più i fili verso i colleghi. La scheda dice per intero a chi passa il lavoro, e perché. Un collaudatore separato l'ha provata col Pannello vero: regge. Su un telefono vero non l'ha provata nessuno. Resta un difetto minore: nessuna prova guarda la scheda (AR-1495).
+
+**Rifare il registro dei difetti del sito non cancella più il lavoro scritto dopo la radiografia** (06/11 alle 09:54, unito da te: richiesta NicolaeRotaru/ad-mycity#937). Il digest teneva sei campi e il resto tornava quello della radiografia: 357 voci su 444 perdevano campi. Adesso vince il registro, e una correzione fatta solo nel referto viene nominata. Da fare dopo: quattro minori nel cantiere, il più serio è la copertura che resta muta quando arriva una radiografia nuova.
+
+**La regia dei video AI è unita (aperto 2026-12-11 17:06, unita il 2026-12-11 alle 21:10 con la richiesta d'insieme).** L'hai chiesta tu alle 16:32: tutti i senior del video sanno fare il filmato AI pensato come un regista. Skill `regia-ai`, programma `creativi/generatore/regia.mjs`, colonna `creativi/generatore/suono/colonna-regia.py`, 16 mansionari. Quando vuoi: il filmato di prova del reparto in `creativi/generatore/piani/prova-regia-serranda/` costa circa 2,7 $ e 3 ore, e serve la tua firma; la frase finale «Teniamo su le saracinesche. Insieme.» non è decisa. Tocca a te anche una scelta (2026-12-11 17:08): il filtro delle scene con più persone è al terzo collaudo rosso. Le strade sono restringere, semplificare o contare le persone sull'immagine chiave; io raccomando restringere. Referto del collaudo: `consegne/video/2026-12-11-regia-ai/collaudo.md`.
+
+**La radiografia completa del sito è chiusa: 61 difetti nuovi nel registro** (aperto 2026-12-02 14:26, chiuso 2026-12-03 22:50). Il ricontrollo del 2/12 ha chiuso 17 voci su 175. La ricerca nuova, in 18 sessioni e quattro onde, ha trovato 61 difetti: 53 gravi, 8 minori, nessun bloccante. Le voci aperte passano da 310 a 374, i gravi aperti da 32 a 86. La ricerca è costata 799 $ contro 600 attesi. **Tocca a Nicola**, quando vuole, cinque cose. ① Le 30 domande lasciate nei referti. ② Se riscrivere anche fuori dal registro il testo delle due voci nascoste, R343 e R344. Oggi resta nei file della ricerca e in una riga della bacheca delle sessioni. ③ Le quattro voci che si decidono solo guardando la produzione. ④ Il collaudo del cambio del programma del registro. È entrato in main con la NicolaeRotaru/ad-mycity#1197 prima del verdetto. ⑤ Dal 2/12, se non è già fatto: le migrazioni 916 e 999q in produzione. **Dopo:** riparare gli 86 gravi aperti con la skill `riparazione`. Referto: `consegne/audit/2026-12-03-radiografia.md`; quaderno: `consegne/radiografia/2026-12-02-tutto/REGIA.md`.
 
 ## Accorciate il 2026-12-11 20:12
 
