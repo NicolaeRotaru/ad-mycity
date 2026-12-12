@@ -52,6 +52,21 @@
 2026-12-12 00:59 · K09 · ramo non ancora spinto · guardia – · collaudo – · nessuna
 2026-12-12 00:59 · K10 · collaudo · guardia ✅ · collaudo ✅ · nessuna
 2026-12-12 00:59 · onda 1 · prova-unione ✅
+2026-12-12 01:32 · R01 · in lavoro FINITA · guardia ✅ · referto ✅ 11 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R02 · in lavoro FINITA · guardia ✅ · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R03 · in lavoro FINITA · guardia ✅ · referto ✅ 16 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R04 · in lavoro FINITA · guardia ✅ · referto ✅ 16 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R05 · in lavoro FINITA · guardia ✅ · referto ✅ 11 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R06 · in lavoro FINITA · guardia ✅ · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R07 · in lavoro FINITA · guardia 🔴 · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R08 · in lavoro FINITA · guardia ✅ · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R09 · in lavoro FINITA · guardia ✅ · referto ✅ 9 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R10 · in lavoro FINITA · guardia ✅ · referto ✅ 9 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R11 · in lavoro FINITA · guardia ✅ · referto ✅ 14 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · K08 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-12 01:32 · K09 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-12 01:32 · K10 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-12 01:32 · onda 1 · prova-unione ✅
 2026-12-12 01:30 · R01 · in lavoro FINITA · guardia ✅ · referto ✅ 11 voci · unione (sotto) · nessuna
 2026-12-12 01:30 · R02 · in lavoro FINITA · guardia ✅ · referto ✅ 10 voci · unione (sotto) · nessuna
 2026-12-12 01:30 · R03 · in lavoro FINITA · guardia ✅ · referto ✅ 16 voci · unione (sotto) · nessuna
@@ -73,3 +88,5 @@
 2026-12-12 01:40 · K10 · R05 e R09 collaudati (78f77d5), valida-collaudo ✅ · R05 6 reggono, 1 parziale · R09 6 reggono, 1 parziale, R09-007 rompe_altro (apply.sh crea un superutente postgres con accesso senza password) · giro di correzione a D09
 2026-12-12 01:46 · K09 · R01 e R04 collaudati (179914f), valida-collaudo ✅ · R01 8 reggono, 1 parziale, R01-003 rompe_altro (role=img su mappa interattiva) · R04 13 reggono, 2 parziali · giro di correzione a D01 · R09-007: scelta la strada B (LOGIN + avviso su stderr) perché NOLOGIN dà un rosso falso sulla prova r05 del lucchetto
 2026-12-12 02:03 · D01 giro di correzione finito (punta 6d4cfce0, testa 8fed1ac7): R01-003 e R01-002 riparate, ricollaudo chiesto a K09 · regia tredicesimo sbloccata, mano passata
+2026-12-12 02:09 · regia quattordicesimo (session_015BmpnZZgGEWf8NHAf54rr8) aperta · K10 non aveva ricevuto il ricollaudo di R09-007: chiesto alle 02:09 · catena propria trig_01TKnVLZ4NejXoe2WbadX2yb (02:38) · AD avvisato, tredicesimo archiviabile
+2026-12-12 02:16 · K10 · ricollaudo R09-007: regge (d240b3c, punta D09 e366df30), valida-collaudo ✅ · collaudi chiusi · unione chiesta alla regia dodicesimo con revert G01-001, R03-011, R03-012, R03-015, R11-004
