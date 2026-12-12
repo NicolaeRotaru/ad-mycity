@@ -90,3 +90,4 @@
 2026-12-12 02:03 · D01 giro di correzione finito (punta 6d4cfce0, testa 8fed1ac7): R01-003 e R01-002 riparate, ricollaudo chiesto a K09 · regia tredicesimo sbloccata, mano passata
 2026-12-12 02:09 · regia quattordicesimo (session_015BmpnZZgGEWf8NHAf54rr8) aperta · K10 non aveva ricevuto il ricollaudo di R09-007: chiesto alle 02:09 · catena propria trig_01TKnVLZ4NejXoe2WbadX2yb (02:38) · AD avvisato, tredicesimo archiviabile
 2026-12-12 02:16 · K10 · ricollaudo R09-007: regge (d240b3c, punta D09 e366df30), valida-collaudo ✅ · collaudi chiusi · unione chiesta alla regia dodicesimo con revert G01-001, R03-011, R03-012, R03-015, R11-004
+2026-12-12 02:34 · unione onda 3 fatta dalla regia dodicesimo (sito bf9af882, base 1ec81c9b, revert R03-011/012/015 e R11-004, verify 19647 verdi, harness 172/172) · applica a vuoto: 82 si chiudono, 6 già riparate, 38 aperte, 78 nati · C03 aperto (session_015BmpnYN9CaiXA2QFmCkhPb)
