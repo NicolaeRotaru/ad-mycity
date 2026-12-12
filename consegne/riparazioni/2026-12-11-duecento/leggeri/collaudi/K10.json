@@ -5,7 +5,7 @@
   "R05",
   "R09"
  ],
- "aggiornato": "2026-12-12 01:55",
+ "aggiornato": "2026-12-12 02:20",
  "finita": true,
  "voci": [
   {
@@ -337,7 +337,7 @@
   {
    "id": "R09-007",
    "chiave": "qa-flussi|le prove sql danno un rosso falso a chi le lancia con un amministratore del database che non si chiama postgres",
-   "verdetto": "rompe_altro",
+   "verdetto": "regge",
    "giudizio": "pieno",
    "lenti": [
     "chiude_tutta",
@@ -345,9 +345,9 @@
    ],
    "rimessa": {
     "uscita": 0,
-    "comando": "git -C ../wt-R09 checkout --quiet --detach 66d3b74ae25ad4ceaf1c3e56b0e890dd3425a849 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09 --base 82434741^ --file tests/sql/harness/apply.sh --prove tests/sql/rls/riparazione-r09-amministratore-non-postgres.test.sql --sql k10_r09_rimessa --json"
+    "comando": "git -C ../wt-R09 checkout --quiet --detach 6d483a6294d1a412b314884a5161dae2e479c761 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09 --base 82434741^ --file tests/sql/harness/apply.sh --prove tests/sql/rls/riparazione-r09-amministratore-non-postgres.test.sql --sql k10_r09_rimessa --json"
    },
-   "nota": "La voce è chiusa: la prova morde (rossa con apply.sh della base, lanciata da un superutente root su Postgres locale) e il ramo «postgres c'è ma non è superutente» avvisa su stderr. Ma la correzione lascia un ruolo superutente in giro senza dirlo. Provato su un Postgres usa e getta (initdb -U kroot, trust): PGUSER=kroot bash tests/sql/harness/apply.sh k10_ruolo_test → uscita 0, sullo schermo solo «ricostruisco / impalcatura / migrazioni / applicate 302», e in pg_authid c'è postgres con rolsuper=t, rolcanlogin=t, password nulla. Il ruolo vale per tutto il server, non solo per il database di prova, e apply.sh non lo toglie mai. Rimedio provato nello stesso modo: CREATE ROLE postgres NOLOGIN SUPERUSER al posto di LOGIN → apply uscita 0, prova riparazione-r09-amministratore-non-postgres uscita 0 (5 righe ok), postgres senza accesso. Più una riga su stderr quando il ruolo viene creato. Poi file rimesso (git checkout) e Postgres spento e cancellato."
+   "nota": "Ricollaudo dopo il giro di correzione (testa 6d483a62, punta e366df30). Prove rimesse alla testa: la prova SQL della voce (--sql, base 82434741^) regge; la prova nuova tests/unit/riparazione-r09-il-ruolo-postgres-creato-si-dice.test.ts regge sia da 82434741^ sia dal solo giro 6d483a62^ (timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09 --base 82434741^ --file tests/sql/harness/apply.sh --prove tests/unit/riparazione-r09-il-ruolo-postgres-creato-si-dice.test.ts --json e la stessa con --base 6d483a62^): cade proprio sull'avviso che manca. Suite intera di tests/sql/harness (apply.sh + run.sh) verde in due modi: sul Postgres di sistema da root, con postgres già superutente (applicate 302, fallite 0, «tutti i controlli verdi», nessun avviso); su un Postgres usa e getta senza ruolo postgres (initdb -U kroot, trust): stesso esito, e su stderr l'avviso «ho creato il ruolo postgres su tutto questo server… Per toglierlo: … DROP ROLE postgres». Il ruolo creato resta superutente, con accesso e senza password (pg_authid: t|t|t): non è il «non superutente» della strada B come scritta dalla regia, ma è dichiarato. Non superutente non può farlo: il ramo «postgres c'è ma non è superutente» torna apposta al comportamento della base. Senza accesso nemmeno: provato, NOLOGIN rende rossa tests/sql/rls/riparazione-r05-lucchetto-approva.test.sql:63 («role \"postgres\" is not permitted to log in», dblink), quindi il rimedio che avevo proposto io nel primo collaudo era sbagliato. Senza password entra solo con accesso trust, dove si entra già come qualunque ruolo. Il difetto che avevo segnato, il ruolo creato in silenzio, non c'è più."
   },
   {
    "id": "R09-008",
@@ -371,8 +371,8 @@
    "nota": "tutti i minori riparati e la parziale con giudizio pieno"
   },
   "R09": {
-   "accettato": false,
-   "nota": "R09-007 rompe_altro: lascia un superutente postgres con accesso, senza dirlo. Le altre sei riparate e il già riparato reggono; R09-008 senza giudizio, voce di sole prove"
+   "accettato": true,
+   "nota": "tutti i minori riparati e il già riparato con giudizio pieno, hub .github/workflows/ci.yml compreso; R09-007 regge al ricollaudo; R09-008 senza giudizio, voce di sole prove"
   }
  },
  "nuovi_difetti_visti": [
@@ -382,13 +382,6 @@
    "severita": "minore",
    "file": "app/product/[id]/page.tsx:1200",
    "descrizione": "Stessa classe di R06-004: FRASE_CONDIZIONI fissa in app/product/[id]/page.tsx:1200 e components/products/AttivaAbbonamento.tsx:17, testo uguale in lib/agenti/fasce.ts:60 e lib/agenti/scheda.ts:137; components/seller/AbbonamentoUnico.tsx:14 dice invece che col listino nuovo il primo mese è gratis. Andrebbero allineati a condizioniAbbonamento(). Letto nel codice."
-  },
-  {
-   "titolo": "Le prove del database creano un superutente «postgres» con accesso e senza password, senza dirlo",
-   "dimensione": "qa-flussi",
-   "severita": "minore",
-   "file": "tests/sql/harness/apply.sh:63",
-   "descrizione": "Nato con R09-007 (commit 82434741/66d3b74a): con un superutente che non si chiama postgres e nessun ruolo postgres, apply.sh fa CREATE ROLE postgres LOGIN SUPERUSER, valido per tutto il server, senza una riga sullo schermo e senza toglierlo. Provato su un Postgres usa e getta. NOLOGIN basta (provato: la prova della voce resta verde)."
   },
   {
    "titolo": "Il conto sopra la griglia può dire un numero diverso dalla lista se la sonda cade o se manca l'ordinamento",
