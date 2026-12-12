@@ -79,12 +79,18 @@ Sul commit dell'ottavo giro (2025d1e55) lo stesso testo dava l'incarico intero, 
 
 Gli altri testi del grave, tutti con `scartate: []`:
 
-| Riga «CHIEDO A» | cosa che arriva | consegna |
-|---|---|---|
-| `@copywriter-campagne · didascalia per il post di @panequotidiano · consegne/post.md` | «didascalia per il post di» | vuota |
-| `@content-social · reel per il profilo @mycity054 · creativi/reel-sabato.mp4` | «reel per il profilo» | vuota |
-| `@designer — copertina per il post di @panequotidiano — creativi/copertina.png` | «copertina per il post di» | vuota |
-| `@copywriter-campagne · testo del volantino, poi fallo vedere a @legale · consegne/volantino.md` | «testo del volantino, poi fallo vedere a» | vuota |
+Per ogni riga «CHIEDO A», sotto c'è cosa arriva al collega e cosa resta della consegna:
+
+```
+@copywriter-campagne · didascalia per il post di @panequotidiano · consegne/post.md
+   arriva «didascalia per il post di», consegna vuota
+@content-social · reel per il profilo @mycity054 · creativi/reel-sabato.mp4
+   arriva «reel per il profilo», consegna vuota
+@designer — copertina per il post di @panequotidiano — creativi/copertina.png
+   arriva «copertina per il post di», consegna vuota
+@copywriter-campagne · testo del volantino, poi fallo vedere a @legale · consegne/volantino.md
+   arriva «testo del volantino, poi fallo vedere a», consegna vuota
+```
 
 La causa sta in `unAltro`, riga 302 di `cervello/colleghi.mjs`:
 ```js
@@ -96,7 +102,7 @@ Perché è grave e non minore: non serve malafede. Il senior riempie il modello 
 La @ in fondo al «cosa serve» è il modo in cui la casa scrive l'AD e i profili. Il conto, sui file .md di vault, consegne, quaderni e creativi:
 - `@ad` compare 530 volte, `@legale` 24, `@growth` 14, `@content` 12. Nessuno di questi è un senior.
 - `@mycity054`, un profilo Instagram, compare 8 volte, e fa scattare il taglio.
-- I profili col punto o col trattino basso non lo fanno scattare: `@mycity.piacenza` (81 volte), `@raquel_cafe23` (4), `@cicalia_shop` (3).
+- I profili col punto o col trattino basso non lo fanno scattare. Nei file della casa `@mycity.piacenza` compare 81 volte, `@raquel_cafe23` 4 volte e `@cicalia_shop` 3 volte.
 
 **La seconda faccia, con un avviso che parla d'altro.** Il taglio sul nome senza @ dopo una virgola (riga 306) guarda il parco.
 Ma molti senior si chiamano come una parola comune: `prenotazioni`, `vendite`, `marketing`, `supporto`, `finanza`.
@@ -158,8 +164,13 @@ Lettore:
   - C'erano già all'ottavo giro.
 
 Freno: i 6 falsi stop dell'ottavo giro sono chiusi. Su 107 comandi provati a mano, 2 sbagliati.
-- f-: `flock -n /tmp/giro.lock grep -c "claude -p" cervello/giro.sh` è fermato a torto. La causa è la prima forma di flock nell'espressione: `flock(?:\s+P+)*?\s+(?:-c|--command=?)` prende il `-c` di grep per quello di flock.
-  - Le parole non scavalcano i separatori `; & | (`. Scavalcano però l'a-capo: se `flock -n /tmp/l.lock node x.mjs` sta su una riga e `grep -c "claude -p" log.txt` sulla riga sotto, il comando è fermato lo stesso.
+- f-: `flock -n /tmp/giro.lock grep -c "claude -p" cervello/giro.sh` è fermato a torto. La causa è la prima forma di flock nell'espressione, scritta qui sotto. Scambia il `-c` di grep per quello di flock.
+
+  ```
+  flock(?:\s+P+)*?\s+(?:-c|--command=?)
+  ```
+
+  - Le parole non scavalcano i quattro separatori: punto e virgola, `&`, la barra verticale e la parentesi aperta. Scavalcano però l'a-capo: se `flock -n /tmp/l.lock node x.mjs` sta su una riga e `grep -c "claude -p" log.txt` sulla riga sotto, il comando è fermato lo stesso.
   - Su 20.000 comandi innocui generati a caso (`…-r9-freno-fuzz.mjs`): 149 falsi stop in 14 forme diverse. Sono tutte flock più un `grep -c` o un `rg -c` col testo «claude …». Strumento raro più testo raro: minore.
 - f+: `screen -dmS lavoro claude -p x` passa. In `POSIZIONE` l'opzione col nome si riconosce solo staccata, come in `-S lavoro`. Attaccata alle altre, come in `-dmS lavoro`, non si riconosce, ed è la forma più comune.
   - La stessa cosa fra virgolette, `screen -dmS lavoro 'claude -p x'`, invece è fermata.

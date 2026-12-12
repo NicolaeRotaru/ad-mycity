@@ -33207,7 +33207,7 @@
     },
     {
       "nato_come": "scoperta",
-      "stato": "aperto",
+      "stato": "chiuso",
       "nato": "2026-12-11 18:16",
       "dimensione": "rischio-sicurezza-se",
       "id": "AR-1515",
@@ -33221,14 +33221,17 @@
       "causa_radice": "Il lettore insegue le forme una per una (grassetto, elenco sotto la riga vuota, ora elenco sotto la riga piena): ogni giro di collaudo ne trova una nuova.",
       "fix_proposto": "Semplifica (proposto a Nicola): una rete per cui ogni @nome di un senior vero nella zona della richiesta, non letto, esce fra le scartate col motivo. In alternativa restringi: estrai resta un aiuto a mano, dichiarato non affidabile sulle forme libere.",
       "verifica": {
-        "tipo": "umano",
-        "nota": "Terzo rosso del collaudo: semplifica, restringi o continua lo sceglie Nicola. Dopo la scelta, la prova va in cervello/test/i-senior-chiamano-i-colleghi.test.mjs coi casi A-D del collaudo."
+        "tipo": "comando",
+        "comando": "node cervello/test/i-senior-chiamano-i-colleghi.test.mjs",
+        "nota": "Ristretto con la delega di Nicola («vedi tu qual è la scelta migliore»): si legge solo la riga «🤝 CHIEDO A: @collega · cosa · dove», una per collega; sotto la riga non si legge niente e ogni collega nominato è un avviso, uno per riga. Il secondo collega sotto una riga piena, o sulla stessa riga, esce fra gli scarti col motivo invece di sparire. Prove: la suite, il fuzz che sa cosa ha scritto (3000 testi nella suite, 200.000 fuori), le mutazioni in cervello/mutanti.json. Undici collaudi indipendenti: il decimo ha bocciato («e», «o», «poi» tagliavano il lavoro), l'undicesimo regge senza gravi nuovi (referto consegne/audit/2026-12-12-collaudo-colleghi-r11.md). Le 61 mutazioni rendono rossa la prova (non-vacuita.mjs --difetti AR-1515,AR-1516,AR-1517, exit 0). I minori restano dichiarati nel referto."
       },
-      "impatto_crescita": "indiretto: è debito della macchina, nessun negozio ne risente oggi; un collega chiesto e perso fa rifare un giro a mano"
+      "impatto_crescita": "indiretto: è debito della macchina, nessun negozio ne risente oggi; un collega chiesto e perso fa rifare un giro a mano",
+      "chiuso_il": "2026-12-12 02:30",
+      "chiuso_da": "senior che chiamano i colleghi, ramo claude/stoic-rubin-jm68m3, in attesa della firma di Nicola sulla richiesta di unione (vale solo da unita)"
     },
     {
       "nato_come": "scoperta",
-      "stato": "aperto",
+      "stato": "chiuso",
       "nato": "2026-12-11 18:16",
       "dimensione": "rischio-sicurezza-se",
       "id": "AR-1516",
@@ -33242,14 +33245,17 @@
       "causa_radice": "Il capo è una sessione di Claude Code nella stessa cartella, con le stesse impostazioni di progetto.",
       "fix_proposto": "Misurare prima con una corsa vera: se l'ancora si sposta, dare al capo un'ancora sua (variabile d'ambiente) o una cartella di lavoro dedicata.",
       "verifica": {
-        "tipo": "umano",
-        "nota": "Serve una corsa vera di un capo (costa gettoni): confrontare cervello/_tmp_stop-ancora.json prima e dopo."
+        "tipo": "comando",
+        "comando": "node cervello/test/i-senior-chiamano-i-colleghi.test.mjs",
+        "nota": "cervello/dentro-un-capo.mjs: dentro un capo (MYCITY_CAPO) l'intento del turno, il cancello di stop e la memoria-guardia non toccano i file della sessione madre; la prova «dentro un capo l'intento del turno e l'ancora della madre restano com'erano» li fotografa prima e dopo. Il lanciatore (corriCapoAlPosto in cervello/colleghi.mjs) monta i gestori di SIGINT, SIGTERM e SIGHUP prima di scrivere il capo sul posto: col segnale spegne il figlio, libera il posto ed esce con 130 o 143 (prova «il lanciatore spegne il capo e libera il posto» per i tre segnali). Mutazioni AR-1516 in cervello/mutanti.json. Undici collaudi indipendenti: il decimo ha bocciato («e», «o», «poi» tagliavano il lavoro), l'undicesimo regge senza gravi nuovi (referto consegne/audit/2026-12-12-collaudo-colleghi-r11.md). Le 61 mutazioni rendono rossa la prova (non-vacuita.mjs --difetti AR-1515,AR-1516,AR-1517, exit 0). I minori restano dichiarati nel referto."
       },
-      "impatto_crescita": "indiretto: è debito della macchina, tocca solo i file di lavoro del cervello"
+      "impatto_crescita": "indiretto: è debito della macchina, tocca solo i file di lavoro del cervello",
+      "chiuso_il": "2026-12-12 02:30",
+      "chiuso_da": "senior che chiamano i colleghi, ramo claude/stoic-rubin-jm68m3, in attesa della firma di Nicola sulla richiesta di unione (vale solo da unita)"
     },
     {
       "nato_come": "scoperta",
-      "stato": "aperto",
+      "stato": "chiuso",
       "nato": "2026-12-11 18:16",
       "dimensione": "rischio-sicurezza-se",
       "id": "AR-1517",
@@ -33263,10 +33269,13 @@
       "causa_radice": "L'espressione guarda la parola ovunque nel comando, non solo in posizione di comando.",
       "fix_proposto": "Restringere LANCIA_UN_CAPO alla posizione di comando (inizio, dopo ; && || | o $( ).",
       "verifica": {
-        "tipo": "umano",
-        "nota": "Minore: il rifiuto è visibile. Prova da aggiungere coi comandi del collaudo."
+        "tipo": "comando",
+        "comando": "node cervello/test/i-senior-chiamano-i-colleghi.test.mjs",
+        "nota": "LANCIA_UN_CAPO guarda solo la posizione di comando delle parti che la shell esegue (partiEseguite): grep, echo fra virgolette, git log --author claude -p, heredoc con apice passano; i lanci veri in ogni forma degli undici collaudi, anche da tmux, screen e setsid, si fermano (liste ferma/passa nella suite). Mutazioni AR-1517 in cervello/mutanti.json. Undici collaudi indipendenti: il decimo ha bocciato («e», «o», «poi» tagliavano il lavoro), l'undicesimo regge senza gravi nuovi (referto consegne/audit/2026-12-12-collaudo-colleghi-r11.md). Le 61 mutazioni rendono rossa la prova (non-vacuita.mjs --difetti AR-1515,AR-1516,AR-1517, exit 0). I minori restano dichiarati nel referto."
       },
-      "impatto_crescita": "indiretto: è debito della macchina, al massimo un comando innocuo viene fermato e il capo lo rifà"
+      "impatto_crescita": "indiretto: è debito della macchina, al massimo un comando innocuo viene fermato e il capo lo rifà",
+      "chiuso_il": "2026-12-12 02:30",
+      "chiuso_da": "senior che chiamano i colleghi, ramo claude/stoic-rubin-jm68m3, in attesa della firma di Nicola sulla richiesta di unione (vale solo da unita)"
     }
   ],
   "meta": {

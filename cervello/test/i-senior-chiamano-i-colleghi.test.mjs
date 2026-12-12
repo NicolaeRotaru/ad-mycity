@@ -401,7 +401,7 @@ await prova("il capo dei video nomina chi serve per un reel: regista, parole, gr
 const leggi = (testo) => C.estraiRichieste(testo, { da: "capo", parco: parcoFinto, tetto: 5 });
 const nominatiNelloScarto = (r) => new Set(r.scartate.flatMap((x) => [...`${x.riga} ${x.motivo}`.matchAll(/@([a-z0-9-]+)/g)].map((m) => m[1])));
 
-await prova("le quattro forme che il terzo collaudo perdeva in silenzio: si sveglia solo il collega per primo sulla riga, gli altri sono avvisi", () => {
+await prova("le quattro forme che il terzo collaudo perdeva in silenzio: si sveglia solo il collega per primo sulla riga, gli altri sono avvisi (AR-1515)", () => {
   const a = leggi("  🤝 CHIEDO A: @lettore · la grafica · creativi/a.png\n               @scrittore · il testo · consegne/b.md\n  🙋 SERVE DA NICOLA: niente");
   assert.deepEqual(a.valide.map((v) => v.senior), ["lettore"], `A: ${JSON.stringify(a)}`);
   assert.deepEqual(a.scartate.map((x) => x.riga), ["@scrittore · il testo · consegne/b.md"], `A: ${JSON.stringify(a)}`);

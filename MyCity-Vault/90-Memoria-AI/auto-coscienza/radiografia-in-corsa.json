@@ -1,21 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-12 00:17",
+  "aggiornato": "2026-12-12 02:28",
   "scansioni": [
-    {
-      "quando": "2026-11-15 06:59",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "71ddb607ef81"
-      }
-    },
     {
       "quando": "2026-11-15 07:42",
       "casa": "macchina",
@@ -7779,6 +7765,28 @@
         "cervello/memoria-guardia.mjs": "a7ac823f9dee",
         "cervello/senior-sola-lettura.mjs": "cad2935dee4a",
         "cervello/test-cervello.mjs": "0e9f0a165ba0"
+      }
+    },
+    {
+      "quando": "2026-12-12 02:28",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/cancello-stop.mjs": "b1eb7aae9c00",
+        "cervello/coerenza-fatti.mjs": "8fb7cdd47f40",
+        "cervello/colleghi-testo-capo.mjs": "5a13d7ff6b11",
+        "cervello/colleghi.mjs": "21af9a306036",
+        "cervello/dentro-un-capo.mjs": "0698b19acb8a",
+        "cervello/intento-turno.mjs": "3eb6dffb81a4",
+        "cervello/memoria-guardia.mjs": "c688f84b77f9",
+        "cervello/senior-sola-lettura.mjs": "cad2935dee4a",
+        "cervello/test-cervello.mjs": "b82b0700d573"
       }
     }
   ]

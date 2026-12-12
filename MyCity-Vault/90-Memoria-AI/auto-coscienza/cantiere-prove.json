@@ -1,24 +1,24 @@
 {
   "_cosa_e": "🔎 GUARDIANO DELLE PROVE — classifica la prova di ogni difetto non chiuso del cantiere e smaschera quelli che nessun guardiano potrà mai chiudere (prova umana, o puntatore che indica il file sbagliato). Nasce dal caso AR-144/AR-117 del 2026-07-25: fix mergiato e provato, ma il cantiere continuava a contarlo aperto. Scritto da cervello/cantiere-prove.mjs.",
   "_cosa_NON_prova": "Non prova che le prove siano BUONE: classifica la loro FORMA (comando eseguibile / pattern nel codice / verifica umana) e se il puntatore esiste. Una prova comportamentale che passa anche col fix rotto — una prova vacua — qui risulta sana: quello lo scopre solo chi rompe il fix apposta e guarda se diventa rossa.",
-  "aggiornato": "2026-12-12 01:11",
+  "aggiornato": "2026-12-12 02:30",
   "giorni_sospetto": 3,
-  "difetti_aperti": 608,
-  "difetti_da_fare": 608,
+  "difetti_aperti": 605,
+  "difetti_da_fare": 605,
   "conto": {
     "letto": true,
     "motivo": null,
     "totale": 1440,
-    "chiusi": 832,
-    "aperti": 590,
+    "chiusi": 835,
+    "aperti": 587,
     "in_corso": 1,
     "da_riverificare": 17,
     "altri": 0,
-    "da_fare": 608,
+    "da_fare": 605,
     "senza_data_nascita": 17,
     "per_stato": {
-      "chiuso": 832,
-      "aperto": 590,
+      "chiuso": 835,
+      "aperto": 587,
       "da-riverificare": 17,
       "in-corso": 1
     },
@@ -26,13 +26,13 @@
   },
   "bilancio": {
     "torna": true,
-    "attese": 608,
-    "viste": 608,
+    "attese": 605,
+    "viste": 605,
     "fuori": 0,
-    "motivo": "bilancio a posto: 832 chiuse + 608 classificate = 1440 schede, e ogni stato vivo è dentro (590 aperto · 1 in-corso · 17 da-riverificare)"
+    "motivo": "bilancio a posto: 835 chiuse + 605 classificate = 1440 schede, e ogni stato vivo è dentro (587 aperto · 1 in-corso · 17 da-riverificare)"
   },
   "per_classe": {
-    "umana": 561,
+    "umana": 558,
     "prova-debole-su-grave": 26,
     "auto-comando": 17,
     "auto-sospetta": 3,
@@ -512,7 +512,7 @@
       "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo"
     }
   ],
-  "non_auto_chiudibili": 590,
+  "non_auto_chiudibili": 587,
   "bloccanti_ciechi": [
     "AR-226",
     "AR-518",
@@ -9987,45 +9987,6 @@
       "prova_obbligatoria": false,
       "non_giudicabile": true,
       "titolo": "Un compito di Nicola che nomina la sveglia ruba posti al riquadro delle sveglie",
-      "classe": "umana",
-      "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo",
-      "auto_chiudibile": false
-    },
-    {
-      "id": "AR-1515",
-      "gravita": "grave",
-      "eta_giorni": 1,
-      "impatto_crescita": "indiretto: è debito della macchina, nessun negozio ne risente oggi; un collega chiesto e perso fa rifare un giro a mano",
-      "prova_esegue": false,
-      "prova_obbligatoria": true,
-      "non_giudicabile": false,
-      "titolo": "Il lettore delle richieste perde il secondo collega scritto sotto una riga «CHIEDO A» già piena",
-      "classe": "umana",
-      "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo",
-      "auto_chiudibile": false
-    },
-    {
-      "id": "AR-1516",
-      "gravita": "minore",
-      "eta_giorni": 1,
-      "impatto_crescita": "indiretto: è debito della macchina, tocca solo i file di lavoro del cervello",
-      "prova_esegue": false,
-      "prova_obbligatoria": false,
-      "non_giudicabile": false,
-      "titolo": "Il capo reparto eredita i controlli di fine lavoro della cartella e forse sposta l'ancora dell'AD",
-      "classe": "umana",
-      "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo",
-      "auto_chiudibile": false
-    },
-    {
-      "id": "AR-1517",
-      "gravita": "minore",
-      "eta_giorni": 1,
-      "impatto_crescita": "indiretto: è debito della macchina, al massimo un comando innocuo viene fermato e il capo lo rifà",
-      "prova_esegue": false,
-      "prova_obbligatoria": false,
-      "non_giudicabile": false,
-      "titolo": "Il freno del capo ferma anche comandi innocui che contengono la parola claude e -p",
       "classe": "umana",
       "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo",
       "auto_chiudibile": false

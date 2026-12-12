@@ -21,7 +21,11 @@ Fra i separatori ha messo anche le parole «e», «o», «poi».
 Ma «@finanza e @cro» è proprio il modo in cui la casa nomina due colleghi in una frase.
 
 Un esempio. Un senior scrive:
-`🤝 CHIEDO A: @copywriter-campagne · testo della promo da far vedere a @legale-privacy e @claim-pubblicitari entro venerdì · consegne/promo.md`
+
+```
+🤝 CHIEDO A: @copywriter-campagne · testo della promo da far vedere a @legale-privacy e @claim-pubblicitari entro venerdì · consegne/promo.md
+```
+
 Il copywriter si sveglia con «testo della promo da far vedere a @legale-privacy», e basta.
 Si perdono «e @claim-pubblicitari entro venerdì» e la consegna: il collega risponde in chat invece di scrivere il file.
 L'unico avviso dice «sono nominati ma non chiesti; se sono solo citati, questo avviso si ignora». Sono solo citati, quindi l'AD lo ignora.
@@ -89,13 +93,20 @@ Nel nono, davanti a una @, tagliavano solo i segni `; , · —` e la forma «@x 
 
 I cinque testi dello script, sul codice di oggi e su quello del nono (`…-r10-sonda.mjs`):
 
-| Riga «CHIEDO A» | oggi: incarico che arriva | oggi: consegna | nono |
-|---|---|---|---|
-| `@copywriter-campagne · testo della promo da far vedere a @legale-privacy e @claim-pubblicitari entro venerdì · consegne/promo.md` | «… da far vedere a @legale-privacy» | vuota | intera |
-| `@finanza · ricontrolla il margine del bundle prima che @cro e @growth-monetizzazione lo mettano in pagina · consegne/finanza/bundle.md` | «… prima che @cro» | vuota | intera |
-| `@designer · locandina per sabato, poi @content-social la pubblica · creativi/locandina.png` | «locandina per sabato» | vuota | intera |
-| `@legale-privacy · rivedi i claim come chiesto da @cro o @growth-monetizzazione in riunione · consegne/legale/claim.md` | «… come chiesto da @cro» | vuota | intera |
-| `@copywriter-campagne · testo per i negozi, rivisto da @correttore-bozze e @claim-pubblicitari prima della stampa · consegne/testo-negozi.md` | «… rivisto da @correttore-bozze» | vuota | intera |
+Per ogni riga «CHIEDO A», sotto c'è cosa arriva oggi al collega, la consegna di oggi e la consegna col codice del nono giro:
+
+```
+@copywriter-campagne · testo della promo da far vedere a @legale-privacy e @claim-pubblicitari entro venerdì · consegne/promo.md
+   oggi arriva «… da far vedere a @legale-privacy», consegna vuota; nel nono la consegna era intera
+@finanza · ricontrolla il margine del bundle prima che @cro e @growth-monetizzazione lo mettano in pagina · consegne/finanza/bundle.md
+   oggi arriva «… prima che @cro», consegna vuota; nel nono la consegna era intera
+@designer · locandina per sabato, poi @content-social la pubblica · creativi/locandina.png
+   oggi arriva «locandina per sabato», consegna vuota; nel nono la consegna era intera
+@legale-privacy · rivedi i claim come chiesto da @cro o @growth-monetizzazione in riunione · consegne/legale/claim.md
+   oggi arriva «… come chiesto da @cro», consegna vuota; nel nono la consegna era intera
+@copywriter-campagne · testo per i negozi, rivisto da @correttore-bozze e @claim-pubblicitari prima della stampa · consegne/testo-negozi.md
+   oggi arriva «… rivisto da @correttore-bozze», consegna vuota; nel nono la consegna era intera
+```
 
 Il fuzz in prosa (`…-r10-fuzz-prosa.mjs`, seme 2026), 20.000 righe con due o tre colleghi in prosa, il generatore sa incarico e consegna:
 
@@ -125,7 +136,7 @@ Il costruttore deve anche aggiungere una prova che diventi rossa: i 5 testi dell
 
 **La virgola, ereditata.** La regola «, @senior» chiude il lavoro dall'ottavo giro, e due prove la chiedono: «copertina, @scrittore il margine» deve dare «copertina».
 L'ho provata anche così, la virgola solo nella forma del modello (FIX-b): fuzz in prosa 0 persi su 20.000, ma cadono quelle due prove, 51 su 53.
-Nei .md della casa la virgola o il punto e virgola prima di un collega in prosa compare 152 volte. Coi mansionari sono 266. Nella forma del modello: 0, e 1 coi mansionari.
+Il conto si allarga coi mansionari: dai 152 casi dei file della casa si sale a 266. Nella forma del modello: 0, e 1 coi mansionari.
 Non la conto nel verdetto: non è nata qui ed è una scelta che le prove tengono. È la decisione che porto a Nicola.
 
 ### Minori, ognuno col comando che lo fa vedere
@@ -176,7 +187,7 @@ Contando solo le 37 che cambiano qualcosa: 30 rosse su 37.
 | L11 | C1 nono | «, @ nome» staccato non taglia | rossa (1) |
 | L12 | C4 nono | il nome senza @ in grassetto dopo «;» non taglia | verde, equivalente |
 | L13 | G1b nono | l'avviso «dopo una virgola» sparisce | rossa (1) |
-| FIXa | grave nuovo | la riparazione: dopo «e/o/poi» la @senior taglia solo nella forma | verde, come deve |
+| FIXa | grave nuovo | la riparazione proposta: con «e», «o» o «poi» davanti, serve la forma «@x ·» per chiudere il lavoro | verde, come deve |
 | R1 | m1 nono | «\`\`\`npm test\`\`\`» su una riga apre un blocco | rossa (1) |
 | R2 | m2 nono | tre apici chiudono un blocco aperto con quattro | rossa (1) |
 | R3 | m2 nono | la tilde chiude un blocco aperto con gli apici | **verde** |

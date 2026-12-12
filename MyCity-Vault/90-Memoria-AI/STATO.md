@@ -1,12 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-12 01:45
+aggiornato: 2026-12-12 02:55
 fonte: AD digitale (giro, cervello/giro.md)
 ---
 
-> 🔧 **2026-12-12 01:45 — I senior possono chiamarsi fra loro: la modifica è pronta, aspetta l'undicesimo collaudo e una tua decisione sull'unione.**
+> 🔧 **2026-12-12 02:55 — I senior possono chiamarsi fra loro. Il collaudo regge, l'unione aspetta te.**
 >
-> Un senior lanciato da capo reparto chiama da solo i colleghi della sua squadra, fino a 8 per lavoro e un capo alla volta. Quando lavora come aiutante, le sue richieste si leggono da una riga sola: «🤝 CHIEDO A: @collega · cosa · dove». Il decimo collaudo ha bocciato un caso vero. Due colleghi nominati in prosa, uniti da «e», troncavano il lavoro chiesto e perdevano la consegna. È riparato e provato, e l'undicesimo collaudo è in corso. L'unione col ramo principale è ferma al controllo prima del commit. Quel controllo conta come mia una soglia dei video che il ramo principale ha già cambiato, da 57 a 69 fotogrammi. Sbloccarla tocca a te.
+> Un senior lanciato da capo reparto chiama da solo i colleghi della sua squadra. Ne chiama fino a 8 per lavoro, e lavora un capo alla volta. Quando lavora come aiutante, le sue richieste si leggono da una riga sola: «🤝 CHIEDO A: @collega · cosa · dove». Il decimo collaudo aveva bocciato un caso vero. Due colleghi nominati in prosa, uniti da «e», troncavano il lavoro chiesto. È riparato, e l'undicesimo collaudo dice che regge. Restano sei difetti minori scritti nel referto. Nessuno di loro sveglia un collega per sbaglio. L'unione col ramo principale è ferma al controllo prima del commit. Quel controllo conta come mia una soglia dei video che il ramo principale ha già cambiato, da 57 a 69 fotogrammi. Sbloccarla tocca a te.
 
 > 🟢 **2026-12-11 00:04 — Stanotte sono entrate tre modifiche della macchina: due aspettano un tuo passo per lavorare davvero.**
 >
@@ -1859,55 +1859,6 @@ solo indovinare. L'ho già indovinato male due volte.
 ② Mancano i tre segreti Vercel. Senza quelli il rilascio col cancello non parte affatto.
 
 ## Passaggi precedenti
-
-> 🔧 **22/8 20:25 — Lotto 49. Il metro sotto-contava di un terzo, e la macchina lo sapeva.**
->
-> **In parole semplici.** Alcuni strumenti con cui la macchina si misura non potevano bocciare
-> nessuno. Uno contava nove errori e ne vedeva sei. Un altro promuoveva tutti e centoventi i
-> mansionari. Adesso possono dire di no, e infatti lo dicono.
->
-> **Cosa cambia per te.** I numeri che leggi nella Cabina sull'apprendimento erano gonfiati: nove
-> esperimenti risultavano «misurati» senza essere mai partiti. Adesso dicono il vero. E il metro dei
-> mansionari, che ti diceva «120 su 120 a posto», ora te ne segnala 82 da sistemare.
->
-> **Cosa devi fare.** Guardare la richiesta di unione e decidere se va bene. Nient'altro: nessuna
-> azione sul mondo reale, nessuna spesa, nessun messaggio a nessuno.
->
-> **Cosa non ho verificato.** Quante altre prove siano scritte sulla presenza del difetto invece che
-> sulla capacità di riconoscerlo. Per contarle serve prima un guardiano che le sappia vedere, e non
-> c'è. E il typecheck del Pannello qui non gira: manca l'installazione delle librerie.
->
-> ---
->
-> Malattia del lotto: **un metro che non può fallire**. Quattro corsie in parallelo più il lavoro
-> dell'AD, ognuna coi suoi file, nessuna autorizzata a toccare i registri condivisi.
->
-> **Il caso che dà il nome al lotto.** Nel registro degli esperimenti nove schede su dieci dicevano
-> «misurato». La loro stessa nota diceva un'altra cosa: che il cancello non era mai partito. Cioè il
-> volano contava come imparate delle cose mai successe. Esempio vero: EXP-004 diceva «misurato» e
-> sotto scriveva «il post non è mai stato pubblicato».
->
-> **La regola per riconoscerli c'è dal 15 agosto, e ha una casa sola.** Ma il programma che doveva
-> contarli non la chiamava: se n'era scritta una copia in casa propria. Le due non erano d'accordo.
-> La copia ne vedeva **sei**, la casa unica **nove**. Tre esperimenti erano invisibili proprio al metro
-> che doveva contarli. E il metro stampava un numero preciso: è così che un errore del genere
-> sopravvive. La copia privata è stata cancellata, non corretta.
->
-> **Il secondo giro ha trovato il buco vero, e non era nel difetto.** I nove li avevo corretti a mano.
-> Il correttore non lo chiamava nessuno nella macchina viva. Riparare la porta a mano e lasciare
-> aperta quella automatica è il modo più sicuro di far tornare un difetto da solo. Adesso il guardiano
-> degli esperimenti corregge da sé, e **dichiara** quali etichette ha corretto.
->
-> **Il metro dei mansionari, prima, promuoveva tutti: 120 su 120.** Contava quattro titoli che il
-> modello di partenza garantisce per costruzione. Adesso ne passano **38**. Gli 82 bocciati non sono
-> peggiorati stanotte: erano così, e nessuno li poteva vedere.
->
-> **Due difetti nuovi, nati guardando.** ① Ci sono prove verdi **solo finché il difetto c'è**:
-> pretendono che la bugia sia ancora sul disco. Curarla le fa diventare rosse. Il banco puniva chi
-> guarisce. Le tre trovate sono riscritte. ② Il timbro che marca ogni misura scriveva «ho guardato zero
-> cose» su chi non dichiarava quanto aveva guardato. La difesa che impedisce a una sessione cieca di
-> calpestare i numeri veri del server confronta proprio quel numero: confrontava zeri.
-
 
 ---
 
