@@ -84,14 +84,14 @@ export type Ufficio = {
    * passaggi (PASSO-A) e le richieste d'aiuto o di revisione a un collega (SERVE, RIVEDI). Nicola non è un filo:
    * le richieste a lui stanno nella coda delle firme.
    */
-  fili: Record<string, Filo[]>;
   /**
-   * La prima riga AFFIDA-A del cartellino (ISO), null se non ce n'è nessuna. Prima di quel giorno le chiamate non si
-   * annotavano: un elenco vuoto non vuol dire «nessuno» (collaudo lente A dell'11/12: la scheda dell'AD lo affermava
-   * con 21 lavori di 9 senior nella stessa finestra).
+   * null quando il registro o il cartellino non si leggono: un elenco fatto con metà delle righe direbbe meno chiamate
+   * di quelle vere (ricollaudo dell'11/12, terzo giro). Vuoto non vuol dire «nessuno»: la scheda mostra solo gli elenchi
+   * pieni e non scrive mai un negativo (Nicola, 12/12/2026 00:57, «Togli la frase»).
    */
-  filiDal: string | null;
-  fonti: { sala: boolean; lavori: boolean; quaderni: boolean };
+  fili: Record<string, Filo[]> | null;
+  /** cartellino: false solo se la lettura è FALLITA (rete, permesso); un cartellino che non esiste ancora è letto. */
+  fonti: { sala: boolean; lavori: boolean; quaderni: boolean; cartellino: boolean };
 };
 
 const ORA = 3_600_000;
@@ -202,6 +202,8 @@ export function calcolaUfficio(input: {
   /** Converte una data del vault («2026-11-16 01:41», ora di Piacenza) in un istante ISO. */
   aIso: (vault: string) => string;
   adesso: number;
+  /** false se la lettura del cartellino è fallita: allora i fili non si calcolano. Assente = letto. */
+  cartellinoLetto?: boolean;
 }): Ufficio {
   const { roster, aIso, adesso } = input;
   const rosterSet = new Set(roster);
@@ -211,7 +213,6 @@ export function calcolaUfficio(input: {
   const perChi: Record<string, number> = {};
   let ultimaSala: { t: number; iso: string } | null = null;
   const fili = new Map<string, Map<string, { volte: number; t: number; iso: string }>>();
-  let primoAffido: { t: number; iso: string } | null = null;
   const aggiungi = (chi: string, s: Omit<Segnale, "n">) => {
     if (chi === "nicola") return;
     if (!segnali.has(chi)) segnali.set(chi, []);
@@ -247,7 +248,6 @@ export function calcolaUfficio(input: {
       versoFilo = verso;
     }
     const fonte = r.fonte ?? "sala";
-    if (eAffido(r.tipo) && (!primoAffido || t < primoAffido.t)) primoAffido = { t, iso };
     if (versoFilo && versoFilo !== "nicola" && versoFilo !== chi && t >= adesso - GIORNI_FILI * GIORNO && t <= adesso + 10 * 60_000) {
       const miei = fili.get(chi) ?? new Map<string, { volte: number; t: number; iso: string }>();
       const f = miei.get(versoFilo);
@@ -354,65 +354,58 @@ export function calcolaUfficio(input: {
     coda,
     registro: { righe: (input.sala ?? []).filter((r) => !eAffido(r.tipo)).length, perChi, ultima: ultimaSala?.iso ?? null },
     eventi: mosse,
-    fili: Object.fromEntries(
-      [...fili].map(([chi, miei]) => [
-        chi,
-        [...miei]
-          .sort(([, x], [, y]) => y.t - x.t || y.volte - x.volte)
-          .map(([a, f]) => ({ a, volte: f.volte, ultima: f.iso })),
-      ]),
-    ),
-    filiDal: primoAffido?.iso ?? null,
-    fonti: { sala: input.sala != null, lavori: input.lavori != null, quaderni: input.quaderni != null },
+    fili:
+      input.sala == null || input.cartellinoLetto === false
+        ? null
+        : Object.fromEntries(
+            [...fili].map(([chi, miei]) => [
+              chi,
+              [...miei]
+                .sort(([, x], [, y]) => y.t - x.t || y.volte - x.volte)
+                .map(([a, f]) => ({ a, volte: f.volte, ultima: f.iso })),
+            ]),
+          ),
+    fonti: { sala: input.sala != null, lavori: input.lavori != null, quaderni: input.quaderni != null, cartellino: input.cartellinoLetto !== false },
   };
 }
 
 /** Quanti fili disegna la pianta: oltre, il quadro diventa un groviglio. L'elenco intero sta nella scheda. */
 export const FILI_IN_PIANTA = 8;
 
-/** I fili di un senior come li legge la scheda; `dal` è `Ufficio.filiDal`. */
-export type FiliDi = { chiesti: Filo[]; daChi: Filo[]; dal: string | null };
+/**
+ * Una lettura del vault è riuscita? «ok» sì, e anche «assente»: un file che non esiste ancora è un dato (il cartellino
+ * nasce alla prima timbratura). «github-giu», «auth», «troppo-grande» no: lì il dato c'è ma non è arrivato.
+ */
+export const letturaRiuscita = (stato: string | null | undefined) => stato === "ok" || stato === "assente";
+
+/** I fili di un senior come li legge la scheda. */
+export type FiliDi = { chiesti: Filo[]; daChi: Filo[] };
 
 /**
  * I fili di un senior, nei due versi: a chi ha chiesto lavoro (`chiesti`, sono i fili della pianta) e chi l'ha chiesto
- * a lui (`daChi`, dove `a` è chi chiedeva). Dal più recente. Senza dati (porta vecchia, registro illeggibile) torna
- * null: la scheda tace invece di dire «nessuno», che sarebbe un dato inventato. Anche con i dati, un elenco vuoto
- * non dice «nessuno»: dice «nessuna chiamata annotata», e da quando (`dal`, vedi `fraseSenzaFili`).
+ * a lui (`daChi`, dove `a` è chi chiedeva). Dal più recente. Senza dati (porta vecchia, registro o cartellino non letti)
+ * torna null, e la scheda tace.
  */
-export function filiDi(fili: Record<string, Filo[]> | null | undefined, nome: string, dal: string | null = null): FiliDi | null {
+export function filiDi(fili: Record<string, Filo[]> | null | undefined, nome: string): FiliDi | null {
   if (!fili) return null;
   const daChi = Object.entries(fili)
     .flatMap(([da, lista]) => (da === nome ? [] : lista.filter((f) => f.a === nome).map((f) => ({ a: da, volte: f.volte, ultima: f.ultima }))))
     .sort((x, y) => Date.parse(y.ultima) - Date.parse(x.ultima) || y.volte - x.volte);
-  return { chiesti: (fili[nome] ?? []).filter((f) => f.a !== nome), daChi, dal };
-}
-
-const giornoDiPiacenza = (iso: string) =>
-  new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: "Europe/Rome" });
-
-/** Le chiamate si annotano da meno di GIORNI_FILI giorni? Allora la finestra comincia da lì, non 30 giorni fa. */
-const annotateDaPoco = (dal: string | null | undefined, adesso: number) => {
-  const t = dal ? Date.parse(dal) : NaN;
-  return Number.isFinite(t) && t > adesso - GIORNI_FILI * GIORNO;
-};
-
-/** Il periodo che i fili coprono davvero, per i titoli della scheda: «ultimi 30 giorni» o «dall'11 dicembre». */
-export function periodoFili(dal: string | null | undefined, adesso: number): string {
-  if (!annotateDaPoco(dal, adesso)) return `ultimi ${GIORNI_FILI} giorni`;
-  const g = giornoDiPiacenza(dal as string);
-  return /^(1|8|11) /.test(g) ? `dall'${g}` : `dal ${g}`;
+  return { chiesti: (fili[nome] ?? []).filter((f) => f.a !== nome), daChi };
 }
 
 /**
- * La frase della scheda quando un senior non ha fili. Non afferma mai «non ha chiesto lavoro a nessuno»: dice cosa è
- * stato annotato e da quando. Le chiamate si annotano da sole (la guardia pre-scrittura), ma non in tutte le sessioni:
- * dove la guardia non è montata non resta traccia (collaudo lente A dell'11/12: 3 chiamate su 3, 0 righe).
+ * Cosa scrive la scheda sui fili: solo gli elenchi pieni, col loro titolo. Un elenco vuoto non diventa una frase.
+ * «Nessuna chiamata» non si può misurare: il cartellino è nato l'11/12/2026 e non tutte le sessioni annotano le
+ * chiamate. Per tre giri di collaudo ogni frase negativa ha trovato un caso in cui mentiva, e Nicola il 12/12/2026
+ * alle 00:57 ha scelto di toglierla: la scheda tace, la pianta non disegna fili.
  */
-export function fraseSenzaFili(dal: string | null | undefined, adesso: number): string {
-  const nonTutte = "Non tutte le sessioni le annotano ancora.";
-  if (!dal || !Number.isFinite(Date.parse(dal))) return `Nessuna chiamata a un collega annotata finora: la macchina le annota da sola quando chiama un senior. ${nonTutte}`;
-  if (annotateDaPoco(dal, adesso)) return `Nessuna chiamata a un collega annotata ${periodoFili(dal, adesso)}, il giorno da cui la macchina le annota. ${nonTutte}`;
-  return `Nessuna chiamata a un collega annotata negli ultimi ${GIORNI_FILI} giorni. ${nonTutte}`;
+export function sezioniFili(f: FiliDi | null | undefined): { titolo: string; lista: Filo[] }[] {
+  if (!f) return [];
+  return [
+    { titolo: `Ha chiesto lavoro a · ultimi ${GIORNI_FILI} giorni`, lista: f.chiesti },
+    { titolo: `Gli hanno chiesto lavoro · ultimi ${GIORNI_FILI} giorni`, lista: f.daChi },
+  ].filter((x) => x.lista.length > 0);
 }
 
 /** I colleghi che la pianta collega a chi è scelto: i più recenti, al massimo FILI_IN_PIANTA. */

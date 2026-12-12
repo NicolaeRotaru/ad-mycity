@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { battitoWorker, calcolaUfficio, colleghiInPianta, filiDi, fraseSenzaFili, leggiSala, periodoFili, normalizzaChi, osservazioni, statoWorker, FILI_IN_PIANTA, GIORNI_FILI, MOSSE_DA_RIVEDERE } from "./ufficio/stato.ts";
+import { battitoWorker, calcolaUfficio, colleghiInPianta, filiDi, leggiSala, letturaRiuscita, sezioniFili, normalizzaChi, osservazioni, statoWorker, FILI_IN_PIANTA, GIORNI_FILI, MOSSE_DA_RIVEDERE } from "./ufficio/stato.ts";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 // Nel test le date del vault si leggono in UTC: basta che siano coerenti fra loro.
@@ -115,7 +115,7 @@ test("la riproduzione tiene solo le ultime mosse, in ordine di tempo", () => {
 
 test("fonte spenta ≠ fonte vuota: il Pannello deve poter dire «non collegato»", () => {
   const u = calcolaUfficio({ roster, sala: null, lavori: null, quaderni: [], aIso, adesso });
-  assert.deepEqual(u.fonti, { sala: false, lavori: false, quaderni: true });
+  assert.deepEqual(u.fonti, { sala: false, lavori: false, quaderni: true, cartellino: true });
 });
 
 test("il file della squadra contiene i 131 senior veri, ognuno una volta sola", () => {
@@ -371,56 +371,59 @@ test("la scheda legge i fili nei due versi, e tace se il dato non arriva", () =>
       { a: "vendite", volte: 1, ultima: "2026-11-16T09:00:00Z" },
       { a: "AD", volte: 3, ultima: "2026-11-15T10:00:00Z" },
     ],
-    dal: null,
   });
   assert.deepEqual(filiDi(fili, "AD")?.chiesti.map((f) => f.a), ["dpo", "tech"]);
-  assert.equal(filiDi(fili, "AD", "2026-11-10T09:00:00Z")?.dal, "2026-11-10T09:00:00Z", "la data d'inizio arriva alla scheda");
   assert.equal(filiDi(undefined, "dpo"), null, "senza dati la scheda non dice «nessuno»");
 });
 
-// Collaudo lente A dell'11/12: con 21 lavori di 9 senior nel cartellino e nessuna riga AFFIDA-A, la scheda dell'AD
-// diceva «non ha chiesto lavoro a nessun collega». Vuoto voleva dire «non ancora annotato», non «nessuno».
-test("un elenco vuoto non diventa «nessuno»: la scheda dice cosa è annotato e da quando", () => {
+// Tre giri di collaudo (11/12): ogni frase negativa sulla scheda («non ha chiesto lavoro a nessun collega», «nessuna
+// chiamata annotata finora») ha trovato un caso in cui mentiva: registro appena nato, sessioni che non annotano,
+// cartellino non letto. Nicola, 12/12/2026 00:57: «Togli la frase». La scheda scrive solo gli elenchi pieni.
+test("la scheda scrive solo gli elenchi pieni, e con il registro o il cartellino non letti tace", () => {
   const cart = (t: string) => leggiSala(t, "cartellino");
-  const lavori = cart(
-    ["tech", "dpo", "analista", "vendite", "operations"].map((s, i) => `- 2026-11-1${i} 10:00 · @${s} · FACCIO · un lavoro`).join("\n") + "\n",
-  );
+  // Lavori dei senior e nessuna chiamata annotata: nessuna sezione, quindi nessun negativo inventato.
+  const lavori = cart(["tech", "dpo", "analista"].map((s, i) => `- 2026-11-1${i} 10:00 · @${s} · FACCIO · un lavoro`).join("\n") + "\n");
   const senza = calcolaUfficio({ roster, sala: lavori, lavori: [], quaderni: [], aIso, adesso });
-  assert.equal(senza.filiDal, null, "nessuna riga AFFIDA-A, nessuna data d'inizio inventata");
-  const ad = filiDi(senza.fili, "AD", senza.filiDal);
-  assert.deepEqual(ad?.chiesti, []);
-  const frase = fraseSenzaFili(ad!.dal, adesso);
-  assert.doesNotMatch(frase, /non ha chiesto|nessun collega/, frase);
-  assert.match(frase, /annotata finora/);
-  assert.match(frase, /Non tutte le sessioni/, "chi legge deve sapere che le sessioni senza guardia non contano");
+  assert.deepEqual(filiDi(senza.fili, "AD"), { chiesti: [], daChi: [] });
+  assert.deepEqual(sezioniFili(filiDi(senza.fili, "AD")), []);
 
-  // La data d'inizio è la PRIMA riga AFFIDA-A, anche se arriva dopo nel file e anche se è fuori dalla finestra.
-  const con = calcolaUfficio({
-    roster,
-    sala: cart(
-      "- 2026-11-14 09:00 · @AD · AFFIDA-A · @tech · dopo\n- 2026-11-12 09:00 · @AD · AFFIDA-A · @dpo · prima\n- 2026-11-11 08:00 · @tech · FACCIO · non conta\n",
-    ),
-    lavori: [],
-    quaderni: [],
-    aIso,
-    adesso,
-  });
-  assert.equal(con.filiDal, aIso("2026-11-12 09:00"));
-  const vecchio = calcolaUfficio({ roster, sala: cart("- 2026-09-01 09:00 · @AD · AFFIDA-A · @tech · di settembre\n"), lavori: [], quaderni: [], aIso, adesso });
-  assert.equal(vecchio.filiDal, aIso("2026-09-01 09:00"), "fuori dalla finestra dei fili, ma la data d'inizio resta");
-  assert.deepEqual(vecchio.fili, {});
+  // Le chiamate ci sono: elenchi pieni, col titolo della finestra vera.
+  const affidi = cart(
+    "- 2026-11-14 09:00 · @AD · AFFIDA-A · @tech · uno\n- 2026-11-15 09:00 · @AD · AFFIDA-A · @tech · due\n- 2026-11-15 10:00 · @AD · AFFIDA-A · @dpo · tre\n",
+  );
+  const letto = calcolaUfficio({ roster, sala: affidi, lavori: [], quaderni: [], aIso, adesso });
+  assert.equal(letto.fonti.cartellino, true, "un cartellino letto (o che non esiste ancora) è una fonte accesa");
+  assert.deepEqual(sezioniFili(filiDi(letto.fili, "AD")), [
+    {
+      titolo: `Ha chiesto lavoro a · ultimi ${GIORNI_FILI} giorni`,
+      lista: [
+        { a: "dpo", volte: 1, ultima: aIso("2026-11-15 10:00") },
+        { a: "tech", volte: 2, ultima: aIso("2026-11-15 09:00") },
+      ],
+    },
+  ]);
+  assert.deepEqual(sezioniFili(filiDi(letto.fili, "tech")), [
+    { titolo: `Gli hanno chiesto lavoro · ultimi ${GIORNI_FILI} giorni`, lista: [{ a: "AD", volte: 2, ultima: aIso("2026-11-15 09:00") }] },
+  ]);
 
-  // Da poco: la frase e i titoli dicono il giorno d'inizio. Da più di 30 giorni: la finestra intera.
-  const daPoco = fraseSenzaFili(con.filiDal, adesso);
-  assert.match(daPoco, /annotata dal 12 novembre, il giorno da cui/, daPoco);
-  assert.equal(periodoFili(con.filiDal, adesso), "dal 12 novembre");
-  assert.equal(periodoFili("2026-11-11T09:00:00Z", adesso), "dall'11 novembre");
-  assert.match(fraseSenzaFili(vecchio.filiDal, adesso), new RegExp(`negli ultimi ${GIORNI_FILI} giorni`));
-  assert.equal(periodoFili(vecchio.filiDal, adesso), `ultimi ${GIORNI_FILI} giorni`);
-  assert.equal(periodoFili(null, adesso), `ultimi ${GIORNI_FILI} giorni`);
-  for (const f of [daPoco, fraseSenzaFili(vecchio.filiDal, adesso), fraseSenzaFili("non è una data", adesso)]) {
-    assert.doesNotMatch(f, /non ha chiesto|nessun collega/, f);
-  }
+  // Cartellino non letto (GitHub giù, token scaduto): le stesse righe non arrivano, e la scheda non conta a metà.
+  const cieco = calcolaUfficio({ roster, sala: affidi, lavori: [], quaderni: [], aIso, adesso, cartellinoLetto: false });
+  assert.equal(cieco.fili, null, "con il cartellino non letto i fili non si calcolano");
+  assert.equal(cieco.fonti.cartellino, false, "la testata deve poter dire «non leggo: cartellino»");
+  assert.equal(filiDi(cieco.fili, "AD"), null);
+  assert.deepEqual(sezioniFili(filiDi(cieco.fili, "AD")), []);
+  assert.deepEqual(colleghiInPianta(filiDi(cieco.fili, "AD")), [], "e la pianta non disegna fili");
+
+  // Né registro né cartellino: stesso silenzio.
+  const spento = calcolaUfficio({ roster, sala: null, lavori: [], quaderni: [], aIso, adesso });
+  assert.equal(spento.fili, null);
+  assert.deepEqual(sezioniFili(filiDi(spento.fili, "AD")), []);
+  assert.deepEqual(sezioniFili(null), []);
+  // La rotta decide «letto» con letturaRiuscita: un cartellino che non c'è ancora è letto, uno che non risponde no.
+  assert.deepEqual(
+    ["ok", "assente", "github-giu", "auth", "troppo-grande", undefined].map(letturaRiuscita),
+    [true, true, false, false, false, false],
+  );
 });
 
 // Collaudo lente A (M18): le righe vere arrivano fuori ordine (l'11/12: 12:14 e poi 12:03). L'ultima volta resta la più recente.

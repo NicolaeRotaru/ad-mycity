@@ -14,7 +14,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { COL, NOME_ST } from "./disegno/base";
 import { disegnaInPiedi } from "./disegno/persone";
 import type { Lettera, ProfiloCorto } from "@/lib/ufficio/dal-vivo";
-import { fraseSenzaFili, periodoFili, type Filo, type FiliDi } from "@/lib/ufficio/stato";
+import { sezioniFili, type Filo, type FiliDi } from "@/lib/ufficio/stato";
 
 const MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 export function giornoBreve(g: string): string {
@@ -154,15 +154,11 @@ export default function Scheda({ nome, profilo, lettera, serie, giorni, dove, on
         </div>
       </div>
 
-      {/* I fili della pianta, scritti (Nicola, 11/12/2026): a chi ha chiesto lavoro davvero, non la rubrica qui sotto. */}
-      {/* Un elenco vuoto non vuol dire «nessuno»: la frase dice cosa è annotato e da quando (collaudo lente A, 11/12). */}
-      {fili && fili.chiesti.length > 0 && (
-        <ElencoFili titolo={`Ha chiesto lavoro a · ${periodoFili(fili.dal, Date.now())}`} lista={fili.chiesti} onCollega={onCollega} />
-      )}
-      {fili && fili.chiesti.length === 0 && <p className="m-0 text-[13px] leading-[1.5] text-[#b5a998]">{fraseSenzaFili(fili.dal, Date.now())}</p>}
-      {fili && fili.daChi.length > 0 && (
-        <ElencoFili titolo={`Gli hanno chiesto lavoro · ${periodoFili(fili.dal, Date.now())}`} lista={fili.daChi} onCollega={onCollega} />
-      )}
+      {/* I fili della pianta, scritti (Nicola, 11/12/2026): a chi ha chiesto lavoro davvero, non la rubrica qui sotto.
+          Solo gli elenchi pieni: un elenco vuoto non diventa «nessuno» (Nicola, 12/12/2026, «Togli la frase»). */}
+      {sezioniFili(fili).map((s) => (
+        <ElencoFili key={s.titolo} titolo={s.titolo} lista={s.lista} onCollega={onCollega} />
+      ))}
 
       {!!P?.sa.length && (
         <div className="flex flex-col gap-[8px]">

@@ -668,7 +668,7 @@ export default function Ufficio({ cieloIniziale = "notte" }: { cieloIniziale?: "
   const tempo = useMeteo();
   void minuto;
   // I fili di chi è scelto: a chi ha chiesto lavoro davvero negli ultimi 30 giorni (Nicola, 11/12/2026).
-  const filiSel = sel ? filiDi(dati?.fili, sel, dati?.filiDal ?? null) : null;
+  const filiSel = sel ? filiDi(dati?.fili, sel) : null;
   const opzioni: OpzioniPianta = {
     sel,
     match,
