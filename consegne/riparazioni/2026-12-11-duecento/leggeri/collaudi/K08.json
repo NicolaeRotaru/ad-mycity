@@ -5,7 +5,7 @@
     "R10",
     "R11"
   ],
-  "aggiornato": "2026-12-12 01:10",
+  "aggiornato": "2026-12-12 01:50",
   "finita": true,
   "voci": [
     {
@@ -26,21 +26,6 @@
     {
       "id": "R02-003",
       "chiave": "ai-endpoints|su un prodotto senza categoria, una sottocategoria sbagliata proposta dalla chat o dal lotto scrive la sola radice e dice «modifiche salvate», senza l'avviso che il modulo invece mostra",
-      "verdetto": "rompe_altro",
-      "giudizio": "pieno",
-      "lenti": [
-        "chiude_tutta",
-        "nata_rotta"
-      ],
-      "rimessa": {
-        "uscita": 0,
-        "comando": "git -C ../wt-R02 checkout --quiet --detach 6196c87d9b73d32e88c379139359b8c2d5cc0640 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base cb9eff69993108628405983ec9471c1efd0fb44f --file lib/products/aiPatch.ts --prove tests/unit/riparazione-r02-sottocategoria-senza-categoria.test.ts --json"
-      },
-      "nota": "L'avviso della sottocategoria che non c'è entra doppio nel piano dell'AD (lib/ad/richieste-dei-negozi-server.ts:146 e :179-180, dichiarato) e, non dichiarato, nell'anteprima admin di «schede dalle foto»: app/api/admin/schede-dalle-foto/route.ts:186-188 lo mette in nonEntrano come frase al negozio («scegli tu … nel campo Categoria») mostrata a Nicola, e sulla radice Alimentari si somma alla riga di perVendere (:197, :338). Chat e lotti a posto, nessun 400 nuovo."
-    },
-    {
-      "id": "R02-004",
-      "chiave": "api-backend|nella chat assistenza la scheda da approvare mostra un prezzo nuovo che il server poi rifiuta, senza avvisare prima",
       "verdetto": "parziale",
       "giudizio": "pieno",
       "lenti": [
@@ -49,9 +34,24 @@
       ],
       "rimessa": {
         "uscita": 0,
-        "comando": "git -C ../wt-R02 checkout --quiet --detach 6a80092a4dd309aa8051f4fc44d95f0121774c77 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 6196c87d9b73d32e88c379139359b8c2d5cc0640 --file lib/products/prontoPerLaVendita.ts --prove tests/unit/riparazione-r02-scheda-prezzo-fuori-banda.test.ts --json"
+        "comando": "git -C ../wt-R02 checkout --quiet --detach ec2ee8cd5e7bc42c813c9635f5bc574ab8267023 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base cb9eff69993108628405983ec9471c1efd0fb44f --file lib/products/aiPatch.ts,app/api/ai/catalog-apply/route.ts --prove tests/unit/riparazione-r02-sottocategoria-senza-categoria.test.ts --json"
       },
-      "nota": "La fascia del 30% è chiusa anche sui bordi. Ma con un prezzo proposto a 0 o negativo la scheda scrive «Prezzo: 10,00 € → 0,00 €» mentre resolveAiPatch lo scarta in silenzio: lib/products/prontoPerLaVendita.ts:833, l'else non guarda price > 0, e lo schema del modello (app/api/ai/catalog-chat/route.ts:118) non ha un minimo. È lo stesso difetto della voce (prezzo mostrato che il server non applica), provato con una sonda del revisore."
+      "nota": "Ricollaudo del giro ec2ee8cd (punta c16bec5, testa 95b8eba). Il rompe_altro del primo collaudo è chiuso: con le funzioni vere (Casa più «Giardinaggio», radice Alimentari più «Formaggi») la frase «scegli tu … nel campo Categoria» non arriva più in nonEntrano dell'anteprima admin, e il piano dell'AD ha una sola riga, la sua (lib/ad/richieste-dei-negozi-server.ts:180). La chat la dice ancora. Il campo nuovo è ignorato dagli altri chiamanti (catalog-apply-bulk:182, catalog-batch/apply:290 e :382, schede-dalle-foto). Resta parziale come dichiarato: bulk e lotto senza avviso. Rimessa uscita 0 sulla voce intera (base 6196c87d^) e sul solo giro (base ec2ee8cd^). Strada già alla base, non regressione: se il prodotto ha già una categoria, il motivo di aiPatch.ts:589 («Scegli tu la sottocategoria») arriva ancora al piano dell'AD e all'anteprima admin (difetto nuovo)."
+    },
+    {
+      "id": "R02-004",
+      "chiave": "api-backend|nella chat assistenza la scheda da approvare mostra un prezzo nuovo che il server poi rifiuta, senza avvisare prima",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R02 checkout --quiet --detach 95b8eba4b50100f37018123794d86854fe670378 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 6196c87d9b73d32e88c379139359b8c2d5cc0640 --file lib/products/prontoPerLaVendita.ts --prove tests/unit/riparazione-r02-scheda-prezzo-fuori-banda.test.ts --json"
+      },
+      "nota": "Ricollaudo del giro 95b8eba. Scheda e server confrontati su 200 combinazioni (25 prezzi proposti, tra cui 0, -0, -0,01, -5, NaN, ±Infinity, 1e-9, bordi 7 e 13 ±1e-9, 10,005, 1e300, la stringa \"12\", per 8 prezzi attuali, tra cui null, 0, -1, '10'): decidono sempre uguale. Rimessa uscita 0 sulla voce intera (base 6a80092a^) e sul solo giro (base 95b8eba^). Difetti nuovi minori accanto: un prezzo tra 0 e 0,005 su un prodotto senza prezzo finisce a 0,00 (scheda e server d'accordo, ma il prezzo diventa zero); il prezzo letto dalla scheda può essere più vecchio di quello del database."
     },
     {
       "id": "R02-005",
@@ -449,20 +449,6 @@
       "descrizione": "Se useProfile crede l'utente entrato ma getUser non lo trova, fetchProfile lancia «Non autenticato» e il ramo nuovo di R11-014 mostra «Riprova» in un giro senza uscita; lo stesso con un profilo senza riga (.single()). Letto nel codice."
     },
     {
-      "titolo": "La scheda della chat promette un prezzo a zero o negativo che poi non si applica",
-      "dimensione": "ai-endpoints",
-      "severita": "minore",
-      "file": "lib/products/prontoPerLaVendita.ts:833",
-      "descrizione": "Con price 0 o negativo la scheda scrive «→ 0,00 €» e resolveAiPatch lo scarta in silenzio («Nessuna modifica valida»); lo schema del modello (app/api/ai/catalog-chat/route.ts:118) non ha un minimo. Provato con una sonda del revisore. È il resto di R02-004."
-    },
-    {
-      "titolo": "Nell'anteprima admin delle schede dalle foto l'avviso della sottocategoria parla al negozio ed è doppio",
-      "dimensione": "ai-endpoints",
-      "severita": "minore",
-      "file": "app/api/admin/schede-dalle-foto/route.ts:188",
-      "descrizione": "Conseguenza di 6196c87d (R02-003): la frase «scegli tu … nel campo Categoria» finisce in nonEntrano e la vede Nicola, e sulla radice Alimentari si somma alla riga di perVendere (:197, :338)."
-    },
-    {
       "titolo": "Il link «Apri la scheda Google» nella scheda dell'agente non controlla che sia https",
       "dimensione": "sicurezza-frontend",
       "severita": "minore",
@@ -475,6 +461,20 @@
       "severita": "minore",
       "file": "lib/riordino.ts:277",
       "descrizione": "Il riordino riscrive la regola invece di importare prezzoCambiato (lib/ordini/prezzo-cambiato.ts:13): se una cambia, riordino e carrello tornano a dire cose diverse."
+    },
+    {
+      "titolo": "Un prezzo proposto sotto mezzo centesimo, su un prodotto senza prezzo, diventa zero",
+      "dimensione": "ai-endpoints",
+      "severita": "minore",
+      "file": "lib/products/aiPatch.ts:1309",
+      "descrizione": "Con prezzo attuale assente o 0 e proposto tra 0 e 0,005, la scheda mostra «— → 0,00 €» e il server lo scrive perché controlla solo > 0; la colonna numeric(10,2) lo arrotonda a 0,00 (migrations/001_create_tables.sql:19). Provato con le funzioni vere dal revisore, la colonna dedotta dallo schema."
+    },
+    {
+      "titolo": "Con una categoria già scelta, la frase «scegli tu la sottocategoria» per il negozio arriva al piano dell'AD e all'anteprima admin",
+      "dimensione": "ai-endpoints",
+      "severita": "minore",
+      "file": "lib/products/aiPatch.ts:589",
+      "descrizione": "Il motivo «Categoria NON cambiata… Scegli tu la sottocategoria nel campo Categoria» passa per rifiutati e finisce nei problemi del piano dell'AD (lib/ad/richieste-dei-negozi-server.ts:146) e in nonEntrano dell'anteprima (app/api/admin/schede-dalle-foto/route.ts:186-188), scritto per il negozio. C'era già alla base. Riprodotto dal revisore con category_id uguale."
     }
   ]
 }

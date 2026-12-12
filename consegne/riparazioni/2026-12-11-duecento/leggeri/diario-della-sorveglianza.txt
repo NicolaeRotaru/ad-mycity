@@ -69,3 +69,4 @@
 2026-12-12 01:30 · onda 1 · prova-unione ✅
 2026-12-12 01:32 · regia dodicesimo (riserva, regia tredicesimo ferma sul permesso del sito) · 11 riparatori FINITI, referti ✅, prova-unione ✅ · assegnati: R01 R04 → K09, R05 R09 → K10, ricollaudo G01 → K11, ricollaudo R02-003/004 → K08 · riserva 2 alle 02:00 (trig_01Gk3eT6QqYDn7nt78LfCV3L)
 2026-12-12 01:38 · K11 · ricollaudo G01-001: rompe_altro di nuovo (commit 30f1eab): tre rotture chiuse, ma la regola dello slot ora fa cadere frasi lecite nel piano e nella bozza · secondo giro fallito: la voce resta aperta, fermata legale a Nicola con i gravi
+2026-12-12 01:39 · K08 · ricollaudo R02 (b251711): R02-003 parziale, rompe_altro chiuso; R02-004 regge · R02 3 reggono, 5 parziali · K08 finito: R02, R10, R11 pronti per l'unione
