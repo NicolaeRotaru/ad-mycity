@@ -123,9 +123,12 @@ test("una voce cambiata davvero non viene contata come rumore", () => {
 // AR-1519 · il caso vero del 12/12/2026: su main due schede AR-1515; la cura tiene la prima al suo
 // posto e dà alla seconda un numero nuovo, nello stesso punto. Non è un elenco riordinato.
 test("la cura di un numero doppio non e' un elenco riordinato", () => {
-  const prima = [{ id: "AR-1514" }, { id: "AR-1515", t: "cancello" }, { id: "AR-1515", t: "guardia" }, { id: "AR-1516" }];
-  const dopo = [{ id: "AR-1514" }, { id: "AR-1515", t: "cancello" }, { id: "AR-1518", t: "guardia" }, { id: "AR-1516" }];
+  const prima = [{ id: "AR-1514" }, { id: "AR-1515", t: "cancello" }, { id: "AR-1500" }, { id: "AR-1515", t: "guardia" }, { id: "AR-1516" }];
+  const dopo = [{ id: "AR-1514" }, { id: "AR-1515", t: "cancello" }, { id: "AR-1500" }, { id: "AR-1518", t: "guardia" }, { id: "AR-1516" }];
   assert.equal(rimescolati([{ file: "r.json", prima: JSON.stringify({ l: prima }), dopo: JSON.stringify({ l: dopo }) }]).length, 0);
+  // E vale anche la cura al contrario: si rinumera la PRIMA e si tiene la seconda (dipende da chi entra prima).
+  const alContrario = [{ id: "AR-1514" }, { id: "AR-1518", t: "cancello" }, { id: "AR-1500" }, { id: "AR-1515", t: "guardia" }, { id: "AR-1516" }];
+  assert.equal(rimescolati([{ file: "r.json", prima: JSON.stringify({ l: prima }), dopo: JSON.stringify({ l: alContrario }) }]).length, 0);
   // Ma un riordino vero resta un riordino, anche con il doppione nella fila di prima.
   const girato = [{ id: "AR-1516" }, { id: "AR-1514" }, { id: "AR-1515", t: "cancello" }];
   assert.equal(rimescolati([{ file: "r.json", prima: JSON.stringify({ l: prima }), dopo: JSON.stringify({ l: girato }) }]).length, 1);
