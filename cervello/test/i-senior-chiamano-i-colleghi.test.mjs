@@ -893,7 +893,11 @@ await prova("il freno ferma i lanci veri in ogni forma e lascia passare la parol
 // «rimetti com'era» finale poteva cancellare il lavoro di una prova vicina. Adesso i file veri non
 // si toccano mai: il controllo gira con un modulo caricato prima di lui che intercetta ogni
 // scrittura sui file della madre, la registra e non la esegue. La prova pretende zero tentativi
-// dentro un capo, e almeno uno fuori (la prova sa diventare rossa).
+// dentro un capo. Fuori da un capo l'intento e la consegna si scrivono, e la prova pretende di
+// vederlo; la fine della sessione invece si riconosce dall'uscita 2 della sola lettura.
+// Buchi dichiarati (collaudo delle 03:50): la guardia non vede `createWriteStream`, `fs.open`
+// asincrono, i figli con l'ambiente ripulito né i comandi di shell. Oggi i quattro controlli
+// scrivono solo con `writeFileSync`.
 const GUARDIA_SRC = `
 import fs from "node:fs";
 import fsp from "node:fs/promises";
@@ -959,7 +963,8 @@ const fuoriCapo = { ...ENV };
 delete fuoriCapo.MYCITY_CAPO;
 
 await prova("dentro un capo l'intento del turno e l'ancora della madre restano com'erano (misurato l'11/12: la corsa delle 17:16 li sovrascriveva)", () => {
-  const vietati = ["cervello/_tmp_intento-turno.json", "cervello/_tmp_stop-ancora.json"];
+  // Anche il registro del ricontrollo: lo scrive il cancello di stop, e una mutazione lanciata sul posto lo scriverebbe davvero.
+  const vietati = ["cervello/_tmp_intento-turno.json", "cervello/_tmp_stop-ancora.json", "cervello/_tmp_collaudo.json"];
   const input = JSON.stringify({ prompt: "Sei @designer e per questo lavoro sei il CAPO REPARTO" });
   const r = sottoGuardia("cervello/intento-turno.mjs", ["--hook"], { env: dentroCapo, vietati, input });
   assert.equal(r.status, 0, r.stderr);
@@ -974,7 +979,7 @@ await prova("dentro un capo l'intento del turno e l'ancora della madre restano c
 
 await prova("dentro un capo la fine della sessione non archivia il battito della madre (lo conterebbe due volte)", () => {
   // Il battito è finto (dato dalla guardia), così la prova non dipende da quello vero né lo crea.
-  const opzioni = { vietati: ["cervello/_tmp_sorvegliante-battito.json"], finti: { "cervello/_tmp_sorvegliante-battito.json": JSON.stringify({ viste: {}, scatto: 0 }) } };
+  const opzioni = { vietati: ["cervello/_tmp_sorvegliante-battito.json", "MyCity-Vault/90-Memoria-AI/auto-coscienza/sorvegliante-storico.json"], finti: { "cervello/_tmp_sorvegliante-battito.json": JSON.stringify({ viste: {}, scatto: 0 }) } };
   // In sola lettura la memoria vera non si scrive: se il capo provasse ad archiviare uscirebbe 2 («non ho archiviato»).
   const r = sottoGuardia("cervello/memoria-guardia.mjs", ["--chiudi", "--hook"], { ...opzioni, env: { ...dentroCapo, MYCITY_MEMORIA_SOLA_LETTURA: "1" } });
   assert.equal(r.status, 0, `ha provato ad archiviare: ${r.stderr}`);

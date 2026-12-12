@@ -15367,7 +15367,7 @@
   "cerca": "  if (hook && dentroUnCapo()) process.exit(0);",
   "sostituisci": "",
   "test": "cervello/test/i-senior-chiamano-i-colleghi.test.mjs",
-  "perche_conta": "Verificato il 12/12/2026 alle 03:13: col difetto messo apposta la guardia delle scritture vede il tentativo e la prova è rossa, col codice vero è verde, anche con un altro processo che riscrive gli stessi file."
+  "perche_conta": "Verificato il 12/12/2026: col difetto messo apposta la prova è rossa, col codice vero è verde. In non-vacuita il rosso arriva prima dal blocco del cancello di stop (il file mutato sporca l'albero); con l'albero pulito lo vede la guardia delle scritture, che intercetta l'ancora e il registro del ricontrollo."
  },
  {
   "lotto": "2026-12-12 i senior chiamano i colleghi",
