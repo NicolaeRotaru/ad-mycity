@@ -1,7 +1,7 @@
 ---
 tipo: quaderno-di-bordo
 campagna: 2026-12-11-duecento
-aggiornato: 2026-12-11 11:05
+aggiornato: 2026-12-11 23:50
 ad: session_015BmpnUrZdc8y6gYFW9ACsd (Nicola parla lì: fermate ed esiti con send_message, nei quattro blocchi)
 ---
 
@@ -46,41 +46,48 @@ Valgono sopra la skill, dove la stringono.
 - **Prove comuni, firmate:** `eccezioni_firmate` di `prove_comuni` in ogni `piano.json`, onde 1-3 (in `normali/` già
   scritta). Il collaudo controlla due cose: la prova adattata non è più debole e torna rossa togliendo la
   correzione. Due rami sulla stessa prova comune = `prova-unione` rossa: la prova la tiene un ramo solo.
-- **Migrazioni, firmate ma non ancora pronte:** il sito è a 999zs e il programma dà fasce numeriche (1000+) che il
-  sito non accetta. Le rende possibili la sessione **B01** (aperta dall'AD): nomi oltre 999zz nel sito e fasce per
-  nome nel programma, con collaudo e PR. **Onda 1: nessuna migrazione nuova.** Una voce che ne ha bisogno esce
-  `non_fatto` con lo SQL nella nota («serve migrazione»). Così non conta come tentativo fallito. Le onde con
-  migrazioni partono dopo che Nicola ha unito le PR di B01: l'AD te lo dice.
-- **Ultracode:** spento sui normali; acceso solo su sessioni con un grave o un tocco vero a soldi, dati o permessi.
-  Una figlia con ultracode che si ferma non si riavvia: se ne apre una «secondo».
-- **Lotti da 16** (`--per-sessione 16`), collaudo su tutti i minori, `nuovi_difetti_visti` nei collaudi.
-- **Niente id di altre voci nei messaggi di commit** (`id_nel_commit`).
+- **Migrazioni, firmate ma bloccate** finché Nicola non unisce mycity#446 e ad-mycity#1364 (nomi oltre 999zz, lavoro
+  di B01): l'AD lo dice. Intanto nessuna migrazione nuova: la voce esce `non_fatto` con «serve migrazione:» e lo SQL.
+- **Ultracode** solo con un grave o un tocco vero a soldi, dati o permessi; chi si ferma non si riavvia, si apre un «secondo».
+- **Lotti da 16**, collaudo su tutti i minori, `nuovi_difetti_visti` nei collaudi, niente id di altre voci nei commit.
 - Armonia: chi tocca un file che si vede lo lascia un passo più in armonia, solo nella parte che ripara.
 
 ## Soldi e fermate
-- Tetto onda 1: **500 $** (preventivo 310-500 $, circa 2,2-3,5 $ a voce data come le onde 1, 7, 8 e il 26/11).
-- Tetto di campagna proposto dall'AD: **2.400 $**, da confermare da Nicola. Prima di aprire l'onda 2 aspetta il
-  messaggio dell'AD con il tetto confermato.
+- Tetto onda 1: **500 $** (preventivo 310-500 $). Spesi 374,02 $.
+- **Tetto di campagna: 2.400 $, confermato da Nicola** in chat all'AD alle 2026-12-11 16:54: «confermo 2.400, fai
+  partire la seconda onda». Spesi finora circa 374 $.
+- **Onda 2 dei normali: tetto 190 $** (stima della fermata 2: attesi circa 135 $, al massimo 190 $). Oltre, la regia
+  si ferma e lo dice all'AD. Le voci sono 46 su 48 (le 45 della bozza più le 3 tolte da C01): circa 10 $ in più attesi.
+- **Onda 3 (strada A, Nicola 23:18): tetto 430 $.** Sono 165 delicati leggeri, nessuno già tentato. Nell'onda ne entrano 126, divisi fra D01 e D11. Gli altri 39 vanno all'onda dopo. A parte c'è il difetto legale, che ripara G01. Il preventivo segue la regola 2 del 5/12: si chiude circa una voce su quattro, cioè circa 32. Il costo atteso è circa 355 $: 2,63 $ a voce data come nell'onda 1, più G01. Fa circa 11 $ a chiuso, sotto i 12 $. Col tasso vero dell'onda 1 (75 chiuse su 142) fa circa 5 $.
 - Per figlia: riparatore 35 $, collaudatore 30 $, controllore 20 $, regia 60 $ per onda.
 - Fra un'onda e l'altra si va avanti **senza aspettare un «via»**. Nicola ha detto: «risolvine tantissime».
-  Servono tre condizioni. Il costo per chiuso dell'onda resta sotto 12 $. La quota è `allowed` senza overage.
-  Non scatta nessuna fermata della skill. Altrimenti ti fermi e lo dici all'AD. A ogni fine onda mandi comunque all'AD i numeri: chiusi, nati,
-  costo, costo per chiuso, la percentuale stimata del limite. Alle 10:45 Nicola ha letto 1%. Un punto vale fra 30 e 200 $.
+  Tre condizioni: costo per chiuso sotto 12 $, quota `allowed` senza overage, nessuna fermata della skill; se no, all'AD.
+  I numeri da mandare: chiusi, nati, costo, costo per chiuso, percentuale stimata del limite (1% alle 10:45).
 - I due costi in ogni messaggio: la tua sessione e il lavoro dell'onda.
 
 ## Rami
-- ad-mycity: questo ramo, `claude/gallant-babbage-b7k53y-duecento` (tuo). Apri subito la PR in bozza.
-- mycity: integrazione `claude/gallant-babbage-b7k53y-duecento`. I riparatori lavorano su `…-duecento-mNN`.
-- Collaudatori e controllori stanno su ad-mycity: `…-duecento-kNN` e `…-duecento-cNN`.
-- Titoli delle sessioni: N01-N10 per i normali, D.. per i delicati, G.. per i gravi.
-- In `sessioni.json` scrivi il nome del programma (R01…) accanto al titolo. Tag `riparazione-2026-12-11-duecento` e `onda-N-<ruolo>`.
+- ad-mycity: `claude/gallant-babbage-b7k53y-duecento` (della regia), PR in bozza ad-mycity#1331. Collaudatori e controllori: `…-kNN`, `…-cNN`.
+- mycity: integrazione `claude/gallant-babbage-b7k53y-duecento`, riparatori `…-mNN`. Titoli N.. normali, D.. delicati, G.. gravi; tag `riparazione-2026-12-11-duecento` e `onda-N-<ruolo>`.
 
-## Il prossimo passo (tuo)
-1. `get_session` su di te; `add_repo` mycity con accesso `push`.
-2. `schede --cartella consegne/riparazioni/2026-12-11-duecento/normali --ramo claude/gallant-babbage-b7k53y-duecento --regista <tuo id>`,
-   poi `copertura-prima` e `segnaposti` verdi. Commit, push, PR in bozza.
-3. Apri N01-N10 (F1 della skill), sorveglianza muta, collaudo a catena, unione, controllore C01.
-4. Intanto `perimetro`/`dividi` di `delicati/` (dopo la rilettura del testo) sulla base dell'integrazione unita.
+## Il prossimo passo (della regista nuova)
+**Leggi `leggeri/passaggio-regia-12.md`.** Se serve più storia, c'è anche `passaggio-regia-11.md`. Onda 3 aperta alle 23:44: G01 (il difetto legale, cartella `legale/`) e D01-D11 (i leggeri, cartella `leggeri/`, nomi del programma R01-R11, rami `…-duecento-leggeri-mNN`, partenza aa6ec049). I piani arrivano alla regia: approvarli contro la scheda. Sorveglianza ogni 30 minuti con `sorveglia.sh consegne/riparazioni/2026-12-11-duecento/leggeri 1`. Poi collaudi a catena (un collaudatore per 2-3 riparatori, senza ultracode; G01 con un collaudatore suo), unione nell'integrazione, verify, controllore. G01 e D01-D11 sono nati senza ultracode: `create_session` non accetta più un prompt che apre con «/». I riparatori leggono LEGGIMI e scheda dal clone di ad-mycity (prompt corti), non incollati nel primo messaggio: se uno non riesce a clonare, va mandato il testo.
+Fuori fino alle risposte di Nicola: tre firme, domande 5, 9, 11, 12, 20, 21, migrazioni (ad-mycity#1364).
+Passaggi di mano: regia 1 a 626 mila token, secondo a 272 mila, terzo a 377 mila, quarto a 412 mila, quinto a 324 mila, sesto a 268 mila, settimo a 265 mila, ottavo a 278 mila, nono a 283 mila (riaperta alle 20:31 per la fermata 3), decimo ferma senza il sito, undicesimo a 362 mila, dodicesimo (aperta alle 00:19) a 340 mila.
 
 ## Fatto finora
-- 2026-12-11 10:30 analisi (`analisi-prima.md`), ad-mycity#1328. 11:05 sotto-campagne e onda 1 dei normali divise.
+- 2026-12-11 10:15-12:55 onda 1: schede, R01-R10, collaudi K01-K04, voci che rompevano annullate. Rilettura dei delicati: 113 veri, 165 leggeri.
+- 13:02-14:00 regia quarto: unione dei dieci rami senza conflitti, verify verde, controllore C01 sul sito unito: 3 voci rosse annullate col revert. Onda 1: 80 reggono su 142 (75 chiuse + 5 già a posto), 62 aperte, 99 nati minori, 374,02 $ (4,68 $ per voce che regge). Fermata 2 all'AD, passaggio 4.
+- 17:00-19:40 regie quinto-ottavo: onda 2 divisa e aperta (R11-R13), revert delle voci già cadute, R11 collaudato da K05 (5 reggono, 4 parziali), R12 e R13 da K06 (R12: 3 reggono, 4 parziali; R13: 4 reggono, 2 rompono altro, 2 senza verdetto), passaggi 5-8.
+- 19:40-20:05 regia nono: K06 copiato e archiviato, K07 aperto per tre voci di R13, R11-R13 uniti senza conflitti con due revert (R13-010 seconda parte, R13-007), verify verde (19231 prove), C02 aperto, passaggio 9.
+- 20:31-20:55 regia nono riaperta: K07 e C02 letti, otto voci annullate col revert, verify verde su 1ec81c9b, onda 2: 7 chiuse su 46 per circa 166 $, fermata 3 all'AD, passaggio 10.
+- 23:18-23:50 regia undicesimo: sito collegato, main unito nel ramo della campagna (7 conflitti, tenute le due parti), perimetro dei 165 leggeri verde (nessuno già tentato), preventivo sotto 12 $ a chiuso, G01 aperta per il difetto legale, 126 leggeri divisi e D01-D11 aperti.
+- 23:47 regia undicesimo: approvati i piani di G01 e di D01-D05, D07-D11. Il piano di D06 è arrivato alle 23:47 ed è approvato. Una scelta per Nicola, da portare a fine onda: le voci fatte solo di prove escono parziali, perché la regola «rimessa_a_mano» non è firmata per quest'onda. Sono almeno R01-007, R02-005, R02-007, R05-008, R07-006, R07-008, R09-008, R10-006, R11-001, R06-007 e R06-008. Se Nicola la firma, rientrano chiuse col mutante scritto nella nota.
+- 00:14 D06: la correzione di R06-008 sta in una prova che non è nei suoi file, e la deroga per le prove altrui non è firmata. La regia approva l'annullamento con un revert. La voce esce «serve file altrui» e si riprende all'unione.
+- 00:16-00:18 sorveglianza: i referti dei normali nella base danno falsi «ha finito», riparatori avvisati. La regia undicesimo passa la mano a 362 mila token (`leggeri/passaggio-regia-11.md`).
+- 00:20-00:31 regia dodicesimo (session_015BmpnVTDU4xFfiCSWWCecn): sito collegato (clone /home/user/mycity), id mandato a G01 e D01, D03-D09 (D02, D10, D11 già finite e archiviate, referto verde), primo giro di sorveglianza (prova-unione verde; R01, R03, R04, R06, R07, R09 col referto vecchio dei normali), catena propria `trig_01KAGYJreRT8vN3RJhAbM4so` ogni 30 minuti; la riserva `trig_01Rwdt3hoE9UTrwpDd35Hk7s` era già cancellata.
+- 00:31-01:01 regia dodicesimo: collaudi a catena, quattro collaudatori.
+  - K08 ha collaudato R02, R10 e R11. K10 ha collaudato R06. K09 collauda R07, R08 e R03.
+  - K11 ha trovato che G01 rompe altro. G01, D02 e D11 sono riaperte per un giro di correzione.
+  - Main è unita nel ramo (e0fa89b3f). C'è una fermata legale da portare a Nicola: i gravi nuovi trovati da K11.
+  - Passaggio a 340 mila token: `leggeri/passaggio-regia-12.md`.
+- 02:07-02:40 regia quattordicesimo (session_015BmpnZZgGEWf8NHAf54rr8): ricollaudo R09-007 chiesto a K10 (regge, d240b3c), unione fatta dalla regia dodicesimo sul sito (bf9af882, base 1ec81c9b, revert R03-011/012/015 e R11-004, g01 fuori, verify 19647 verdi, harness 172/172). conti: 82 si chiudono, 6 già riparate, 38 aperte, 78 nati. Lavoro dell'onda circa 323 $ (tetto 430), circa 3,9 $ a chiuso, circa 11% della settimana. C03 aperto (session_015BmpnYN9CaiXA2QFmCkhPb). Fermata di fine onda all'AD alle 02:40, con le tre strade di G01, la firma delle prove comuni e le voci di sole prove.

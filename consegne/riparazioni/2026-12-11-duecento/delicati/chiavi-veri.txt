@@ -1,0 +1,113 @@
+api-backend|fermare l'abbonamento in contanti e correggere quantità e orari di un negozio non lasciano traccia di chi l'ha fatto
+api-backend|la partita iva dallo staff si scrive solo per i negozi in attesa: per un negozio già approvato o sospeso il pannello non la fa correggere
+api-backend|un bonifico fermo apposta per un reclamo o un reso aperto fa suonare l'allarme «qualcosa lo respinge»
+api-backend|se la merce di una cassa con la carta abbandonata non torna in vendita, nessuno lo sa: il pezzo resta invisibile per sempre
+api-backend|sospendere un agente, ritirare un suo invito o fermare l'abbonamento in contanti di un negozio non lasciano traccia di chi l'ha fatto
+api-backend|se la data di accettazione dei termini non si scrive sul profilo, il sito risponde «fatto» lo stesso
+api-backend|un corpo illeggibile non viene rifiutato: il pannello crea lo stesso un link d'invito per agenti coi valori di serie
+api-backend|quando il lavoro sul catalogo finisce, due controlli dello stato insieme contano due volte la spesa e possono riaprire un lavoro già applicato
+api-backend|nelle due chat e in «migliora tutto» la scheda del prodotto arriva al modello senza il recinto che la separa dalle istruzioni
+api-backend|il negozio in verifica può caricare da file molti più dei 200 prodotti promessi, perché il tetto non conta le righe che stanno arrivando
+api-backend|l'avviso a nicola promette il primo mese a metà prezzo anche al negozio che lo ha già avuto
+api-backend|se il servizio di accesso non risponde, ogni rotta protetta dice «devi accedere» invece di «servizio non disponibile», e la prova esistente finge un caso che non succede
+api-backend|la pagina guadagni del fattorino, su tutto, conta solo le ultime mille consegne senza dirlo
+architettura|un negozio messo prima «solo mycity» e poi col business dallo stesso agente tiene scheda e pagella aperte anche senza pagare
+architettura|la regola nuova sugli allergeni per le categorie alimentari che non si chiamano «alimentari» non scatta mai nelle porte del catalogo con l'intelligenza artificiale: nessuna legge il segno della categoria, e le prove se lo scrivono da sole
+architettura|il controllo della fascia accetta «tostring» e «constructor» come abbonamenti
+architettura|le due copie della regola del codice sconto non fanno lo stesso conto: in cassa lo sconto può risultare un centesimo più alto di quello addebitato
+architettura|il commento dell'etichetta di spedizione promette un codice qr e niente dati in più, ma il codice stampa telefono e note
+deploy-sre|molte delle prime migrazioni, rilanciate a mano per sbaglio, disfano decisioni prese dopo, eppure si dicono «ripetibili senza paura» in testa
+deploy-sre|il manuale delle emergenze dà istruzioni sql per bloccare un utente o sospendere un negozio che oggi il database rifiuta tutte
+flussi-conversione|nella vecchia demo del preventivo il titolare può toccare un abbonamento diverso da quello fissato col venditore, e alla conferma se lo vede cambiare
+frontend-ux|aperto «modifica la richiesta» non si torna indietro: bisogna rispuntare i tre consensi e rimandare, o ricaricare la pagina
+microcopy|sul link senza scelte del venditore si legge che l'abbonamento «è a parte», ma per entrare bisogna sceglierne uno per forza
+pagamenti-stripe|se la cassa in contanti annulla un ordine per un errore e non riesce a ridare il credito mycity, il credito del cliente sparisce e nessuno lo sa
+pagamenti-stripe|un rimborso dopo il bonifico del lunedì, ripreso dopo un tentativo interrotto, non scrive mai il debito del negozio né l'avviso «riprendi»
+pagamenti-stripe|l'avviso del debito dice «toglila tu dal prossimo bonifico», ma il tasto «bonifico fatto» non sa registrare una cifra ridotta e il debito non si chiude mai
+pagamenti-stripe|duecento ordini di un negozio che non ha attivato i pagamenti fermano i bonifici di tutti gli altri negozi
+pagamenti-stripe|se il server si spegne fra «rimborsato» e il rimborso, il reso resta chiuso senza soldi e non si può più finire
+pagamenti-stripe|con la carta, se la cassa cade e la merce non torna a scaffale, nessuno lo sa e resta impegnata per sempre
+pagamenti-stripe|con due resi su un ordine pagato metà col credito e metà in contanti, al cliente torna un centesimo di credito in più e un centesimo di bonifico in meno
+pagamenti-stripe|due storni al negozio partiti insieme sullo stesso ordine: il database ne ricorda uno solo, e con la stessa cifra stripe ne fa uno solo
+pagamenti-stripe|il compenso del fattorino verso un conto stripe che non esiste più si ritenta a ogni giro, per sempre, e il fattorino continua a leggere «collegato»
+pagamenti-stripe|sul contrassegno pagato quasi tutto col credito, il rimborso pieno chiede indietro al fattorino il compenso intero invece di quello versato: stripe rifiuta e resta solo una riga nel log
+pagamenti-stripe|se alla vittoria di una contestazione parziale il database non risponde, agli amministratori si dice che il negozio non ha un conto stripe, e stripe non riprova
+pagamenti-stripe|i promemoria dei soldi da sistemare a mano nelle contestazioni sono scritti come avvisi di contorno: se la riga non si scrive spariscono e stripe non riprova
+pagamenti-stripe|se stripe ripete una contestazione persa su due negozi, l'avviso dimentica il negozio a cui la quota va ripresa a mano
+pagamenti-stripe|quando la fascia scelta non si può più servire e il pagamento si rimborsa, la merce che non torna in vendita non la sa nessuno
+pagamenti-stripe|se alla vittoria di una contestazione su un buono regalo il database non risponde, l'avviso «buono da riattivare» non parte e stripe non riprova
+pagamenti-stripe|se il database inciampa mentre scrive un rimborso pieno arrivato da stripe, il sito risponde «tutto a posto», stripe non riprova e l'ordine resta pagato e da preparare
+pagamenti-stripe|nel rimborso pieno dal cruscotto, se lo storno del compenso del fattorino fallisce nessuno lo sa: resta solo una riga nel log
+pagamenti-stripe|una sponsorizzazione rimborsata prima di nascere nasce lo stesso, accesa
+pagamenti-stripe|se il primo tentativo crea il buono regalo e poi si ferma, il codice non arriva mai al destinatario
+pagamenti-stripe|due passaggi sui soldi ignorano l'errore del database: il bonifico pagato durante un rimborso pieno e la merce di un carrello nato a metà
+pagamenti-stripe|il totale dall'inizio del negozio chiede i rimborsi ma poi non li toglie
+privacy-legale|dopo «rimetti visibile» o una decisione cambiata in «respinta», chi ha segnalato una recensione legge il contrario di quello che è online
+privacy-legale|una recensione nascosta resta nel database senza scadenza, con il motivo e chi l'ha nascosta, e l'informativa non lo dice
+privacy-legale|il giro dei sei mesi può lasciare l'email del titolare nei testi del lavoro e segnarlo come «persona tolta», se la prima lettura dell'accesso non risponde
+privacy-legale|quando un fattorino cancella l'account si cancellano le foto dei contanti e della consegna di tutti gli ordini che ha portato, anche quelli con un reclamo aperto
+privacy-legale|un numero di telefono straniero dentro il testo di un errore arriva a sentry in chiaro
+privacy-legale|il campo città della cassa parte verso google e posthog senza nessuna pulizia
+qa-flussi|«modifica la richiesta» rimette sul negozio il telefono vecchio: quello cambiato in «dati del negozio» viene sovrascritto senza avviso
+qa-flussi|al lancio niente abbigliamento, ma il modulo prodotto offre «abbigliamento» e un capo va in vendita e si vede dai clienti
+qa-flussi|un prezzo scritto «0,004» passa il modulo e il prodotto va in vendita a 0,00 €
+rls-database|chi ha scritto una recensione poi nascosta resta nell'elenco dei nomi pubblici
+rls-database|il debito del negozio si apre ma non si chiude mai, e la stessa cifra sta già in un altro registro
+rls-database|il fattorino che conferma il ritiro nello stesso istante di un annullo riporta in vita l'ordine annullato
+sicurezza-auth|quando lo staff nasconde o rimette visibile una recensione non resta traccia nel registro delle azioni, e rimettendola si cancella anche chi l'aveva nascosta e perché
+sicurezza-auth|chiunque, anche senza account, può scrivere segnalazioni direttamente nel database, saltando il freno e il controllo che la rotta fa
+sicurezza-auth|se il magazzino chiuso dei resi manca, la foto del pacco con nome e indirizzo finisce in quello pubblico e nessuno lo sa
+stati-ui|su «vendi su mycity», se l'uscita non riesce, l'amministratore finisce sulla registrazione ancora collegato e senza nessun avviso
+stati-ui|l'amministratore elimina un prodotto dal browser con una cancellazione vera: il freno del database, pensato per i negozi, per lui è aperto apposta
+stati-ui|sulla lista, rinomina, cambio di visibilità ed eliminazione dicono «fatto» anche se il database non ha toccato nessuna riga
+stati-ui|nel caricamento prodotti da file un prezzo scritto «1e3» diventa 13 euro e passa i controlli
+stati-ui|il fattorino scrive da solo scadenza di patente e assicurazione e il telefono, senza controlli di formato
+stati-ui|il profilo pubblico di una persona, con nome e cognome, si può trovare su google: la pagina non dice «non indicizzare»
+stati-ui|oltre 500 recensioni la scheda scrive 500 e calcola la media solo sulle prime 500
+stati-ui|salvando un indirizzo come predefinito, se il secondo passo cade l'indirizzo è salvato ma la pagina dice errore e restano due predefiniti
+stati-ui|comprando un buono regalo, una risposta persa fa cambiare la chiave anti-doppio-pagamento e un secondo tocco apre un secondo pagamento
+qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito
+deploy-sre|manca il tasto per fermare tutti gli ordini in un colpo: oggi si può solo sospendere il negozio, e il fornaio riceve un avviso brusco
+dati-analytics|gli ordini annullati o rimborsati restano venduti per sempre in google analytics e posthog
+microcopy|nella campanella metà degli avvisi comincia con una faccina e metà no
+pagamenti-stripe|se il credito mycity copre quasi tutto l ordine annullato, la differenza della consegna non viene tolta da nessuna parte
+pagamenti-stripe|ordine coperto dal credito e pagato con la carta: al cliente tornano 2 € in più e la frutta resta incassata a 13 €
+privacy-legale|il venditore può rimettere in vendita da solo un prodotto tolto dopo una segnalazione accolta
+deploy-sre|nessuna pagina admin mostra la configurazione mancante (chiave di servizio, dati del titolare)
+microcopy|la campanella «ordine pronto» e quella del ritiro dicono ancora «rider»; la pagina dell'ordine, la cassa e altre pagine del cliente pure
+qa-flussi|il reso di un solo articolo: il cliente vede il prezzo pieno della riga, il negozio si vede proporre la riga meno la sua parte di sconto
+qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi
+pagamenti-stripe|il debito non si registra quando lo storno di un bonifico stripe già partito non riesce
+pagamenti-stripe|ordine held già pagato a mano senza segnare «bonifico fatto»: il sito non lo vede
+deploy-sre|le foto nuove dei resi escono dalla copia delle foto che gira sempre
+privacy-legale|cancellando l'account del cliente le foto della consegna spariscono anche con un reclamo o una contestazione in banca ancora aperta
+architettura|senza riga in corso l'ordine a sdg prende il canone scritto nel codice, non il listino delle impostazioni che il link ha mostrato
+microcopy|chi è entrato gratis con una riga in contanti rimasta da un «sì» di prima legge «il tuo abbonamento è attivo» senza fascia
+architettura|se al clic il listino non si legge o la riga non si riscrive, l'ordine parte col canone vecchio senza avvisare nicola
+architettura|con il pagamento online acceso il canone dell'ordine a sdg resta quello della riga vecchia
+architettura|il prezzo si rilegge al clic, non quello che il titolare ha visto sul link
+pagamenti-stripe|uno storno del bonifico recuperato a mano resta reversal_failed per sempre: nessuna strada nel codice lo chiude
+api-backend|restano doppie nel giro degli scaduti la scrittura del turno new→canceled (con pending→failed) e l'orchestrazione rimborso/rimessa in coda
+rls-database|lo script del rilascio porta la chiave del guardiano dei profili ma non quella del guardiano degli ordini
+rls-database|la semina 006 cancella ancora l'admin demo e si porta via quello che lui ha firmato
+rls-database|la semina 001 cancella i prodotti dei venditori demo e consiglia di cancellare gli utenti demo, fattorino compreso
+dati-analytics|se la lettura di resi o reclami risponde senza errore ma senza elenco, il pannello dei bonifici la conta come «nessun reso»
+rls-database|la scadenza del documento d'identità ha la colonna, ma nessuno la scrive e nessun controllo la guarda
+pagamenti-stripe|dispute.ts è a 595 righe sul tetto di 600: la prossima correzione dovrà spostare codice fuori
+pagamenti-stripe|l'avviso della contestazione persa in parte dà solo il totale, non quanto riprendere a ogni negozio
+pagamenti-stripe|un evento di apertura della contestazione ritrasmesso dopo la vittoria rifà gli storni a negozi e fattorino
+pagamenti-stripe|dopo un rimborso in contanti con la quota del negozio non scritta, l'avviso dà l'istruzione sbagliata in due casi
+qa-flussi|quando la presa del carrello non passa, le riserve abbandonate lo saltano in silenzio e accanto all'ordine con la carta può nascere anche la cassa in contanti
+pagamenti-stripe|su una contestazione di una parte, se lo storno al fattorino riesce su stripe ma non viene scritto sull'ordine e l'avviso ripassa dopo 24 ore, al fattorino si storna due volte
+qa-flussi|l'amministratore può cancellare un negozio archiviato che ha ancora ordini aperti o pagamenti da ricevere: il controllo della 572 c'è solo nel giro notturno
+qa-flussi|la porta cancella account pretende anche il mittente sul dominio dei contatti, l'invio no
+pagamenti-stripe|un ordine pagato con la carta il cui residuo da rendere arriva a 0 € non si annulla: il rimborso rifiuta 0 € e l'annullo risponde «rimborso fallito»
+qa-flussi|reso di una riga su un ordine in contanti pagato in parte col credito: il negozio propone il netto tagliato al totale (7 €), il cliente vedrebbe 8 €
+sicurezza-auth|due rotte di registrazione con controlli diversi
+qa-flussi|se il primo tentativo del pagamento muore dopo aver preso il carrello e la carta torna indietro, il secondo tentativo non riesce a chiudere il carrello e la merce resta fuori vendita
+privacy-legale|la cancellazione dell'account toglie dal registro solo name e reason (lib/account/cancellazione.ts:663), ma restano due testi liberi che possono contenere un nome:…
+qa-flussi|rider_payout_tentativo fisso a 1 alla contestazione vinta lascia verde la prova, che parte sempre da 0.
+qa-flussi|un ordine in contanti fatto proprio mentre l'account si cancella perde l'indirizzo di consegna
+sicurezza-auth|se il negozio salva caratteristiche o parole chiave nello stesso millesimo del clic di nicola su «approva», il suo salvataggio si perde (aperto, dichiarato)
+architettura|su un prodotto senza prezzo l'ad può proporre qualsiasi prezzo fino a 100.000 € (aperto)
+api-backend|una richiesta resta «approvata» con l'esito vuoto se il server si ferma prima della scrittura, e nicola non la vede più in nessuna lista (aperto)

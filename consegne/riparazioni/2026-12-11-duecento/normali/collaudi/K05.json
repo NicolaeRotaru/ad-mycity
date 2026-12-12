@@ -1,0 +1,192 @@
+{
+  "collaudatore": "K05",
+  "riparatori": [
+    "R11"
+  ],
+  "aggiornato": "2026-12-11 18:31",
+  "finita": true,
+  "voci": [
+    {
+      "id": "R11-001",
+      "chiave": "api-backend|la decisione sulla segnalazione e lo stato vero della recensione possono dire due cose diverse",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-001 --base 41119e5^ --file app/admin/segnalazioni/page.tsx,app/api/admin/segnalazioni/accogli/route.ts --prove tests/unit/riparazione-r11-rimetti-riapre-la-segnalazione.test.ts,tests/unit/riparazione-r11-decisione-e-recensione-allineate.test.tsx --json"
+      },
+      "nota": "Revisore qa A, copia alla testa 6384d87: 2 prove della voce e le 28 prove che importano pagina o rotta verdi, tsc 0. Casi a, b, c del registro chiusi: da «accolta» a «respinta» la pagina chiama prima «rimetti» e non registra se cade; «rimetti» riporta a «in esame» solo le segnalazioni accolte di quella recensione (accogli/route.ts:91-96, filtro tipo + oggetto_id + stato); se la decisione non si scrive la pagina dice cosa è già successo. Permesso invariato (withAdminAuth, route.ts:126); lo schema accetta in_esame e deciso_da (migrations/126:436-439); riprovare il ramo «nascondi» non riavvisa (filtro nascosta_il, route.ts:59). Provato a rompere: due «rimetti» di fila avvisano l'autore due volte (la rotta non filtra su nascosta_il per «rimetti»): è già nei nuovi difetti del referto R11, non lo riscrivo; la pagina ora ha un secondo punto che chiama «rimetti» (page.tsx:209-215). Resta un buco minore nato qui, scritto nei nuovi difetti: nel caso a la pagina non legge segnalazioniRiaperte:false (page.tsx:216)."
+    },
+    {
+      "id": "R11-002",
+      "chiave": "api-backend|se n8n è giù per un momento, la pagina dell'agente smette di seguire la scheda come se non esistesse",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 2,
+        "comando": "nessuna prova rimessa possibile: il referto non ha commit né prova per R11-002; git diff --quiet 6fee797022bca92fb77e5642afdc0ebcdf23d6f4 6384d877d865591f8650b948dd114f839596528e -- app/api/agente/stato/route.ts app/api/agente/aggiungi/route.ts app/agente/page.tsx → uscita 0 (i tre file sono uguali alla base)"
+      },
+      "nota": "R11 non ha cambiato niente in quest'onda. Revisore qa A col vero leggiLavoro e solo fetch finto: alla base rete giù, n8n 502/503 e collegamento spento escono già 503 (onda 1, commit 83ac503) e la pagina conta solo i 404 (app/agente/page.tsx:87): il sintomo principale del registro alla base non c'è. Ma la voce non è chiusa tutta, e «cosa_resta» non lo dice: un n8n raggiungibile che risponde 4xx (404 «webhook non registrato», 429) o un 200 vuoto/HTML diventa 404 «Scheda non trovata» e viene contato; e il contatore dei 404 non si azzera dopo una risposta buona (page.tsx:72,87), quindi tre intoppi sparsi fermano la pagina. La diff proposta per lib/agenti/n8n.ts ha lo stesso significato della regex (non chiude queste varianti) e, applicata così, fa rosse 3 prove di tests/unit/riparazione-r03-agente-stato-guasto.test.ts:18-20 (il finto a riga 5 restituisce {stato, errore} senza `guasto`): va aggiornato anche quel finto. Non è una correzione caduta: correzione assente in quest'onda."
+    },
+    {
+      "id": "R11-003",
+      "chiave": "api-backend|se la lettura delle categorie cade, la lettura di più prodotti da foto le lascia tutte vuote senza lasciare traccia",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-003 --base a9cfbf6^ --file app/api/vision/extract-products/route.ts --prove tests/unit/riparazione-r11-categorie-con-il-client-dell-utente.test.ts,tests/unit/riparazione-r03-foto-solo-si-vero.test.ts,tests/unit/riparazione-r03-extract-products-categorie.test.ts,tests/unit/api-vision-extract-products.test.ts,tests/unit/onda3-r09-002-tempo-della-lettura-multipla.test.ts --json"
+      },
+      "prove_comuni": [
+        {
+          "prova": "tests/unit/riparazione-r03-foto-solo-si-vero.test.ts",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-003 --base a9cfbf6^ --file app/api/vision/extract-products/route.ts --prove tests/unit/riparazione-r03-foto-solo-si-vero.test.ts --json"
+        },
+        {
+          "prova": "tests/unit/api-vision-extract-products.test.ts",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-003 --base a9cfbf6^ --file app/api/vision/extract-products/route.ts --prove tests/unit/api-vision-extract-products.test.ts --json"
+        },
+        {
+          "prova": "tests/unit/onda3-r09-002-tempo-della-lettura-multipla.test.ts",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-003 --base a9cfbf6^ --file app/api/vision/extract-products/route.ts --prove tests/unit/onda3-r09-002-tempo-della-lettura-multipla.test.ts --json"
+        },
+        {
+          "prova": "tests/unit/riparazione-r03-extract-products-categorie.test.ts",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-003 --base a9cfbf6^ --file app/api/vision/extract-products/route.ts --prove tests/unit/riparazione-r03-extract-products-categorie.test.ts --json"
+        }
+      ],
+      "nota": "Prove comuni firmate tenute da R11: ognuna delle quattro, da sola, torna rossa togliendo la correzione (prova-rimessa uscita 0, comandi in prove_comuni) e non è più debole della base: nelle quattro diff 6fee797..6384d87 è spostato solo il finto (supaUtente nel middleware, getAdminSupabase che risponde errore), nessun expect tolto, nessun .skip, nessun caso allargato (letto da me e dal revisore qa B). foto-solo-si-vero non perde copertura sulla rotta singolare (extract-product usa getServerSupabase, route.ts:4 e :452, finto invariato). Permessi: la rotta legge categories con supaUtente (route.ts:189, :227), unico .from( della rotta; withSellerAuth lo passa davvero (lib/api/middleware.ts:513, client col gettone o il cookie dell'utente, :238/:251); categories ha USING(true) (migrations/002_categories_and_extras.sql:15-17) e GRANT SELECT ad anon e authenticated (migrations/425:58), nessun REVOKE dopo. Le 8 prove della rotta verdi alla testa."
+    },
+    {
+      "id": "R11-007",
+      "chiave": "api-backend|il caricamento da file accetta nomi e descrizioni più lunghi di quelli che il database tiene, e allora rifiuta il file intero senza dire quale riga",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-007 --base afadb12^ --file app/api/seller/products/import/route.ts --prove tests/unit/riparazione-r11-import-riga-nel-file.test.ts --json"
+      },
+      "nota": "Il pezzo fatto regge (revisore qa B): `riga` vale solo se intero positivo (route.ts:64-65); con 0, negativi, testo, decimali, NaN o Infinity torna la posizione; non arriva al database (rigaPulita copia solo le colonne ammesse, lib/products/righe-dal-file.ts:82-95). Un intero enorme esce nel messaggio («Riga 1e+21»): solo estetica. I tetti della rotta sono già quelli del database alla base (120 e 4000, righe-dal-file.ts:33, 61, 69, da R02-013): la rotta rifiuta prima dell'insert con «Riga N («nome»)». «cosa_resta» dice il vero: la pagina (app/seller/products/import/page.tsx:152) controlla ancora il nome a 200, non guarda la descrizione e non manda `riga`, quindi l'anteprima dice valida e poi cade il file intero. La diff proposta per page.tsx è giusta e si applica, ma va applicata con `git apply -p0` (non ha i prefissi a/ e b/)."
+    },
+    {
+      "id": "R11-009",
+      "chiave": "api-backend|le fasce di prodotti spariscono in silenzio quando la lettura dal database non riesce",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-009 --base bbf6e2f^ --file lib/queries/fasce-prodotti.ts --prove tests/unit/riparazione-r11-fasce-lettura-caduta.test.tsx --json"
+      },
+      "nota": "Il pezzo fatto regge e non rompe altro (revisore qa B): i chiamanti delle 5 letture sono solo componenti client con useQuery (components/home/TrendingNow, SimilarProducts, SponsoredCarousel, RecentlyViewed, products/FrequentlyBoughtTogether), nessuna pagina server, rotta, generateMetadata o Promise.all esterno; lib/queries/precarico.ts non le chiama; il QueryClient non ha throwOnError (components/providers/QueryProvider.tsx:82-101), quindi l'errore non arriva al confine di pagina. 52 file di prova sulle fasce verdi (486 casi). Il resto aperto è dichiarato. Due imprecisioni minori in «cosa_resta» e nella diff: il percorso è components/home/TrendingNow.tsx, non components/TrendingNow.tsx; il secondo tentativo parte dopo 1 s, non 2 (retryDelay(0) = 1000 ms, QueryProvider.tsx:96)."
+    },
+    {
+      "id": "R11-010",
+      "chiave": "api-backend|con un esito skipped senza incoda (niente tentato: email non transazionale o fuori dal sito vero) segnalacodaselapostaespenta scrive lo stesso incoda:true, e la…",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-010 --base b2c3bd4^ --file lib/stripe/webhook/posta-non-partita.ts --prove tests/unit/riparazione-r11-skipped-senza-coda.test.ts --json"
+      },
+      "nota": "Revisore qa A: in produzione rimandaQuandoLaPostaTorna scrive sempre inCoda vero o falso per un'email transazionale con rimandaA (lib/email/client.ts:303-307, 116-118, 141-143); i 4 chiamanti sono tutti transazionali con rimandaA (lib/stripe/webhook/ordini.ts:434, :472; app/api/orders/cod/route.ts:2161, :2188): oggi in produzione non cambia niente, e sul caso del registro (skipped senza inCoda) l'avviso adesso dice il vero. Prove di posta-non-partita verdi. Il commento in testa alla funzione è rimasto vecchio (posta-non-partita.ts:82-92): nei nuovi difetti."
+    },
+    {
+      "id": "R11-011",
+      "chiave": "deploy-sre|il commento di sendemail dice di sorvegliare una frase che sul sito vero non esce più",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-011 --base 72efa1e^ --file lib/email/client.ts --prove tests/unit/riparazione-r11-commento-posta-spenta.test.ts --json"
+      },
+      "nota": "Il commento di sendEmail (lib/email/client.ts:96-99) ora dice il vero (revisore qa A): sul sito vero escono «[email] posta spenta» (logger.error, riga 110) e «[email] mittente non configurato» (logger.error, riga 138); «[email] skipped» solo fuori produzione (warn, riga 114); nessun altro punto del deposito sorveglia la frase vecchia. Il sintomo della voce è chiuso; il resto dichiarato è la prova debole, ed è vero (rifatto il calcolo: per «mittente non configurato» la finestra di 80 caratteri contiene «solo in anteprima» e il controllo logger.error salta). La riga citata in «cosa_resta» è sbagliata: è tests/unit/riparazione-r11-commento-posta-spenta.test.ts:24-25, non :30 (il file ha 29 righe)."
+    },
+    {
+      "id": "R11-012",
+      "chiave": "frontend-ux|su un alimento vecchio senza allergeni, la scheda della chat spegne applica su proposte che il server accetterebbe, e tace su una che il server poi rifiuta",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-012 --base d8e6b52^ --file lib/products/prontoPerLaVendita.ts --prove tests/unit/riparazione-r11-scheda-chat-attributi-come-il-server.test.ts --json"
+      },
+      "nota": "Revisore qa B: unico chiamante di schedaDopoLaProposta è avvisoSullaPubblicazione (prontoPerLaVendita.ts:701, poi SupportProductAssistant.tsx:595 e :639). Una prova sua sulla strada vera (propostaPerLaChat → scheda → resolveAiPatch + cosaMancaDopoLaModifica), 12 casi: chiavi maiuscole e con spazi, casella sì/no, sottocategoria, cambio di categoria, scrivi e togli la stessa chiave, togliere una chiave assente: scheda e server coincidono su tutti gli attributi; sul base l'unica differenza era il peso con lo spazio. Restano due divergenze già nel base e non di questa voce: la sottocategoria inesistente (voce aperta a parte) e la categoria segnata come alimento che non si chiama Alimentari (già nel registro: «La regola nuova sugli allergeni per le categorie alimentari che non si chiamano «Alimentari»…», schedaDaVendere). Il caso «peso come numero» della prova non si raggiunge dal sito (propostaPerLaChat butta gli attributi non testuali, aiPatch.ts:412-420): la prova è comunque giusta."
+    },
+    {
+      "id": "R11-016",
+      "chiave": "stati-ui|dopo «rimetti visibile» la segnalazione resta «accolta», e il bottone parte senza conferma pur avvisando l'autore",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-016 --base a22bfc9^ --file app/admin/segnalazioni/page.tsx --prove tests/unit/riparazione-r11-rimetti-visibile-con-conferma.test.tsx --json"
+      },
+      "prove_comuni": [
+        {
+          "prova": "tests/unit/ondata3-recensione-nascosta-dal-pannello.test.tsx",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-016 --base a22bfc9^ --file app/admin/segnalazioni/page.tsx --prove tests/unit/ondata3-recensione-nascosta-dal-pannello.test.tsx --json"
+        }
+      ],
+      "nota": "Prova comune firmata tenuta da R11: da sola torna rossa togliendo la correzione (prova-rimessa uscita 0, comando in prove_comuni) e non è più debole: la diff 6fee797..6384d87 ha solo 4 righe aggiunte (un finto di window.confirm e il controllo che la conferma sia chiesta una volta), nessun controllo tolto. Revisore qa A: la conferma arriva prima di mutate() (page.tsx:166-169), bottone min-h-[44px] (page.tsx:172), dopo la lista si rilegge (page.tsx:123) e la scheda si ridisegna perché la key contiene lo stato (page.tsx:495): etichetta e tendina passano a «In esame». Due cose minori, non bloccanti: la prova nuova accetta 24 px, non 44 (riparazione-r11-rimetti-visibile-con-conferma.test.tsx:146); su una segnalazione non accolta la conferma dice lo stesso «Accolta torna In esame» (page.tsx:85)."
+    }
+  ],
+  "campione": {},
+  "nuovi_difetti_visti": [
+    {
+      "titolo": "Se lo staff cambia una segnalazione da «accolta» a «respinta» e la riapertura delle altre segnalazioni della stessa recensione non si scrive, la pagina non lo dice",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "app/admin/segnalazioni/page.tsx:216",
+      "descrizione": "Nato con R11-001. Nel caso a la pagina chiama «rimetti» e guarda solo autoreAvvisato; la rotta risponde segnalazioniRiaperte:false quando la riapertura cade (app/api/admin/segnalazioni/accogli/route.ts:98), ma la pagina non lo legge: le altre segnalazioni accolte della stessa recensione restano «accolta» con la recensione di nuovo visibile, e lo staff lo legge solo nel log della rotta. Il bottone «Rimetti visibile» invece lo dice. Visto dal revisore del riparatore e dal revisore qa del collaudo K05 leggendo page.tsx alla testa 6384d87."
+    },
+    {
+      "titolo": "Il commento in testa a segnaLaCodaSeLaPostaESpenta descrive ancora un «in coda» aggiunto che la funzione non scrive più",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/posta-non-partita.ts:82-92",
+      "descrizione": "Dopo R11-010 la funzione restituisce l'esito com'è, senza inventare inCoda:true su uno skipped; il commento d'intestazione (righe 82-92) dice ancora che lo aggiunge. Chi legge il commento per capire la campanella «È in coda» viene portato fuori strada. Visto alla testa 6384d87 dal revisore del riparatore (nit) e dal revisore qa del collaudo K05."
+    }
+  ],
+  "costo": "9,59 $ di listino alle 18:35 (usage.cost_usd di get_session senza id), per R11: 2 subagenti qa"
+}

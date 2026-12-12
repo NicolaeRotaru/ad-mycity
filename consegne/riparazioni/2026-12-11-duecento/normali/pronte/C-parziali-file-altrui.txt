@@ -1,0 +1,3 @@
+# elenco C di pronte (2026-12-11 13:04): 2 voci uniche, una chiave per riga
+api-backend|il caricamento da file accetta nomi e descrizioni più lunghi di quelli che il database tiene, e allora rifiuta il file intero senza dire quale riga
+frontend-ux|con «chiuso fino al…» la scheda orari elenca un giorno alla volta

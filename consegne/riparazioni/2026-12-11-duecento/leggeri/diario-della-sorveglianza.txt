@@ -1,0 +1,95 @@
+2026-12-12 00:16 · R01 · in lavoro FINITA · guardia ✅ · referto 🔴 12 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R02 · in lavoro FINITA · guardia ✅ · referto 🔴 16 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R03 · in lavoro FINITA · guardia ✅ · referto 🔴 16 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R04 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-12 00:16 · R05 · in lavoro · guardia ✅ · referto ⏳ 11 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R06 · in lavoro FINITA · guardia 🔴 · referto 🔴 16 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R07 · in lavoro FINITA · guardia ✅ · referto 🔴 12 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R08 · in lavoro · guardia ✅ · referto ⏳ 10 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R09 · in lavoro FINITA · guardia ✅ · referto 🔴 15 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R10 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-12 00:16 · R11 · in lavoro FINITA · guardia ✅ · referto 🔴 16 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · onda 1 · prova-unione ⏳
+2026-12-12 00:16 · onda 3 · R01-R11 · 4 rami spinti col referto vecchio dei normali, R04 e R10 non spinti · guardia 🔴 solo R06 (prova altrui, revert d'accordo) · referti 🔴 per nome uguale · azione: avvisati tutti
+2026-12-12 00:22 · R10 · FINITA testa 825172ab (codice 9545a69) · guardia ✅ · referto ✅ 9 voci: 6 riparati, 1 parziale (R10-006 sole prove), 1 serve_file_altrui (R10-003), 1 non_fatto (R10-004) · verify verde 19216 prove · 9,22 $ (cost_usd all archivio; lui diceva 7,46) · archiviata prima del collaudo per liberare un posto alla regia nuova (si riapre con unarchive se K chiede correzioni)
+2026-12-12 00:25 · R02 · FINITA testa 84fd41e (codice a31514d) · referto ✅ 10 voci: 3 riparati, 5 parziali (R02-005 e R02-007 sole prove; R02-001, R02-003, R02-006 con cosa resta), 2 serve_file_altrui (R02-008, R02-009) · verify verde · 8,46 $ (cost_usd all archivio) · archiviata per liberare un posto
+2026-12-12 00:27 · R01 · in lavoro FINITA · guardia ✅ · referto 🔴 12 voci · unione (sotto) · nessuna
+2026-12-12 00:27 · R02 · in lavoro FINITA · guardia ✅ · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 00:27 · R03 · in lavoro FINITA · guardia ✅ · referto 🔴 16 voci · unione (sotto) · nessuna
+2026-12-12 00:27 · R04 · in lavoro FINITA · guardia ✅ · referto 🔴 16 voci · unione (sotto) · nessuna
+2026-12-12 00:27 · R05 · in lavoro · guardia ✅ · referto ⏳ 11 voci · unione (sotto) · nessuna
+2026-12-12 00:27 · R06 · in lavoro FINITA · guardia 🔴 · referto 🔴 16 voci · unione (sotto) · nessuna
+2026-12-12 00:27 · R07 · in lavoro FINITA · guardia 🔴 · referto 🔴 12 voci · unione (sotto) · nessuna
+2026-12-12 00:27 · R08 · in lavoro · guardia ✅ · referto ⏳ 10 voci · unione (sotto) · nessuna
+2026-12-12 00:27 · R09 · in lavoro FINITA · guardia ✅ · referto 🔴 15 voci · unione (sotto) · nessuna
+2026-12-12 00:27 · R10 · in lavoro FINITA · guardia ✅ · referto ✅ 9 voci · unione (sotto) · nessuna
+2026-12-12 00:27 · R11 · in lavoro FINITA · guardia ✅ · referto ✅ 14 voci · unione (sotto) · nessuna
+2026-12-12 00:27 · onda 1 · prova-unione ✅
+2026-12-12 00:26 · R11 · FINITA testa 6856d03a (codice 996569b3) · guardia ✅ · referto ✅ 14 voci: 9 riparati, 1 parziale (R11-001 sole prove), 2 già riparati prima, 2 serve_file_altrui (R11-009, R11-011) · verify verde 19232 prove · 9,52 $ · archiviata per liberare un posto
+2026-12-12 00:31 · K08 · aperto (session_015BmpnW5cj2TY2NjWfzi9vF) per R02, R10, R11 · regia dodicesimo
+2026-12-12 00:38 · R07 · FINITA punta 2b0013ba (codice 5cf6aa4a) · guardia 🔴 solo su tests/unit/il-sorvegliante-si-accorge-delle-cancellazioni-mai-eseguite.test.ts:179 (R07-004: «l account»→«l’account», stesso testo della correzione, prova non più debole, nessun altro ramo la tocca): approvata dalla regia come prova di nessuno · referto ✅ 10 voci: 8 riparati, 1 parziale (R07-006 sole prove), 1 serve_file_altrui (R07-008) · verify verde 19226 prove · 12,06 $ · in attesa del collaudatore K09 · correzione conti: regia undicesimo 12,81 $ alla chiusura (non 6,26)
+2026-12-12 00:40 · R08 · FINITA punta 40f15e8f (codice 1327ec75) · guardia ✅ · referto ✅ 10 voci: 7 riparati, 2 già a posto, 1 scelta di Nicola (R08-007: cosa scrivere al negozio che si cancella col pagamento fermo per il conto Stripe non finito) · verify verde 19211 prove · 8,49 $
+2026-12-12 00:40 · K09 · aperto (session_015BmpnZSip9Juj72RkCieFi) per R07, R08 · R03 ancora col referto vecchio (testa 8dba2b70 non è la punta 7681624a)
+2026-12-12 00:45 · R03 · FINITA punta 30746a30 (codice 7681624a) · guardia ✅ · referto ✅ 16 voci: 15 riparati, 1 parziale serve_file_altrui (R03-003) · 3 domande per Nicola (006, 011, 015) · verify verde · 10,30 $ · aggiunto a K09
+2026-12-12 00:47 · K08 · FINITO verdetto 2d16a081, valida-collaudo ✅ · R02 2 reggono/5 parziali/1 rompe_altro (003) · R10 6/1 · R11 9 reggono/2 parziali/1 non_regge (004: prova comune che non torna rossa, come R05-004, firma Nicola) · giro di correzione: D02 (003, 004) e D11 (013) riaperte
+2026-12-12 00:49 · R06 · FINITA punta 7556cd3b (codice 5079a9c2) · guardia ✅ · referto ✅ 10 voci: 7 riparati, 1 parziale (R06-007 sole prove), 1 serve_file_altrui (R06-008, revert), 1 scelta di Nicola (R06-002: cosa vuol dire «online», revert) · verify verde 19228 prove · 21,06 $
+2026-12-12 00:49 · K10 · aperto (session_015BmpnVUwPpzoWCqwNFaddk) per R06; il primo tentativo con lo sha abbreviato non è partito ed è archiviato
+2026-12-12 00:51 · G01 · FINITA punta 792c85b1 (codice 2efd55f) · 1 riparato su 1, tocca solo i 3 file della scheda + la sua prova · verify verde · 21,40 $ · domanda per Nicola sui testi leciti rari, 1 grave nuovo (controllo-della-scheda.ts:164) · K11 aperto (session_015BmpnYQjUkyQXAyLQX9PSc) con due lenti
+2026-12-12 00:55 · K10 · R06 collaudato, verdetto 0d87bac8, valida-collaudo ✅ · 7 reggono, 1 parziale (007 sole prove), revert puliti · K10 resta aperto per R05 e R09
+2026-12-12 00:58 · K11 · G01-001 rompe_altro (verdetto 9d3d5e11): voce chiusa ma rompe slot leciti, tabaccherie, nome attaccato · 2 gravi nuovi per Nicola · giro di correzione a G01 sulle 3 rotture
+2026-12-12 00:59 · R01 · in lavoro · guardia ✅ · referto ⏳ 11 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R02 · in lavoro FINITA · guardia ✅ · referto 🔴 10 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R03 · in lavoro FINITA · guardia ✅ · referto ✅ 16 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R04 · in lavoro · guardia ✅ · referto ⏳ 16 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R05 · in lavoro · guardia ✅ · referto ⏳ 11 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R06 · in lavoro FINITA · guardia ✅ · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R07 · in lavoro FINITA · guardia 🔴 · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R08 · in lavoro FINITA · guardia ✅ · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R09 · in lavoro FINITA · guardia ✅ · referto 🔴 15 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R10 · in lavoro FINITA · guardia ✅ · referto ✅ 9 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · R11 · in lavoro FINITA · guardia ✅ · referto ✅ 14 voci · unione (sotto) · nessuna
+2026-12-12 00:59 · K08 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-12 00:59 · K09 · ramo non ancora spinto · guardia – · collaudo – · nessuna
+2026-12-12 00:59 · K10 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-12 00:59 · onda 1 · prova-unione ✅
+2026-12-12 01:32 · R01 · in lavoro FINITA · guardia ✅ · referto ✅ 11 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R02 · in lavoro FINITA · guardia ✅ · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R03 · in lavoro FINITA · guardia ✅ · referto ✅ 16 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R04 · in lavoro FINITA · guardia ✅ · referto ✅ 16 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R05 · in lavoro FINITA · guardia ✅ · referto ✅ 11 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R06 · in lavoro FINITA · guardia ✅ · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R07 · in lavoro FINITA · guardia 🔴 · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R08 · in lavoro FINITA · guardia ✅ · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R09 · in lavoro FINITA · guardia ✅ · referto ✅ 9 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R10 · in lavoro FINITA · guardia ✅ · referto ✅ 9 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · R11 · in lavoro FINITA · guardia ✅ · referto ✅ 14 voci · unione (sotto) · nessuna
+2026-12-12 01:32 · K08 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-12 01:32 · K09 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-12 01:32 · K10 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-12 01:32 · onda 1 · prova-unione ✅
+2026-12-12 01:30 · R01 · in lavoro FINITA · guardia ✅ · referto ✅ 11 voci · unione (sotto) · nessuna
+2026-12-12 01:30 · R02 · in lavoro FINITA · guardia ✅ · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 01:30 · R03 · in lavoro FINITA · guardia ✅ · referto ✅ 16 voci · unione (sotto) · nessuna
+2026-12-12 01:30 · R04 · in lavoro FINITA · guardia ✅ · referto ✅ 16 voci · unione (sotto) · nessuna
+2026-12-12 01:30 · R05 · in lavoro FINITA · guardia ✅ · referto ✅ 11 voci · unione (sotto) · nessuna
+2026-12-12 01:30 · R06 · in lavoro FINITA · guardia ✅ · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 01:30 · R07 · in lavoro FINITA · guardia 🔴 · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 01:30 · R08 · in lavoro FINITA · guardia ✅ · referto ✅ 10 voci · unione (sotto) · nessuna
+2026-12-12 01:30 · R09 · in lavoro FINITA · guardia ✅ · referto ✅ 9 voci · unione (sotto) · nessuna
+2026-12-12 01:30 · R10 · in lavoro FINITA · guardia ✅ · referto ✅ 9 voci · unione (sotto) · nessuna
+2026-12-12 01:30 · R11 · in lavoro FINITA · guardia ✅ · referto ✅ 14 voci · unione (sotto) · nessuna
+2026-12-12 01:30 · K08 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-12 01:30 · K09 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-12 01:30 · K10 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-12 01:30 · onda 1 · prova-unione ✅
+2026-12-12 01:32 · regia dodicesimo (riserva, regia tredicesimo ferma sul permesso del sito) · 11 riparatori FINITI, referti ✅, prova-unione ✅ · assegnati: R01 R04 → K09, R05 R09 → K10, ricollaudo G01 → K11, ricollaudo R02-003/004 → K08 · riserva 2 alle 02:00 (trig_01Gk3eT6QqYDn7nt78LfCV3L)
+2026-12-12 01:38 · K11 · ricollaudo G01-001: rompe_altro di nuovo (commit 30f1eab): tre rotture chiuse, ma la regola dello slot ora fa cadere frasi lecite nel piano e nella bozza · secondo giro fallito: la voce resta aperta, fermata legale a Nicola con i gravi
+2026-12-12 01:39 · K08 · ricollaudo R02 (b251711): R02-003 parziale, rompe_altro chiuso; R02-004 regge · R02 3 reggono, 5 parziali · K08 finito: R02, R10, R11 pronti per l'unione
+2026-12-12 01:40 · K10 · R05 e R09 collaudati (78f77d5), valida-collaudo ✅ · R05 6 reggono, 1 parziale · R09 6 reggono, 1 parziale, R09-007 rompe_altro (apply.sh crea un superutente postgres con accesso senza password) · giro di correzione a D09
+2026-12-12 01:46 · K09 · R01 e R04 collaudati (179914f), valida-collaudo ✅ · R01 8 reggono, 1 parziale, R01-003 rompe_altro (role=img su mappa interattiva) · R04 13 reggono, 2 parziali · giro di correzione a D01 · R09-007: scelta la strada B (LOGIN + avviso su stderr) perché NOLOGIN dà un rosso falso sulla prova r05 del lucchetto
+2026-12-12 02:03 · D01 giro di correzione finito (punta 6d4cfce0, testa 8fed1ac7): R01-003 e R01-002 riparate, ricollaudo chiesto a K09 · regia tredicesimo sbloccata, mano passata
+2026-12-12 02:09 · regia quattordicesimo (session_015BmpnZZgGEWf8NHAf54rr8) aperta · K10 non aveva ricevuto il ricollaudo di R09-007: chiesto alle 02:09 · catena propria trig_01TKnVLZ4NejXoe2WbadX2yb (02:38) · AD avvisato, tredicesimo archiviabile
+2026-12-12 02:16 · K10 · ricollaudo R09-007: regge (d240b3c, punta D09 e366df30), valida-collaudo ✅ · collaudi chiusi · unione chiesta alla regia dodicesimo con revert G01-001, R03-011, R03-012, R03-015, R11-004
+2026-12-12 02:34 · unione onda 3 fatta dalla regia dodicesimo (sito bf9af882, base 1ec81c9b, revert R03-011/012/015 e R11-004, verify 19647 verdi, harness 172/172) · applica a vuoto: 82 si chiudono, 6 già riparate, 38 aperte, 78 nati · C03 aperto (session_015BmpnYN9CaiXA2QFmCkhPb)
+2026-12-12 02:38 · giro di sorveglianza · quota allowed senza extra · C03 al lavoro (4 sotto-controlli su 6 rientrati, nessuna voce rossa finora, prove del sito in corso) · prossimo giro 03:09 (trig_017KXxrNnZAVvZEExy9iCJz8)
+2026-12-12 02:52 · C03 · 0 voci rosse, verify verde, SQL 302 migrazioni e 172 controlli verdi, R09-007 regge in CI (initdb in ci.yml) · 7 nati (1 grave: mail persa uguale non avvisa più; 6 minori) · 220 file guardati su 236 · applica a vuoto: 82 si chiudono, 6 già riparate, 38 aperte, 85 nati · onda chiusa, catena fermata

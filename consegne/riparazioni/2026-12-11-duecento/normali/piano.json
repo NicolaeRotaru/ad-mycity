@@ -1783,6 +1783,601 @@
     "stati-ui|se il campo «disponibilità» resta vuoto, il prodotto si pubblica con 0 pezzi e in vetrina è «esaurito», senza nessun avviso"
    ],
    "regia": []
+  },
+  {
+   "onda": 2,
+   "base": "6fee797022bca92fb77e5642afdc0ebcdf23d6f4",
+   "creata": "2026-12-11 16:59",
+   "per_sessione": 16,
+   "candidate": [
+    "api-backend|con un esito skipped senza incoda (niente tentato: email non transazionale o fuori dal sito vero) segnalacodaselapostaespenta scrive lo stesso incoda:true, e la…",
+    "deploy-sre|un commento dice che il giro degli allarmi corre ogni 15 minuti, ma corre ogni 5",
+    "deploy-sre|il commento di sendemail dice di sorvegliare una frase che sul sito vero non esce più",
+    "frontend-ux|un doppione fra due schede in attesa insieme non si vede nella card di nicola; lo vede solo il secondo «approva» (aperto)",
+    "frontend-ux|su un alimento vecchio senza allergeni, la scheda della chat spegne applica su proposte che il server accetterebbe, e tace su una che il server poi rifiuta",
+    "microcopy|avviso al negozio: un vietato scritto nel nome e nella descrizione compare due volte; con un vietato l'avviso apre con «per metterla in vetrina manca…»; per un falso allarme del cibo non dice di cambiare categoria (aperto)",
+    "microcopy|in modalità demo il modulo prodotto dice «pubblica prodotto» e «come la vede il cliente», ma i clienti non vedono niente",
+    "qa-flussi|gli allarmi del fattorino fermo in consegna e della merce pronta senza fattorino tengono i posti ai casi più vecchi",
+    "qa-flussi|l'allarme sul fattorino che non ritira conta da quando l'ordine è pronto, non da quando lui l'ha preso",
+    "qa-flussi|rimettere «in vendita» un prodotto esaurito sulla sola categoria «alimentari»: il modulo dice «sottocategoria (opzionale)», poi il server rifiuta",
+    "stati-ui|dopo «rimetti visibile» la segnalazione resta «accolta», e il bottone parte senza conferma pur avvisando l'autore",
+    "stati-ui|la pagina dell'agente continua a chiedere lo stato dell'analisi ogni 3 secondi anche dopo che si è usciti dalla pagina",
+    "stati-ui|il nuovo prodotto si scrive dal browser dritto nel database: i controlli del server (bozza se mancano foto o descrizione) non si applicano",
+    "stati-ui|se il campo «disponibilità» resta vuoto, il prodotto si pubblica con 0 pezzi e in vetrina è «esaurito», senza nessun avviso",
+    "qa-flussi|la prova del rilascio che non ha provato niente pretende «da solo» senza guardare vercel.json, e diventa rossa il giorno che si spegne il rilascio automatico",
+    "qa-flussi|la prova del carrello «il conto solo sulle righe ordinabili» è instabile quando la macchina è carica: aspetta 12 giri del ciclo degli eventi (aperto)",
+    "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+    "qa-flussi|i tipi di react nelle prove sono ancora alla 18 mentre il sito gira col 19",
+    "qa-flussi|la prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma in (...)",
+    "flussi-conversione|una vetrina con un blocco non valido si riapre senza quel blocco, e il primo «salva» lo cancella senza dirlo",
+    "qa-flussi|una prova sql sul salvataggio dei prodotti è rossa su un database appena ricostruito",
+    "qa-flussi|la prova del doppio clic sulle storie diventa rossa quando la macchina è carica, perché aspetta trenta millesimi di secondo invece di aspettare la pagina",
+    "stati-ui|il blocco scartato dalla lettura tollerante non viene detto al negoziante e il primo «salva sito» lo cancella",
+    "deploy-sre|il lavoro del rilascio finisce rosso a ogni unione su main anche quando è spento apposta: un rosso fisso insegna a non guardarlo",
+    "deploy-sre|il controllo della deriva (e la sentinella notturna deriva-migrazioni-produzione.yml:122) dice di applicare le migrazioni mancanti dal sql editor, dalla cli o con…",
+    "qa-flussi|tre file di prove passano solo se i casi girano nell'ordine in cui sono scritti",
+    "api-backend|il caricamento da file accetta nomi e descrizioni più lunghi di quelli che il database tiene, e allora rifiuta il file intero senza dire quale riga",
+    "frontend-ux|con «chiuso fino al…» la scheda orari elenca un giorno alla volta",
+    "api-backend|se n8n è giù per un momento, la pagina dell'agente smette di seguire la scheda come se non esistesse",
+    "api-backend|se la lettura delle categorie cade, la lettura di più prodotti da foto le lascia tutte vuote senza lasciare traccia",
+    "api-backend|«riattiva» rimette in servizio un fattorino in scooter senza polizza, mentre con la polizza scaduta lo ferma",
+    "api-backend|il controllo «sembra un alimento» perde ancora parte del cibo: «x alla y» (11 su 12), «barrette proteiche cioccolato», «pastiera»; 20 alimenti su 80 non riconosciuti (aperto)",
+    "api-backend|un consiglio d'uso con dentro «ripieni», «fatti», «contiene» o «ingredienti» fa scattare un allergene falso: ricotta «ideale per ripieni di tortelli» → glutine (aperto)",
+    "architettura|commenti superati che descrivono la vetrina come «abbonamento o segno»",
+    "qa-flussi|lo stesso negozio scritto con «interno 3» o «1° piano» dopo il civico viene rifiutato come se fosse un altro negozio con lo stesso nome",
+    "qa-flussi|due prove diventano rosse quando il computer è carico, perché sforano il tempo massimo, e da sole passano",
+    "architettura|il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+    "architettura|il campo «canali e tono» scritto dall'ad non è confrontato col listino",
+    "architettura|il nome del locale si toglie anche dentro altre parole nel piano dell'ad",
+    "architettura|il piano dell'ad toglie in silenzio frasi lecite come «rispondiamo ai commenti su instagram ogni giorno» da «canali e tono»",
+    "architettura|i voti detti senza stelle né conteggio passano ancora il controllo comune delle frasi",
+    "architettura|un obiettivo del piano come «raccogliere 30 recensioni entro marzo» viene scartato dal controllo comune delle frasi",
+    "architettura|il nome del locale si toglie anche dentro altre parole nella bozza del sito dell'ad",
+    "deploy-sre|lo script del rilascio registra la migrazione per ultima: un intoppo la lascia fatta ma non segnata, e due lanci insieme la applicano due volte",
+    "api-backend|la decisione sulla segnalazione e lo stato vero della recensione possono dire due cose diverse",
+    "api-backend|se la lettura dei servizi cade su un blocco di prodotti, quei servizi compaiono nelle griglie come prodotti da mettere nel carrello",
+    "api-backend|le fasce di prodotti spariscono in silenzio quando la lettura dal database non riesce",
+    "deploy-sre|il freno che limita gli aiutanti delle sessioni di riparazione si spegne in silenzio se la sessione non sta proprio accanto alla cartella dell'ad"
+   ],
+   "sessioni": {
+    "R11": {
+     "tema": "api-backend",
+     "voci": [
+      {
+       "id": "R11-001",
+       "chiave": "api-backend|la decisione sulla segnalazione e lo stato vero della recensione possono dire due cose diverse",
+       "gravita": "minore",
+       "titolo": "La decisione sulla segnalazione e lo stato vero della recensione possono dire due cose diverse",
+       "file": [
+        "app/admin/segnalazioni/page.tsx",
+        "app/api/admin/segnalazioni/accogli/route.ts"
+       ]
+      },
+      {
+       "id": "R11-002",
+       "chiave": "api-backend|se n8n è giù per un momento, la pagina dell'agente smette di seguire la scheda come se non esistesse",
+       "gravita": "minore",
+       "titolo": "Se n8n è giù per un momento, la pagina dell'agente smette di seguire la scheda come se non esistesse",
+       "file": [
+        "app/api/agente/stato/route.ts",
+        "app/api/agente/aggiungi/route.ts",
+        "app/agente/page.tsx"
+       ]
+      },
+      {
+       "id": "R11-003",
+       "chiave": "api-backend|se la lettura delle categorie cade, la lettura di più prodotti da foto le lascia tutte vuote senza lasciare traccia",
+       "gravita": "minore",
+       "titolo": "Se la lettura delle categorie cade, la lettura di più prodotti da foto le lascia tutte vuote senza lasciare traccia",
+       "file": [
+        "app/api/vision/extract-products/route.ts"
+       ]
+      },
+      {
+       "id": "R11-004",
+       "chiave": "api-backend|«riattiva» rimette in servizio un fattorino in scooter senza polizza, mentre con la polizza scaduta lo ferma",
+       "gravita": "minore",
+       "titolo": "«Riattiva» rimette in servizio un fattorino in scooter senza polizza, mentre con la polizza scaduta lo ferma",
+       "file": [
+        "lib/admin/regole-approvazione.ts"
+       ]
+      },
+      {
+       "id": "R11-005",
+       "chiave": "api-backend|il controllo «sembra un alimento» perde ancora parte del cibo: «x alla y» (11 su 12), «barrette proteiche cioccolato», «pastiera»; 20 alimenti su 80 non riconosciuti (aperto)",
+       "gravita": "minore",
+       "titolo": "Il controllo «sembra un alimento» perde ancora parte del cibo: «X alla Y» (11 su 12), «Barrette proteiche cioccolato», «Pastiera»; 20 alimenti su 80 non riconosciuti (aperto)",
+       "file": [
+        "lib/products/controllo-della-scheda.ts"
+       ]
+      },
+      {
+       "id": "R11-006",
+       "chiave": "api-backend|un consiglio d'uso con dentro «ripieni», «fatti», «contiene» o «ingredienti» fa scattare un allergene falso: ricotta «ideale per ripieni di tortelli» → glutine (aperto)",
+       "gravita": "minore",
+       "titolo": "Un consiglio d'uso con dentro «ripieni», «fatti», «contiene» o «ingredienti» fa scattare un allergene falso: ricotta «ideale per ripieni di tortelli» → glutine (aperto)",
+       "file": [
+        "lib/products/controllo-della-scheda.ts"
+       ]
+      },
+      {
+       "id": "R11-007",
+       "chiave": "api-backend|il caricamento da file accetta nomi e descrizioni più lunghi di quelli che il database tiene, e allora rifiuta il file intero senza dire quale riga",
+       "gravita": "minore",
+       "titolo": "Il caricamento da file accetta nomi e descrizioni più lunghi di quelli che il database tiene, e allora rifiuta il file intero senza dire quale riga",
+       "file": [
+        "lib/products/righe-dal-file.ts",
+        "app/api/seller/products/import/route.ts",
+        "lib/products/schema.ts",
+        "lib/products/prontoPerLaVendita.ts"
+       ]
+      },
+      {
+       "id": "R11-008",
+       "chiave": "api-backend|se la lettura dei servizi cade su un blocco di prodotti, quei servizi compaiono nelle griglie come prodotti da mettere nel carrello",
+       "gravita": "minore",
+       "titolo": "Se la lettura dei servizi cade su un blocco di prodotti, quei servizi compaiono nelle griglie come prodotti da mettere nel carrello",
+       "file": [
+        "lib/products/servizio.ts"
+       ]
+      },
+      {
+       "id": "R11-009",
+       "chiave": "api-backend|le fasce di prodotti spariscono in silenzio quando la lettura dal database non riesce",
+       "gravita": "minore",
+       "titolo": "Le fasce di prodotti spariscono in silenzio quando la lettura dal database non riesce",
+       "file": [
+        "lib/queries/fasce-prodotti.ts"
+       ]
+      },
+      {
+       "id": "R11-010",
+       "chiave": "api-backend|con un esito skipped senza incoda (niente tentato: email non transazionale o fuori dal sito vero) segnalacodaselapostaespenta scrive lo stesso incoda:true, e la…",
+       "gravita": "minore",
+       "titolo": "Con un esito skipped senza inCoda (niente tentato: email non transazionale o fuori dal sito vero) segnaLaCodaSeLaPostaESpenta scrive lo stesso inCoda:true, e la…",
+       "file": [
+        "lib/stripe/webhook/posta-non-partita.ts",
+        "lib/email/client.ts"
+       ]
+      },
+      {
+       "id": "R11-011",
+       "chiave": "deploy-sre|il commento di sendemail dice di sorvegliare una frase che sul sito vero non esce più",
+       "gravita": "minore",
+       "titolo": "Il commento di sendEmail dice di sorvegliare una frase che sul sito vero non esce più",
+       "file": [
+        "lib/email/client.ts"
+       ]
+      },
+      {
+       "id": "R11-012",
+       "chiave": "frontend-ux|su un alimento vecchio senza allergeni, la scheda della chat spegne applica su proposte che il server accetterebbe, e tace su una che il server poi rifiuta",
+       "gravita": "minore",
+       "titolo": "Su un alimento vecchio senza allergeni, la scheda della chat spegne Applica su proposte che il server accetterebbe, e tace su una che il server poi rifiuta",
+       "file": [
+        "lib/products/prontoPerLaVendita.ts",
+        "lib/products/aiPatch.ts",
+        "components/SupportProductAssistant.tsx"
+       ]
+      },
+      {
+       "id": "R11-013",
+       "chiave": "qa-flussi|una prova sql sul salvataggio dei prodotti è rossa su un database appena ricostruito",
+       "gravita": "minore",
+       "titolo": "una prova SQL sul salvataggio dei prodotti è rossa su un database appena ricostruito",
+       "file": [
+        "tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql"
+       ]
+      },
+      {
+       "id": "R11-014",
+       "chiave": "qa-flussi|la prova del carrello «il conto solo sulle righe ordinabili» è instabile quando la macchina è carica: aspetta 12 giri del ciclo degli eventi (aperto)",
+       "gravita": "minore",
+       "titolo": "La prova del carrello «il conto solo sulle righe ordinabili» è instabile quando la macchina è carica: aspetta 12 giri del ciclo degli eventi (aperto)",
+       "file": [
+        "tests/unit/onda3-r18-006-il-conto-solo-sulle-righe-ordinabili.test.ts"
+       ]
+      },
+      {
+       "id": "R11-015",
+       "chiave": "qa-flussi|due prove diventano rosse quando il computer è carico, perché sforano il tempo massimo, e da sole passano",
+       "gravita": "minore",
+       "titolo": "Due prove diventano rosse quando il computer è carico, perché sforano il tempo massimo, e da sole passano",
+       "file": [
+        "tests/unit/il-rilascio-non-riallinea-da-solo-un-database-rimasto-indietro.test.ts",
+        "tests/unit/le-chiavi-della-cache-si-usano-tutte.test.ts",
+        "vitest.config.ts"
+       ]
+      },
+      {
+       "id": "R11-016",
+       "chiave": "stati-ui|dopo «rimetti visibile» la segnalazione resta «accolta», e il bottone parte senza conferma pur avvisando l'autore",
+       "gravita": "minore",
+       "titolo": "Dopo «Rimetti visibile» la segnalazione resta «Accolta», e il bottone parte senza conferma pur avvisando l'autore",
+       "file": [
+        "app/admin/segnalazioni/page.tsx",
+        "app/api/admin/segnalazioni/accogli/route.ts"
+       ]
+      }
+     ],
+     "file": [
+      "app/admin/segnalazioni/page.tsx",
+      "app/agente/page.tsx",
+      "app/api/admin/segnalazioni/accogli/route.ts",
+      "app/api/agente/aggiungi/route.ts",
+      "app/api/agente/stato/route.ts",
+      "app/api/seller/products/import/route.ts",
+      "app/api/vision/extract-products/route.ts",
+      "components/SupportProductAssistant.tsx",
+      "lib/admin/regole-approvazione.ts",
+      "lib/email/client.ts",
+      "lib/products/aiPatch.ts",
+      "lib/products/controllo-della-scheda.ts",
+      "lib/products/prontoPerLaVendita.ts",
+      "lib/products/righe-dal-file.ts",
+      "lib/products/schema.ts",
+      "lib/products/servizio.ts",
+      "lib/queries/fasce-prodotti.ts",
+      "lib/stripe/webhook/posta-non-partita.ts",
+      "vitest.config.ts"
+     ],
+     "migrazioni": [
+      1100,
+      1109
+     ]
+    },
+    "R12": {
+     "tema": "architettura",
+     "voci": [
+      {
+       "id": "R12-001",
+       "chiave": "architettura|il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+       "gravita": "minore",
+       "titolo": "Il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+       "file": [
+        "lib/agenzia/analisi-dell-ordine-ad.ts"
+       ]
+      },
+      {
+       "id": "R12-002",
+       "chiave": "architettura|il campo «canali e tono» scritto dall'ad non è confrontato col listino",
+       "gravita": "minore",
+       "titolo": "Il campo «Canali e tono» scritto dall'AD non è confrontato col listino",
+       "file": [
+        "lib/agenzia/piano-completo-ad.ts"
+       ]
+      },
+      {
+       "id": "R12-003",
+       "chiave": "architettura|il nome del locale si toglie anche dentro altre parole nel piano dell'ad",
+       "gravita": "minore",
+       "titolo": "Il nome del locale si toglie anche dentro altre parole nel piano dell'AD",
+       "file": [
+        "lib/agenzia/piano-completo-ad.ts"
+       ]
+      },
+      {
+       "id": "R12-004",
+       "chiave": "architettura|il piano dell'ad toglie in silenzio frasi lecite come «rispondiamo ai commenti su instagram ogni giorno» da «canali e tono»",
+       "gravita": "minore",
+       "titolo": "Il piano dell'AD toglie in silenzio frasi lecite come «rispondiamo ai commenti su Instagram ogni giorno» da «canali e tono»",
+       "file": [
+        "lib/agenzia/piano-completo-ad.ts"
+       ]
+      },
+      {
+       "id": "R12-005",
+       "chiave": "architettura|i voti detti senza stelle né conteggio passano ancora il controllo comune delle frasi",
+       "gravita": "minore",
+       "titolo": "I voti detti senza stelle né conteggio passano ancora il controllo comune delle frasi",
+       "file": [
+        "lib/agenzia/rapporto.ts"
+       ]
+      },
+      {
+       "id": "R12-006",
+       "chiave": "architettura|un obiettivo del piano come «raccogliere 30 recensioni entro marzo» viene scartato dal controllo comune delle frasi",
+       "gravita": "minore",
+       "titolo": "Un obiettivo del piano come «Raccogliere 30 recensioni entro marzo» viene scartato dal controllo comune delle frasi",
+       "file": [
+        "lib/agenzia/rapporto.ts"
+       ]
+      },
+      {
+       "id": "R12-007",
+       "chiave": "architettura|il nome del locale si toglie anche dentro altre parole nella bozza del sito dell'ad",
+       "gravita": "minore",
+       "titolo": "Il nome del locale si toglie anche dentro altre parole nella bozza del sito dell'AD",
+       "file": [
+        "lib/agenzia/sito-dell-ordine-ad.ts"
+       ]
+      },
+      {
+       "id": "R12-008",
+       "chiave": "architettura|commenti superati che descrivono la vetrina come «abbonamento o segno»",
+       "gravita": "minore",
+       "titolo": "commenti superati che descrivono la vetrina come «abbonamento o segno»",
+       "file": [
+        "lib/agenzia/solo-mycity.ts"
+       ]
+      },
+      {
+       "id": "R12-009",
+       "chiave": "microcopy|in modalità demo il modulo prodotto dice «pubblica prodotto» e «come la vede il cliente», ma i clienti non vedono niente",
+       "gravita": "minore",
+       "titolo": "In modalità demo il modulo prodotto dice «Pubblica prodotto» e «come la vede il cliente», ma i clienti non vedono niente",
+       "file": [
+        "components/seller/ProductForm.tsx",
+        "app/seller/products/new/page.tsx"
+       ]
+      },
+      {
+       "id": "R12-010",
+       "chiave": "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+       "gravita": "minore",
+       "titolo": "Faccine nei titoli delle notifiche scritte dal codice del sito",
+       "file": [
+        "app/api/orders/[id]/cancel/route.ts",
+        "app/api/seller/orders/[id]/reject/route.ts",
+        "app/api/orders/cod/route.ts",
+        "lib/stripe/webhook/fascia-al-pagamento.ts",
+        "lib/stripe/webhook/ordini.ts",
+        "tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts",
+        "app/api/returns/create/route.ts"
+       ]
+      },
+      {
+       "id": "R12-011",
+       "chiave": "qa-flussi|rimettere «in vendita» un prodotto esaurito sulla sola categoria «alimentari»: il modulo dice «sottocategoria (opzionale)», poi il server rifiuta",
+       "gravita": "minore",
+       "titolo": "Rimettere «in vendita» un prodotto esaurito sulla sola categoria «Alimentari»: il modulo dice «sottocategoria (opzionale)», poi il server rifiuta",
+       "file": [
+        "components/seller/ProductForm.tsx",
+        "lib/products/salvataggio-tracciato.ts",
+        "lib/ordini/recesso-per-categoria.ts"
+       ]
+      },
+      {
+       "id": "R12-012",
+       "chiave": "qa-flussi|lo stesso negozio scritto con «interno 3» o «1° piano» dopo il civico viene rifiutato come se fosse un altro negozio con lo stesso nome",
+       "gravita": "minore",
+       "titolo": "Lo stesso negozio scritto con «interno 3» o «1° piano» dopo il civico viene rifiutato come se fosse un altro negozio con lo stesso nome",
+       "file": [
+        "lib/agenzia/indirizzo-certo.ts",
+        "lib/agenzia/nuova-attivita.ts"
+       ]
+      },
+      {
+       "id": "R12-013",
+       "chiave": "qa-flussi|tre file di prove passano solo se i casi girano nell'ordine in cui sono scritti",
+       "gravita": "minore",
+       "titolo": "Tre file di prove passano solo se i casi girano nell'ordine in cui sono scritti",
+       "file": [
+        "tests/unit/i-documenti-dell-iscrizione-a-meta-scadono.test.ts",
+        "tests/unit/il-copilot-dice-cosa-non-e-entrato.test.ts",
+        "tests/unit/i-nomi-si-leggono-anche-coi-profili-chiusi.test.ts"
+       ]
+      },
+      {
+       "id": "R12-014",
+       "chiave": "qa-flussi|la prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma in (...)",
+       "gravita": "minore",
+       "titolo": "La prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma IN (...)",
+       "file": [
+        "tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts",
+        "tests/unit/riparazione-r08-vincolo-stati.test.ts (nuovo, da far nascere con il nome di chi tiene la prova)"
+       ]
+      },
+      {
+       "id": "R12-015",
+       "chiave": "stati-ui|il nuovo prodotto si scrive dal browser dritto nel database: i controlli del server (bozza se mancano foto o descrizione) non si applicano",
+       "gravita": "minore",
+       "titolo": "Il nuovo prodotto si scrive dal browser dritto nel database: i controlli del server (bozza se mancano foto o descrizione) non si applicano",
+       "file": [
+        "app/seller/products/new/page.tsx"
+       ]
+      }
+     ],
+     "file": [
+      "app/api/orders/[id]/cancel/route.ts",
+      "app/api/orders/cod/route.ts",
+      "app/api/returns/create/route.ts",
+      "app/api/seller/orders/[id]/reject/route.ts",
+      "app/seller/products/new/page.tsx",
+      "components/seller/ProductForm.tsx",
+      "lib/agenzia/analisi-dell-ordine-ad.ts",
+      "lib/agenzia/indirizzo-certo.ts",
+      "lib/agenzia/nuova-attivita.ts",
+      "lib/agenzia/piano-completo-ad.ts",
+      "lib/agenzia/rapporto.ts",
+      "lib/agenzia/sito-dell-ordine-ad.ts",
+      "lib/agenzia/solo-mycity.ts",
+      "lib/ordini/recesso-per-categoria.ts",
+      "lib/products/salvataggio-tracciato.ts",
+      "lib/stripe/webhook/fascia-al-pagamento.ts",
+      "lib/stripe/webhook/ordini.ts"
+     ],
+     "migrazioni": [
+      1110,
+      1119
+     ]
+    },
+    "R13": {
+     "tema": "deploy-sre",
+     "voci": [
+      {
+       "id": "R13-001",
+       "chiave": "deploy-sre|il freno che limita gli aiutanti delle sessioni di riparazione si spegne in silenzio se la sessione non sta proprio accanto alla cartella dell'ad",
+       "gravita": "minore",
+       "titolo": "Il freno che limita gli aiutanti delle sessioni di riparazione si spegne in silenzio se la sessione non sta proprio accanto alla cartella dell'AD",
+       "file": [
+        ".claude/settings.json"
+       ]
+      },
+      {
+       "id": "R13-002",
+       "chiave": "deploy-sre|il lavoro del rilascio finisce rosso a ogni unione su main anche quando è spento apposta: un rosso fisso insegna a non guardarlo",
+       "gravita": "minore",
+       "titolo": "Il lavoro del rilascio finisce rosso a ogni unione su main anche quando è spento apposta: un rosso fisso insegna a non guardarlo",
+       "file": [
+        ".github/workflows/deploy-dopo-ci.yml",
+        "tests/unit/onda3-r01-002-rilascio-dietro-interruttore.test.ts",
+        "tests/unit/il-rilascio-pubblica-solo-l-ultimo-commit-di-main.test.ts",
+        "tests/unit/riparazione-r10-rilascio-spento-apposta.test.ts"
+       ]
+      },
+      {
+       "id": "R13-003",
+       "chiave": "deploy-sre|un commento dice che il giro degli allarmi corre ogni 15 minuti, ma corre ogni 5",
+       "gravita": "minore",
+       "titolo": "un commento dice che il giro degli allarmi corre ogni 15 minuti, ma corre ogni 5",
+       "file": [
+        "app/api/cron/operational-alerts/route.ts"
+       ]
+      },
+      {
+       "id": "R13-004",
+       "chiave": "deploy-sre|lo script del rilascio registra la migrazione per ultima: un intoppo la lascia fatta ma non segnata, e due lanci insieme la applicano due volte",
+       "gravita": "minore",
+       "titolo": "Lo script del rilascio registra la migrazione per ultima: un intoppo la lascia fatta ma non segnata, e due lanci insieme la applicano due volte",
+       "file": [
+        "scripts/applica-migrazioni-mancanti.sh"
+       ]
+      },
+      {
+       "id": "R13-005",
+       "chiave": "deploy-sre|il controllo della deriva (e la sentinella notturna deriva-migrazioni-produzione.yml:122) dice di applicare le migrazioni mancanti dal sql editor, dalla cli o con…",
+       "gravita": "minore",
+       "titolo": "Il controllo della deriva (e la sentinella notturna deriva-migrazioni-produzione.yml:122) dice di applicare le migrazioni mancanti dal SQL editor, dalla CLI o con…",
+       "file": [
+        "scripts/check-migration-drift.mjs",
+        ".github/workflows/deriva-migrazioni-produzione.yml"
+       ]
+      },
+      {
+       "id": "R13-006",
+       "chiave": "flussi-conversione|una vetrina con un blocco non valido si riapre senza quel blocco, e il primo «salva» lo cancella senza dirlo",
+       "gravita": "minore",
+       "titolo": "Una vetrina con un blocco non valido si riapre senza quel blocco, e il primo «Salva» lo cancella senza dirlo",
+       "file": [
+        "lib/store-site.ts",
+        "components/seller/site/SiteEditor.tsx"
+       ]
+      },
+      {
+       "id": "R13-007",
+       "chiave": "frontend-ux|un doppione fra due schede in attesa insieme non si vede nella card di nicola; lo vede solo il secondo «approva» (aperto)",
+       "gravita": "minore",
+       "titolo": "Un doppione fra due schede in attesa insieme non si vede nella card di Nicola; lo vede solo il secondo «Approva» (aperto)",
+       "file": [
+        "app/api/admin/schede-dalle-foto/route.ts"
+       ]
+      },
+      {
+       "id": "R13-008",
+       "chiave": "frontend-ux|con «chiuso fino al…» la scheda orari elenca un giorno alla volta",
+       "gravita": "minore",
+       "titolo": "con «chiuso fino al…» la scheda Orari elenca un giorno alla volta",
+       "file": [
+        "components/store-sections/HoursSection.tsx"
+       ]
+      },
+      {
+       "id": "R13-009",
+       "chiave": "microcopy|avviso al negozio: un vietato scritto nel nome e nella descrizione compare due volte; con un vietato l'avviso apre con «per metterla in vetrina manca…»; per un falso allarme del cibo non dice di cambiare categoria (aperto)",
+       "gravita": "minore",
+       "titolo": "Avviso al negozio: un vietato scritto nel nome e nella descrizione compare due volte; con un vietato l'avviso apre con «Per metterla in vetrina manca…»; per un falso allarme del cibo non dice di cambiare categoria (aperto)",
+       "file": [
+        "app/api/admin/schede-dalle-foto/route.ts"
+       ]
+      },
+      {
+       "id": "R13-010",
+       "chiave": "qa-flussi|gli allarmi del fattorino fermo in consegna e della merce pronta senza fattorino tengono i posti ai casi più vecchi",
+       "gravita": "minore",
+       "titolo": "Gli allarmi del fattorino fermo in consegna e della merce pronta senza fattorino tengono i posti ai casi più vecchi",
+       "file": [
+        "app/api/cron/operational-alerts/route.ts"
+       ]
+      },
+      {
+       "id": "R13-011",
+       "chiave": "qa-flussi|l'allarme sul fattorino che non ritira conta da quando l'ordine è pronto, non da quando lui l'ha preso",
+       "gravita": "minore",
+       "titolo": "L'allarme sul fattorino che non ritira conta da quando l'ordine è pronto, non da quando lui l'ha preso",
+       "file": [
+        "app/api/cron/operational-alerts/route.ts"
+       ]
+      },
+      {
+       "id": "R13-012",
+       "chiave": "qa-flussi|i tipi di react nelle prove sono ancora alla 18 mentre il sito gira col 19",
+       "gravita": "minore",
+       "titolo": "i tipi di React nelle prove sono ancora alla 18 mentre il sito gira col 19",
+       "file": [
+        "package.json",
+        "package-lock.json",
+        "components/account/CampanellaConTendina.tsx",
+        "lib/hooks/index.ts",
+        "tests/unit/entro-quando-accettare-si-rilegge-quando-il-telefono-si-riapre.test.tsx, tests/unit/le-pagine-ordini-del-negozio-leggono-gli-orari.test.tsx, tests/unit/minori-s05-consegne-admin.test.tsx, tests/unit/minori-s10-accessi-alternativi.test.tsx"
+       ]
+      },
+      {
+       "id": "R13-013",
+       "chiave": "qa-flussi|la prova del rilascio che non ha provato niente pretende «da solo» senza guardare vercel.json, e diventa rossa il giorno che si spegne il rilascio automatico",
+       "gravita": "minore",
+       "titolo": "la prova del rilascio che non ha provato niente pretende «da solo» senza guardare vercel.json, e diventa rossa il giorno che si spegne il rilascio automatico",
+       "file": [
+        "tests/unit/il-rilascio-che-non-ha-provato-niente-non-esce-verde.test.ts"
+       ]
+      },
+      {
+       "id": "R13-014",
+       "chiave": "qa-flussi|la prova del doppio clic sulle storie diventa rossa quando la macchina è carica, perché aspetta trenta millesimi di secondo invece di aspettare la pagina",
+       "gravita": "minore",
+       "titolo": "La prova del doppio clic sulle storie diventa rossa quando la macchina è carica, perché aspetta trenta millesimi di secondo invece di aspettare la pagina",
+       "file": [
+        "tests/unit/riparazione-r16-storie-doppio-clic.test.tsx"
+       ]
+      },
+      {
+       "id": "R13-015",
+       "chiave": "stati-ui|il blocco scartato dalla lettura tollerante non viene detto al negoziante e il primo «salva sito» lo cancella",
+       "gravita": "minore",
+       "titolo": "il blocco scartato dalla lettura tollerante non viene detto al negoziante e il primo «Salva sito» lo cancella",
+       "file": [
+        "lib/store-site.ts",
+        "components/seller/site/SiteEditor.tsx"
+       ]
+      }
+     ],
+     "file": [
+      ".claude/settings.json",
+      ".github/workflows/deploy-dopo-ci.yml",
+      ".github/workflows/deriva-migrazioni-produzione.yml",
+      "app/api/admin/schede-dalle-foto/route.ts",
+      "app/api/cron/operational-alerts/route.ts",
+      "components/account/CampanellaConTendina.tsx",
+      "components/seller/site/SiteEditor.tsx",
+      "components/store-sections/HoursSection.tsx",
+      "lib/hooks/index.ts",
+      "lib/store-site.ts",
+      "package-lock.json",
+      "package.json",
+      "scripts/applica-migrazioni-mancanti.sh",
+      "scripts/check-migration-drift.mjs"
+     ],
+     "migrazioni": [
+      1120,
+      1129
+     ]
+    }
+   },
+   "rimandate": [
+    "stati-ui|la pagina dell'agente continua a chiedere lo stato dell'analisi ogni 3 secondi anche dopo che si è usciti dalla pagina",
+    "stati-ui|se il campo «disponibilità» resta vuoto, il prodotto si pubblica con 0 pezzi e in vetrina è «esaurito», senza nessun avviso"
+   ],
+   "regia": []
   }
  ],
  "cucitura": [],

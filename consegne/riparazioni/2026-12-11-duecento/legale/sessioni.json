@@ -1,0 +1,28 @@
+{
+ "regista": "session_015BmpnXiajzWaDorpNyMkV4",
+ "sessioni": {
+  "G01": {
+   "id": "session_015BmpnXKYufGub7z4gFx6va",
+   "titolo": "G01",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-g01",
+   "onda": 3,
+   "partenza": "2fe60927d7ddab7af3195a7689093e20310cacb3",
+   "aperta": "2026-12-11 23:41",
+   "nota": "aperta senza ultracode: il prompt /effort ultracode non è più accettato da create_session; autorizzata dalla regia, collaudo in sessione separata"
+  }
+ },
+ "collaudatori": {
+  "K11": {
+   "id": "session_015BmpnYQjUkyQXAyLQX9PSc",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-k11",
+   "partenza": "8990cb9dca43bed9017494788250b6cfc772b669",
+   "riparatori": [
+    "G01"
+   ],
+   "titolo": "K11",
+   "aperta": "2026-12-12 00:51",
+   "verdetto": "9d3d5e115",
+   "nota": "G01-001 rompe_altro: slot di tempo leciti bloccati, tabaccherie senza piano, nome attaccato nella bozza; 2 gravi nuovi per Nicola (marchi che passano, sala intestata al marchio)"
+  }
+ }
+}

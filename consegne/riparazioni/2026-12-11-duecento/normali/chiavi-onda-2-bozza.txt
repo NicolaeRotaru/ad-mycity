@@ -1,0 +1,35 @@
+# onda 2 dei normali, voci in più delle 14 rimandate (bozza della regia quarto, 2026-12-11 13:50; si rifà dopo C01)
+# B serve_file_altrui con la modifica scritta (12) · C parziali con file altrui (2)
+# un solo tentativo fallito, a un riparatore diverso dall'integrazione unita, con le note del collaudo come prove (17)
+# fuori: secondo collaudo caduto (11), prove comuni e rimessa a mano in attesa di firma (8), migrazioni (3), scelte di Nicola (5), falla riservata (1)
+qa-flussi|la prova del rilascio che non ha provato niente pretende «da solo» senza guardare vercel.json, e diventa rossa il giorno che si spegne il rilascio automatico
+qa-flussi|la prova del carrello «il conto solo sulle righe ordinabili» è instabile quando la macchina è carica: aspetta 12 giri del ciclo degli eventi (aperto)
+qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito
+qa-flussi|i tipi di react nelle prove sono ancora alla 18 mentre il sito gira col 19
+qa-flussi|la prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma in (...)
+flussi-conversione|una vetrina con un blocco non valido si riapre senza quel blocco, e il primo «salva» lo cancella senza dirlo
+qa-flussi|una prova sql sul salvataggio dei prodotti è rossa su un database appena ricostruito
+qa-flussi|la prova del doppio clic sulle storie diventa rossa quando la macchina è carica, perché aspetta trenta millesimi di secondo invece di aspettare la pagina
+stati-ui|il blocco scartato dalla lettura tollerante non viene detto al negoziante e il primo «salva sito» lo cancella
+deploy-sre|il lavoro del rilascio finisce rosso a ogni unione su main anche quando è spento apposta: un rosso fisso insegna a non guardarlo
+deploy-sre|il controllo della deriva (e la sentinella notturna deriva-migrazioni-produzione.yml:122) dice di applicare le migrazioni mancanti dal sql editor, dalla cli o con…
+qa-flussi|tre file di prove passano solo se i casi girano nell'ordine in cui sono scritti
+api-backend|il caricamento da file accetta nomi e descrizioni più lunghi di quelli che il database tiene, e allora rifiuta il file intero senza dire quale riga
+frontend-ux|con «chiuso fino al…» la scheda orari elenca un giorno alla volta
+api-backend|se n8n è giù per un momento, la pagina dell'agente smette di seguire la scheda come se non esistesse
+api-backend|se la lettura delle categorie cade, la lettura di più prodotti da foto le lascia tutte vuote senza lasciare traccia
+api-backend|«riattiva» rimette in servizio un fattorino in scooter senza polizza, mentre con la polizza scaduta lo ferma
+api-backend|il controllo «sembra un alimento» perde ancora parte del cibo: «x alla y» (11 su 12), «barrette proteiche cioccolato», «pastiera»; 20 alimenti su 80 non riconosciuti (aperto)
+api-backend|un consiglio d'uso con dentro «ripieni», «fatti», «contiene» o «ingredienti» fa scattare un allergene falso: ricotta «ideale per ripieni di tortelli» → glutine (aperto)
+architettura|commenti superati che descrivono la vetrina come «abbonamento o segno»
+qa-flussi|lo stesso negozio scritto con «interno 3» o «1° piano» dopo il civico viene rifiutato come se fosse un altro negozio con lo stesso nome
+qa-flussi|due prove diventano rosse quando il computer è carico, perché sforano il tempo massimo, e da sole passano
+architettura|il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona
+architettura|il campo «canali e tono» scritto dall'ad non è confrontato col listino
+architettura|il nome del locale si toglie anche dentro altre parole nel piano dell'ad
+architettura|il piano dell'ad toglie in silenzio frasi lecite come «rispondiamo ai commenti su instagram ogni giorno» da «canali e tono»
+architettura|i voti detti senza stelle né conteggio passano ancora il controllo comune delle frasi
+architettura|un obiettivo del piano come «raccogliere 30 recensioni entro marzo» viene scartato dal controllo comune delle frasi
+architettura|il nome del locale si toglie anche dentro altre parole nella bozza del sito dell'ad
+deploy-sre|lo script del rilascio registra la migrazione per ultima: un intoppo la lascia fatta ma non segnata, e due lanci insieme la applicano due volte
+api-backend|la decisione sulla segnalazione e lo stato vero della recensione possono dire due cose diverse

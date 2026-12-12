@@ -1,0 +1,480 @@
+{
+  "collaudatore": "K08",
+  "riparatori": [
+    "R02",
+    "R10",
+    "R11"
+  ],
+  "aggiornato": "2026-12-12 01:50",
+  "finita": true,
+  "voci": [
+    {
+      "id": "R02-001",
+      "chiave": "ai-endpoints|nella chat assistenza un motivo lungo (prezzo fuori banda più sottocategoria che non c'è) diventa «qualcosa non ha funzionato. riprova fra un momento.»",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R02 checkout --quiet --detach a31514d670878c7636f755762f508a9bf889920f && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 1ec81c9b760d8339d682024c0f575489200afeba --file app/api/ai/catalog-apply/route.ts,lib/products/aiPatch.ts --prove tests/unit/riparazione-r02-motivi-lunghi-chat.test.ts --json"
+      },
+      "nota": "Resta la strada dichiarata: un solo motivo del filtro dei prodotti vietati, senza altri rifiuti, non passa da unaFrase (app/api/ai/catalog-apply/route.ts:181). Il resto regge: unaFrase sensata con uno, due motivi e primo troppo lungo, prova dal vero friendlyError, nessun altro chiamante rotto. Rimessa anche sul solo giro a31514d (base a31514d^): uscita 0."
+    },
+    {
+      "id": "R02-003",
+      "chiave": "ai-endpoints|su un prodotto senza categoria, una sottocategoria sbagliata proposta dalla chat o dal lotto scrive la sola radice e dice «modifiche salvate», senza l'avviso che il modulo invece mostra",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R02 checkout --quiet --detach ec2ee8cd5e7bc42c813c9635f5bc574ab8267023 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base cb9eff69993108628405983ec9471c1efd0fb44f --file lib/products/aiPatch.ts,app/api/ai/catalog-apply/route.ts --prove tests/unit/riparazione-r02-sottocategoria-senza-categoria.test.ts --json"
+      },
+      "nota": "Ricollaudo del giro ec2ee8cd (punta c16bec5, testa 95b8eba). Il rompe_altro del primo collaudo è chiuso: con le funzioni vere (Casa più «Giardinaggio», radice Alimentari più «Formaggi») la frase «scegli tu … nel campo Categoria» non arriva più in nonEntrano dell'anteprima admin, e il piano dell'AD ha una sola riga, la sua (lib/ad/richieste-dei-negozi-server.ts:180). La chat la dice ancora. Il campo nuovo è ignorato dagli altri chiamanti (catalog-apply-bulk:182, catalog-batch/apply:290 e :382, schede-dalle-foto). Resta parziale come dichiarato: bulk e lotto senza avviso. Rimessa uscita 0 sulla voce intera (base 6196c87d^) e sul solo giro (base ec2ee8cd^). Strada già alla base, non regressione: se il prodotto ha già una categoria, il motivo di aiPatch.ts:589 («Scegli tu la sottocategoria») arriva ancora al piano dell'AD e all'anteprima admin (difetto nuovo)."
+    },
+    {
+      "id": "R02-004",
+      "chiave": "api-backend|nella chat assistenza la scheda da approvare mostra un prezzo nuovo che il server poi rifiuta, senza avvisare prima",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R02 checkout --quiet --detach 95b8eba4b50100f37018123794d86854fe670378 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 6196c87d9b73d32e88c379139359b8c2d5cc0640 --file lib/products/prontoPerLaVendita.ts --prove tests/unit/riparazione-r02-scheda-prezzo-fuori-banda.test.ts --json"
+      },
+      "nota": "Ricollaudo del giro 95b8eba. Scheda e server confrontati su 200 combinazioni (25 prezzi proposti, tra cui 0, -0, -0,01, -5, NaN, ±Infinity, 1e-9, bordi 7 e 13 ±1e-9, 10,005, 1e300, la stringa \"12\", per 8 prezzi attuali, tra cui null, 0, -1, '10'): decidono sempre uguale. Rimessa uscita 0 sulla voce intera (base 6a80092a^) e sul solo giro (base 95b8eba^). Difetti nuovi minori accanto: un prezzo tra 0 e 0,005 su un prodotto senza prezzo finisce a 0,00 (scheda e server d'accordo, ma il prezzo diventa zero); il prezzo letto dalla scheda può essere più vecchio di quello del database."
+    },
+    {
+      "id": "R02-005",
+      "chiave": "architettura|le regole nuove che confrontano gli attributi «come fa il database» non hanno nessuna prova: tolte quattro righe una alla volta, le 243 prove restano verdi",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 2,
+        "comando": "git -C ../wt-R02 checkout --quiet --detach f40a63c4d330ad349ea22b2afa90ca79f7857740 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 6a80092a4dd309aa8051f4fc44d95f0121774c77 --file tests/unit/riparazione-r02-attributi-come-il-database.test.ts --prove tests/unit/riparazione-r02-attributi-come-il-database.test.ts --json"
+      },
+      "nota": "Voce fatta solo di prove: prova-rimessa esce 2 («un file non può essere insieme correzione e prova»), nessun codice da togliere. Resta parziale come dichiarato, finché rimessa_a_mano non è firmata."
+    },
+    {
+      "id": "R02-002",
+      "chiave": "ai-endpoints|il riassunto delle recensioni con l'intelligenza artificiale, se il modello risponde vuoto, dà al negozio un riassunto vuoto come se fosse riuscito",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R02 checkout --quiet --detach 81570b924debb8b58949ad95d9cb1c61dc7d48b5 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base f40a63c4d330ad349ea22b2afa90ca79f7857740 --file app/api/ai/reviews-summary/route.ts --prove tests/unit/riparazione-r02-riassunto-vuoto-del-modello.test.ts --json"
+      },
+      "nota": "Provati testo di soli spazi, elenchi di stringhe vuote, toolInput null, testo vuoto con elenco pieno: 502 nei vuoti, 200 negli altri. La rotta non ha chiamanti nell'interfaccia. Nota cosmetica: con elenchi pieni summary non è trim (route.ts:168)."
+    },
+    {
+      "id": "R02-006",
+      "chiave": "privacy-legale|nelle griglie il prezzo al chilo non compare mai",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R02 checkout --quiet --detach e3197972f06098806f0ec306a3051e00001e8aab && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 81570b924debb8b58949ad95d9cb1c61dc7d48b5 --file components/ProductCard.tsx --prove tests/unit/riparazione-r02-prezzo-al-chilo-griglia.test.tsx --json"
+      },
+      "nota": "Nessuno dei 6 chiamanti passa unit, attributes o categorySlug: la modifica è spenta in produzione e non rompe niente; il cosa_resta (nessuna griglia mostra la riga, manca la guardia hasVariants a ProductCard.tsx:87) è onesto."
+    },
+    {
+      "id": "R02-007",
+      "chiave": "qa-flussi|la riga che fa entrare gratis i negozi «solo mycity» segnati prima della migrazione nuova non ha nessuna prova: togliendola restano verdi 371 prove",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 2,
+        "comando": "git -C ../wt-R02 checkout --quiet --detach 543fac90f02731ef492e41c60bd70154d5dbbbfc && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base e3197972f06098806f0ec306a3051e00001e8aab --file tests/unit/riparazione-r02-solo-mycity-segnati-prima.test.ts --prove tests/unit/riparazione-r02-solo-mycity-segnati-prima.test.ts --json"
+      },
+      "nota": "Voce fatta solo di prove: prova-rimessa esce 2 («un file non può essere insieme correzione e prova»). Resta parziale come dichiarato."
+    },
+    {
+      "id": "R02-010",
+      "chiave": "stati-ui|se la lettura delle preferenze fallisce, le impostazioni mostrano notifiche accese che nel database potrebbero essere spente",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R02 checkout --quiet --detach 93143e0bb740c9cfa82f36b1d70f2ef86496b887 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base e12b8600b33070e37801d742e47340498354bce5 --file app/profile/settings/page.tsx --prove tests/unit/riparazione-r02-impostazioni-preferenze-non-lette.test.tsx --json"
+      },
+      "nota": "La pagina resta in caricamento finché la lettura non finisce (page.tsx:543); errore ed eccezione portano all'avviso e i 5 interruttori sono nascosti, Email marketing compreso. Limiti minori: la guardia dentro updatePref non ha una prova sua; un profilo senza riga (PGRST116) mostra per sempre «ricarica fra qualche minuto» (page.tsx:237)."
+    },
+    {
+      "id": "R10-001",
+      "chiave": "flussi-conversione|nel modulo del venditore l’abbonamento parte già su «nessuno»: basta toccare «sì, su mycity» per mandare al titolare un link «solo mycity» che dal link non può cambiare",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R10 checkout --quiet --detach 44de3d296fb6fe4bca04f3581ed82eae55d73d0f && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R10 --base b736a6f663634002d22f3f703fca7d549a2bd299 --file components/agenti/AggiungiAttivita.tsx --prove tests/unit/riparazione-r10-abbonamento-non-preselezionato.test.tsx,tests/unit/agenti/aggiungi-attivita-pulsante.test.tsx --json"
+      },
+      "rimessa_prova_comune": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R10 checkout --quiet --detach 8965f19593ec87fe884eef2e8d561e99970f0b36 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R10 --base b736a6f663634002d22f3f703fca7d549a2bd299 --file components/agenti/AggiungiAttivita.tsx --prove tests/unit/agenti/aggiungi-attivita-pulsante.test.tsx --json"
+      },
+      "nota": "fasciaScelta parte false e «Sì, aggiungi» resta spento finché non si tocca un radio (AggiungiAttivita.tsx:80); un solo chiamante (app/agente/page.tsx:209). Prova comune adattata aggiungi-attivita-pulsante: non più debole (expect 57→57, test 9→9, l'asserzione ['nessuno']→[] è sempre un confronto esatto) e torna rossa da sola togliendo la correzione: rimessa a 8965f195 con la sola prova comune, uscita 0."
+    },
+    {
+      "id": "R10-002",
+      "chiave": "flussi-conversione|il riordino conta i prezzi cambiati con math.abs(adesso - a.prezzostorico) >= 0.01: da 1,12 a 1,13 € il toast «un prezzo è cambiato dall'ultima volta» non esce,…",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R10 checkout --quiet --detach 3a635f31e3e82816f618dc0970257caf72a5c755 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R10 --base 1ec81c9b760d8339d682024c0f575489200afeba --file lib/riordino.ts --prove tests/unit/riparazione-r10-riordino-centesimo.test.ts --json"
+      },
+      "nota": "Confronto in centesimi interi (lib/riordino.ts:277-278) uguale a prezzoCambiato (lib/ordini/prezzo-cambiato.ts:13) su 1,12→1,13, 0.1+0.2 contro 0.3, 1,035, NaN, Infinity; i 3 chiamanti di riordina passano da qui. Appunto: la regola è copiata invece di importata."
+    },
+    {
+      "id": "R10-005",
+      "chiave": "pagamenti-stripe|col pagamento online acceso, la pagina dell'agente direbbe che lo sblocco è fallito",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R10 checkout --quiet --detach 3b9f9997625add076ed286ac1fcc1d525d8b4a8c && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R10 --base 8965f19593ec87fe884eef2e8d561e99970f0b36 --file components/agenti/AggiungiAttivita.tsx --prove tests/unit/riparazione-r10-pagamento-online-non-e-un-fallimento.test.tsx --json"
+      },
+      "nota": "Il ramo pagaOnline della pagina coincide col contratto della rotta (campo booleano pagaOnline con sbloccata:false), il caso gratis resta. Sul sito si vede solo quando entra la rotta che manda pagaOnline (lavoro di un'altra voce): oggi la rotta alla base sblocca sempre in contanti."
+    },
+    {
+      "id": "R10-006",
+      "chiave": "qa-flussi|due prove che leggono il sorgente invece di eseguirlo restano verdi col comportamento rotto: la registrazione dal carrello e la rotellina per chi riduce le animazioni",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 2,
+        "comando": "git -C ../wt-R10 checkout --quiet --detach 9545a69d33fb5558b1813b66cc35ce9ab61f83a5 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R10 --base 177fe28f6b32cfb18481edc77b9ea5eaadb8139f --file tests/unit/chi-arriva-dal-carrello-non-deve-dire-se-e-un-negoziante.test.ts,tests/unit/chi-chiede-meno-animazioni-vede-lo-stesso-che-sta-caricando.test.ts --prove tests/unit/chi-arriva-dal-carrello-non-deve-dire-se-e-un-negoziante.test.ts,tests/unit/chi-chiede-meno-animazioni-vede-lo-stesso-che-sta-caricando.test.ts --json"
+      },
+      "nota": "Voce fatta solo di prove: prova-rimessa esce 2. Le due prove comuni toccate sono più forti, non più deboli: chi-arriva-dal-carrello 17→32 expect, 8→14 test; chi-chiede-meno-animazioni 13→22 expect, 6→10 test; nessuno skip. Resta parziale come dichiarato."
+    },
+    {
+      "id": "R10-007",
+      "chiave": "qa-flussi|il messaggio di «riordina» perde i cambi di prezzo di un centesimo",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R10 checkout --quiet --detach 3a635f31e3e82816f618dc0970257caf72a5c755 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R10 --base 1ec81c9b760d8339d682024c0f575489200afeba --file lib/riordino.ts --prove tests/unit/riparazione-r10-riordino-centesimo.test.ts --json"
+      },
+      "nota": "Stessa correzione di R10-002: il messaggio di «Riordina» esce da eseguiRiordino e vede il centesimo; nessun'altra soglia >= 0.01 nel riordino (grep su app, lib, components)."
+    },
+    {
+      "id": "R10-008",
+      "chiave": "sicurezza-auth|nella scheda dell'agente i link delle fonti in fondo non controllano che l'indirizzo sia https",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R10 checkout --quiet --detach b7266c1e2d2f42bbe5dc1d41593bf287d462d7c3 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R10 --base 3b9f9997625add076ed286ac1fcc1d525d8b4a8c --file components/agenti/Scheda.tsx --prove tests/unit/riparazione-r10-scheda-fonti-solo-https.test.tsx --json"
+      },
+      "nota": "Provate fonti javascript:, data:, http:, indirizzi rotti e «HTTPS:» maiuscolo in Fonte() (Scheda.tsx:41-47) e nell'elenco (Scheda.tsx:267): link solo con https, i 4 usi di Fonte passano da eHttps."
+    },
+    {
+      "id": "R10-009",
+      "chiave": "stati-ui|copiando il link di invito, se il telefono rifiuta la copia non si vede nessun messaggio",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R10 checkout --quiet --detach 177fe28f6b32cfb18481edc77b9ea5eaadb8139f && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R10 --base a17d0cf3cbe0f04cfc22f8ed8064aac7b87569b2 --file app/profile/referral/page.tsx --prove tests/unit/riparazione-r10-copia-link-invito.test.tsx --json"
+      },
+      "nota": "copy() con writeText rifiutato e con navigator.clipboard assente: catch, avviso e campo col link, niente «Copiato!», niente trackReferralSent. Il link non si copia in altre pagine."
+    },
+    {
+      "id": "R11-002",
+      "chiave": "frontend-ux|un amministratore collegato vede le recensioni nascoste nella pagina del prodotto, e anche nella media",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Alla base 1ec81c9b senzaLeNascoste (app/product/[id]/page.tsx:93-100) serve media e stelle (:292-296) ed elenco (:305-315) con .is('nascosta_il', null); ripiega solo se manca la colonna. Il registro cita la regola in 999zm, ma sta in 999zo:29-38."
+    },
+    {
+      "id": "R11-006",
+      "chiave": "frontend-ux|un commento dice che lo scheletro del negozio è tolto, ma il file c'è ancora",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Alla base app/store/[id]/layout.tsx:142-145 dice che ci sono app/store/loading.tsx e app/loading.tsx, e i due file esistono; nessun «è tolto». La prova r06 alla base passa."
+    },
+    {
+      "id": "R11-007",
+      "chiave": "frontend-ux|nella pagina del prodotto la scheda del venditore legge store_reviews dal browser senza filtro su nascosta_il, e la regola della 999zo lascia passare is_admin().",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R11 checkout --quiet --detach adfd0fc52e0ea1b6240ab19bab331da41d3e5cb9 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R11 --base 1ec81c9b760d8339d682024c0f575489200afeba --file components/products/SellerCard.tsx --prove tests/unit/riparazione-r11-recensioni-nascoste-venditore.test.tsx --json"
+      },
+      "nota": "SellerCard.tsx:52-59 filtra le nascoste; ripiega senza filtro solo su 42703 che nomina nascosta_il, non su 42501. La prova monta il componente. Nessun'altra lettura di store_reviews nella pagina prodotto (lo stesso difetto sulla pagina del negozio è un difetto nuovo)."
+    },
+    {
+      "id": "R11-012",
+      "chiave": "stati-ui|con aggiungi al carrello ripetuto, la scheda porta nel carrello più pezzi di quelli disponibili e dice sempre aggiunto",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R11 checkout --quiet --detach 325776e8f2026bf84bc51f3750960be7687ce805 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R11 --base dda177bafb262daa681052eb078f72b9333f4254 --file app/product/[id]/page.tsx --prove tests/unit/riparazione-r11-carrello-non-oltre-lo-stock.test.ts --json"
+      },
+      "nota": "handleAdd (page.tsx:809-819) conta la riga della stessa variante e non supera lo stock; stock ignoto = Infinity; «Compra ora» porta la riga alla quantità, non somma. Il conto dei contanti (page.tsx:748) resta prudente."
+    },
+    {
+      "id": "R11-013",
+      "chiave": "stati-ui|se la lettura del tipo di annuncio cade, un servizio da prenotare si può mettere nel carrello come un prodotto",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R11 checkout --quiet --detach dda177bafb262daa681052eb078f72b9333f4254 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R11 --base adfd0fc52e0ea1b6240ab19bab331da41d3e5cb9 --file app/product/[id]/page.tsx --prove tests/unit/riparazione-r11-tipo-annuncio-non-letto.test.ts --json"
+      },
+      "nota": "Sulla scheda principale regge (canAdd, handleAdd, handleBuyNow, StickyAddToCart chiusi a page.tsx:703, 787, 857, 1925, con «Riprova»). Ma sulla stessa pagina il riquadro «Spesso comprati insieme» (page.tsx:1619) legge il tipo con leggiServizi(...).catch(() => new Map()) (components/FrequentlyBoughtTogether.tsx:53, e lib/products/servizio.ts:146-149 ingoia gli errori): se la lettura cade un servizio entra nel carrello col «+» (addOne senza tipo, FrequentlyBoughtTogether.tsx:71). Lo ferma solo la cassa sul server. Inoltre la prova finge useQuery, quindi il throw nella queryFn (page.tsx:231) non è eseguito."
+    },
+    {
+      "id": "R11-014",
+      "chiave": "stati-ui|se /sell non riesce a leggere il profilo, mostra il modulo vuoto come a chi non ha mai chiesto niente",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R11 checkout --quiet --detach 3158e320ac3481cf427d3019b259a2ffc7fcbfd2 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R11 --base f8dc6970c7ba9739dc5fc633800cb855b8b10fd1 --file app/sell/page.tsx --prove tests/unit/riparazione-r11-sell-profilo-non-letto.test.tsx --json"
+      },
+      "nota": "Il ramo isError && !profile (app/sell/page.tsx:134) sta prima di tutti gli stati; con profilo in memoria e rilettura fallita mostra il profilo; il «Riprova» rilegge (prova con react-query vero). Caso marginale: sessione scaduta o profilo senza riga dà un «Riprova» senza uscita (difetto nuovo)."
+    },
+    {
+      "id": "R11-003",
+      "chiave": "frontend-ux|dopo l'invio, /sell dice al negozio di «continuare a comprare» e non che può già preparare vetrina e prodotti (modalità demo)",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R11 checkout --quiet --detach 73ae48e692a5b294c8c7d6bbde887de8fb3737eb && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R11 --base 3158e320ac3481cf427d3019b259a2ffc7fcbfd2 --file app/sell/page.tsx --prove tests/unit/riparazione-r11-sell-dopo-l-invio-prepara-il-negozio.test.tsx --json"
+      },
+      "nota": "Testo e bottone a app/sell/page.tsx:322 e :337; /seller/dashboard, prodotti e profilo sono aperti al negozio in verifica (lib/auth/decisione-portiere.ts:308, PERCORSI_IN_REVISIONE). Le tre voci di /sell alla testa non si pestano."
+    },
+    {
+      "id": "R11-010",
+      "chiave": "microcopy|il fattorino che apre «vendi su mycity» legge un consiglio da collaudatore: «per una prova… finestra in incognito»",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R11 checkout --quiet --detach da71a2793125c7fd50be880e690e22c99490b636 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R11 --base 5721909264cb2a23cc4d80d480301a383bb04fd9 --file app/sell/page.tsx --prove tests/unit/riparazione-r11-sell-niente-consiglio-da-collaudatore.test.tsx --json"
+      },
+      "nota": "NODE_ENV !== 'production' (app/sell/page.tsx:272) è sostituito in compilazione, niente errore di idratazione; la prova usa vi.stubEnv nei due sensi."
+    },
+    {
+      "id": "R11-004",
+      "chiave": "frontend-ux|anche la pagina abbonamento dice al negozio in verifica di scrivere dall'aiuto, che per lui è chiuso",
+      "verdetto": "non_regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R11 checkout --quiet --detach 8a2cb768cc7a17e9780911babb1921b37a18053f && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R11 --base da71a2793125c7fd50be880e690e22c99490b636 --file app/seller/abbonamento/page.tsx --prove tests/unit/riparazione-r11-abbonamento-pagamento-in-verifica.test.tsx,tests/unit/riparazione-r07-abbonamento-pagina-del-negozio.test.ts --json"
+      },
+      "rimessa_prova_comune": {
+        "uscita": 1,
+        "comando": "git -C ../wt-R11 checkout --quiet --detach 8a2cb768cc7a17e9780911babb1921b37a18053f && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R11 --base da71a2793125c7fd50be880e690e22c99490b636 --file app/seller/abbonamento/page.tsx --prove tests/unit/riparazione-r07-abbonamento-pagina-del-negozio.test.ts --json"
+      },
+      "nota": "Nel merito regge: in verifica /contact, approvato /seller/help con la regola del portiere (app/seller/abbonamento/page.tsx:127-131), prova nuova a 3 casi, rimessa uscita 0. Cade per la regola delle prove comuni: la prova comune adattata tests/unit/riparazione-r07-abbonamento-pagina-del-negozio.test.ts non è più debole (11→11 expect, 2→2 test) ma riceve solo un finto in più (useProfile) e NON torna rossa togliendo la correzione: prova-rimessa con la sola prova comune esce 1 (non_morde). Stesso caso di R05-004, R02-009, R04-009, R03-012, R03-006 dell'onda 1: aspetta la firma di Nicola sulle prove comuni con solo un finto in più; se dice sì, rientra chiusa."
+    },
+    {
+      "id": "R11-008",
+      "chiave": "frontend-ux|un negozio approvato col pagamento fallito vede per un attimo «scrivici» verso il modulo contatti invece dell'aiuto",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R11 checkout --quiet --detach fa68bcaaac898db5bf40e5c20c05d6680e6c394c && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R11 --base 8a2cb768cc7a17e9780911babb1921b37a18053f --file components/seller/PianoNelProfilo.tsx --prove tests/unit/riparazione-r11-piano-nel-profilo-primo-disegno.test.tsx --json"
+      },
+      "nota": "statoNoto e il link nascosto (PianoNelProfilo.tsx:40, :79) corretti. È una difesa: sul sito il componente si disegna solo dopo che la pagina ha letto il profilo (app/seller/profile/page.tsx:116-117, :204), già alla base; non rompe niente."
+    },
+    {
+      "id": "R11-005",
+      "chiave": "frontend-ux|in «dati del negozio» la partita iva si chiede due volte quando manca e il modulo dei bonifici non vede quella appena salvata",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R11 checkout --quiet --detach c73dd320299b0f27646e691f865aeb3d68456cb7 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R11 --base 705bf0e85d57d66279e350d95ce4bc823d75a032 --file components/seller/DatiPerIBonifici.tsx,app/seller/profile/page.tsx --prove tests/unit/riparazione-r11-bonifici-partita-iva-una-volta.test.tsx,tests/unit/riparazione-r11-profilo-partita-iva-ai-bonifici.test.tsx --json"
+      },
+      "nota": "La partita IVA mostrata viene dalle props in sola lettura; la PATCH manda sempre gli 8 campi con la partita IVA della pagina (DatiPerIBonifici.tsx:42, :52); il server la normalizza e rifiuta un cambio (app/api/seller/apply/route.ts:560-563); un solo chiamante (app/seller/profile/page.tsx:259). Minore: page.tsx:263 usa ?? e con '' nel database il valore salvato arriva al modulo solo alla rilettura."
+    },
+    {
+      "id": "R11-001",
+      "chiave": "frontend-ux|la pagina di admin delle schede e il riquadro «hai solo le foto?» non hanno una prova automatica della pagina (aperto)",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 2,
+        "comando": "git -C ../wt-R11 checkout --quiet --detach 996569b38ff39b23acefb19c11e2b2142f2986a7 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R11 --base 3191bf42790c0308a10c0bfe9dd5f96e66ccb2a4 --file tests/unit/riparazione-r11-nuovo-prodotto-hai-solo-le-foto.test.tsx,tests/unit/riparazione-r11-schede-dalle-foto-pagina-admin.test.tsx --prove tests/unit/riparazione-r11-nuovo-prodotto-hai-solo-le-foto.test.tsx,tests/unit/riparazione-r11-schede-dalle-foto-pagina-admin.test.tsx --json"
+      },
+      "nota": "Voce fatta solo di prove: prova-rimessa esce 2 («un file non può essere insieme correzione e prova»). Resta parziale come dichiarato."
+    }
+  ],
+  "campione": {
+    "R02": {
+      "accettato": false,
+      "nota": "lotto sotto 40 voci: il campione non esiste, tutte le voci riparate e già riparate prima hanno il giudizio pieno"
+    },
+    "R10": {
+      "accettato": false,
+      "nota": "lotto sotto 40 voci: il campione non esiste, tutte le voci riparate e già riparate prima hanno il giudizio pieno"
+    },
+    "R11": {
+      "accettato": false,
+      "nota": "lotto sotto 40 voci: il campione non esiste, tutte le voci riparate e già riparate prima hanno il giudizio pieno"
+    }
+  },
+  "nuovi_difetti_visti": [
+    {
+      "titolo": "Lo staff vede le recensioni nascoste nella pagina del negozio",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "components/store-sections/useStorePageData.ts:53-58",
+      "descrizione": "useStorePageData.ts:53-58 e components/store-sections/ReviewsSection.tsx:45-50 leggono store_reviews senza filtro su nascosta_il; con la regola della 999zo un amministratore collegato vede in vetrina le recensioni nascoste. È il difetto di R11-007 sulla pagina del negozio. Letto nel codice."
+    },
+    {
+      "titolo": "«Spesso comprati insieme» mette nel carrello un servizio se la lettura del tipo cade, e aggiunge oltre lo stock",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "components/FrequentlyBoughtTogether.tsx:53",
+      "descrizione": "leggiServizi(...).catch(() => new Map()) e addOne senza tipo (riga 71) né controllo di stock o carrello (64-79), con «aggiunto» sempre. Stesso schema in components/cart/CartUpsell.tsx:54 e components/hooks/useServizi.ts:21. Lo ferma solo la cassa sul server. Letto nel codice."
+    },
+    {
+      "titolo": "«Aggiunto al carrello» anche quando non entra niente oltre i 99 pezzi",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "app/product/[id]/page.tsx:852",
+      "descrizione": "Con stock oltre 99 e 99 pezzi già nel carrello la scheda dice «aggiunto» mentre addToCart non aggiunge (lib/cart.ts:224-228, MAX_PEZZI_PER_ARTICOLO) e manda l'avviso del tetto: due messaggi in contraddizione. Letto nel codice."
+    },
+    {
+      "titolo": "Nella pagina abbonamento il negozio col pagamento fallito resta senza canale se il profilo non si legge",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "app/seller/abbonamento/page.tsx:131",
+      "descrizione": "useProfile dà profile=null anche in errore, e la pagina mostra «Sistemiamo insieme il pagamento.» senza link (righe 53 e 131). R11-008 ha risolto lo stesso caso tornando a /contact; qui manca. Letto nel codice."
+    },
+    {
+      "titolo": "Su /sell con la sessione scaduta «Riprova» non porta mai all'accesso",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "app/sell/page.tsx:134",
+      "descrizione": "Se useProfile crede l'utente entrato ma getUser non lo trova, fetchProfile lancia «Non autenticato» e il ramo nuovo di R11-014 mostra «Riprova» in un giro senza uscita; lo stesso con un profilo senza riga (.single()). Letto nel codice."
+    },
+    {
+      "titolo": "Il link «Apri la scheda Google» nella scheda dell'agente non controlla che sia https",
+      "dimensione": "sicurezza-frontend",
+      "severita": "minore",
+      "file": "components/agenti/Scheda.tsx:152",
+      "descrizione": "s.linkMaps va dritto in href, stessa classe di R10-008; conta solo se linkMaps può arrivare da fuori. Letto nel codice."
+    },
+    {
+      "titolo": "La regola del prezzo cambiato esiste in due copie",
+      "dimensione": "architettura",
+      "severita": "minore",
+      "file": "lib/riordino.ts:277",
+      "descrizione": "Il riordino riscrive la regola invece di importare prezzoCambiato (lib/ordini/prezzo-cambiato.ts:13): se una cambia, riordino e carrello tornano a dire cose diverse."
+    },
+    {
+      "titolo": "Un prezzo proposto sotto mezzo centesimo, su un prodotto senza prezzo, diventa zero",
+      "dimensione": "ai-endpoints",
+      "severita": "minore",
+      "file": "lib/products/aiPatch.ts:1309",
+      "descrizione": "Con prezzo attuale assente o 0 e proposto tra 0 e 0,005, la scheda mostra «— → 0,00 €» e il server lo scrive perché controlla solo > 0; la colonna numeric(10,2) lo arrotonda a 0,00 (migrations/001_create_tables.sql:19). Provato con le funzioni vere dal revisore, la colonna dedotta dallo schema."
+    },
+    {
+      "titolo": "Con una categoria già scelta, la frase «scegli tu la sottocategoria» per il negozio arriva al piano dell'AD e all'anteprima admin",
+      "dimensione": "ai-endpoints",
+      "severita": "minore",
+      "file": "lib/products/aiPatch.ts:589",
+      "descrizione": "Il motivo «Categoria NON cambiata… Scegli tu la sottocategoria nel campo Categoria» passa per rifiutati e finisce nei problemi del piano dell'AD (lib/ad/richieste-dei-negozi-server.ts:146) e in nonEntrano dell'anteprima (app/api/admin/schede-dalle-foto/route.ts:186-188), scritto per il negozio. C'era già alla base. Riprodotto dal revisore con category_id uguale."
+    }
+  ]
+}

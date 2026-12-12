@@ -1,0 +1,75 @@
+{
+  "collaudatore": "K07",
+  "riparatori": [
+    "R13"
+  ],
+  "aggiornato": "2026-12-11 20:30",
+  "finita": true,
+  "parziale": true,
+  "voci": [
+    {
+      "id": "R13-001",
+      "chiave": "deploy-sre|il freno che limita gli aiutanti delle sessioni di riparazione si spegne in silenzio se la sessione non sta proprio accanto alla cartella dell'ad",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k06 --base 636f16cd3588ce18bf435b9c7f209f5810ffe8e8^ --file .claude/settings.json --prove tests/unit/riparazione-r13-freno-solo-nelle-riparazioni.test.ts --comando \"npx vitest run {prove} --reporter=dot\" --json"
+      },
+      "nota": "Prove a mano sul comando dell'hook estratto da .claude/settings.json alla testa b295fb7, con sh (dash) e bash, in una cartella temporanea, variabili AD_MYCITY_DIR e CLAUDE_PROJECT_DIR e input JSON del hook; script in scratchpad/freno-casi.sh. I quattro casi chiesti: (1) senza ad-mycity, primo messaggio con «ruolo-freno: riparatore-minori»: uscita 2 col messaggio «Clona ad-mycity accanto al sito», anche per Task e con cartella corrente in una sottocartella senza CLAUDE_PROJECT_DIR; (2) senza ad-mycity in una sessione normale (la riga ruolo-freno solo nel secondo messaggio): uscita 0, quindi il rischio dell'onda 1 (bloccare fuori dalle riparazioni) non c'è; uscita 0 anche con ad-mycity presente, con un ad-mycity vuoto e con un link rotto; (3) trascrizione che manca, transcript_path assente o stdin non JSON: uscita 0, come il freno vero, che senza trascrizione non trova ruolo; (4) collegamento simbolico DALLA PARTE di ad-mycity (ad-mycity accanto al sito è un link, oppure AD_MYCITY_DIR è un link): decide il freno vero (Workflow bloccato col suo messaggio, sette lanci di un riparatore-minori: il settimo esce 2). Il guasto: collegamento simbolico DALLA PARTE del sito. Se la cartella del sito si raggiunge per un link (PWD e CLAUDE_PROJECT_DIR col percorso del link, ad-mycity accanto alla cartella vera), il comando prova «$CLAUDE_PROJECT_DIR/../ad-mycity» e «../ad-mycity» con un cd logico, che risolve il «..» sul nome del link e non trova ad-mycity: in una riparazione ogni lancio di Agent esce 2 («non trovo ad-mycity»), anche il primo. Con la stessa cartella e lo stesso input, il comando della base (node ../ad-mycity/…, risolto dal sistema sulla cartella vera) fa passare il lancio 1 di 6 e lo conta. Quindi la correzione rompe una disposizione che alla base funzionava: si blocca forte e con un messaggio (non in silenzio), solo nelle riparazioni, e AD_MYCITY_DIR la scavalca. Cura di una parola: «cd -P \"$d\"» al posto di «cd \"$d\"». Il controllo del revisore C sul link alla cartella del sito usava Workflow: la ritrovo in uscita 2 sia dal freno vero sia dal ripiego, quindi non distingueva i due casi. Altre differenze dal freno vero, minori: senza ad-mycity il ripiego ignora FRENO_RUOLO (oggi nessuno la imposta fuori dalle prove di ad-mycity) e blocca anche un ruolo che non esiste («ruolo-freno: pippo»), che il freno vero lascia passare; con node assente esce 127 e passa, come la base. Non verificato: se Claude Code passa davvero CLAUDE_PROJECT_DIR col percorso del link o con quello risolto (col percorso risolto il guasto non c'è). Nel dubbio, rompe_altro. (prova rimessa lanciata da K06 alle 19:10 in ../wt-k06, uscita 0; non rifatta su indicazione della regia)"
+    },
+    {
+      "id": "R13-004",
+      "chiave": "deploy-sre|lo script del rilascio registra la migrazione per ultima: un intoppo la lascia fatta ma non segnata, e due lanci insieme la applicano due volte",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k06 --base b295fb726bbf534455887f8f00ee0767f7a6e79b^ --file scripts/applica-migrazioni-mancanti.sh --prove tests/unit/riparazione-r13-migrazioni-insieme.test.ts --comando \"npx vitest run {prove} --reporter=dot\" --json"
+      },
+      "nota": "Parto da quello che K06 ha già visto (302 migrazioni vere uguali alla base, due lanci della cartella intera senza rotture). Prove mie su un Postgres 16 locale in una cartella mia (porta 55432, spento a fine lavoro), script base e testa copiati da 6fee797 e b295fb7; script in scratchpad/m4. (A) Lucchetto e connessione: un file per classe registra pg_backend_pid() e se la SUA connessione tiene il lucchetto advisory. nessuno, solo_notify, altro: lucchetto tenuto dalla stessa connessione che applica, anche dopo il COMMIT del file (altro, prima e dopo il COMMIT: true/true); dopo che psql esce, zero lucchetti advisory nel database. (B) Due lanci a 0,5 s, saldo+100 dopo 3 s, per ognuna delle tre classi: uscite 0 e 0, saldo 100, una riga nel registro, il secondo stampa «la salto». (C) Intoppo a metà file (pg_terminate_backend durante pg_sleep), base e testa: nessuno, solo_notify, altro con l'intoppo prima del COMMIT: niente tabelle, niente riga, il rilancio applica ed esce 0. Altro con l'intoppo dopo il suo COMMIT: prima metà fatta, riga assente, il rilancio si ferma in rosso (uscita 3, «already exists») — uguale alla base, è il limite dichiarato (oggi 115 e 117). (C2) Registro che rifiuta la riga (trigger): la testa non lascia niente in nessuna classe; la base lasciava le tabelle create con solo_notify e altro (il difetto della voce). (D) Forme di SET (base contro testa, file BEGIN; <forma>; CREATE TABLE; COMMIT): reggono SET TRANSACTION, SET /*c*/ TRANSACTION con spazi, SET -- a capo, minuscolo, SET transaction_read_only/deferrable, SET TRANSACTION in un file senza COMMIT, $$, SET LOCAL TIME ZONE, SET LOCAL ROLE. Cambiano rispetto alla base quattro scritture: SET \"transaction_isolation\", SET LOCAL \"transaction_isolation\", SET U&\"transaction_isolation\" e SET/*c*/TRANSACTION col commento incollato: la base le applicava, la testa esce 3 («must be called before any query») senza lasciare niente. Nessuno dei 302 file veri le usa. Correzione a K06: set_config('transaction_isolation', …) dopo un BEGIN cade anche alla base (uscita 3, stesso errore), quindi quello non è un cambio. (E) Pooler, con pgbouncer locale davanti a Postgres: modo sessione con DISCARD ALL al rilascio, come il Session pooler di Supavisor (porta 5432, ripulitura DISCARD ALL predefinita dalla 2.10): lancio singolo di 4 file uscita 0, la stessa connessione del pool riusata per tutti i file con il lucchetto contato 1 ogni volta, zero lucchetti rimasti; due lanci insieme uscite 0 e 0, saldo giusto (101), «la salto». Quindi sull'indirizzo di produzione, per come è documentato, il lucchetto regge. Modo transazione (la 6543): il lancio singolo passa ma lascia un lucchetto appeso nel pool, e il secondo di due lanci insieme resta appeso fino al timeout (124); lo stesso in modo sessione senza ripulitura. È il rischio che R13 ha già messo nei difetti visti (il passo migrazioni del rilascio non rifiuta la 6543): ora provato su un pooler finto. Perché parziale e non regge: per i file «altro» (115 e 117) un intoppo fra la fine del file e la registrazione la lascia ancora fatta e non segnata (rosso al giro dopo, mai verde), come dice la voce; e le quattro scritture di SET qui sopra non entrano più. Niente rompe_altro: nessun caso reale si rompe. Non verificato: il Supavisor vero (vietato il database vero); se un progetto avesse server_reset_query vuoto, due lanci insieme resterebbero appesi. (prova rimessa lanciata da K06 in ../wt-k06, uscita 0; non rifatta su indicazione della regia)"
+    },
+    {
+      "id": "R13-005",
+      "chiave": "deploy-sre|il controllo della deriva (e la sentinella notturna deriva-migrazioni-produzione.yml:122) dice di applicare le migrazioni mancanti dal sql editor, dalla cli o con…",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-k06 --base 371f580ccf6e6c14250bdf9384c2d9cb3b0e5281^ --file scripts/check-migration-drift.mjs,.github/workflows/deriva-migrazioni-produzione.yml --prove tests/unit/riparazione-r13-deriva-dice-come-si-applica.test.ts --comando \"npx vitest run {prove} --reporter=dot\" --json"
+      },
+      "nota": "Letto il diff fra 6fee797 e b295fb7: il messaggio di scripts/check-migration-drift.mjs:336-338 e l'::error:: di .github/workflows/deriva-migrazioni-produzione.yml:126 mandano al lavoro «Migrazioni a mano (produzione)», che si chiama proprio così (migrazioni-a-mano.yml:1) e usa scripts/applica-migrazioni-mancanti.sh (righe 318 e 375), e dicono di no a SQL editor, CLI e apply_migration. Le due voci della scheda (lo script e la sentinella) sono chiuse tutte e due. Cercato nel deposito ogni altro consiglio di applicare le migrazioni fuori dallo script (apply_migration, SQL editor, db push): restano solo il README, che già lo dà come eccezione che non registra, e un vecchio prompt di lavoro (PROMPT_CLAUDE_CODE.md:2771), fuori dalla voce; docs/runbook.md:304 usa il SQL editor solo per leggere la coda delle email. Nata rotta: la riga ::error:: resta fra virgolette doppie senza $ né apici inversi, quindi bash la stampa com'è; il ramo «modificate» (migrazione cambiata dopo l'applicazione) ha ancora il suo consiglio a parte; il controllo dei file di migrazioni-a-mano.yml:110 e :274 tocca check-migration-drift.mjs ma confronta solo con main. Lo stesso messaggio esce anche nella CI (ci.yml:398) e dentro «Migrazioni a mano», dove suona strano: R13 l'ha già scritto fra i difetti visti. Il lancio da riga di comando su un database locale l'ha fatto il revisore A; io non ho rifatto npm ci. (prova rimessa lanciata da K06 alle 19:10 in ../wt-k06, uscita 0; non rifatta su indicazione della regia)"
+    }
+  ],
+  "campione": {},
+  "nuovi_difetti_visti": [
+    {
+      "titolo": "Con la cartella del sito raggiunta per un collegamento simbolico, il freno nuovo blocca tutti gli aiutanti delle riparazioni anche se ad-mycity c'è accanto",
+      "dimensione": "deploy-sre",
+      "severita": "minore",
+      "file": ".claude/settings.json:24",
+      "descrizione": "Il comando dell'hook cerca ad-mycity con «cd \"$d\"» (cd logico) su \"$CLAUDE_PROJECT_DIR/../ad-mycity\" e \"../ad-mycity\": se il sito si apre per un link, il «..» si risolve sul nome del link e ad-mycity, che sta accanto alla cartella vera, non si trova. In una sessione con la riga ruolo-freno ogni Agent esce 2 («non trovo ad-mycity»), anche il primo; alla base (node ../ad-mycity/…, risolto dal sistema) lo stesso lancio passava ed era contato. Provato in una cartella temporanea con sh e bash: CLAUDE_PROJECT_DIR e PWD sul link → uscita 2; CLAUDE_PROJECT_DIR sulla cartella vera → uscita 0. Non provato se Claude Code passa CLAUDE_PROJECT_DIR col percorso del link. Cura: «cd -P \"$d\"». Nato dalla correzione R13-001."
+    },
+    {
+      "titolo": "Lo script delle migrazioni non applica più un file che dopo un BEGIN mette il livello di isolamento scritto fra virgolette o con un commento incollato",
+      "dimensione": "deploy-sre",
+      "severita": "minore",
+      "file": "scripts/applica-migrazioni-mancanti.sh:359",
+      "descrizione": "La lettura delle transazioni riconosce SET TRANSACTION / SET transaction_isolation solo scritti senza virgolette e con uno spazio dopo SET. Quattro scritture vanno sulla strada «solo_notify», dove la registrazione entra prima del file, e il file cade con «SET TRANSACTION ISOLATION LEVEL must be called before any query» (uscita 3, niente lasciato a metà): SET \"transaction_isolation\" TO 'serializable', SET LOCAL \"transaction_isolation\" = …, SET U&\"transaction_isolation\" …, SET/*c*/TRANSACTION ISOLATION LEVEL … (il commento fra parole non lascia uno spazio nell'istruzione letta, riga 390). Provato su Postgres 16 locale: la base 6fee797 le applica tutte e quattro, la testa b295fb7 no. Nessuno dei 302 file veri le usa. Corregge il difetto visto da K06 su set_config(...): quello cade anche alla base, quindi non è un cambio. Cura: trattare come «altro» ogni file con un SET o un identificatore fra virgolette dopo il BEGIN, e lasciare uno spazio al posto di ogni commento."
+    }
+  ],
+  "costo": "letto dalla regia (regola di questo giro); nessun subagente lanciato, niente Workflow",
+  "nota_di_metodo": "Collaudo parziale su indicazione della regia: solo R13-001, R13-004, R13-005; le altre voci di R13 restano col verdetto di K06 (collaudi/K06.json, commit 726a241 sul ramo duecento-k06). Mai il database vero, mai strumenti Supabase, Vercel o Stripe: Postgres 16 e pgbouncer locali in /var/lib/postgresql/k07, spenti e tolti a fine lavoro."
+}

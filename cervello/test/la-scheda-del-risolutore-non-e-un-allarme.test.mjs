@@ -30,6 +30,19 @@ test("anche la scheda di una cercatrice della radiografia si riconosce, e solo l
   assert.equal(eSchedaRisolutore("consegne/radiografia/2026-11-21-ricontrollo/schede/S1.md"), false);
 });
 
+test("la scheda di una sotto-campagna (una cartella in più) si riconosce, e solo lei", () => {
+  // 11/12: la campagna dei duecento divide i difetti in normali/, leggeri/, delicati/, gravi/. La CI della
+  // ad-mycity#1331 è diventata rossa su normali/schede/R07.md: «critico» è la gravità di npm audit nell'elenco.
+  assert.equal(eSchedaRisolutore("consegne/riparazioni/2026-12-11-duecento/normali/schede/R07.md"), true);
+  assert.equal(eSchedaRisolutore("consegne/riparazioni/2026-12-11-duecento/leggeri/schede/R11.md"), true);
+  assert.equal(eSchedaRisolutore("consegne/riparazioni/2026-12-11-duecento/normali/REGIA.md"), false);
+  assert.equal(eSchedaRisolutore("consegne/riparazioni/2026-12-11-duecento/normali/schede/K02.md"), false);
+  assert.equal(eSchedaRisolutore("consegne/riparazioni/2026-12-11-duecento/a/b/schede/R01.md"), false, "una cartella in più sì, due no");
+  const allarme = "- `R07-001` · minore · sicurezza|cross-spawn critico in npm audit · package-lock.json\n";
+  const sotto = "consegne/riparazioni/2026-12-11-duecento/normali/schede/R07.md";
+  assert.deepEqual(allarmiSenzaCoda([{ file: sotto, contenuto: allarme }], false, []), []);
+});
+
 test("una scheda con difetti bloccanti non è un allarme non accodato", () => {
   assert.deepEqual(allarmiSenzaCoda([{ file: SCHEDA, contenuto: ELENCO }], false, []), []);
   assert.deepEqual(allarmiSenzaCoda([], false, [{ file: SCHEDA, righe: [ELENCO] }]), []);

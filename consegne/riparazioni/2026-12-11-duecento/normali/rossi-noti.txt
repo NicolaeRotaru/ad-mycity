@@ -1,0 +1,68 @@
+ramo R01 claude/gallant-babbage-b7k53y-duecento-m01
+ramo R02 claude/gallant-babbage-b7k53y-duecento-m02
+ramo R03 claude/gallant-babbage-b7k53y-duecento-m03
+ramo R04 claude/gallant-babbage-b7k53y-duecento-m04
+ramo R05 claude/gallant-babbage-b7k53y-duecento-m05
+ramo R06 claude/gallant-babbage-b7k53y-duecento-m06
+ramo R07 claude/gallant-babbage-b7k53y-duecento-m07
+ramo R08 claude/gallant-babbage-b7k53y-duecento-m08
+ramo R09 claude/gallant-babbage-b7k53y-duecento-m09
+ramo R10 claude/gallant-babbage-b7k53y-duecento-m10
+ferma R03 73c5b89
+finita R01
+ferma R04 a1398e7
+finita R07
+ramo K01 claude/gallant-babbage-b7k53y-duecento-k01
+finita K01
+finita R09
+finita R05
+ferma R03 225d4c7
+ferma R06 0b99659
+finita R08
+finita R02
+ramo K02 claude/gallant-babbage-b7k53y-duecento-k02
+finita K02
+ferma R10 f88d4e8
+finita R04
+finita R03
+ramo K02 secondo claude/gallant-babbage-b7k53y-duecento-k02
+finita R06
+ramo K04 claude/gallant-babbage-b7k53y-duecento-k04
+ramo K03 claude/gallant-babbage-b7k53y-duecento-k03
+ferma K02 secondo c7272cd
+finita K03
+finita R10
+ramo K03 2.0 claude/gallant-babbage-b7k53y-duecento-k03
+finita K02 secondo
+ferma K03 2.0 5d4f4c7
+finita K04
+finita K03 2.0
+ferma K02 secondo 361f908
+ferma K04 7017cab
+ferma K03 2.0 989eaed
+ferma K03 989eaed
+ferma R01 0500de5
+ferma R03 4e4e101
+ferma R04 8310b14
+ferma R05 241966a
+ferma R07 7e2aa73
+ferma R08 2ab7dc6
+ferma R09 6ef6dad
+ferma R10 0fa1b6b
+ferma R06 2dd805c
+ferma R02 0d1daef
+ramo R11 claude/gallant-babbage-b7k53y-duecento-m11
+ramo R12 claude/gallant-babbage-b7k53y-duecento-m12
+ramo R13 claude/gallant-babbage-b7k53y-duecento-m13
+ferma R12 e42d7d1
+finita R11
+ferma R13 68984c9
+ramo K05 claude/gallant-babbage-b7k53y-duecento-k05
+finita K05
+finita R12
+ramo K06 claude/gallant-babbage-b7k53y-duecento-k06
+finita R13
+finita K06
+ramo K07 claude/gallant-babbage-b7k53y-duecento-k07
+finita K07
+finita C02

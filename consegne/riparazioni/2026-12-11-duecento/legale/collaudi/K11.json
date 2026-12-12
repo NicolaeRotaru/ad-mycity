@@ -1,0 +1,78 @@
+{
+  "collaudatore": "K11",
+  "riparatori": [
+    "G01"
+  ],
+  "aggiornato": "2026-12-12 01:55",
+  "finita": true,
+  "nota_scheda": "Scheda G01 scritta a mano, fuori dal programma: valida-referto e valida-collaudo non si applicano (mandato della regista). Referto letto alla punta 792c85b, codice alla testa 2efd55f, base 1ec81c9. Ricollaudo, un giro: referto alla punta ded2b76, codice alla testa c1d59df (commit del giro f7a3bbc e c1d59df).",
+  "voci": [
+    {
+      "id": "G01-001",
+      "chiave": "architettura|il piano dell'ad lascia passare snai e lottomatica, che la bozza del sito invece ferma",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-G01 --base 2efd55f --file lib/agenti/scheda.ts,lib/agenzia/piano-completo-ad.ts,lib/agenzia/sito-dell-ordine-ad.ts --prove tests/unit/riparazione-g01-gioco.test.ts --json",
+        "esito": "regge (67 passate, rossa togliendo ognuno dei tre file). Rilanciata anche commit per commit: a c1d59df con --base c1d59df^ regge (67), a f7a3bbc con --base f7a3bbc^ regge (64). Uscita 0 tutte e tre."
+      },
+      "nota": "Ricollaudo del giro di correzione (revisore nuovo + controllo a mano della regex). Le tre rotture del primo collaudo sono chiuse: (1) «Ci sono ancora slot liberi…», «slot per il brunch», «Novità: slot per il ritiro», «slot di mezz’ora», «una delle slot disponibili» tornano a passare in scheda, piano e bozza; «Ogni slot paga il doppio.» cade di nuovo; (2) la Tabaccheria Rossi con «tabaccheria» in cosa_riprendere o nelle note non perde più il piano, e il motivo dello scarto dice la parola trovata («snai»), visibile a SDG (OrdiniSdg.tsx:233); (3) col locale «S.N.A.I.» «Il punto snai è aperto in centro.» cade di nuovo nella bozza e nel piano. La voce resta chiusa: col locale «Caffè di Prova» Punto Snai e Ricevitoria Lottomatica cadono nel piano e nella bozza; un «Bar Tabacchi» passa. Prove vicine: 64 file verdi, 909 prove. Ma il giro rompe altro: rimettendo nella lista comune la forma «slot» della base (che alla base stava solo nella scheda), piano e bozza ora fermano frasi lecite che alla base e a 2efd55f passavano: «Prenota il tuo slot.», «Ogni slot dura mezz’ora.», «Slot da 30 minuti per la degustazione.», «Prenota uno slot in negozio.», «Gli slot del sabato sono pieni.», «Lo slot delle 18 è pieno.» (confermato a mano: VIETATI vecchio della bozza passa, GIOCO_TABACCO a c1d59df cade). Nel piano una parola sola butta via tutto il mese. Inoltre «Slot pieni per sabato.» e «Slot a disposizione per il ritiro.», nate rotte a 2efd55f, restano rotte. Cura possibile (per tech): rimettere l'eccezione per lo slot di tempo dopo una parola maschile («il/uno/ogni/gli/lo … slot») e «slot da N minuti» tenendo «Ogni slot paga il doppio» che cade, oppure non cercare «slot» in piano e bozza. Non giudicato, come chiesto: l'allargamento della lista (decide Nicola).",
+      "primo_collaudo": {
+        "verdetto": "rompe_altro",
+        "rimessa": {
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-G01 --base 2efd55f^ --file lib/agenzia/piano-completo-ad.ts,lib/agenzia/sito-dell-ordine-ad.ts,lib/agenti/scheda.ts --prove tests/unit/riparazione-g01-gioco.test.ts --json",
+          "esito": "regge: verde alla testa (70 passate), rossa sul comportamento togliendo ognuno dei tre file, verde rimessa la correzione"
+        },
+        "nota": "La voce come è scritta è chiusa: col locale «Caffè di Prova» «Punto Snai…» e «Ricevitoria Lottomatica…» cadono nel piano e nella bozza; su 95 testi provati piano e bozza danno sempre lo stesso esito (lente chiude_tutta). Prove vicine tutte verdi (79 file, 769 prove; s02-controllo-07 e paletti verdi), nessun lookbehind, niente flag g, nessun backtracking su 50k caratteri. Ma la correzione rompe accanto (lente nata_rotta, confermato a mano con la regex base→dopo): (1) la lista comune vale anche per la scheda del venditore e ora ferma testi leciti che alla base passavano su tutte e tre le strade: «Ci sono ancora slot liberi per la degustazione di vini.», «Prenotazioni aperte, slot per il brunch della domenica.», «Novità: slot per il ritiro anche la domenica.», «Ritiro in negozio in slot di mezz’ora.», «Scegli una delle slot disponibili per il ritiro.» — non dichiarati nel referto; causa: tolto il lookahead liber|per|di, e \\w senza flag u tratta le lettere accentate e la punteggiatura come confine, quindi «Novità: slot» cade sempre (lib/agenti/scheda.ts:140). (2) Nel verso opposto «Ogni slot paga il doppio.» alla base cadeva nella scheda, ora passa in tutte e tre (dichiarato dal riparatore come scappatoia, ma è un peggioramento per la scheda, non solo un buco rimasto). (3) Tabaccherie: il piano ora controlla cosa_riprendere e le note, e la parola generica «tabaccheria» («Il bancone della tabaccheria senza inquadrare le sigarette») scarta tutto il mese di una «Tabaccheria Rossi»: la categoria resta quasi sempre col piano del sito, e lib/agenzia/ordine-sdg.ts:345 scrive solo un motivo generico, senza la parola trovata, quindi «richiedi di nuovo» gira a vuoto. (4) Regressione nella bozza del sito: la forma attaccata del nome si toglie come parola intera anche nel testo libero; col locale «S.N.A.I.» (forma attaccata «snai») «Il punto snai è aperto in centro.» passa nella bozza, che alla base lo fermava (lib/agenzia/sito-dell-ordine-ad.ts:281, e piano-completo-ad.ts:313). Probabilità bassa, classe reale: la forma attaccata andrebbe tolta solo dentro un hashtag."
+      }
+    }
+  ],
+  "campione": {
+    "G01": {
+      "accettato": true
+    }
+  },
+  "nuovi_difetti_visti": [
+    {
+      "titolo": "La lista del gioco lascia passare marchi e parole comuni della pubblicità delle scommesse",
+      "dimensione": "legale",
+      "severita": "grave",
+      "file": "lib/agenti/scheda.ts:140",
+      "descrizione": "Provato sul commit 2efd55f, uguale nel piano e nella bozza (c'era già prima, non dichiarato dal riparatore): passano William Hill, StarCasinò, PokerStars, 888, «S.N.A.I.», «Il gioco del lotto», «Million Day», «Win for Life», casino senza accento, blackjack, «sala giochi», Videolottery, Newslot, AWP, quote, puntata, bookmaker, «Betting point», giocata, «Gli slots in sala», «Uno slot nuovo in sala giochi», vape e «Vape shop», nicotina, narghilè, Glo; omoglifi «Ѕnai» cirillico e «Ｓｎａｉ» a larghezza piena (nessuna normalizzazione); hashtag col trattino basso (#sala_slot, #gratta_e_vinci, #snai_point) perché _ conta come lettera per \\b."
+    },
+    {
+      "titolo": "Una sala giochi intestata al marchio si pubblicizza togliendo il nome del locale",
+      "dimensione": "legale",
+      "severita": "grave",
+      "file": "lib/agenzia/piano-completo-ad.ts:310",
+      "descrizione": "Il nome del locale si toglie prima del controllo in piano e bozza. Col locale «Punto Snai» «Punto Snai: tutte le partite della Champions, vieni a giocare.» passa; con «Snai Piacenza» «…tutte le quote della serata» passa; con «Tabaccheria Lottomatica» «…il jackpot ti aspetta» passa; con «Sala Slot Fortuna» «…macchinette nuove» passa. Il divieto di pubblicità del gioco colpisce anche il marchio del punto vendita: serve una decisione di prodotto e legale (un locale col nome di un marchio del gioco non dovrebbe avere il nome tolto, o non dovrebbe avere piano dell'AD)."
+    },
+    {
+      "titolo": "Il link fonte del piano può puntare a un sito di scommesse",
+      "dimensione": "legale",
+      "severita": "minore",
+      "file": "components/sdg/OrdiniSdg.tsx:269",
+      "descrizione": "fonte_evento non entra nel controllo del gioco: «https://www.snai.it/scommesse/calcio» passa. Lo vede solo SDG, non il titolare."
+    },
+    {
+      "titolo": "Il piano e la bozza dell'AD ora fermano chi scrive «prenota il tuo slot»",
+      "dimensione": "architettura",
+      "severita": "minore",
+      "file": "lib/agenti/scheda.ts:138",
+      "descrizione": "Nato nel giro di correzione c1d59df: la forma «slot» della base di GIOCO_TABACCO (prima solo nella scheda del venditore) ora vale anche per piano e bozza, che alla base non cercavano «slot». «Prenota il tuo slot.», «Ogni slot dura mezz’ora.», «Slot da 30 minuti per la degustazione.», «Lo slot delle 18 è pieno.» passavano a 1ec81c9 e a 2efd55f e ora cadono (piano-completo-ad.ts:348, sito-dell-ordine-ad.ts:321). Nel piano scarta tutto il mese, resta il piano del sito."
+    },
+    {
+      "titolo": "Il titolare vede campi del piano dell'AD che il controllo del gioco non guarda",
+      "dimensione": "legale",
+      "severita": "minore",
+      "file": "lib/agenzia/piano-completo-ad.ts:345",
+      "descrizione": "Come alla base (non nato nel giro): il piano controlla solo tema, didascalia e hashtag. in_citta (social-standard.ts:199, mostrato in PianoEditorialeConsegnato.tsx:129 se fonte_evento è https), prima_di_pubblicare e canali_e_tono (social-standard.ts:233 e :243) arrivano al titolare (lavoro-dell-ordine.ts:128 manda il piano tolte solo le note): «Snai» scritto lì passa. Non è pubblico, ma è un testo dell'AD che il titolare legge."
+    }
+  ]
+}

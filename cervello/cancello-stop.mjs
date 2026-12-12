@@ -99,9 +99,11 @@ const ePrDocSoltanto = (file) => /^consegne\/tech\/pr-[^/]+-\d+\.md$/.test(file)
  * Lo stesso vale per le schede che la radiografia in sessioni scrive per le cercatrici
  * (`radiografia-sessioni.mjs schede`, S01-S12 e i lotti S01b, S01c…): trovato il 21/11 sul ricontrollo
  * della settimana dei 700 (ad-mycity#990), quattro schede accusate di «allarme» e «testo difficile».
+ * L'11/12 una campagna con sotto-campagne (`<campagna>/normali/schede/R07.md`, ad-mycity#1331): una cartella
+ * in più è ammessa, due no.
  */
 export const eSchedaRisolutore = (file) =>
-  /^consegne\/riparazioni\/[^/]+\/schede\/R\d{2}\.md$/.test(file) ||
+  /^consegne\/riparazioni\/[^/]+\/(?:[^/]+\/)?schede\/R\d{2}\.md$/.test(file) ||
   /^consegne\/radiografia\/[^/]+\/schede\/S\d{2}[a-z]?\.md$/.test(file);
 const ePrDoc = (file) => ePrDocSoltanto(file) || eSchedaRisolutore(file);
 

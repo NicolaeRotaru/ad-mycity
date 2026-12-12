@@ -1,0 +1,140 @@
+{
+ "regista": "session_015BmpnVTDU4xFfiCSWWCecn",
+ "nota": "onda 3 della campagna = onda 1 di questa cartella; titoli D01-D11, nomi del programma R01-R11",
+ "sessioni": {
+  "R01": {
+   "id": "session_015BmpnWDp6n4EFXCjLcb86Q",
+   "titolo": "D01",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m01",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R02": {
+   "id": "session_015BmpnXKuz66uKKzxNEuuNW",
+   "titolo": "D02",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m02",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R03": {
+   "id": "session_015BmpnWMs38fuxbb3KcoaFE",
+   "titolo": "D03",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m03",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R04": {
+   "id": "session_015BmpnUsWRm6TDnru18H3Tv",
+   "titolo": "D04",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m04",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R05": {
+   "id": "session_015BmpnZBnPTnLYRvEex2MCp",
+   "titolo": "D05",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m05",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R06": {
+   "id": "session_015BmpnZdjbv9HjNxix6YN3Q",
+   "titolo": "D06",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m06",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R07": {
+   "id": "session_015BmpnY9b9uwCyEfhXKaYfS",
+   "titolo": "D07",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m07",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R08": {
+   "id": "session_015BmpnVT7mDDViYsi38DdCb",
+   "titolo": "D08",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m08",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R09": {
+   "id": "session_015BmpnXNZUkbJmKhaRpAjR6",
+   "titolo": "D09",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m09",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R10": {
+   "id": "session_015BmpnXNKb3n8c3nUj2Wpap",
+   "titolo": "D10",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m10",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R11": {
+   "id": "session_015BmpnZdumRrbo3PjVetJ9F",
+   "titolo": "D11",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m11",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  }
+ },
+ "collaudatori": {
+  "K08": {
+   "id": "session_015BmpnW5cj2TY2NjWfzi9vF",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-k08",
+   "partenza": "b391847693723e5aa90705445cda5617758b1b1f",
+   "riparatori": [
+    "R02",
+    "R10",
+    "R11"
+   ],
+   "titolo": "K08",
+   "aperta": "2026-12-12 00:31",
+   "finita": true,
+   "verdetto": "2d16a0817",
+   "nota": "R02: 2 reggono, 5 parziali, 1 rompe_altro (003); R10: 6 reggono, 1 parziale; R11: 9 reggono, 2 parziali, 1 non_regge (004, firma Nicola)"
+  },
+  "K09": {
+   "id": "session_015BmpnZSip9Juj72RkCieFi",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-k09",
+   "partenza": "8b01ed90ef83897a146b6eebbb809412bf260e2a",
+   "riparatori": [
+    "R07",
+    "R08",
+    "R03",
+    "R01",
+    "R04"
+   ],
+   "titolo": "K09",
+   "aperta": "2026-12-12 00:40"
+  },
+  "K10": {
+   "id": "session_015BmpnVUwPpzoWCqwNFaddk",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-k10",
+   "partenza": "8972e0d5e85cb45f482af4b9a483f7ab3c21c2c5",
+   "riparatori": [
+    "R06",
+    "R05",
+    "R09"
+   ],
+   "titolo": "K10",
+   "aperta": "2026-12-12 00:49",
+   "nota": "un primo K10 (session_015BmpnXPrczpY975bR1BDBE) non è partito: sha abbreviato, archiviato",
+   "verdetto_R06": "0d87bac8e",
+   "nota_R06": "7 reggono, 1 parziale (007, sole prove), revert 002 e 008 puliti"
+  }
+ }
+}

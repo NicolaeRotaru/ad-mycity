@@ -1,0 +1,16 @@
+flussi-conversione|«vendi su mycity» è solo un muro di accesso: niente prezzo, niente vantaggi, nessuna persona da contattare
+navigazione-gerarchia|il menu del negoziante ha quattordici voci, fra cui sponsorizzate a pagamento e storie, per un fornaio solo
+deploy-sre|la copia «notturna» e il controllo «del mattino» partono con sette-otto ore di ritardo
+pagamenti-stripe|con la carta il fattorino viene pagato o no su un ordine rimborsato a seconda dell'orario del rimborso
+pagamenti-stripe|l'email «nuovo ordine» dice al negozio 19 euro, cioè la sua merce più la consegna di mycity, invece dei 15 della sua vendita
+privacy-legale|quando un negozio che ha venduto cancella l'account, partita iva, codice fiscale, ragione sociale e iban si cancellano subito, anche se servono ai conti per dieci anni
+privacy-legale|i termini promettono 30 giorni di preavviso via email prima di ogni modifica, ma la versione nuova è entrata in vigore il giorno stesso e nessuna email esiste
+privacy-legale|il negozio continua a leggere telefono, indirizzo e note di casa dei clienti di tutti gli ordini passati, per dieci anni
+privacy-legale|la posizione del fattorino quando preme sos resta salvata per sempre, e l'informativa non ne parla
+qa-flussi|un prodotto caricato da nicola per un negozio va in vendita subito, senza che il negoziante confermi prezzo e allergeni
+qa-flussi|il fattorino resta «online» per sempre: la mattina dopo il sito vende la consegna veloce anche se nessuno è in servizio
+qa-flussi|il negozio sospeso non vede più gli ordini aperti e non li può né preparare né rifiutare
+frontend-ux|il piè di pagina porta a sei profili social che nessuno ha confermato, e il nome non è quello usato dal marchio
+frontend-ux|la cassa non salva l'indirizzo: al secondo ordine il cliente riscrive tutto da capo
+qa-flussi|se il cliente non ha il codice di consegna sotto mano, l'ordine non si chiude più: nessuna alternativa e nessun allarme
+privacy-legale|il negozio accetta i termini con una sola spunta: foro di piacenza, limiti di responsabilità e sospensione non sono approvati per iscritto, quindi contro di lui non valgono

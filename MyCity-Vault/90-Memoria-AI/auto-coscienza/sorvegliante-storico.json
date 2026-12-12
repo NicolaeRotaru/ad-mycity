@@ -2,69 +2,6 @@
   "_cosa_e": "La memoria lunga del sorvegliante: una riga per sessione archiviata, con le voci che sono rimaste aperte. Il battito vive fuori da git e muore con la copia; questo no.",
   "sessioni": [
     {
-      "quando": "2026-11-13T02:51:46.862Z",
-      "scatti": 38,
-      "voci": 0,
-      "per_classe": {},
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-13T02:53:49.092Z",
-      "scatti": 107,
-      "voci": 0,
-      "per_classe": {},
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-13T03:00:11.210Z",
-      "scatti": 46,
-      "voci": 0,
-      "per_classe": {},
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-13T03:20:27.217Z",
-      "scatti": 124,
-      "voci": 0,
-      "per_classe": {},
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-13T04:01:41.000Z",
-      "scatti": 206,
-      "voci": 0,
-      "per_classe": {},
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-13T04:42:59.076Z",
-      "scatti": 58,
-      "voci": 0,
-      "per_classe": {},
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-13T05:28:30.631Z",
-      "scatti": 61,
-      "voci": 0,
-      "per_classe": {},
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-13T06:58:35.577Z",
-      "scatti": 5,
-      "voci": 0,
-      "per_classe": {},
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-13T07:14:31.324Z",
-      "scatti": 30,
-      "voci": 0,
-      "per_classe": {},
-      "mai_risolte": []
-    },
-    {
       "quando": "2026-11-13T07:21:06.650Z",
       "scatti": 32,
       "voci": 0,
@@ -1419,7 +1356,86 @@
       "voci": 0,
       "per_classe": {},
       "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-11T22:29:11.236Z",
+      "scatti": 22,
+      "voci": 2,
+      "per_classe": {
+        "riparazione-parziale": 1,
+        "soglia-allentata": 1
+      },
+      "mai_risolte": [
+        {
+          "classe": "soglia-allentata",
+          "file": "creativi/generatore/prova-corta-ok.json",
+          "cosa": "«fotogrammi_max» passa da 57 a 69: il metro si è spostato, non il codice",
+          "ripetuta": 14
+        }
+      ]
+    },
+    {
+      "quando": "2026-12-11T22:54:17.443Z",
+      "scatti": 56,
+      "voci": 2,
+      "per_classe": {
+        "riparazione-parziale": 1,
+        "soglia-allentata": 1
+      },
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-11T23:03:05.860Z",
+      "scatti": 65,
+      "voci": 2,
+      "per_classe": {
+        "riparazione-parziale": 1,
+        "soglia-allentata": 1
+      },
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-11T23:36:22.682Z",
+      "scatti": 13,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-12T00:15:06.430Z",
+      "scatti": 66,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-12T00:50:07.965Z",
+      "scatti": 86,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-12T01:13:50.016Z",
+      "scatti": 8,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-12T01:24:16.431Z",
+      "scatti": 13,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-12T01:43:28.244Z",
+      "scatti": 24,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
     }
   ],
-  "aggiornato": "2026-12-10T12:54:42.708Z"
+  "aggiornato": "2026-12-12T01:43:28.246Z"
 }

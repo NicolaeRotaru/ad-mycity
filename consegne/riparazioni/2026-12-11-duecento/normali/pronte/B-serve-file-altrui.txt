@@ -1,0 +1,13 @@
+# elenco B di pronte (2026-12-11 13:04): 12 voci uniche, una chiave per riga
+qa-flussi|la prova del rilascio che non ha provato niente pretende «da solo» senza guardare vercel.json, e diventa rossa il giorno che si spegne il rilascio automatico
+qa-flussi|la prova del carrello «il conto solo sulle righe ordinabili» è instabile quando la macchina è carica: aspetta 12 giri del ciclo degli eventi (aperto)
+qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito
+qa-flussi|i tipi di react nelle prove sono ancora alla 18 mentre il sito gira col 19
+qa-flussi|la prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma in (...)
+flussi-conversione|una vetrina con un blocco non valido si riapre senza quel blocco, e il primo «salva» lo cancella senza dirlo
+qa-flussi|una prova sql sul salvataggio dei prodotti è rossa su un database appena ricostruito
+qa-flussi|la prova del doppio clic sulle storie diventa rossa quando la macchina è carica, perché aspetta trenta millesimi di secondo invece di aspettare la pagina
+stati-ui|il blocco scartato dalla lettura tollerante non viene detto al negoziante e il primo «salva sito» lo cancella
+deploy-sre|il lavoro del rilascio finisce rosso a ogni unione su main anche quando è spento apposta: un rosso fisso insegna a non guardarlo
+deploy-sre|il controllo della deriva (e la sentinella notturna deriva-migrazioni-produzione.yml:122) dice di applicare le migrazioni mancanti dal sql editor, dalla cli o con…
+qa-flussi|tre file di prove passano solo se i casi girano nell'ordine in cui sono scritti

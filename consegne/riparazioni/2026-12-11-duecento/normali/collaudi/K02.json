@@ -1,0 +1,771 @@
+{
+  "collaudatore": "K02",
+  "riparatori": [
+    "R05",
+    "R08",
+    "R02"
+  ],
+  "aggiornato": "2026-12-11 13:30",
+  "finita": true,
+  "voci": [
+    {
+      "id": "R05-001",
+      "chiave": "api-backend|nella vetrina dei negozi una lettura caduta diventa «nessuna recensione»",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base 9d1bd84497d40eeaeb1c66a3e457549ed0bb5102^ --file lib/queries/vetrina-negozi.ts --prove tests/unit/riparazione-r05-vetrina-lettura-caduta.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): la lettura lancia sia l'errore di store_review_stats sia quello del ripiego dei prodotti (lib/queries/vetrina-negozi.ts:72-105); l'unico chiamante è components/StoreShowcase.tsx (useQuery con isError, ErrorState e «riprova»), nessuna pagina server, sitemap o script la usa: un lancio non fa cadere una pagina. Prove esistenti sugli stessi file verdi."
+    },
+    {
+      "id": "R05-003",
+      "chiave": "frontend-ux|senza la 999zm il link di un'iscrizione senza venditore (modulo 12) offre ancora il «no» a mycity, che il server rifiuta con 409",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base 5f727389a2394e7e2d203513492db902cd7cf941^ --file app/preventivo/[codice]/ConfermaAbbonamento.tsx,app/preventivo/[codice]/page.tsx --prove tests/unit/riparazione-r05-mycity-fermo.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): provati senza colonna mycity null/true/false con fascia vuota e piena: mycityScelto = puo.mycity && !senzaColonnaMyCity (ConfermaAbbonamento.tsx:106) porta al riquadro fermo, la prop arriva da page.tsx:109 col dato vero; con la colonna la casella resta. Lo stato finale del file (con R05-006 e R05-007) non disfa la correzione."
+    },
+    {
+      "id": "R05-005",
+      "chiave": "frontend-ux|con «chiuso fino al…» la scheda orari elenca un giorno alla volta",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-b --base c0b2fdce322e129d00fe5aa5c46a7be1e8ed72c7^ --file components/store-sections/HoursSection.tsx --prove tests/unit/riparazione-r05-orari-chiuso-dal-al.test.tsx,tests/unit/onda3-cucitura-r12-009-i-giorni-chiusi-si-scrivono-e-si-vedono.test.tsx --json"
+      },
+      "nota": "Rimessa uscita 0 (prova nuova + prova comune adattata insieme, e prova comune da sola: anche lei rossa senza correzione). Prova comune adattata non più debole: expect 31=31, test 8=8, nessuno skip; un toContain sul singolo giorno diventa toContain sulla serie più un not.toContain, più stretta di prima. La vetrina raggruppa bene (doppioni, ordine, UTC, a cavallo d'anno, date passate). Parziale perché la voce dice anche «lo stesso per i bollini dell'editor» e components/seller/StoreHoursEditor.tsx non è toccato (non è un file di R05; la domanda per Nicola è nel referto)."
+    },
+    {
+      "id": "R05-006",
+      "chiave": "layout-responsive|sul computer i riquadri di mycity e dell'abbonamento fermo sono larghi quasi il doppio di quelli sotto, e la casella di mycity finisce a 673 px dal suo titolo",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base 5d8cfa884fa2cc459e756aa34fa61768aa2c7615^ --file app/preventivo/[codice]/ConfermaAbbonamento.tsx --prove tests/unit/riparazione-r05-larghezza-riquadri.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): mx-auto max-w-xl sul fieldset «Su MyCity» e sull'abbonamento a scheda singola, md:grid-cols-3 solo con le tre fasce; i passi p-f3 e gap-f2 esistono nella config Tailwind (spacing f1..f6), quindi la classe lavora. R05-003 e R05-007 non lo disfano."
+    },
+    {
+      "id": "R05-007",
+      "chiave": "microcopy|nelle pagine degli abbonamenti di sdg si dice ancora «il tuo negozio» invece di «la tua attività»",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base a6ba45b99273a6547a84e1e2129ca71b9ff5e82b^ --file app/preventivo/[codice]/ConfermaAbbonamento.tsx,lib/agenzia/prodotti-sdg.ts --prove tests/unit/riparazione-r05-sdg-la-tua-attivita.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Le due frasi che la voce nomina (fix: «nelle due frasi») dicono «la tua attività»: ConfermaAbbonamento.tsx:327 e lib/agenzia/prodotti-sdg.ts:26. Il qa la voleva «parziale» per la stessa frase rimasta in lib/products/sdgSeller.ts:48 (ramo col pagamento online spento, file non di R05): la tengo «regge» perché la voce si limita alle due frasi, e quella frase è già nei difetti nuovi del referto. Le descrizioni nel database le riscrive già la 999e con «della tua attività»: lì niente da fare."
+    },
+    {
+      "id": "R05-008",
+      "chiave": "performance|il testo ricco della vetrina non c'è nell'html che leggono google e chi non ha javascript",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-c --base 6b4c6f00d18c21543bdc1df66cbb476f3c039fc4^ --file components/store-sections/SectionRenderer.tsx --prove tests/unit/riparazione-r05-testo-ricco-nell-html-iniziale.test.tsx --json"
+      },
+      "nota": "Rimessa uscita 0 (--file solo SectionRenderer.tsx: in RichTextSection.tsx il diff è solo il passo di armonia p-6→p-f3, mb-3→mb-f2, e i passi esistono nella config). In Node isomorphic-dompurify toglie script, onerror, onclick e javascript:, e sanitizeRichText gira nel render, quindi l'html parte già pulito; il chunk resta separato. Controllato da me: la domanda del negozio è nel precarico del server (lib/queries/precarico.ts:164, stessa chiave di useStorePageData), quindi le sezioni si disegnano sul server e il testo è nell'html iniziale. Non provato in un browser vero."
+    },
+    {
+      "id": "R05-011",
+      "chiave": "stati-ui|la pagina del resoconto per un negozio entrato gratis si apre col titolo «adesso tocca a sdg», poi cambia in «iscrizione su mycity»",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-c --base 76d077e0004330c1cca5dee77c35126995a75367^ --file app/agente/tocca-a-sdg/page.tsx --prove tests/unit/riparazione-r05-titolo-tocca-a-sdg.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): titolo neutro in lettura ed errore (app/agente/tocca-a-sdg/page.tsx:77-78); la fase 'attendo' mostra «Adesso tocca a SDG» ma nasce solo senza gratis, quindi è giusta. Nessun percorso con il titolo sbagliato."
+    },
+    {
+      "id": "R05-012",
+      "chiave": "stati-ui|storie: se il salvataggio della storia fallisce, la foto già caricata resta nel magazzino senza storia",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R05 --base c7a737027952aa93cf99fae13adfd7b48851e182^ --file app/seller/stories/page.tsx --prove tests/unit/riparazione-r05-storie-foto-orfana.test.tsx --json"
+      },
+      "nota": "Ricollaudo dopo il giro di correzione (testa 901a068, rimessa lanciata lì: uscita 0, 7 prove). Al primo collaudo cadeva perché cancellava la foto con remove() e lasciava orfana la foto quando l'insert lancia. Ora con errore restituito ed eccezione la foto si sposta con move in <uid>/archivio/storie-non-salvate/<nome> dello stesso magazzino, e remove non si chiama più. qa nuovo, due lenti: caricaImmagine restituisce sempre il percorso <uid>/<tempo>-<caso>.<est> (lib/storage/carica-immagine.ts:221, lib/storage/percorso-caricamento.ts:120); move chiede select e update su storage.objects, e «stories read own» (migrations/070:66) e «stories update owner folder» (migrations/119:258) guardano solo la prima cartella, che resta l'uid (letto nelle regole, non provato su uno storage vero). Nessun cron o galleria elenca o pulisce il magazzino; la cancellazione dell'account scende anche nell'archivio (lib/account/cancellazione.ts:455-466). Errore al negoziante e riprova come prima. La prova cade sia col file della base sia con la versione a remove (4 su 7 rosse); 15 file di prova vicini verdi, tsc pulito. Restano, ammessi dal rimedio scritto («archiviare, non cancellare»): ogni riprova archivia una foto in più, e l'archivio sta nel magazzino pubblico a un indirizzo che nessuno riceve. Un caso raro nato con la correzione è nei difetti nuovi (insert riuscito con la risposta persa)."
+    },
+    {
+      "id": "R05-004",
+      "chiave": "frontend-ux|anche la pagina di un servizio manda all'aiuto chiuso il negozio in verifica",
+      "verdetto": "non_regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-b --base 8b1387a1db08dd263349f1505e9716450fb65466^ --file app/seller/servizi/[servizio]/page.tsx --prove tests/unit/riparazione-r05-servizio-in-verifica.test.ts --json"
+      },
+      "nota": "Cade per la regola 2 della regista sulle prove comuni, non per il merito. Rimessa della prova nuova: uscita 0. Le due prove comuni adattate (la-pagina-del-servizio-regge-se-la-rotta-sbaglia, pagina-servizio-con-lavoro-consegnato) non sono più deboli: hanno solo un finto useProfile «negozio approvato», expect 30=30 e 11=11, test 14=14 e 4=4, nessuno skip. Però la prova rimessa lanciata su ciascuna da sola esce 1 (non_morde): non guardano la correzione, e alla base la pagina non chiama useProfile. La regola dice che una prova comune adattata deve tornare rossa togliendo la correzione, e se manca la voce cade. Nel merito il qa la dà buona: profilo null o in caricamento → /contact, approvato → /seller/help, in verifica → /contact (lib/auth/decisione-portiere.ts:294-315), e la forma vera di Profile coincide col finto. Se la regista legge la regola come «basta che la rimessa della voce morda», la voce regge: ho chiesto alla regista l'11/12.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R05-004-comune1",
+          "uscita": 1,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-b --base 8b1387a1db08dd263349f1505e9716450fb65466^ --file app/seller/servizi/[servizio]/page.tsx --prove tests/unit/la-pagina-del-servizio-regge-se-la-rotta-sbaglia.test.tsx --json"
+        },
+        {
+          "etichetta": "R05-004-comune2",
+          "uscita": 1,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-b --base 8b1387a1db08dd263349f1505e9716450fb65466^ --file app/seller/servizi/[servizio]/page.tsx --prove tests/unit/pagina-servizio-con-lavoro-consegnato.test.tsx --json"
+        }
+      ]
+    },
+    {
+      "id": "R05-009",
+      "chiave": "qa-flussi|la fascia persa con l'ordine già nato non avvisa gli amministratori, il carrello scaduto sì",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R05 --base f4f110af33b288881ad3fa9b9c7b328ac6308bfb^ --file lib/stripe/webhook/fascia-al-pagamento.ts --prove tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts,tests/unit/riparazione-r05-fascia-persa-avvisa-admin.test.ts --json"
+      },
+      "nota": "Ricollaudo del testo dell'avviso (c899b71, rimessa alla testa 901a068: uscita 0 sulla voce intera, 9 prove, e uscita 0 sul solo cambio di testo). L'avviso c'è e non tocca rimborsi, carrello, merce né la risposta a Stripe, come al primo collaudo. Il testo nuovo è vero quando il motivo viene dagli orari (es. «Il negozio è chiuso alle 13:05.»): gli ordini con quella stripe_session_id li crea solo ordini.ts:241, chiamato solo dal webhook, e il gestore prosegue con quella fascia (ordini.ts:185). Parziale perché resta falso in un modo per arrivarci: con la riconsegna dopo che il giorno della fascia è passato (riportata === null) il motivo è «La fascia scelta è già passata quando è arrivato il pagamento.» (lib/stripe/webhook/ordini.ts:180-182) e finisce tra parentesi nel corpo (lib/stripe/webhook/fascia-al-pagamento.ts:76). L'amministratore legge «…creati da un passaggio precedente del webhook. Ripassando adesso, la fascia scelta non si può più servire (La fascia scelta è già passata quando è arrivato il pagamento.)»: lo stesso errore del primo collaudo. Il qa l'ha riprodotto con una prova temporanea (fascia lunedì 15:00, riconsegna martedì 10:00), poi tolta. La prova della voce passa solo il motivo degli orari e controlla not.toMatch(/pagato quando/), quindi non lo vede. Accanto niente di rotto: 62 file di prove webhook/fascia/stripe (487 test) e altri 34 file che usano il webhook (141 test) verdi, tsc e lint puliti; il titolo vecchio non lo usa nessun filtro o prova. Vedi anche il difetto nuovo sull'avviso che parte quando gli ordini erano tutti a posto.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R05-009-testo",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R05 --base c899b71536ccde12902240437f2e07476222d0ac^ --file lib/stripe/webhook/fascia-al-pagamento.ts --prove tests/unit/riparazione-r05-fascia-persa-avvisa-admin.test.ts --json"
+        }
+      ]
+    },
+    {
+      "id": "R08-001",
+      "chiave": "coerenza-brand|il pallino verde «aperto ora» e l'icona dell'allarme nel pannello crescono e svaniscono, perché due animazioni diverse hanno lo stesso nome",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base 4cb7ac921e02667f896812aa307f395d6f89fd35^ --file app/globals.css --prove tests/unit/riparazione-r08-animazioni.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): in app, components, lib e tailwind resta un solo pulseSoft, il respiro di opacità (tailwind.config.ts:253). dotLivePulse compare solo in app/globals.css:457-459 per .dot-live::after. I 5 usi di animate-pulse-soft (sos, LiveActivityFeed, HeroStoreCard, StorePreviewCard) ora fanno il respiro voluto; nessun altro usava il vecchio anello."
+    },
+    {
+      "id": "R08-002",
+      "chiave": "flussi-conversione|il filtro per categoria della vetrina del negozio non legge ?categoria",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base 796071f68b27f8c2183c77a8d124795942e54d5c^ --file components/StoreProductExplorer.tsx --prove tests/unit/riparazione-r08-categoria-vetrina.test.ts --json"
+      },
+      "nota": "Rimessa dalla base del primo commit (796071f^) alla correzione finale 35417c6: uscita 0. Giudizio (qa): l'unico mittente di ?categoria è ctaHref (lib/store-site.ts:528). Provati slug noto, slug sconosciuto, parametro tolto, categorie ancora in arrivo e cambio a pagina aperta: dà sempre «Tutte» o la categoria giusta. Limite dichiarato nel codice: ricliccare lo stesso slug dopo una scelta a mano non lo riapplica."
+    },
+    {
+      "id": "R08-003",
+      "chiave": "frontend-ux|se le note sui clienti non si leggono, il file per excel esce senza note e non lo dice",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base a62978a9e76feba3b2792029dba214b363fa1419^ --file app/seller/customers/page.tsx --prove tests/unit/riparazione-r08-note-clienti-avviso.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): l'avviso usa isError (customers/page.tsx:91); con la tabella delle note mancante (disponibili:false, note-clienti.ts:21-23) niente avviso, come chiede la voce. Il clic durante il caricamento delle note è nei difetti nuovi."
+    },
+    {
+      "id": "R08-004",
+      "chiave": "frontend-ux|le foto doppie si fermano solo nella stessa sessione del modulo: chi riapre la bozza più tardi può ricaricare la stessa foto (aperto)",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base ac4d0cbe72ca0a280a3563309ceab80fb67895f1^ --file components/seller/ProductImagesField.tsx --prove tests/unit/riparazione-r08-foto-doppie-bozza-riaperta.test.tsx --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): se la rilettura dall'indirizzo pubblico fallisce (CORS, rete, 404) l'impronta è null e la foto entra come prima (ProductImagesField.tsx:36-48, 112-122). Le letture sono in parallelo, quindi l'attesa massima è 8 s in tutto, e il timer copre anche blob(). Non provati il CORS sul magazzino vero e le foto molto grandi. Limite già dichiarato dal riparatore: una foto ricompressa al caricamento non coincide e passa."
+    },
+    {
+      "id": "R08-006",
+      "chiave": "microcopy|/sell promette «ti contatteremo entro 48 ore lavorative» proprio sopra «per approvare ci manca…», che dopo il modulo corto vale sempre",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base 1bdaa2b0494a4affe215ca1c28afd71decd51bbb^ --file app/sell/page.tsx --prove tests/unit/riparazione-r08-sell-promessa.test.tsx --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): con qualcosa che manca la promessa delle 48 ore parte da quando i dati ci sono (app/sell/page.tsx:297-302); il toast di conferma non promette più le 48 ore (r.109); nessun'altra frase «ti contatteremo entro» nel flusso /sell."
+    },
+    {
+      "id": "R08-007",
+      "chiave": "microcopy|gli avvisi e la ricevuta di una domanda segnalata dicono «segnalato domanda» e «cosa hai segnalato: domanda», senza articolo",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base c63f3d166dde26dbd613b19defdaf480abf0aa8e^ --file lib/admin/segnalazioni-testi.ts --prove tests/unit/riparazione-r08-segnalazioni-articolo.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): domanda: 'una domanda' aggiunto al dizionario, e i 5 tipi che la rotta usa hanno tutti l'articolo. Il participio maschile «Segnalato una domanda» (route.ts:286, file non di R08) l'ha già scritto il riparatore nei difetti nuovi."
+    },
+    {
+      "id": "R08-008",
+      "chiave": "qa-flussi|l'avviso del giro dei carrelli scaduti si intitola «carrello scaduto con ordini gia creati» anche quando nessun ordine è nato",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-b --base ce82dea289e431722bb7371996c17b550715c858^ --file app/api/cron/expire-checkouts/route.ts --prove tests/unit/riparazione-r08-avviso-carrello-titolo.test.ts,tests/unit/riparazione-r14-riserva-scaduta-pagamento-in-arrivo.test.ts --json"
+      },
+      "nota": "Rimessa dalla base del primo commit (ce82dea^) a 49e51af: uscita 0; la prova comune riparazione-r14-riserva-scaduta da sola diventa rossa senza la correzione. Prova comune non più debole: expect da 28 a 29, test 6=6, nessuno skip. Il filtro avvisiDelGiro (riga 79) ora accetta due titoli, ma nessuna asserzione accetta il vecchio comportamento: la riga 185 conta zero avvisi di tutti e due i titoli (più stretta di prima), la riga 198 fissa il titolo esatto «senza ordini». Il conto misto: basta un carrello con ordine nato per il titolo «con ordini» (route.ts:184). Lo stesso titolo sbagliato nel webhook è nei difetti nuovi.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R08-008-comune",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-b --base ce82dea289e431722bb7371996c17b550715c858^ --file app/api/cron/expire-checkouts/route.ts --prove tests/unit/riparazione-r14-riserva-scaduta-pagamento-in-arrivo.test.ts --json"
+        }
+      ]
+    },
+    {
+      "id": "R08-011",
+      "chiave": "stati-ui|«vicino a te» prende 200 negozi qualsiasi prima di ordinarli per distanza, e ignora gli errori di recensioni e schede",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base db1f9a04d0267c7f0a6539a96d6f3b526aaeeee4^ --file app/near/page.tsx --prove tests/unit/riparazione-r08-vicino-a-te-riquadro.test.ts --json"
+      },
+      "nota": "Ricollaudo alla testa 72052fb (rimessa sulla voce intera e sul solo giro 72052fb: uscita 0 tutte e due). Il rompe_altro del primo collaudo è chiuso: col .or i negozi senza coordinate arrivano ancora e l'avviso «N negozi non hanno ancora la posizione» torna giusto; il finto della prova ora applica gte/lte/or/is. La stringa .or è PostgREST valida (il qa l'ha generata offline con postgrest-js, anche con longitudini negative; and() annidato già in operational-alerts/route.ts:246). Parziale perché senza posizione resta .limit(200) senza .order (app/near/page.tsx:68 e 77): la voce dice «.limit(200) senza .order: oltre i 200 negozi il taglio è arbitrario» e il fix dà come strada anche «ordinare per id stabile»; già notato al primo collaudo, non toccato e non dichiarato. Con la posizione il tetto di 1000 resta senza ordine: oggi teorico. Un piccolo difetto del riquadro è nei difetti nuovi.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R08-011-giro",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base 72052fb8d1f3390f7f6f1d404fc84fb1a7329ad9^ --file app/near/page.tsx --prove tests/unit/riparazione-r08-vicino-a-te-riquadro.test.ts --json"
+        }
+      ]
+    },
+    {
+      "id": "R08-012",
+      "chiave": "stati-ui|se il negoziante continua a scrivere mentre il sito si salva, quello che ha aggiunto sparisce senza avviso",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base 17aaedcccc1aa4bad8fa7182a03e4794d1cc3035^ --file components/seller/site/SiteEditor.tsx --prove tests/unit/riparazione-r08-sito-scrittura-durante-salvataggio.test.tsx --json"
+      },
+      "nota": "Ricollaudo alla testa 72052fb (rimessa sulla voce intera e sul solo giro fcf1fea: uscita 0 tutte e due). Al primo collaudo mancava il tempo massimo chiesto dal fix; ora c'è, 20 s (components/seller/site/SiteEditor.tsx:135-155), il timer si pulisce nel finally con successo ed errore, e dopo l'interruzione nessuna risposta scrive più lo stato. Il testo scritto durante l'attesa resta e l'editor resta «da salvare». Caso marginale non bloccante: se lo scadere cade mentre il corpo della risposta si sta leggendo, il .catch(()=>null) della riga 148 fa uscire «Errore di salvataggio» invece della frase sul tempo, mentre il server ha già salvato.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R08-012-giro",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base fcf1fea138e36325af723f29199523c204582f52^ --file components/seller/site/SiteEditor.tsx --prove tests/unit/riparazione-r08-sito-scrittura-durante-salvataggio.test.tsx --json"
+        }
+      ]
+    },
+    {
+      "id": "R08-015",
+      "chiave": "tipografia|la sostituzione automatica delle misure del testo ha cambiato tre commenti, che ora dicono una cosa senza senso o il contrario",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-b --base dadc1ec36d0d365d58e7cad7a29632f07ca31902^ --file app/globals.css,components/ui/Badge.tsx,components/ProductCard.tsx --prove tests/unit/riparazione-r08-commenti-misure.test.ts --json"
+      },
+      "nota": "Rimessa dalla base del primo commit (dadc1ec^) a 1708303: uscita 0. Giudizio (qa): nel diff di globals.css, Badge.tsx e ProductCard.tsx cambiano solo righe di commento; le sole righe non commento di globals.css sono quelle di R08-001. Nessuna riga di codice o di stile cambiata."
+    },
+    {
+      "id": "R08-005",
+      "chiave": "frontend-ux|senza la chiave dell'ia, il fumetto delle foto dice «riprova con scatti più nitidi» e quello della chat «ops, qualcosa è andato storto»: il negoziante rifà le foto per niente",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base 768efef6457dcea26a3f406f10b000cf2129479c^ --file components/SupportProductAssistant.tsx,components/seller/ProductChatAssistant.tsx --prove tests/unit/riparazione-r08-chat-ia-spenta.test.ts --json"
+      },
+      "nota": "Ricollaudo alla testa 72052fb (rimessa sulla voce intera e sul solo giro 0c23dca: uscita 0 tutte e due). Il rompe_altro del primo collaudo è chiuso: le tre rotte (catalog-chat, extract-product, product-chat) rispondono con ApiErrors.unavailable, il testo sta in error.message e apiErrorMessage lo legge; con il budget finito toast e fumetto mostrano «Budget AI giornaliero esaurito. Riprova domani.», senza testo compare la frase generica, in tutti e due i componenti, per chat e foto. mapAiError non passa mai l'errore grezzo del fornitore. Resta che qualunque 503 passa com'è: con il server configurato male «Auth non configurato» di withSellerAuth arriva nel fumetto. Il fumetto delle foto su 429, 502 e tempo scaduto resta il difetto nuovo già scritto al primo collaudo.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R08-005-giro",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base 0c23dca8e9f328c4ba9ca26cc2800bc3bfdad130^ --file components/SupportProductAssistant.tsx,components/seller/ProductChatAssistant.tsx --prove tests/unit/riparazione-r08-chat-ia-spenta.test.ts --json"
+        }
+      ]
+    },
+    {
+      "id": "R08-013",
+      "chiave": "stati-ui|le chiamate della chat prodotti non hanno tempo massimo e si rompono se il server risponde con una pagina d'errore invece di dati",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base 6a29537602bbdb0b102201576adc7c7aa40e6410^ --file components/SupportProductAssistant.tsx --prove tests/unit/riparazione-r08-chat-tempo-e-risposta.test.ts --json"
+      },
+      "nota": "Ricollaudo alla testa 72052fb (rimessa sulla voce intera e sul solo giro dbc297e: uscita 0 tutte e due). Le quattro chiamate passano da chiama() e si interrompono allo smontaggio; tempo massimo e pagina HTML vanno. Parziale per due motivi. ① supabase.auth.getSession() (components/SupportProductAssistant.tsx:294, 347, 401, 447) resta fuori da tempo massimo e interruzione: col gettone scaduto rinnova in rete senza limite, cioè proprio il «sta scrivendo senza fine» della voce. ② Sonda del qa: chat chiusa mentre getSession aspetta, e la richiesta a catalog-create parte dopo lo smontaggio; il suo controller entra nel Set già svuotato (riga 243) e nessuno lo interrompe, e la risposta mostra il toast «Bozza prodotto creata» (riga 488) su una chat chiusa. Lo smontaggio si guarda solo nei catch (324, 372, 424, 490), non nel ramo del successo; lo stesso per applica (365) e per toast.error('Sessione scaduta'). In più interrompere crea/applica alla chiusura non ferma il server, che crea la bozza lo stesso senza che il negoziante lo sappia.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R08-013-giro",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base dbc297e3e9072cd73e538d15e747ff3ab7571d43^ --file components/SupportProductAssistant.tsx --prove tests/unit/riparazione-r08-chat-tempo-e-risposta.test.ts --json"
+        }
+      ]
+    },
+    {
+      "id": "R08-014",
+      "chiave": "stati-ui|nella chat dell'assistente prodotti un doppio tocco veloce può mandare due volte lo stesso messaggio, o applicare o creare due volte la stessa modifica",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base 9fcb48fa7142c1fd725311dfd108abf11499b879^ --file components/SupportProductAssistant.tsx --prove tests/unit/riparazione-r08-chat-doppio-tocco.test.ts --json"
+      },
+      "nota": "Ricollaudo alla testa 72052fb (rimessa sulla voce intera e sul solo giro 11319be: uscita 0 tutte e due). I blocchi con ref reggono il doppio tocco su invio, applica, foto e crea; la chiave resta la stessa per la stessa proposta dopo un errore e cambia per una proposta diversa e dopo un successo (riga 473). Il BodySchema della rotta (app/api/ai/catalog-create/route.ts:68) non è strict, quindi il campo in più è scartato senza 400, e la chiamata è sulla stessa origine. Parziale, come dichiara il riparatore: la rotta non legge né l'intestazione né il campo, quindi «tempo scaduto sul client, bozza creata sul server, nuovo tentativo» fa ancora un doppione (il resto è in serve_file_altrui). Limite del client: il ref ricorda solo l'ultima proposta, quindi riprovare la A dopo aver confermato la B dà alla A una chiave nuova.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R08-014-giro",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base 11319bed7b6cdc6f258a7beae9639d743c8a8e15^ --file components/SupportProductAssistant.tsx --prove tests/unit/riparazione-r08-chat-doppio-tocco.test.ts --json"
+        }
+      ]
+    },
+    {
+      "id": "R02-005",
+      "chiave": "ai-endpoints|la sola «alimentari» proposta su un prodotto che sta già in «panificio» non scrive niente, e la chat risponde «nessuna modifica valida» invece di dire che il prodotto resta dov'è",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-c --base 10429f67446d715591b3f43f0fa017dc47f27d78^ --file lib/products/aiPatch.ts,app/api/ai/catalog-apply/route.ts --prove tests/unit/riparazione-r02-categoria-lasciata-dove-sta.test.ts,tests/unit/riparazione-r02-categoria-lasciata-nella-rotta.test.ts --json"
+      },
+      "nota": "Rimessa sulla voce intera (dalla base di 10429f6 a 6de3f14): uscita 0. Giudizio (qa, con varianti): con la sola «alimentari» su un prodotto in Panificio l'aggiornamento è vuoto, changed e rifiutati vuoti, e restaDove porta la frase (aiPatch.ts:1360-1369). Con «alimentari» più un nome nuovo scrive il nome, e catalog-apply usa restaDove solo con l'aggiornamento vuoto (route.ts:127-130). Con una sottocategoria inesistente resta il rifiuto di prima."
+    },
+    {
+      "id": "R02-006",
+      "chiave": "api-backend|la regola del 3/12 per «gastronomia» non scatta mai sulle rotte dell'assistente: leggono le categorie senza la colonna dell'obbligo, e lo spostamento arriva al database che lo rifiuta",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-d --base c7baba66b4d6551c04087382e34a1497237d77e3^ --file app/api/ai/catalog-apply/route.ts,app/api/ai/catalog-apply-bulk/route.ts,app/api/ai/catalog-batch/apply/route.ts,app/api/ai/catalog-chat/route.ts --prove tests/unit/riparazione-r02-regola-gastronomia-assistente.test.ts --json"
+      },
+      "nota": "Rimessa (dalla base di c7baba6 a db44962, quattro rotte): uscita 0. Giudizio (qa): le quattro rotte leggono le categorie con select('*') e il flag richiede_dichiarazioni_alimentari arriva. catalog-chat lo passa a getAttributesForCategory (route.ts:399-405), le altre tre passano la riga intera a resolveAiPatch e daCompletareDopoLaModifica. categories ha solo colonne innocue (database.types.ts:485-497), e le rotte restituiscono snapshot(), non le righe."
+    },
+    {
+      "id": "R02-007",
+      "chiave": "api-backend|le rotte dell assistente controllano le schede senza l obbligo della radice",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R02 --base c7baba66b4d6551c04087382e34a1497237d77e3^ --file app/api/ai/catalog-apply/route.ts,app/api/ai/catalog-apply-bulk/route.ts,app/api/ai/catalog-batch/apply/route.ts,app/api/ai/catalog-chat/route.ts,app/api/ai/copilot/route.ts,app/api/ai/catalog-batch/start/route.ts --prove tests/unit/riparazione-r02-regola-gastronomia-assistente.test.ts,tests/unit/riparazione-r02-copilot-lotto-obbligo-radice.test.ts --json"
+      },
+      "nota": "Ricollaudo alla testa 7778fe1 (rimessa sulla voce intera: uscita 0; ognuna delle sei rotte, tolta da sola, fa diventare rossa la prova). Tutte e sei le rotte della voce leggono select('*') (catalog-apply:69, catalog-chat:342, apply-bulk:141, batch/apply:143, copilot:213, batch/start:176); quattro usano davvero la colonna. Le colonne di categories sono tutte pubbliche (regola «Anyone can view») e nessuna rotta le rimanda grezze; tsc pulito. Parziale, come dichiara il riparatore: nell'avvio del lotto il cambio oggi non ha effetto sul sito perché lib/ai/catalogBatch.ts:209 (file di un'altra sessione) toglie la colonna, e la prova nuova finge buildCatalogBatchRequests, quindi mostra che la colonna arriva lì, non che venga usata. Nel copilota la colonna non ha utilizzatori: il cambio non fa male. La stessa classe di difetto fuori dai file della voce è nei difetti nuovi (bozza da foto e creazione dalla chat)."
+    },
+    {
+      "id": "R02-008",
+      "chiave": "api-backend|se la lettura delle categorie cade, la modifica di un prodotto dalla chat salta il controllo dei campi obbligatori invece di fermarsi",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-d --base e33d3e373c627c9d66edb4576a8598f06942cc2a^ --file app/api/ai/catalog-apply/route.ts --prove tests/unit/riparazione-r02-chat-lettura-categorie-cade.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): se cade una delle due letture la rotta risponde 503 prima di ogni scrittura, e PGRST116 resta 404 (catalog-apply/route.ts:67-80). Il 22P02 su un id non uuid ora dà 503 invece di 404: il client manda sempre uuid e non si scrive niente, quindi è solo un messaggio meno preciso, non un difetto. La lettura caduta non lascia una riga nel registro, a differenza di catalog-chat e copilot: minore, non della voce."
+    },
+    {
+      "id": "R02-011",
+      "chiave": "api-backend|il suggerimento seo e la traduzione propongono tag doppi, uno con lo spazio in fondo, che il server poi non salva così",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-d --base 87f60f8768e98a55ba3621761a2933169b2bb5d2^ --file lib/products/aiPatch.ts,app/api/ai/seo/route.ts,app/api/ai/translate/route.ts --prove tests/unit/riparazione-r02-tag-seo-e-traduzione-come-il-server.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa, con varianti): «Dolci ,» e «dolci» diventano un tag solo; 30 caratteri con « ,» in coda entrano, 31 cadono; 20 tag diventano 15. Gli altri sei chiamanti di tagDelPatch (catalog-chat, aiPatch.ts:1037 e 1378, prontoPerLaVendita.ts:847 e 850) non passano l'opzione: comportamento invariato. Il tetto di 30 è lo stesso di draftFromVision, externalSync e vision/extract-product."
+    },
+    {
+      "id": "R02-001",
+      "chiave": "ai-endpoints|il filtro delle promesse non capisce le frasi coordinate né «n volte a settimana»",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R02 --base af556f27e2c2c907b4c177ca0d141e552a46ba7d^ --file lib/agenti/scheda.ts --prove tests/unit/riparazione-r02-promesse-fascia.test.ts --json"
+      },
+      "nota": "Ricollaudo alla testa 7778fe1 (rimessa sulla voce intera: uscita 0, 7 prove). Chiusi i casi del primo collaudo «Ogni settimana pubblichiamo 3 post» (ora presa) e «Ogni mese 8 post, ogni settimana un controllo» (ora passa). Rompe altro: la ricerca in avanti fino a 8 parole dopo il numero (lib/agenti/scheda.ts:313-315) moltiplica per 4 qualunque «settimana» o «settimanale» che segue. Sonda mia, funzione della base 4234c20 contro quella di oggi, false alla base e vere oggi: «8 post e un controllo settimanale dei commenti.» nel Base, cioè il listino esatto; «8 post, e vi sentiamo una volta a settimana.» nel Base; «12 post pronti entro la prima settimana.» e «2 video brevi e una telefonata a settimana per decidere i temi.» nel Business. Uno scarto toglie un campo del su misura con «Scartato: …» fra gli avvisi (scheda.ts:464), e in pezzi-dell-ordine.ts:75 lo stesso testo sparisce in silenzio prima dell'ordine a SDG. Restano anche promesse non prese (qa, 64 frasi): «Pubblichiamo 3 volte a settimana sui vostri profili.» e «Postiamo 3 volte a settimana.» nel Base, perché vicino() cerca post o video solo nella finestra della riga 331; «Ti chiamiamo 3 volte a settimana per i post» del primo collaudo resta non presa e non è dichiarata; «Ogni settimana prepariamo e pubblichiamo 3 post.» (la «e» ferma la ricerca all'indietro, riga 309); «Ogni settimana un post e un video.» nel Business perde il video."
+    },
+    {
+      "id": "R02-003",
+      "chiave": "ai-endpoints|la catena della bozza del sito del 24/11 controlla i testi solo con senzaprezzo: nessun filtro sui voti, né quello vecchio né quello nuovo di frasemostrabile.",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R02 --base 787bc534fe9b37b97a743c6e352127a4bdf4cead^ --file lib/agenzia/bozza-sito-ad.ts --prove tests/unit/riparazione-r02-bozza-sito-voti.test.ts --json"
+      },
+      "nota": "Ricollaudo alla testa 7778fe1 (rimessa sulla voce intera: uscita 0, 22 prove). Ora prese «4/5 su Google», «quattro stelle», «cento recensioni», «centoventi recensioni», ★, «voto 4,8», «recensioni a 5 stelle», «4.9/5». La rotta usa BozzaSitoInArrivo su sottotitolo e sezioni, cioè tutto quello che il titolare vede; un no dà 400 con percorso e motivo come per i prezzi, e il negozio resta nell'elenco per rifarla. Parziale: passa ancora «9 su 10 su Google», che era nel primo collaudo (lib/agenzia/bozza-sito-ad.ts:47 accetta solo «su 5|cinque», 55-56 vogliono un decimale), e con lui «5/5 su TheFork», «voto 5», «un voto di 4 e mezzo su 5», «Centinaia di recensioni positive su Google». Scarti falsi: «Siete 4 su 5 clienti fedeli» (riga 47, dichiarato) e uno nuovo, «Un hotel a quattro stelle a due passi…» (riga 52). Da guardare, non verificato sui dati: il GET passa all'AD campi_della_scheda e punti_di_forza filtrati solo sui prezzi (lib/agenzia/bozze-in-attesa.ts:203-220), quindi un «120 recensioni» entra e poi viene rifiutato in uscita, forse a ogni giro."
+    },
+    {
+      "id": "R02-004",
+      "chiave": "ai-endpoints|il su misura delle schede già salvate arriva all'ordine di sdg senza ripassare dal filtro delle promesse",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-c --base 769ac4529b082f23219fe327d58b3a697ededa04^ --file lib/agenzia/pezzi-dell-ordine.ts --prove tests/unit/riparazione-r02-su-misura-ordine.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): schedaDellAgente (pezzi-dell-ordine.ts:66-76) ripassa il su misura da promessaFuoriFascia, e lo leggono tutti i punti che arrivano a SDG: ordine-sdg.ts:279, il piano completo (piano-completo-ad.ts:100) e pezzi-dell-ordine.ts:111. Un ordine pulito non si svuota. Il filtro dei prezzi e la pagina dello stato dell'agente sono nei difetti nuovi."
+    },
+    {
+      "id": "R02-016",
+      "chiave": "frontend-ux|una proposta della chat con la sola categoria radice toglie la sottocategoria a un alimento, mentre la scheda tiene acceso «applica»",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "nota": "Già riparato prima: confermato sulla BASE 4234c206 con una prova usa e getta del qa. resolveAiPatch({category_slug:'alimentari'}) su un prodotto in «Pane e forno», figlia di Alimentari, dà update {}, changed [] e rifiutati [], quindi category_id non si scrive. Lo fa categoriaDellaProposta (aiPatch.ts:576, tenuta:true; e :1341 non scrive quando tenuta), righe lette anche da me sulla base. «Applica resta acceso» alla base non ha più il suo presupposto: la categoria non scende alla radice, quindi il server non rifiuta per gli allergeni. nata_rotta: nessun codice cambiato. Non provate la schermata né la rotta catalog-apply."
+    },
+    {
+      "id": "R02-013",
+      "chiave": "api-backend|il caricamento da file accetta nomi e descrizioni più lunghi di quelli che il database tiene, e allora rifiuta il file intero senza dire quale riga",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base 5286b575164b20daa95521e7e53818ed14559689^ --file lib/products/righe-dal-file.ts,lib/products/prontoPerLaVendita.ts,app/api/seller/products/import/route.ts --prove tests/unit/riparazione-r02-file-righe-troppo-lunghe.test.ts --json"
+      },
+      "nota": "Fuori collaudo per decisione della regista: voce parziale per dichiarazione del riparatore (la pagina app/seller/products/import/page.tsx, non sua, lascia ancora passare nomi fino a 200 caratteri e non porta il numero di riga del file). Lanciata solo la prova rimessa sulla voce intera (da 5286b57^ a 8980137): uscita 0. Il programma la chiede per ogni voce parziale; il verdetto «parziale» la lascia aperta."
+    },
+    {
+      "id": "R02-009",
+      "chiave": "api-backend|il copilota e la chat assistenza non hanno l'interruttore dell'ai in testa, e con l'ai spenta il copilota dice «servizio non configurato»",
+      "verdetto": "non_regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-d --base cd279f04ca0f2450498ced6b677cf495a43e41b1^ --file app/api/ai/copilot/route.ts,app/api/ai/catalog-chat/route.ts --prove tests/unit/riparazione-r02-interruttore-ai.test.ts --json"
+      },
+      "nota": "Cade per la regola delle prove comuni, giudicata alla lettera come R05-004 (la regista ha confermato), non per il merito. La prova nuova della rotta morde: rimessa uscita 0. Le 20 prove comuni adattate hanno solo una riga in più, il vi.mock che accende AI_NEGOZI_ACCESA: nessuna riga tolta, expect uguali in tutte e 20, nessuno skip. Ma la prova rimessa sulle 20 insieme esce 1 (non_morde): non guardano la correzione, e alla base le rotte non leggono l'interruttore. Nel merito il qa la dà buona: l'interruttore sta in testa a POST, prima di env.anthropicKey() e del limite (copilot/route.ts:155, catalog-chat/route.ts:249), con il testo identico alle altre rotte AI; il catch del copilot con err.message è sicuro, perché AiConfigError ha solo due testi fissi (lib/ai/client.ts:175-181). Se Nicola dice che la seconda condizione vale solo quando l'adattamento cambia un'attesa, la voce si rigiudica senza rifare il lavoro.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R02-009-comuni",
+          "uscita": 1,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-d --base cd279f04ca0f2450498ced6b677cf495a43e41b1^ --file app/api/ai/copilot/route.ts,app/api/ai/catalog-chat/route.ts --prove tests/unit/al-primo-messaggio-la-chat-non-propone-quello-che-non-ha-letto.test.ts,tests/unit/api-ai-copilot.test.ts,tests/unit/la-chat-mostra-la-proposta-che-il-server-applica.test.ts,tests/unit/le-foto-che-arrivano-al-modello-sono-le-nostre.test.ts,tests/unit/minori-s10-catalogo-chat.test.ts,tests/unit/riparazione-r02-chat-nome-unita.test.ts,tests/unit/riparazione-r02-chat-proposta.test.ts,tests/unit/riparazione-r02-chat-tag-virgola.test.ts,tests/unit/riparazione-r02-copilot-sottoinsieme.test.ts,tests/unit/riparazione-r03-catalog-chat.test.ts,tests/unit/riparazione-r03-chat-togli-solo-cio-che-ce.test.ts,tests/unit/riparazione-r03-copilot-tutto-il-catalogo.test.ts,tests/unit/riparazione-r03-filtro-col-suo-tempo.test.ts,tests/unit/riparazione-r04-chat-caratteristiche.test.ts,tests/unit/riparazione-r04-chat-non-inventa.test.ts,tests/unit/riparazione-r04-copilot-cronologia.test.ts,tests/unit/riparazione-r04-copilot-regola.test.ts,tests/unit/riparazione-r13-copilot-filtro-col-campo-vuoto.test.ts,tests/unit/riparazione-r20-chat-testo-intero.test.ts,tests/unit/riparazione-r29-copilot-lento.test.ts --json"
+        }
+      ]
+    },
+    {
+      "id": "R02-010",
+      "chiave": "api-backend|se la lettura del catalogo fallisce, il copilota e la chat assistenza dicono al negozio che non ha prodotti",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-d --base e841549f833145bb930df87f322faab33a0fcf85^ --file app/api/ai/copilot/route.ts,app/api/ai/catalog-chat/route.ts,app/api/ai/catalog-batch/start/route.ts --prove tests/unit/riparazione-r02-catalogo-non-letto.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): con una lettura caduta le tre rotte rispondono 503 prima di ogni scrittura (copilot/route.ts:213-217, catalog-chat/route.ts:343-347, catalog-batch/start/route.ts:179-183); un catalogo letto bene ma vuoto arriva ai messaggi di prima. Nel copilot il 503 arriva dopo la chiamata al modello, già pagata: non è della voce."
+    },
+    {
+      "id": "R02-014",
+      "chiave": "frontend-ux|nel lavoro massivo, su un alimento vecchio, gli attributi nuovi vengono scartati con la nota «categoria non cambiata» anche quando la categoria non si stava cambiando",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-d --base f16be9af8b4fe78b86afbf1fe7255d51b3339071^ --file app/api/ai/catalog-batch/apply/route.ts --prove tests/unit/riparazione-r02-lotto-nota-di-cosa-e-tolto.test.ts --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa): solo categoria → «categoria non cambiata»; solo caratteristiche → «caratteristiche non scritte (…)»; tutte e due → tutte e due; nessuna → il ripiego di prima, che con l'AI non si raggiunge (catalog-batch/apply/route.ts:413-441)."
+    },
+    {
+      "id": "R02-015",
+      "chiave": "frontend-ux|la pagina del lotto non mostra il motivo degli esiti «applicato»: la categoria proposta e non spostata, o «categoria non cambiata, mancano…», non si vedono",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-d --base aca2f7c6bd1650c06a3cd6da0aea25428274d444^ --file app/seller/products/ai-batch/page.tsx --prove tests/unit/riparazione-r02-lotto-motivi-degli-applicati.test.tsx --json"
+      },
+      "nota": "Rimessa uscita 0. Giudizio (qa, con una prova temporanea sulla deduplica): dopo «Applicato a N prodotti» un avviso mostra i motivi degli esiti applicati, solo se ce n'è almeno uno, deduplicati per frase intera (ai-batch/page.tsx:464-472). Il qa la voleva «parziale» per una questione di forma: un motivo composto «X; Y» più «X» dà «X; Y; X», e con un prodotto solo dice «1 prodotti». La tengo «regge» perché la voce chiede che il motivo si veda, e si vede; la forma va nei difetti nuovi."
+    }
+  ],
+  "campione": {},
+  "nuovi_difetti_visti": [
+    {
+      "titolo": "Nel pannello di prova del preventivo il menu sopra «Abbonamento» si intitola ancora «Il tuo negozio»",
+      "dimensione": "microcopy",
+      "severita": "minore",
+      "file": "components/preventivo/DemoShell.tsx:103",
+      "descrizione": "{ titolo: 'Il tuo negozio', voci: [{ … label: 'Abbonamento' }] }: sul lato SDG il registro dice «la tua attività» (sdg.lessico). Visto leggendo lo stato del codice alla punta di R05 (d130543); da decidere se il pannello di prova va letto come lato SDG o come pannello del negozio MyCity."
+    },
+    {
+      "titolo": "Se dopo un rimborso per fascia persa la merce non torna in vendita, gli amministratori non lo sanno",
+      "dimensione": "qa-flussi",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/fascia-al-pagamento.ts:127-128",
+      "descrizione": "Lì c'è solo logger.error, mentre quadratura.ts:106-114 e carrello-scaduto.ts:60-67 mandano l'avviso «Merce non rimessa in vendita». Alla riconsegna il carrello già CANCELED va in pagatoSuCarrelloChiuso, che non riprova a rimettere la merce. Letto nel codice dal qa, non riprodotto."
+    },
+    {
+      "titolo": "Su una riconsegna tardiva gli ordini mancanti possono nascere con l'etichetta grezza della fascia, per esempio «Oggi», anche il giorno dopo",
+      "dimensione": "qa-flussi",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/ordini.ts:185",
+      "descrizione": "Con riportata null resta fasciaDellOrdine = fasciaScelta («Oggi · …») su un ordine creato anche il giorno dopo; chi legge l'ordine conta «Oggi» dalla data dell'ordine e legge il giorno sbagliato. Solo letto nel codice dal qa, non riprodotto (il finto non modella più negozi già nati): confidenza 60%, da verificare prima di ripararlo."
+    },
+    {
+      "titolo": "Anche l'avviso del webhook dice «Carrello scaduto con ordini gia creati» quando nessun ordine è nato",
+      "dimensione": "qa-flussi",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/pagamento-senza-ordine.ts:102",
+      "descrizione": "Stesso titolo sbagliato che R08-008 ha corretto nel giro dei carrelli scaduti (app/api/cron/expire-checkouts/route.ts), rimasto nel ramo del webhook; fuori dalla voce e dai file di R08."
+    },
+    {
+      "titolo": "Il file Excel dei clienti si scarica senza note e senza avviso se si clicca mentre le note si stanno ancora leggendo",
+      "dimensione": "frontend-ux",
+      "severita": "minore",
+      "file": "app/seller/customers/page.tsx:165",
+      "descrizione": "note vale {} finché la lettura non finisce, e l'avviso nuovo compare solo con isError, non durante il caricamento: chi clicca subito scarica la colonna Note vuota senza saperlo."
+    },
+    {
+      "titolo": "Il fumetto delle foto manda ancora a rifare le foto quando il problema è del server",
+      "dimensione": "frontend-ux",
+      "severita": "minore",
+      "file": "components/SupportProductAssistant.tsx:404",
+      "descrizione": "Con 429, 502 in JSON, 503 in HTML e tempo scaduto il fumetto dice «Riprova con scatti più nitidi», mentre il toast dice «Troppe richieste», «Errore nel servizio AI» o «Il server non risponde». Il caso del tempo scaduto nasce con R08-013 (prima la chiamata restava appesa). Il 503 in HTML sfugge al controllo di R08-005, perché chiamaIlServer lancia prima. Visto con sonde del qa sul componente vero, fetch finta. Ricontrollato alla testa 72052fb (ora SupportProductAssistant.tsx:433): con un 429 il toast dice «Troppe richieste. Riprova tra 62s.», con un 502 «Errore nel servizio AI. Riprova.», e il fumetto dice ancora «Riprova con scatti più nitidi»; lo stesso con il tempo scaduto e la pagina HTML (sonda del qa)."
+    },
+    {
+      "titolo": "Dopo un errore nel «crea da foto» le foto allegate spariscono e vanno ricaricate",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "components/SupportProductAssistant.tsx:370",
+      "descrizione": "setPending([]) svuota le foto prima della chiamata e non le rimette in caso di errore: per riprovare il negoziante deve ricaricarle. C'era già prima delle correzioni."
+    },
+    {
+      "titolo": "La pagina dell'agente in corso o in errore mostra il su misura salvato senza il filtro delle promesse",
+      "dimensione": "ai-endpoints",
+      "severita": "minore",
+      "file": "app/api/agente/stato/route.ts:15-17",
+      "descrizione": "La rotta usa normalizza e unisci, non schedaDellAgente: una promessa oltre il listino già salvata si legge ancora nella pagina dell'agente, anche se non arriva più a SDG. Letto nel codice dal qa alla testa di R02 (d0695e9)."
+    },
+    {
+      "titolo": "Il su misura riletto per l'ordine di SDG non passa il filtro dei prezzi, anche se il commento dice «stesso controllo di pulisci»",
+      "dimensione": "ai-endpoints",
+      "severita": "minore",
+      "file": "lib/agenzia/pezzi-dell-ordine.ts:75",
+      "descrizione": "schedaDellAgente passa solo promessaFuoriFascia; manca il passa(t, dove, true) di lib/agenti/scheda.ts:454, quindi un prezzo scritto nel su misura salvato prima arriva ancora all'ordine. Letto nel codice dal qa."
+    },
+    {
+      "titolo": "Il toast del lavoro massivo dice «1 prodotti applicati» e ripete frasi uguali dentro i motivi composti",
+      "dimensione": "frontend-ux",
+      "severita": "minore",
+      "file": "app/seller/products/ai-batch/page.tsx:468-471",
+      "descrizione": "Nato con la correzione di R02-015: la deduplica è per stringa intera, quindi i motivi «X; Y» e «X» danno «X; Y; X»; con un solo prodotto il testo dice «1 prodotti». Visto dal qa con una prova temporanea."
+    },
+    {
+      "titolo": "Il filtro delle promesse scarta frasi che stanno nel listino quando dopo il numero compare «settimana» o «settimanale»",
+      "dimensione": "ai-endpoints",
+      "severita": "minore",
+      "file": "lib/agenti/scheda.ts:313-315",
+      "descrizione": "Nato con la correzione di R02-001. Il caso «Ogni mese 8 post, ogni settimana un controllo» del primo collaudo ora passa, ma è stato chiuso solo quell'ordine delle parole: la ricerca in avanti fino a 8 parole moltiplica per 4 qualunque «settimana» che segue il numero. Sonda alla testa 7778fe1 contro la base 4234c20, false alla base e vere oggi: «8 post e un controllo settimanale dei commenti.» (Base, il listino esatto), «8 post, e vi sentiamo una volta a settimana.» (Base), «12 post pronti entro la prima settimana.» e «2 video brevi e una telefonata a settimana per decidere i temi.» (Business). Lo scarto toglie un campo del su misura (scheda.ts:464) e in pezzi-dell-ordine.ts:75 fa sparire in silenzio il testo prima dell'ordine a SDG."
+    },
+    {
+      "titolo": "Se la storia si salva ma la risposta si perde in rete, la foto si sposta in archivio e la storia mostra un'immagine rotta per 24 ore",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "app/seller/stories/page.tsx:234-245",
+      "descrizione": "Nato con la correzione di R05-012. Un insert arrivato al database ma con la risposta persa torna come {error} (postgrest-js trasforma l'errore di fetch in {error} con stato 0: node_modules/@supabase/postgrest-js/dist/index.cjs:293). La pagina lo legge come «non salvata» e sposta la foto in <uid>/archivio/storie-non-salvate/, mentre la riga di seller_stories punta ancora al vecchio image_url: la storia esce in vetrina con l'immagine rotta finché scade. Prima della correzione la foto restava e la storia si vedeva. Raro; letto nel codice dal qa, non riprodotto su uno storage vero."
+    },
+    {
+      "titolo": "L'avviso «fascia persa» agli amministratori parte anche quando tutti gli ordini erano già a posto",
+      "dimensione": "qa-flussi",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/ordini.ts:180 · lib/stripe/webhook/fascia-al-pagamento.ts:66",
+      "descrizione": "Nato con la correzione di R05-009. La fascia si giudica da adesso, non da quando sono nati gli ordini. Se il primo passaggio del webhook ha creato tutti gli ordini (con la fascia ancora buona) ed è caduto prima di chiudere il carrello, la riconsegna del giorno dopo trova la fascia passata e gli ordini già nati, e dice agli amministratori «va guardato a mano» anche se non c'è niente da guardare: magari sono ordini già consegnati. Letto nel codice dal qa, non riprodotto."
+    },
+    {
+      "titolo": "La bozza da foto e la creazione dalla chat non vedono l'obbligo degli alimenti della radice e buttano gli attributi",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "lib/products/draftFromVision.ts:147 · app/api/ai/catalog-create/route.ts:131 · app/api/ai/catalog-create-bulk/route.ts:114",
+      "descrizione": "Stessa classe di R02-007, fuori dai file della voce: draftFromVision toglie richiede_dichiarazioni_alimentari, e le due rotte di creazione leggono ancora 'id, name, slug, parent_id'. Una bozza da foto sotto una radice con l'obbligo e uno slug diverso da «alimentari» valida gli attributi su un elenco vuoto e li butta (nasce come bozza, quindi nessun rifiuto del database). Letto nel codice dal qa, non riprodotto."
+    },
+    {
+      "titolo": "Le schede prodotto dell'amministratore non mostrano Allergeni e Ingredienti sotto una radice con l'obbligo degli alimenti",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "app/admin/products/new/page.tsx:47 · app/admin/products/[id]/edit/page.tsx:80 · app/seller/products/import/page.tsx:90",
+      "descrizione": "Leggono le categorie con la select stretta, senza richiede_dichiarazioni_alimentari: sotto una radice come «Gastronomia» i campi alimentari non compaiono e poi il database rifiuta la pubblicazione (migrazione 363). Letto nel codice dal qa, confidenza 60%; per l'importazione va visto anche righe-dal-file.ts:45."
+    },
+    {
+      "titolo": "Il filtro delle promesse non vede la frequenza separata dal numero da due punti",
+      "dimensione": "ai-endpoints",
+      "severita": "minore",
+      "file": "lib/agenti/scheda.ts:292",
+      "descrizione": "Il testo si spezza su [.;:!?], quindi «Ogni settimana: 4 post.» o «Business: 3 video a settimana» separano frequenza e numero e la promessa passa. C'era già alla base; un'IA scrive spesso così. Provato dal qa sulla funzione."
+    },
+    {
+      "titolo": "La chat prodotti del modulo si rompe su una pagina d'errore e non ha tempo massimo",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "components/seller/ProductChatAssistant.tsx:148",
+      "descrizione": "Qui c'è un await res.json() senza difesa e senza tempo massimo: lo stesso difetto che R08-013 ha riparato in SupportProductAssistant.tsx, rimasto in questo componente. Letto nel codice dal qa, non provato."
+    },
+    {
+      "titolo": "Lasciando l'editor del sito mentre salva, si viene riportati sull'editor",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "components/seller/site/SiteEditor.tsx:173",
+      "descrizione": "Le callback di useMutation partono anche a componente smontato: se il negoziante conferma l'uscita mentre il sito si salva, al ritorno della risposta router.push(pathname) lo riporta sull'editor. C'era già prima di questo giro. Letto nel codice dal qa, confidenza 70%."
+    },
+    {
+      "titolo": "In «Vicino a te» un negozio appena dentro i 5 km verso sud può restare fuori dall'elenco",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "app/near/page.tsx:222",
+      "descrizione": "Nato con la correzione di R08-011. Il riquadro parte dal punto arrotondato a 3 decimali e in longitudine è più stretto dello 0,11%: un negozio a 4,974 km a sud del telefono resta fuori dal riquadro, mentre col cursore al massimo (5 km) prima compariva. Riguarda una fascia di circa 25-40 m al confine. Calcolato dal qa sul codice."
+    }
+  ],
+  "fuori_collaudo": {
+    "R05-002": "non_fatto: la rimessa a mano aspetta la firma rimessa_a_mano di Nicola, che non c'è (regola 3 della regista): non giudicata e non collaudata.",
+    "R05-010": "serve_file_altrui: fuori collaudo (regola 3 della regista).",
+    "R08-009": "serve_file_altrui: fuori collaudo (regola della regista).",
+    "R08-010": "serve_file_altrui: fuori collaudo. Controllato solo, come chiesto dalla regista, che la prova ondata2 e la prova nuova siano tornate come alla base: git diff --stat 4234c206..c874d2e7 sui due file toccati da 38e8df5 è vuoto.",
+    "R02-002": "scelta_di_nicola: fuori collaudo (regola della regista).",
+    "R02-012": "non_fatto con «serve migrazione:»: non giudicata e non collaudata (regola 3 della regista)."
+  }
+}
