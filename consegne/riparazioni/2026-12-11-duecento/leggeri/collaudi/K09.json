@@ -7,7 +7,7 @@
     "R01",
     "R04"
   ],
-  "aggiornato": "2026-12-12 02:55",
+  "aggiornato": "2026-12-12 03:20",
   "finita": true,
   "voci": [
     {
@@ -675,7 +675,7 @@
     {
       "id": "R01-003",
       "chiave": "accessibilita|il nuovo avviso «trascina il segnaposto sul negozio» non ha una strada da tastiera, e il lettore di schermo chiama il segnaposto «marker»",
-      "verdetto": "rompe_altro",
+      "verdetto": "regge",
       "giudizio": "pieno",
       "lenti": [
         "chiude_tutta",
@@ -683,9 +683,16 @@
       ],
       "rimessa": {
         "uscita": 0,
-        "comando": "git -C ../wt-e checkout --quiet --detach e756e55c && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-e --base 927961c6^ --file components/StoreLocationPicker.tsx --prove tests/unit/riparazione-r01-segnaposto-da-tastiera.test.tsx --json"
+        "comando": "git -C ../wt-g checkout --quiet --detach a28cb1da && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-g --base 927961c6^ --file components/StoreLocationPicker.tsx --prove tests/unit/riparazione-r01-segnaposto-da-tastiera.test.tsx --json"
       },
-      "nota": "Rimessa sulla voce intera (927961c6 ed e756e55c): uscita 0, ma il secondo commit rompe accanto. Fatto: bottone «Metti il segnaposto al centro» (components/StoreLocationPicker.tsx:428-435) con gli stessi controlli di zona di updatePos (:177-181), alt e title «Segnaposto del negozio» (:146-147), aiuto da tastiera (:387, :446). Rotto: e756e55c mette role=\"img\" (:439) sul contenitore di Leaflet, che è focalizzabile e contiene il segnaposto e i bottoni dello zoom: interattivi dentro un img (WCAG 4.1.2, nested-interactive), e per ARIA i figli spariscono al lettore di schermo. Alla base non c era (base :399-401, senza role). Restano anche, dichiarati: il bottone sta prima della mappa e l aiuto non dice di tornarci; senza mappa caricata il bottone non fa niente e non lo dice (:430)."
+      "rimesse_aggiuntive": [
+        {
+          "prova": "R01-003-v2-giro",
+          "uscita": 0,
+          "comando": "git -C ../wt-g checkout --quiet --detach a28cb1da && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-g --base a28cb1da^ --file components/StoreLocationPicker.tsx --prove tests/unit/riparazione-r01-segnaposto-da-tastiera.test.tsx --json"
+        }
+      ],
+      "nota": "Ricollaudo del giro di D01 (commit a28cb1da). Il rompe_altro del primo collaudo è chiuso: il contenitore di Leaflet non ha più role=\"img\" ma role=\"region\" con la sua etichetta «Mappa del negozio…» (components/StoreLocationPicker.tsx:441), quindi segnaposto e bottoni dello zoom restano visibili al lettore di schermo; git grep di role=\"img\" nel file a 8fed1ac7: vuoto. L aiuto e l avviso ora dicono di tornare al bottone con Maiusc+Tab (:387, :448). Rimessa sulla voce intera (base 927961c6^, testa a28cb1da) e sul solo giro: uscita 0, rossa sul comportamento; la prova pretende che non ci sia role=img. Restano dal primo giro, minori e fuori dalla voce: il bottone «Metti il segnaposto al centro» sta prima della mappa e, se la mappa non è ancora caricata, non fa niente senza dirlo (:430)."
     },
     {
       "id": "R01-005",
@@ -705,7 +712,7 @@
     {
       "id": "R01-002",
       "chiave": "accessibilita|nella scheda del negozio, aprendo «scrivi la partita iva» il cursore si perde, e invio non salva",
-      "verdetto": "parziale",
+      "verdetto": "regge",
       "giudizio": "pieno",
       "lenti": [
         "chiude_tutta",
@@ -713,9 +720,16 @@
       ],
       "rimessa": {
         "uscita": 0,
-        "comando": "git -C ../wt-e checkout --quiet --detach 99d1110e && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-e --base 6e3f5095^ --file components/admin/PartitaIvaDalloStaff.tsx --prove tests/unit/riparazione-r01-partita-iva-staff-tastiera.test.tsx --json"
+        "comando": "git -C ../wt-g checkout --quiet --detach 8fed1ac7 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-g --base 6e3f5095^ --file components/admin/PartitaIvaDalloStaff.tsx --prove tests/unit/riparazione-r01-partita-iva-staff-tastiera.test.tsx --json"
       },
-      "nota": "Parziale come dichiarato, cosa_resta onesto; rimessa sulla voce intera (6e3f5095 e 99d1110e): uscita 0. Fatto e regge (components/admin/PartitaIvaDalloStaff.tsx): il cursore va nel campo (:107), Invio salva con la stessa salva() fuori dalla composizione IME e non durante il salvataggio (:119-122), Esc nel campo chiude solo il campo con preventDefault e il Modal lo rispetta (components/ui/Modal.tsx:147), il fuoco torna al bottone dopo Annulla, Esc e salvataggio (:36-45), errore legato al campo. Resta: Esc col fuoco su «Salva» o «Annulla» (:133-136) chiude tutta la scheda col numero scritto (letto nel codice)."
+      "rimesse_aggiuntive": [
+        {
+          "prova": "R01-002-v2-giro",
+          "uscita": 0,
+          "comando": "git -C ../wt-g checkout --quiet --detach 8fed1ac7 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-g --base 8fed1ac7^ --file components/admin/PartitaIvaDalloStaff.tsx --prove tests/unit/riparazione-r01-partita-iva-staff-tastiera.test.tsx --json"
+        }
+      ],
+      "nota": "Ricollaudo del giro di D01 (testa 8fed1ac7, punta 6d4cfce0). Rimessa sulla voce intera (base 6e3f5095^, testa 8fed1ac7) e sul solo giro 8fed1ac7: uscita 0 tutte e due, rossa sul comportamento. Chiuso il pezzo rimasto al primo collaudo: escChiudeIlCampo ora sta anche sui bottoni «Salva» e «Annulla» (components/admin/PartitaIvaDalloStaff.tsx:136-137), fa preventDefault e il Modal non si chiude perché guarda defaultPrevented (components/ui/Modal.tsx, handler su window); Button inoltra onKeyDown (...restButtonProps). Le due prove nuove (Esc da Salva e da Annulla: evento prevenuto, campo chiuso, fuoco al bottone) mordono. Restano come prima: cursore nel campo, Invio salva, Esc nel campo chiude solo il campo, fuoco che torna al bottone. 39 file di prova su PartitaIvaDalloStaff e StoreLocationPicker verdi (199)."
     },
     {
       "id": "R01-007",
@@ -1006,7 +1020,7 @@
     },
     "R01": {
       "accettato": true,
-      "nota": "tutte le voci hanno il giudizio pieno: 8 regge, 1 rompe_altro, 1 parziale"
+      "nota": "tutte le voci hanno il giudizio pieno: 10 regge"
     },
     "R04": {
       "accettato": true,
