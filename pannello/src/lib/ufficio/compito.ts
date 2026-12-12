@@ -3,7 +3,8 @@
  *
  * Dal profilo di un senior, o da una stanza, Nicola scrive un compito: diventa un lavoro nella coda vera,
  * la stessa che il worker prende e fa eseguire all'AD. Il testo del lavoro dice all'AD di affidarlo a
- * quel senior, che lo esegue davvero e timbra il cartellino. `esperto` è il nome del senior: così,
+ * quel senior, che lo esegue davvero. Il cartellino lo timbra il Pannello quando arriva la risposta, dalla riga
+ * «Timbro: @nome, @nome» (timbra-compito.ts): la routine che esegue non conserva file. `esperto` è il nome del senior: così,
  * quando il lavoro parte e finisce, nell'ufficio si muove l'omino giusto (vedi stato.ts).
  *
  * Funzione pura: costruisce e rilegge il testo, non scrive niente. La prova è lib/ufficio-compito.test.mts.
@@ -92,6 +93,15 @@ export const CONSULTO =
   `poi rilanci il senior con la sua bozza e le risposte, e lui chiude. I colleghi danno solo un parere: non eseguono niente ` +
   `e i colori valgono anche per loro. Se il parere non serve, niente consulto. ` +
   `Nella risposta a Nicola metti una riga «Colleghi sentiti: …» con chi ha risposto e cosa ha detto in breve, oppure «Colleghi sentiti: nessuno».`;
+/**
+ * La riga che il Pannello legge per timbrare il cartellino (12/12/2026, scelta di Nicola dopo il quarto collaudo):
+ * una riga sola, col suo formato, perché i nomi cercati nella frase libera «Chi ci ha lavorato» timbravano anche
+ * parole del lavoro fatto («dispute», «marketing»). La legge `nomiDelTimbro` in lib/ufficio/timbra-compito.ts.
+ */
+export const RIGA_TIMBRO =
+  `Sotto, in una riga a sé, scrivi «Timbro:» seguito solo dai nomi esatti dei senior che hanno lavorato a questo compito, colleghi sentiti compresi, ` +
+  `ognuno con la chiocciola e separati da virgole: per esempio «Timbro: @contabilita, @finanza». Niente altro su quella riga, ` +
+  `nemmeno «e»: con una parola in più il Pannello non timbra nessuno. Se hai fatto tutto da solo, la riga non c'è.`;
 // Come lavora l'AD quando un compito arriva a lui (Nicola, 8/12/2026: «riesce ad usare i dipendenti che già ha?
 // Affidare il compito al senior qualificato e ragionare sulla risposta che ha dato»). Prima diceva «se è breve fallo
 // tu»: con le risposte brevi che vanno all'AD, ogni «procedi» sarebbe stato fatto da lui da solo. Il lavoro lo fa il
@@ -102,7 +112,21 @@ export const COME_LAVORA_AD =
   `davvero quello che Nicola ha chiesto: se manca qualcosa, rimandagliela una volta dicendo cosa manca. Poi rispondi tu a Nicola. ` +
   `Un messaggio corto in una chat già avviata («procedi», «inserisci quelli che hai detto») è il seguito del lavoro di prima: ` +
   `va a chi se ne stava occupando. Lo fai da solo solo se non c'è un lavoro da fare: un grazie, un ok, una domanda su cosa è già stato fatto. ` +
-  `In fondo alla risposta metti una riga «Chi ci ha lavorato: …» col nome di ogni senior, oppure «Chi ci ha lavorato: solo l'AD».`;
+  `In fondo alla risposta metti una riga «Chi ci ha lavorato: …» col nome di ogni senior, oppure «Chi ci ha lavorato: solo l'AD». ` +
+  `${RIGA_TIMBRO}`;
+/**
+ * Il cartellino dei compiti dell'Ufficio (11/12/2026). Prima il testo chiedeva di lanciare cervello/timbra.mjs, ma la
+ * routine che esegue non conserva file: ogni risposta tornava con l'avviso «Cartellino non timbrato e nessun file
+ * salvato». Adesso timbra il Pannello, dalla riga «Timbro:». L'avviso sui file persi invece resta: un file citato e
+ * non salvato è un percorso che Nicola non troverebbe (collaudo dell'11/12). Una sessione che pubblica i suoi file (il
+ * compito incollato a mano, la coda) timbra ancora con timbra.mjs: lì la rotta dell'esito non passa.
+ */
+export const TIMBRO =
+  `Il cartellino: se il compito ti arriva dalla routine che parte da n8n, non lanciare cervello/timbra.mjs e non avvisare che il ` +
+  `cartellino non è timbrato: lo timbra il Pannello quando arriva la risposta, anche se il lavoro lo salvi in una PR. In fondo alla risposta metti ` +
+  `la riga «Chi ci ha lavorato: …», scritta per Nicola come vuoi. ${RIGA_TIMBRO} Se invece lavori dalla coda del worker, che pubblica ` +
+  `la memoria da solo, timbra anche con node cervello/timbra.mjs <nome> FATTO "<cosa ha consegnato>". I file di una sessione che non li salva si perdono: ` +
+  `metti nella risposta il contenuto che serve a Nicola, e se un file citato non resta, scrivilo negli avvisi.`;
 const UUID_CHAT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SEPARA = "\n\nIl compito:\n";
 
@@ -165,7 +189,7 @@ function preparaCompitoSenzaChat(
       `${testa(`la squadra «${st.titolo}»`)}\n\n` +
       `Come lo esegui: è un compito per la squadra ${st.titolo} (${membri.join(", ")}). Dividilo fra i membri che servono davvero, ` +
       `non per forza tutti, e affidalo a ognuno con lo strumento Task (subagent_type col suo nome), anche in parallelo. ` +
-      `Ogni senior timbra il cartellino: node cervello/timbra.mjs <nome> FACCIO "…" all'inizio e node cervello/timbra.mjs <nome> FATTO "…" alla fine. ` +
+      `${TIMBRO} ` +
       `Tu tieni le fila e metti insieme i risultati. ${REGOLE}\n\nIl compito:\n${testo}`;
     return { ok: true, richiesta, esperto: "", chi: st.titolo, squadra: true };
   }
@@ -180,8 +204,7 @@ function preparaCompitoSenzaChat(
   const richiesta =
     `${testa(`«${senior}» (stanza ${st.titolo})`)}\n\n` +
     `Come lo esegui: affidalo a «${senior}» con lo strumento Task (subagent_type: "${senior}"). È lui che lo fa, davvero: non lo descrive soltanto. ` +
-    `Timbra per lui il cartellino: node cervello/timbra.mjs ${senior} FACCIO "<il compito in poche parole>" all'inizio, ` +
-    `e node cervello/timbra.mjs ${senior} FATTO "<cosa ha consegnato>" alla fine. ${CONSULTO} ${REGOLE}\n\nIl compito:\n${testo}`;
+    `${TIMBRO} ${CONSULTO} ${REGOLE}\n\nIl compito:\n${testo}`;
   return { ok: true, richiesta, esperto: senior, chi: senior, squadra: false };
 }
 

@@ -613,7 +613,7 @@ export default function NumeriReport() {
                     {payout.righe.map((r: any, i: number) => (
                       <div key={i} className="text-[12px] flex items-center gap-2">
                         <span className="font-mono text-black/45 shrink-0">{dataVault(r.data)}</span>
-                        <span className={r.stato === "fallito" ? "text-red-600" : "text-amber-700"}>{r.stato.replace("_", " ")}</span>
+                        <span className={r.stato === "fallito" || r.stato === "ripresa_fallita" ? "text-red-600" : r.stato === "non_ancora_dovuto" ? "text-black/55" : "text-amber-700"}>{r.stato.replace(/_/g, " ")}</span>
                         <span className="text-black/45">{r.payout_status}</span>
                         <span className="ml-auto shrink-0 font-medium">{eur(r.payout_eur)}</span>
                       </div>
@@ -621,8 +621,13 @@ export default function NumeriReport() {
                   </div>
                 </details>
               )}
+              {payout.riepilogo.non_ancora_dovuti > 0 && (
+                <p className="text-[12px] text-black/55">
+                  Non ancora consegnati: {payout.riepilogo.non_ancora_dovuti} ordini · {eur(payout.riepilogo.euro_non_ancora_dovuti)}. Diventano dovuti al negozio solo alla consegna.
+                </p>
+              )}
               {payout.riepilogo.rimborsi > 0 && <p className="text-[12px] text-black/55">Rimborsi: {payout.riepilogo.rimborsi} ordini · {eur(payout.riepilogo.rimborsi_euro)}.</p>}
-              <p className="text-[11px] text-black/40">Dai campi reali degli ordini (seller_payout_cents, payout_status), senza Stripe. "In attesa" = soldi che i negozi devono ancora ricevere.</p>
+              <p className="text-[11px] text-black/40">Dai campi reali degli ordini (seller_payout_cents, payout_status), senza Stripe. "Payout completati" = bonifici fatti davvero (Stripe o a mano). "In attesa" = ordini consegnati che i negozi devono ancora ricevere. Gli annullati non contano.</p>
             </>
           )}
         </div>

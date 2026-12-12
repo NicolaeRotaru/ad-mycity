@@ -29,6 +29,10 @@
    pezzo conviene. Esempio vero: il freno vedeva l'estrazione solo se il commento emigrava col
    codice — ma in questa casa il commento in cima **non si sposta mai**, quindi era verde proprio
    nel caso che succede sempre. *Cura: il collaudatore ricrea la variante SCOMODA.*
+   Secondo esempio vero (11/12/2026, il cartellino dei compiti): la regola «dopo i due punti c'è la descrizione»
+   era provata solo con descrizioni di due cose unite da «e». In italiano tre cose si scrivono con la virgola, e
+   «contabilita — payout, rimborsi e dispute» timbrava «dispute» come persona. *Cura: un elenco si prova anche
+   con tre voci e la virgola.*
 7. **L'ancoraggio che non ancora.** Appendere ` --ar-131` a un campo comando, o scrivere `// AR-131`
    in un file dove quel caso non c'è più: forma valida, ancoraggio finto.
 
