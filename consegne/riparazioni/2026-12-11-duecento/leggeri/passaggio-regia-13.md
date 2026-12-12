@@ -1,7 +1,7 @@
 ---
 tipo: passaggio-di-regia
 campagna: 2026-12-11-duecento (onda 3: leggeri e difetto legale)
-da: session_015BmpnWuSa9t2hqanJrCx1r (regia tredicesimo, aperta alle 01:00, passa la mano a 245 mila token)
+da: session_015BmpnWuSa9t2hqanJrCx1r (regia tredicesimo, aperta alle 01:00, passa la mano a 245 mila token su un tetto di 250 mila)
 data: 2026-12-12 02:07
 ---
 
@@ -10,6 +10,7 @@ data: 2026-12-12 02:07
 ## In parole semplici
 Gli undici riparatori leggeri hanno finito, e i collaudi sono chiusi tranne uno.
 Manca solo il ricollaudo della voce 007 di D09, che fa K10. Poi si unisce.
+Esempio: D01 è stato ricollaudato da K09 alle 02:03, e ora reggono 10 voci su 10.
 
 ## Cosa cambia per te
 Niente: la regia quattordicesimo continua da qui.
