@@ -462,7 +462,9 @@ await prova("il fuzz che sa cosa ha scritto: su 3000 testi a caso si sveglia esa
   const nomi = ["lettore", "scrittore", "libero", "largo", "capo", "inventato"];
   const veri = new Set(["lettore", "scrittore", "libero", "largo"]); // capo è chi chiede
   // nel lavoro chiesto anche le @ che non sono colleghi e un elenco con un nome di senior (nono collaudo)
-  const cose = ["grafica", "il claim", "testo e logo", "nessuno sconto oltre il 10%", "passalo a @ad", "per il profilo @mycity054", "il testo; poi @ad lo firma", "orari, prezzi, lettore", "fallo vedere a @legale"];
+  // e due colleghi in prosa uniti da «e», «o», una virgola: il lavoro arriva intero (decimo collaudo)
+  const cose = ["grafica", "il claim", "testo e logo", "nessuno sconto oltre il 10%", "passalo a @ad", "per il profilo @mycity054", "il testo; poi @ad lo firma", "orari, prezzi, lettore", "fallo vedere a @legale",
+    "da far vedere a @scrittore e @largo", "per @lettore, @libero o @largo entro venerdì", "copertina per @panequotidiano e @mycity054", "il testo, poi @libero lo rilegge"];
   const teste = ["🤝 CHIEDO A:", "  🤝 CHIEDO A:", "🤝 **CHIEDO A:**", "- 🤝 CHIEDO A:", "1. 🤝 CHIEDO A:", "🤝 CHIEDO A —", "CHIEDO A:", "🤝 chiedo a:", "**🤝 CHIEDO A:**"];
   // le teste storte che dicono «CHIEDO A» hanno sempre il loro avviso; «🤝 Collaborazione:» solo se nomina un collega
   const testeStorte = [["> 🤝 CHIEDO A:", true], ["| 🤝 CHIEDO A |", true], ["🤝 Collaborazione:", false], ["🤝 CHIEDO A", true]];
@@ -715,9 +717,13 @@ await prova("ottavo collaudo: la @ scritta male non fa crollare il lettore, l'es
   // fuori dalla chiusura: «@collega:» e il nome senza @ col punto del modello sono avvisi; il trattino lungo è un'etichetta
   const fuori = leggi("🤝 CHIEDO A: @lettore · il claim · a.md\n\n**Dettagli tecnici**\n- per lo sconto serve anche @scrittore: controlla il margine\n- scrittore · ricontrolla il margine · m.md\n- libero — il volantino va in stampa lunedì\n⏳ @scrittore ricontrolla il margine dopo lo sconto\n- ✅ scrittore · il margine va rifatto");
   assert.deepEqual(fuori.scartate.map((x) => x.riga), ["- per lo sconto serve anche @scrittore: controlla il margine", "- scrittore · ricontrolla il margine · m.md", "⏳ @scrittore ricontrolla il margine dopo lo sconto", "- ✅ scrittore · il margine va rifatto"], JSON.stringify(fuori));
-  // la virgola davanti alla @ chiude il lavoro del primo anche senza il punto del modello dopo il secondo nome
-  const virgola = leggi("🤝 CHIEDO A: @lettore · copertina, @scrittore il margine");
+  // la virgola davanti alla @ vale come «e» (decimo collaudo): chiude il lavoro del primo solo se il secondo nome è
+  // nella forma del modello; senza, il lavoro arriva intero e il secondo nome ha il suo avviso
+  const virgola = leggi("🤝 CHIEDO A: @lettore · copertina, @scrittore · il margine");
   assert.deepEqual(virgola.valide.map((v) => [v.senior, v.cosa]), [["lettore", "copertina"]], JSON.stringify(virgola));
+  const elencoInProsa = leggi("🤝 CHIEDO A: @lettore · copertina, @scrittore il margine");
+  assert.deepEqual(elencoInProsa.valide.map((v) => [v.senior, v.cosa]), [["lettore", "copertina, @scrittore il margine"]], JSON.stringify(elencoInProsa));
+  assert.ok(/@scrittore/.test(elencoInProsa.scartate[0]?.motivo), JSON.stringify(elencoInProsa.scartate));
   // «nessuno» dentro il lavoro chiesto non è un «nessuno»
   assert.equal(leggi("🤝 CHIEDO A: inventato — nessuno sconto oltre il 10%").scartate.length, 1, "la richiesta storta col nome che non è un senior ha il suo avviso");
 });
@@ -749,7 +755,7 @@ await prova("nono collaudo: una @ che non è un collega dentro il lavoro chiesto
   assert.deepEqual(sbagliato.valide.map((v) => [v.cosa, v.consegna]), [["il margine", "consegne/v.md"]], JSON.stringify(sbagliato));
   assert.ok(sbagliato.scartate.some((x) => /@lgale .*non è un senior/.test(x.motivo)), JSON.stringify(sbagliato.scartate));
   // la @ staccata dopo la virgola chiude il lavoro del primo; il nome senza @ in grassetto dopo il punto e virgola pure
-  assert.deepEqual(leggi("🤝 CHIEDO A: @lettore · copertina, @ scrittore il margine").valide.map((v) => v.cosa), ["copertina"]);
+  assert.deepEqual(leggi("🤝 CHIEDO A: @lettore · copertina, @ scrittore · il margine").valide.map((v) => v.cosa), ["copertina"]);
   const grassetto = leggi("🤝 CHIEDO A: @lettore · copertina · c.png; **scrittore** · margine");
   assert.deepEqual(grassetto.valide.map((v) => v.consegna), ["c.png"], JSON.stringify(grassetto));
   assert.ok(grassetto.scartate.some((x) => /scrittore/.test(x.motivo)), JSON.stringify(grassetto.scartate));
@@ -763,8 +769,43 @@ await prova("nono collaudo: una @ che non è un collega dentro il lavoro chiesto
   const storpiate = leggi("🤝 CHIEDO A: @lettore · il claim\n\n**Dettagli tecnici**\n@ scrittore · il margine\n- @«scrittore» · il margine");
   assert.deepEqual(storpiate.scartate.map((x) => x.riga), ["@ scrittore · il margine", "- @«scrittore» · il margine"], JSON.stringify(storpiate));
   // «— nessuno», «no», «n/a», «non serve»: nessuno da chiamare, nessun avviso
-  for (const t of ["— nessuno", "no", "n/a", "none", "non serve"]) { const r = leggi(`🤝 CHIEDO A: ${t}`); assert.deepEqual([r.valide, r.scartate], [[], []], t); }
+  for (const t of ["— nessuno", "no", "n/a", "none", "non serve", "nulla", "n.a.", "nope"]) { const r = leggi(`🤝 CHIEDO A: ${t}`); assert.deepEqual([r.valide, r.scartate], [[], []], t); }
   for (const nessuno of ["nessuno", "(nessuno)", "per ora nessuno", "Nessuno, grazie", "non serve nessuno, ho già sentito", "niente"]) assert.deepEqual(leggi(`🤝 CHIEDO A: ${nessuno}`), { valide: [], scartate: [], tetto: 5 }, nessuno);
+});
+
+await prova("decimo collaudo: due colleghi nominati in prosa con «e», «o», «poi» non troncano il lavoro chiesto", () => {
+  // il lavoro e la consegna arrivano interi; i colleghi nominati hanno il loro avviso, nessuno si sveglia per sbaglio
+  for (const [riga, cosa, consegna] of [
+    ["@lettore · testo della promo da far vedere a @scrittore e @largo entro venerdì · consegne/promo.md", "testo della promo da far vedere a @scrittore e @largo entro venerdì", "consegne/promo.md"],
+    ["@lettore · locandina, poi la passo a @scrittore o @libero · creativi/l.png", "locandina, poi la passo a @scrittore o @libero", "creativi/l.png"],
+    ["@lettore · testo da far vedere a @libero e @scrittore · consegne/v.md", "testo da far vedere a @libero e @scrittore", "consegne/v.md"],
+    ["@lettore — il volantino per @scrittore e @largo — consegne/v.md", "il volantino per @scrittore e @largo", "consegne/v.md"],
+  ]) {
+    const r = leggi(`🤝 CHIEDO A: ${riga}`);
+    assert.deepEqual(r.valide.map((v) => [v.senior, v.cosa, v.consegna]), [["lettore", cosa, consegna]], `${riga}: ${JSON.stringify(r)}`);
+    assert.equal(r.scartate.length, 1, `${riga}: i colleghi nominati hanno il loro avviso: ${JSON.stringify(r.scartate)}`);
+  }
+  // due @ che non sono colleghi, unite da «e», prima della consegna: niente taglio e niente avviso
+  const profili = leggi("🤝 CHIEDO A: @lettore · copertina per @panequotidiano e @mycity054 · creativi/c.png");
+  assert.deepEqual([profili.valide.map((v) => [v.cosa, v.consegna]), profili.scartate], [[["copertina per @panequotidiano e @mycity054", "creativi/c.png"]], []], JSON.stringify(profili));
+  // ma un secondo collega dopo «e», «poi» o la virgola, nella forma del modello e col suo lavoro, chiude il lavoro del primo
+  for (const unione of [" e", ", poi", ","]) {
+    const r = leggi(`🤝 CHIEDO A: @lettore · il margine${unione} @scrittore · rivedi i claim · consegne/l.md`);
+    assert.deepEqual(r.valide.map((v) => [v.senior, v.cosa]), [["lettore", "il margine"]], `${unione}: ${JSON.stringify(r)}`);
+    assert.ok(/una riga per collega: @scrittore/.test(r.scartate[0]?.motivo), `${unione}: ${JSON.stringify(r.scartate)}`);
+    // anche scritto male: il lavoro del primo è suo, e il nome sbagliato ha il suo avviso
+    const male = leggi(`🤝 CHIEDO A: @lettore · il margine${unione} @lgale · rivedi i claim · consegne/l.md`);
+    assert.deepEqual(male.valide.map((v) => v.cosa), ["il margine"], `${unione}: ${JSON.stringify(male)}`);
+    assert.ok(male.scartate.some((x) => /@lgale .*non è un senior/.test(x.motivo)), `${unione}: ${JSON.stringify(male.scartate)}`);
+  }
+  // le caporali dopo il nome non rompono la forma in mezzo alla riga
+  assert.deepEqual(leggi("🤝 CHIEDO A: @lettore · copertina e @«scrittore» · il margine").valide.map((v) => v.cosa), ["copertina"]);
+  // i recinti: la tilde non chiude un blocco aperto con gli apici, e «```js» dentro il blocco non lo chiude
+  assert.deepEqual(leggi("```\n~~~\n🤝 CHIEDO A: @scrittore · copertina\n```\n🤝 CHIEDO A: @lettore · refusi").valide.map((v) => v.senior), ["lettore"]);
+  assert.deepEqual(leggi("```\n```js\n🤝 CHIEDO A: @scrittore · copertina\n```\n🤝 CHIEDO A: @lettore · refusi").valide.map((v) => v.senior), ["lettore"]);
+  // fuori dalla chiusura, la @ staccata in testa e fuori forma ha il suo avviso
+  const staccata = leggi("🤝 CHIEDO A: @lettore · il claim\n\n**Dettagli tecnici**\n@ scrittore controlla il margine");
+  assert.deepEqual(staccata.scartate.map((x) => x.riga), ["@ scrittore controlla il margine"], JSON.stringify(staccata));
 });
 
 await prova("il freno ferma i lanci veri in ogni forma e lascia passare la parola citata", () => {
@@ -796,6 +837,10 @@ await prova("il freno ferma i lanci veri in ogni forma e lascia passare la parol
     // nono collaudo: l'opzione col nome attaccata alle altre, il testo mandato a screen
     "screen -dmS lavoro claude -p x", String.raw`screen -S lavoro -X stuff 'claude -p x\n'`, "tmux new -ds lavoro claude -p x",
     "flock -n /tmp/l -c 'claude -p x'", "flock /tmp/l \\\n  -c 'claude -p x'",
+    // decimo collaudo: il testo fra $'…' mandato a screen, -r e -x, il nome corto di send-keys, setsid con le opzioni,
+    // e il nome fra virgolette dentro il testo di bash -c
+    String.raw`screen -S lavoro -X stuff $'claude -p x\n'`, String.raw`screen -r lavoro -X stuff 'claude -p x\n'`, String.raw`screen -x lavoro -X stuff 'claude -p x\n'`,
+    "tmux send -t lavoro 'claude -p x' Enter", "setsid -f claude -p x", "tmux neww claude -p x", "bash -c $'claude -p x'", `bash -c '"claude" -p x'`,
   ];
   const passa = [
     'grep -n "colleghi.mjs capo" cervello/*.mjs', "echo claude && mkdir -p x", "git log --author claude -p",
@@ -815,6 +860,8 @@ await prova("il freno ferma i lanci veri in ogni forma e lascia passare la parol
     // nono collaudo: il -c di grep non è quello di flock, nemmeno sulla riga sotto; il testo di bash -c è codice ma la parola citata no
     'flock -n /tmp/giro.lock grep -c "claude -p" cervello/giro.sh', 'flock -n /tmp/l.lock node cervello/giro.mjs\ngrep -c "claude -p" cervello/giro.sh',
     `bash -c 'grep "claude -p" x'`, "screen -ls -c ~/.screenrc",
+    // decimo collaudo: le stesse forme nuove, quando il testo è una parola citata o un altro programma
+    `tmux send -t lavoro 'grep "claude -p" x' Enter`, "setsid -f node cervello/giro.mjs", "echo $'claude -p x'", "screen -r lavoro", "tmux neww -n log tail -f x",
   ];
   for (const c of ferma) assert.equal(C.lanciaUnCapo(c), true, `deve fermare: ${JSON.stringify(c)} → ${JSON.stringify(C.partiEseguite(c))}`);
   for (const c of passa) assert.equal(C.lanciaUnCapo(c), false, `deve passare: ${JSON.stringify(c)} → ${JSON.stringify(C.partiEseguite(c))}`);
@@ -964,37 +1011,44 @@ await prova("dal vero: il lanciatore fermato ferma anche il capo e libera il pos
   } finally { try { process.kill(figlio, "SIGKILL"); } catch { /* già fermo */ } try { lanciatore.kill("SIGKILL"); } catch { /* già fermo */ } }
 });
 
-await prova("il lanciatore fermato nell'attimo in cui scrive il capo sul posto libera lo stesso il posto (nono collaudo, grave 2)", async () => {
-  // Su una copia del lanciatore l'attimo subito dopo la riga che scrive il capo sul posto dura 500 ms: se i gestori del
-  // «fermati» si montano dopo quella riga, il segnale uccide il lanciatore lì in mezzo e il posto resta preso.
-  const punto = "    segnaIlCapoSulPosto(posto, p.pid);\n";
+await prova("il lanciatore fermato nell'attimo in cui fa partire il capo ferma il capo e libera il posto, con ogni segnale (nono e decimo collaudo)", async () => {
+  // Su una copia del lanciatore l'attimo subito dopo spawn() dura 500 ms. Se i gestori del «fermati» si montano dopo
+  // (dopo spawn, dopo il posto, all'evento «spawn», al giro dopo), il segnale uccide il lanciatore lì in mezzo e il capo
+  // resta acceso da solo. Si prova con SIGTERM (il Bash che scade) e SIGINT (Ctrl-C): la finestra chiusa, SIGHUP, è
+  // gestita dalla stessa riga.
   const sorgente = readFileSync(SCRIPT, "utf8");
-  assert.equal(sorgente.split(punto).length, 2, "non trovo la riga che scrive il capo sul posto: riscrivi il punto della pausa");
+  const dopo = /\n( *)p = spawn\(cmd, argv,[^\n]*\n/.exec(sorgente);
+  assert.ok(dopo, "non trovo la riga di spawn(): riscrivi il punto della pausa");
   const copia = join(dirname(SCRIPT), `_tmp_colleghi-finestra-${process.pid}.mjs`);
-  writeFileSync(copia, sorgente.replace(punto, punto + "    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);\n"));
-  const finto = mkdtempSync(join(sabbiera, "finto-"));
-  writeFileSync(join(finto, "claude"), "#!/bin/sh\nexec sleep 30\n", { mode: 0o755 });
-  const tmp = mkdtempSync(join(sabbiera, "tmp-"));
-  const env = { ...ENV, PATH: `${finto}:${ENV.PATH}`, TMPDIR: tmp, COERENZA_FATTI_REGISTRO: registroFinto("fino a 3 colleghi per lavoro") };
-  for (const k of ["MYCITY_CAPO", "MYCITY_CORSA", "MYCITY_TETTO_COLLEGHI"]) delete env[k];
-  const posto = join(tmp, "mycity-capo", "capo-al-lavoro.json");
-  const leggiPosto = () => { try { return JSON.parse(readFileSync(posto, "utf8")); } catch { return null; } };
-  const lanciatore = spawn(process.execPath, [copia, "capo", "designer", "una locandina"], { env, stdio: "ignore" });
-  const chiuso = new Promise((ok) => lanciatore.on("close", ok));
-  let figlio = null;
+  writeFileSync(copia, sorgente.replace(dopo[0], `${dopo[0]}${dopo[1]}Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);\n`));
   try {
-    for (let t = 0; t < 3000 && !(figlio = leggiPosto()?.figlio); t++) await new Promise((ok) => setTimeout(ok, 5));
-    assert.ok(figlio, "il capo non è mai partito");
-    lanciatore.kill("SIGTERM");
-    await chiuso;
-    for (let t = 0; t < 100 && (leggiPosto() !== null || C.processoVivo(figlio)); t++) await new Promise((ok) => setTimeout(ok, 100));
-    assert.equal(leggiPosto(), null, "il lanciatore fermato in quell'attimo è morto senza liberare il posto");
-    assert.equal(C.processoVivo(figlio), false, "il capo è rimasto acceso da solo");
-  } finally {
-    try { if (figlio) process.kill(figlio, "SIGKILL"); } catch { /* già fermo */ }
-    try { lanciatore.kill("SIGKILL"); } catch { /* già fermo */ }
-    rmSync(copia, { force: true });
-  }
+    for (const segnale of ["SIGTERM", "SIGINT"]) {
+      const finto = mkdtempSync(join(sabbiera, "finto-"));
+      const tmp = mkdtempSync(join(sabbiera, "tmp-"));
+      const nato = join(tmp, "figlio");
+      // il capo finto dice il suo pid appena nato: il segnale arriva mentre il lanciatore è nella pausa dopo spawn()
+      writeFileSync(join(finto, "claude"), `#!/bin/sh\necho $$ > "${nato}"\nexec sleep 30\n`, { mode: 0o755 });
+      const env = { ...ENV, PATH: `${finto}:${ENV.PATH}`, TMPDIR: tmp, COERENZA_FATTI_REGISTRO: registroFinto("fino a 3 colleghi per lavoro") };
+      for (const k of ["MYCITY_CAPO", "MYCITY_CORSA", "MYCITY_TETTO_COLLEGHI"]) delete env[k];
+      const posto = join(tmp, "mycity-capo", "capo-al-lavoro.json");
+      const leggiPosto = () => { try { return JSON.parse(readFileSync(posto, "utf8")); } catch { return null; } };
+      const lanciatore = spawn(process.execPath, [copia, "capo", "designer", "una locandina"], { env, stdio: "ignore" });
+      const chiuso = new Promise((ok) => lanciatore.on("close", ok));
+      let figlio = null;
+      try {
+        for (let t = 0; t < 3000 && !(figlio = Number(readFileSync(nato, { encoding: "utf8", flag: "a+" }).trim()) || null); t++) await new Promise((ok) => setTimeout(ok, 5));
+        assert.ok(figlio, `${segnale}: il capo non è mai partito`);
+        lanciatore.kill(segnale);
+        await chiuso;
+        for (let t = 0; t < 100 && (leggiPosto() !== null || C.processoVivo(figlio)); t++) await new Promise((ok) => setTimeout(ok, 100));
+        assert.equal(C.processoVivo(figlio), false, `${segnale}: il capo è rimasto acceso da solo`);
+        assert.equal(leggiPosto(), null, `${segnale}: il lanciatore fermato in quell'attimo non ha liberato il posto`);
+      } finally {
+        try { if (figlio) process.kill(figlio, "SIGKILL"); } catch { /* già fermo */ }
+        try { lanciatore.kill("SIGKILL"); } catch { /* già fermo */ }
+      }
+    }
+  } finally { rmSync(copia, { force: true }); }
 });
 
 await prova("due capi che vedono lo stesso posto lasciato: ne parte uno solo, e il posto vecchio è messo da parte, non cancellato", () => {

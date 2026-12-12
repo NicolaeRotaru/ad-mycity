@@ -281,10 +281,11 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
   // «nessuno», «per ora nessuno», «non serve nessuno, ho già sentito:», «niente», «—»: senza @collega in testa.
   // «nessuno» conta prima del primo separatore: «inventato — nessuno sconto oltre il 10%» è una richiesta storta, non un
   // «nessuno» (trovato dal fuzz che sa cosa ha scritto, ottavo giro).
-  // Il trattino in testa non conta («— nessuno»), e valgono anche «no», «none», «n/a», «non serve» (nono collaudo).
+  // Il trattino in testa non conta («— nessuno»), e valgono anche «no», «none», «n/a», «non serve» (nono collaudo),
+  // «nulla», «nope», «n.a.» (decimo).
   const primoPezzo = (c) => c.replace(/^[(\[\s—–-]+/, "").split(/[·—–:,;()\[\]]|\s-\s/)[0];
-  const corpoNessuno = (c) => !c.startsWith("@") && (/(?:^|[^\p{L}])(?:nessun[oa]?|niente|non\s+serve)(?!\p{L})/iu.test(primoPezzo(c))
-    || /^(?:no|none|n\/a)[.!]?$/i.test(primoPezzo(c).trim()) || /^[—–-]+$/.test(c));
+  const corpoNessuno = (c) => !c.startsWith("@") && (/(?:^|[^\p{L}])(?:nessun[oa]?|niente|nulla|non\s+serve)(?!\p{L})/iu.test(primoPezzo(c))
+    || /^(?:no|nope|none|n\/a|n\.\s?a)[.!]?$/i.test(primoPezzo(c).trim()) || /^[—–-]+$/.test(c));
   // Il nome di un senior senza @ in testa a una riga, seguito da un separatore: una richiesta scritta male.
   const SENZA_AT = /^([a-z0-9][a-z0-9-]*[a-z0-9])[.,;!?)\]]*\s*(?:·|[—–-]|:|→|->|>|$)/i;
   const senzaChiocciola = (t) => { const n = SENZA_AT.exec(t)?.[1]?.toLowerCase(); return n && parco.has(n) && n !== da ? n : null; };
@@ -295,8 +296,12 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
   const COME = "«🤝 CHIEDO A: @collega · cosa serve · dove consegnarlo», una riga per collega";
 
   // Dove comincia, sulla stessa riga, la richiesta di un altro collega. Lì finisce il lavoro del primo.
-  // · una @senior dopo un separatore («; @x», «, @x», «· @x», «e @x», «poi @x»). Dentro il testo («fallo vedere a
-  //   @legale-privacy · consegne/v.md») resta nel lavoro, che arriva intero, e ha il suo avviso;
+  // · una @senior dopo un segno forte («; @x», «· @x», « — @x»). Dopo una parola che unisce («e», «o», «poi») o
+  //   una virgola taglia solo se è nella forma del modello («… e @finanza · margine»), e non se dopo c'è solo la
+  //   consegna della riga («… a @legale-privacy e @dpo · consegne/v.md»): due colleghi in prosa («da far vedere a
+  //   @legale-privacy e @claim-pubblicitari entro venerdì») restano nel lavoro, che arriva intero, con l'avviso
+  //   (decimo collaudo: la «e» tagliava, e l'incarico arrivava a metà con la consegna vuota). Dentro il testo
+  //   («fallo vedere a @legale-privacy · consegne/v.md») resta nel lavoro anche lui;
   // · una @ che non è un senior, solo se è insieme dopo un separatore e nella forma del modello («; @lgale · rivedi»):
   //   è un collega scritto male, e si avvisa. Altrove è testo: «passalo a @ad · consegne/x.md», «il profilo
   //   @mycity054 · …» restano nel lavoro intero (nono collaudo: il taglio guardava ogni @, l'avviso solo i senior, e
@@ -305,6 +310,10 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
   //   virgola non taglia («orari, prezzi, prenotazioni · …» è un elenco): resta un avviso.
   const SENZA_AT_FORMA = /^([a-z0-9][a-z0-9-]*[a-z0-9])[.,;!?)\]]*\s*(?:·|[—–](?=\s))/i;
   const SEP_PRIMA = /(?:[;,·]|\s[—–]|(?:^|\s)(?:e|ed|poi|and|oppure|o|più|\+|&))\s*$/i;
+  const SEGNO_FORTE = /(?:[;·]|\s[—–])\s*$/;
+  // Dopo «@x ·» c'è solo un campo, ed è un percorso («consegne/v.md», «creativi/c.png»), fino alla fine o a un «;» che
+  // apre un'altra richiesta: è la consegna della riga, non il lavoro di un secondo collega.
+  const SOLO_CONSEGNA = /^\s*[^\s·;]*(?:\/[^\s·;]*|\.[a-z0-9]{1,5})[)\]]*\s*(?:;|$)/i;
   const FORMA_QUI = new RegExp(FORMA.source, "iy");
   const formaQui = (t, i) => { FORMA_QUI.lastIndex = i; return FORMA_QUI.test(t); };
   const unAltro = (tutto) => {
@@ -313,9 +322,12 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
     for (const m of tutto.matchAll(NOME)) {
       if (m.index === 0) continue;
       const n = m[1].toLowerCase();
-      const sep = SEP_PRIMA.test(tutto.slice(0, m.index));
+      const prima = tutto.slice(0, m.index);
+      const forte = SEGNO_FORTE.test(prima);
       const forma = formaQui(tutto, m.index);
-      if (parco.has(n) ? sep : sep && forma) { fine = m.index; if (!parco.has(n)) ignoti.push(n); break; }
+      const soloConsegna = forma && SOLO_CONSEGNA.test(tutto.slice(FORMA_QUI.lastIndex));
+      const taglia = forte ? parco.has(n) || forma : SEP_PRIMA.test(prima) && forma && !soloConsegna;
+      if (taglia) { fine = m.index; if (!parco.has(n)) ignoti.push(n); break; }
     }
     const tagliati = [];
     const citati = [];
@@ -662,14 +674,19 @@ async function corriCapo({ senior, lavoro, modello, tetto, minuti, stampa }) {
 async function corriCapoAlPosto({ senior, lavoro, tetto, minuti, cmd, argv, timbro, nomeFile, log, squadra, posto }) {
   console.log(`▶ parte @${senior} da capo reparto · tetto ${tetto} colleghi · squadra: ${squadra.tutti ? "tutti" : squadra.squadra.join(", ")}`);
   const righe = await new Promise((ok, ko) => {
-    const p = spawn(cmd, argv, { cwd: RADICE, env: { ...process.env, MYCITY_CAPO: senior, MYCITY_TETTO_COLLEGHI: String(tetto), MYCITY_CORSA: `${nomeFile}-${process.pid}` }, stdio: ["ignore", "pipe", "pipe"] });
     let buf = "";
     const tutte = [];
-    // Se il lanciatore viene fermato (Ctrl-C, il Bash che scade), ferma anche il capo invece di lasciarlo orfano.
-    // I gestori si montano PRIMA di scrivere il capo sul posto: chi vede il capo sul posto e manda un «fermati» deve
-    // trovarli già pronti (nono collaudo: in mezzo il segnale uccideva il lanciatore e il capo restava acceso da solo).
-    const fermaAnche = (segnale) => { try { p.kill("SIGTERM"); } catch { /* già finito */ } liberaIlPostoDelCapo(posto); process.exit(segnale === "SIGINT" ? 130 : 143); };
+    // Se il lanciatore viene fermato (Ctrl-C, il Bash che scade, la finestra chiusa), ferma anche il capo invece di
+    // lasciarlo orfano. I gestori si montano PRIMA di far partire il capo: senza un gestore il segnale uccide il
+    // lanciatore all'istante, e un capo appena nato resterebbe acceso da solo (nono collaudo: dopo il posto; decimo:
+    // fra spawn() e i gestori). Con il gestore montato, il segnale aspetta che spawn() e il posto siano fatti.
+    let p = null;
+    const fermaAnche = (segnale) => { try { p?.kill("SIGTERM"); } catch { /* già finito */ } liberaIlPostoDelCapo(posto); process.exit(segnale === "SIGINT" ? 130 : 143); };
+    const smonta = () => { for (const s of ["SIGINT", "SIGTERM", "SIGHUP"]) process.off(s, fermaAnche); };
     for (const s of ["SIGINT", "SIGTERM", "SIGHUP"]) process.once(s, fermaAnche);
+    try {
+      p = spawn(cmd, argv, { cwd: RADICE, env: { ...process.env, MYCITY_CAPO: senior, MYCITY_TETTO_COLLEGHI: String(tetto), MYCITY_CORSA: `${nomeFile}-${process.pid}` }, stdio: ["ignore", "pipe", "pipe"] });
+    } catch (e) { smonta(); throw e; }
     segnaIlCapoSulPosto(posto, p.pid);
     const orologio = setTimeout(() => p.kill("SIGTERM"), minuti * 60_000);
     p.stdout.on("data", (d) => {
@@ -682,7 +699,7 @@ async function corriCapoAlPosto({ senior, lavoro, tetto, minuti, cmd, argv, timb
     p.on("error", ko);
     p.on("close", () => {
       clearTimeout(orologio);
-      for (const s of ["SIGINT", "SIGTERM", "SIGHUP"]) process.off(s, fermaAnche);
+      smonta();
       if (buf.trim()) tutte.push(buf);
       ok(tutte);
     });
@@ -715,14 +732,14 @@ export function partiEseguite(comando) {
   // (ottavo collaudo: «screen -ls; grep "claude -p"» e «watch -n 5 pgrep -af "claude -p"» erano fermati a torto).
   const P = String.raw`[^\s;&|()]`;
   const S = String.raw`[ \t]`; // lo spazio fra le parole di un comando: non scavalca l'a-capo (la riga continuata con «\» è già diventata uno spazio, qui sotto)
-  const A_UN_PROGRAMMA = new RegExp(String.raw`(?:^|[;&|(\n])\s*(?:(?:sudo|doas|nohup|setsid|exec)\s+)?(?:` +
+  const A_UN_PROGRAMMA = new RegExp(String.raw`(?:^|[;&|(\n])\s*(?:(?:sudo|doas|nohup|setsid(?:\s+-\S+)*|exec)\s+)?(?:` +
     String.raw`watch(?:\s+(?:-n\s*${P}+|--interval[= ]${P}+|-${P}+))*` +
     String.raw`|su(?:\s+${P}+)*?\s+(?:-[a-z]*c|--command=?)` +
-    String.raw`|tmux\s+(?:new(?:-session|-window)?|split-window|respawn-pane|send-keys)(?:\s+(?:-[a-zA-Z]*[stncFeEtTx]\s+[^\s;&|()\-]${P}*|-${P}+))*` +
-    String.raw`|screen(?:\s+(?:-[a-zA-Z]*[SLcpTe]\s+[^\s;&|()\-]${P}*|-${P}+))*(?:\s+stuff)?` +
+    String.raw`|tmux\s+(?:new(?:-session|-window)?|neww|split-window|splitw|respawn-pane|respawnp|send-keys|send)(?:\s+(?:-[a-zA-Z]*[stncFeEtTx]\s+[^\s;&|()\-]${P}*|-${P}+))*` +
+    String.raw`|screen(?:\s+(?:-[a-zA-Z]*[SLcpTerx]\s+[^\s;&|()\-]${P}*|-${P}+))*(?:\s+stuff)?` +
     String.raw`|flock(?:${S}+(?:-[wE]${S}*${P}+|--(?:timeout|wait|conflict-exit-code)[= ]${P}+|-${P}+))*?(?:${S}+[^\s;&|()\-]${P}*)?${S}+(?:-c|--command=?)` +
     String.raw`|flock(?:${S}+(?:-[wE]${S}*${P}+|--(?:timeout|wait|conflict-exit-code)[= ]${P}+|-${P}+))*${S}+[^\s;&|()\-]${P}*` +
-    String.raw`)\s*$`);
+    String.raw`)\s*\$?$`); // «$'…'»: il testo con «\n» dentro, il modo comune di mandare l'invio a screen
   const UNA_SHELL = /(?:^|[\s;&|(])(?:(?:ba|z|da|k)?sh|eval)(?:\s+-[a-z]+)*\s*$/;
   const senzaHeredoc = String(comando ?? "").replace(/<<-?\s*(['"]?)([A-Za-z_][\w.-]*)\1([^\n]*)\n([\s\S]*?)(?:\n[ \t]*\2[ \t]*(?=\n|$)|$)/g, (tutto, _q, _fine, resto, corpo, pos, intero) => {
     const prima = intero.slice(intero.lastIndexOf("\n", pos) + 1, pos);
@@ -742,7 +759,7 @@ export function partiEseguite(comando) {
     let j = i + 1;
     while (j < s.length && s[j] !== c) { if (c === '"' && s[j] === "\\") j++; j++; }
     const dentro = s.slice(i + 1, j);
-    if (/(?:\b(?:(?:ba|z|da|k)?sh|script)(?:\s+-[a-z]+)*\s+-[a-z]*c|\beval)\s*$/.test(out) || A_UN_PROGRAMMA.test(out)) out += `;${partiEseguite(dentro)};`;
+    if (/(?:\b(?:(?:ba|z|da|k)?sh|script)(?:\s+-[a-z]+)*\s+-[a-z]*c|\beval)\s*\$?$/.test(out) || A_UN_PROGRAMMA.test(out)) out += `;${partiEseguite(dentro)};`;
     // «"$(which claude)"» fra virgolette resta il nome del comando: la shell lo sostituisce col percorso.
     else if (/^(?:\$\([^()]*\)|`[^`]*`)$/.test(dentro)) out += dentro;
     else {
@@ -771,7 +788,7 @@ export function partiEseguite(comando) {
  * una variabile («$CMD»), e i programmi della macchina che aprono Claude da sé (`cervello/motore-ai.sh`,
  * `cervello/prova-trigger.mjs`): il freno vede il comando, non cosa fa il programma che lancia.
  */
-const POSIZIONE = String.raw`(?:^|[;&|(\n\x60]|\$\(|\s-(?:exec|execdir|ok|okdir)\s)\s*(?:(?:[A-Za-z_]\w*=\S*|if|elif|while|until|do|then|else|!|\{|case\s[^;&|\n]*\)|[^\s;&|()]+\)|(?:\S*\/)?env(?:\s+(?:-[uSC]\s*\S+|-\S+|[A-Za-z_]\w*=\S*))*|exec(?:\s+(?:-a\s*\S+|-\S+))*|nohup|setsid|(?:sudo|doas)(?:\s+(?:-[ugpCDhrt]\s*\S+|-\S+))*|watch(?:\s+(?:-n\s*\S+|--interval[= ]\S+|-\S+))*|command|time|nice(?:\s+-n\s*\S+|\s+-\d+)?|ionice(?:\s+(?:-[cnpP]\s*\S+|-\S+))*|flock(?:\s+(?:-[wE]\s*\S+|--(?:timeout|wait|conflict-exit-code)[= ]\S+|-\S+))*\s+\S+|taskset(?:\s+-\S+)*\s+\S+|runuser(?:\s+(?:-[ugl]\s*\S+|-\S+))*|screen(?:\s+(?:-[a-zA-Z]*[SLcpTe]\s*\S+|-\S+))*|tmux\s+(?:new(?:-session|-window)?|split-window)(?:\s+(?:-[a-zA-Z]*[stncF]\s*\S+|-\S+))*|chrt(?:\s+-\S+)*(?:\s+\d+)?|stdbuf(?:\s+-\S+)*|xargs(?:\s+-\S+)*|parallel(?:\s+-\S+)*|timeout(?:\s+(?:-[ks]\s*\S+|-\S+))*\s+\S+|(?:npx|bunx|pnpx|(?:pnpm|yarn)\s+dlx|npm\s+(?:exec|x))(?:\s+-\S+)*)\s+)*`;
+const POSIZIONE = String.raw`(?:^|[;&|(\n\x60]|\$\(|\s-(?:exec|execdir|ok|okdir)\s)\s*(?:(?:[A-Za-z_]\w*=\S*|if|elif|while|until|do|then|else|!|\{|case\s[^;&|\n]*\)|[^\s;&|()]+\)|(?:\S*\/)?env(?:\s+(?:-[uSC]\s*\S+|-\S+|[A-Za-z_]\w*=\S*))*|exec(?:\s+(?:-a\s*\S+|-\S+))*|nohup|setsid(?:\s+-\S+)*|(?:sudo|doas)(?:\s+(?:-[ugpCDhrt]\s*\S+|-\S+))*|watch(?:\s+(?:-n\s*\S+|--interval[= ]\S+|-\S+))*|command|time|nice(?:\s+-n\s*\S+|\s+-\d+)?|ionice(?:\s+(?:-[cnpP]\s*\S+|-\S+))*|flock(?:\s+(?:-[wE]\s*\S+|--(?:timeout|wait|conflict-exit-code)[= ]\S+|-\S+))*\s+\S+|taskset(?:\s+-\S+)*\s+\S+|runuser(?:\s+(?:-[ugl]\s*\S+|-\S+))*|screen(?:\s+(?:-[a-zA-Z]*[SLcpTe]\s*\S+|-\S+))*|tmux\s+(?:new(?:-session|-window)?|neww|split-window|splitw)(?:\s+(?:-[a-zA-Z]*[stncF]\s*\S+|-\S+))*|chrt(?:\s+-\S+)*(?:\s+\d+)?|stdbuf(?:\s+-\S+)*|xargs(?:\s+-\S+)*|parallel(?:\s+-\S+)*|timeout(?:\s+(?:-[ks]\s*\S+|-\S+))*\s+\S+|(?:npx|bunx|pnpx|(?:pnpm|yarn)\s+dlx|npm\s+(?:exec|x))(?:\s+-\S+)*)\s+)*`;
 export const LANCIA_UN_CAPO = new RegExp(
   `${POSIZIONE}(?:(?:node|bun|deno)\\s+(?:run\\s+)?(?:--?\\S+\\s+)*)?(?:\\S*\\/)?colleghi\\.mjs\\s+capo\\b` +
   // Il nome del comando può essere anche «$(which claude)» o «`command -v claude`»: la shell lo sostituisce col percorso.
