@@ -1,15 +1,15 @@
 {
   "_cosa_e": "Quanti difetti la macchina chiude, diviso quanti ne apre. Obiettivo: almeno 1. Sotto 1 il giro chiude invece di cercare.",
-  "misurato": "2026-12-12 09:15",
+  "misurato": "2026-12-12 12:21",
   "origine": "cloud",
-  "copertura": 1511,
+  "copertura": 1512,
   "scritto_da": "tasso-chiusura.mjs",
   "mese": "2026-12",
-  "nati": 325,
-  "chiusi": 30,
-  "tasso": 0.09,
+  "nati": 326,
+  "chiusi": 31,
+  "tasso": 0.1,
   "esito": "sotto",
-  "detto": "chiudo 30 e ne apro 325: ne apro più di quanti ne chiudo (0.09, obiettivo 1)",
+  "detto": "chiudo 31 e ne apro 326: ne apro più di quanti ne chiudo (0.1, obiettivo 1)",
   "obiettivo": 1,
   "minimo_campione": 5,
   "registri_bucati": {
@@ -56,9 +56,9 @@
     },
     {
       "mese": "2026-12",
-      "nati": 325,
-      "chiusi": 30,
-      "tasso": 0.09
+      "nati": 326,
+      "chiusi": 31,
+      "tasso": 0.1
     }
   ]
 }
