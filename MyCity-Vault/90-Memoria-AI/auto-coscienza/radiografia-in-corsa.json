@@ -1,24 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-12 00:43",
+  "aggiornato": "2026-12-11 22:39",
   "scansioni": [
-    {
-      "quando": "2026-11-23 01:27",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "lib/agenzia/flusso-n8n.ts": "733aeab04960",
-        "lib/agenzia/preventivo.ts": "993fc671b175",
-        "lib/agenzia/tipi-attivita.ts": "16609202469c",
-        "lib/database.types.ts": "8a35b0539648"
-      }
-    },
     {
       "quando": "2026-11-23 01:27",
       "casa": "marketplace",
@@ -7827,31 +7810,59 @@
       }
     },
     {
-      "quando": "2026-12-12 00:05",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
+      "quando": "2026-12-11 22:39",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
       "repo": "ad",
       "modo": "ad",
       "chi": "AD",
-      "trovati": 0,
-      "schede": [],
+      "trovati": 3,
+      "schede": [
+        "AR-1507",
+        "AR-1508",
+        "AR-1509"
+      ],
       "nota": "",
       "file": {
-        "cervello/prove-oneste.mjs": "e74a89e6c942"
+        "pannello/src/lib/github.ts": "935ae79d0d2b",
+        "pannello/src/lib/ufficio/caccia.ts": "32f90994ea78",
+        "pannello/src/lib/ufficio/sveglia.ts": "d0ff807a0d37"
       }
     },
     {
-      "quando": "2026-12-12 00:43",
+      "quando": "2026-12-11 22:39",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
       "repo": "ad",
       "modo": "ad",
       "chi": "AD",
-      "trovati": 0,
-      "schede": [],
+      "trovati": 4,
+      "schede": [
+        "AR-1510",
+        "AR-1511",
+        "AR-1512",
+        "AR-1513"
+      ],
       "nota": "",
       "file": {
-        "cervello/prove-oneste.mjs": "2fa7ce8ca875"
+        "cervello/notizia.mjs": "cf6f366a0254",
+        "cervello/sveglie-senior.mjs": "1837c8448722"
+      }
+    },
+    {
+      "quando": "2026-12-11 22:39",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1508"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/sveglia/route.ts": "4e300dd68374"
       }
     }
   ]
