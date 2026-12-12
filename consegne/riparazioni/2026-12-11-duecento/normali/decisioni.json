@@ -1,6 +1,6 @@
 {
   "campagna": "normali",
-  "quando": "2026-12-11 20:34",
+  "quando": "2026-12-12 11:54",
   "decisioni": [
     {
       "id": "R01-001",
@@ -2073,14 +2073,15 @@
       "chiave": "stati-ui|dopo «rimetti visibile» la segnalazione resta «accolta», e il bottone parte senza conferma pur avvisando l'autore",
       "gravita": "minore",
       "esito": "riparato",
-      "verdetto": "regge",
+      "verdetto": "rossa_al_controllo",
       "collaudatore": "K05",
-      "decisione": "si_chiude",
-      "perche": "",
+      "decisione": "resta_aperta",
+      "perche": "rossa al controllo sul ramo unito (CF: app/admin/segnalazioni/page.tsx:84 chiede conferma con «La decisione «Accolta» torna «In esame»», ma R11-001 è stata annullata (1ec81c9b) e app/api/admin/segnalazioni/accogli/route.ts:128-129 per una recensione chiama solo nascondiORimetti: la segnalazione resta «Accolta», la conferma dice il falso e il ramo segnalazioniRiaperte===false (page.tsx:115) non scatta mai perché la rotta non manda quel campo. Nato dall'incontro tra R11-016 (chiusa) e l'annullo di R11-001.)",
       "come": "collaudo pieno",
       "verifica_comando": "npx vitest run tests/unit/riparazione-r11-rimetti-visibile-con-conferma.test.tsx",
       "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base a22bfc9^ --file app/admin/segnalazioni/page.tsx --prove tests/unit/riparazione-r11-rimetti-visibile-con-conferma.test.tsx --json → uscita 0 (riparatore); timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-016 --base a22bfc9^ --file app/admin/segnalazioni/page.tsx --prove tests/unit/riparazione-r11-rimetti-visibile-con-conferma.test.tsx --json → uscita 0 (K05)",
-      "nota_fix": "«Rimetti visibile» chiede conferma prima di avvisare l'autore; dopo, la pagina rilegge l'elenco e la decisione passa a «In esame» (la rotta di R11-001 la riapre), e se la rotta dice che è rimasta accolta lo segnala. Il link è diventato un bottone vero, alto 44 px."
+      "nota_fix": "«Rimetti visibile» chiede conferma prima di avvisare l'autore; dopo, la pagina rilegge l'elenco e la decisione passa a «In esame» (la rotta di R11-001 la riapre), e se la rotta dice che è rimasta accolta lo segnala. Il link è diventato un bottone vero, alto 44 px.",
+      "controllo": "CF: app/admin/segnalazioni/page.tsx:84 chiede conferma con «La decisione «Accolta» torna «In esame»», ma R11-001 è stata annullata (1ec81c9b) e app/api/admin/segnalazioni/accogli/route.ts:128-129 per una recensione chiama solo nascondiORimetti: la segnalazione resta «Accolta», la conferma dice il falso e il ramo segnalazioniRiaperte===false (page.tsx:115) non scatta mai perché la rotta non manda quel campo. Nato dall'incontro tra R11-016 (chiusa) e l'annullo di R11-001."
     },
     {
       "id": "R12-001",
@@ -2448,6 +2449,10 @@
       "nota_fix": "SiteEditor usa leggiSito al posto di normalizeSite e mostra un avviso role=\"alert\" (quale parte è stata tolta e perché, e «Se premi «Salva sito» adesso, il sito pubblico resterà senza…») nella panoramica e nella schermata di pagina (?page=). Il blocco non valido non si può conservare fino al salvataggio (storeSiteSchema lo rifiuta nell'editor e nella rotta PUT), quindi la voce si chiude con l'avviso; lib/store-site.ts non cambia. Dopo un salvataggio la query del profilo si invalida e l'avviso sparisce col sito riletto. Prova (4 casi, anche ?page=chi) rossa senza la correzione; 7 file di prove su SiteEditor verdi.",
       "controllo": "C02: components/seller/site/SiteEditor.tsx:271 — nell'editor di pagina (anche aperto dritto con ?page=) l'avviso sta dopo PageEditor e la sua anteprima intera (sotto lg in colonna), mentre «Salva sito» è fisso in vista: su telefono si salva, e il blocco si cancella, senza aver visto l'avviso; nella panoramica (riga 300) regge."
     }
+  ],
+  "rosse_fuori_campagna": [
+    "api-backend|sopra la griglia c'è scritto 0 prodotti mentre sotto ci sono i prodotti simili",
+    "api-backend|quando la coda della posta rifiuta l'email, gli amministratori ricevono due avvisi per la stessa email persa, e uno in più a ogni ripetizione di stripe"
   ],
   "eccezioni_firmate": [
     "referti/R01.json: guardia-ramo: tests/unit/riparazione-r18-recensioni-nascoste-nella-scheda.test.tsx: è una prova esistente che usa anche file di altre sessioni dell'onda: non è di nessuno, la tocca solo la regista [eccezione firmata, onda 1: Nicola 2026-12-11 10:40 in chat all AD: «sì prove comuni» (scelta 1 del 5/12): il riparatore adatta una prova comune se la prova non diventa più debole e torna rossa togliendo la correzione; lo controlla il collaudo]",

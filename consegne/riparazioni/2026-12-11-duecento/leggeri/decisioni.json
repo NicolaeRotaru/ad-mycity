@@ -1,6 +1,6 @@
 {
   "campagna": "leggeri",
-  "quando": "2026-12-12 11:21",
+  "quando": "2026-12-12 11:54",
   "decisioni": [
     {
       "id": "R01-001",
@@ -780,14 +780,15 @@
       "chiave": "api-backend|sopra la griglia c'è scritto 0 prodotti mentre sotto ci sono i prodotti simili",
       "gravita": "minore",
       "esito": "riparato",
-      "verdetto": "regge",
+      "verdetto": "rossa_al_controllo",
       "collaudatore": "K10",
-      "decisione": "si_chiude",
-      "perche": "",
+      "decisione": "resta_aperta",
+      "perche": "rossa al controllo sul ramo unito (CF: components/ProductGrid.tsx:326-330 chiama contaProdottiDellaGriglia senza `sort` (la lista lo passa a riga 296), quindi lib/queries/griglia-prodotti.ts:706 vede sempre perPertinenza=true: con un ordine diverso (per prezzo) il conto prende fino a 200 simili mentre la lista ne mostra al massimo un blocco da 100, e il ramo «altro ordinamento» non gira mai. ProductGrid.tsx non è nel perimetro della voce: il pezzo resta.)",
       "come": "collaudo pieno",
       "verifica_comando": "npx vitest run tests/unit/riparazione-r05-conto-con-i-simili.test.ts",
       "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base f0ec2db66c371b43dc34f21523396e5b409431c8^ --file lib/queries/griglia-prodotti.ts --prove tests/unit/riparazione-r05-conto-con-i-simili.test.ts --json → uscita 0 (riparatore); git -C ../wt-R05 checkout --quiet --detach f0ec2db66c371b43dc34f21523396e5b409431c8 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R05 --base a071c3e5^ --file lib/queries/griglia-prodotti.ts --prove tests/unit/riparazione-r05-conto-con-i-simili.test.ts --json → uscita 0 (K10)",
-      "nota_fix": "In contaProdottiDellaGriglia, quando nessun nome contiene la parola, si contano i simili di search_products_smart come li prende la lista. Giro di correzione: il conto accetta un sort facoltativo e usa lo stesso tetto della lista (200 per pertinenza o senza ordine, DIMENSIONE_BLOCCO=100 con un altro ordine), prima il taglio e poi il voto; con un altro ordine e i voti, come la lista, va sui simili solo se nessun nome contiene la parola anche fuori dai recensiti."
+      "nota_fix": "In contaProdottiDellaGriglia, quando nessun nome contiene la parola, si contano i simili di search_products_smart come li prende la lista. Giro di correzione: il conto accetta un sort facoltativo e usa lo stesso tetto della lista (200 per pertinenza o senza ordine, DIMENSIONE_BLOCCO=100 con un altro ordine), prima il taglio e poi il voto; con un altro ordine e i voti, come la lista, va sui simili solo se nessun nome contiene la parola anche fuori dai recensiti.",
+      "controllo": "CF: components/ProductGrid.tsx:326-330 chiama contaProdottiDellaGriglia senza `sort` (la lista lo passa a riga 296), quindi lib/queries/griglia-prodotti.ts:706 vede sempre perPertinenza=true: con un ordine diverso (per prezzo) il conto prende fino a 200 simili mentre la lista ne mostra al massimo un blocco da 100, e il ramo «altro ordinamento» non gira mai. ProductGrid.tsx non è nel perimetro della voce: il pezzo resta."
     },
     {
       "id": "R05-006",
@@ -1722,5 +1723,8 @@
       "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base 3158e320ac3481cf427d3019b259a2ffc7fcbfd2^ --file app/sell/page.tsx --prove tests/unit/riparazione-r11-sell-profilo-non-letto.test.tsx --json → uscita 0 (riparatore); git -C ../wt-R11 checkout --quiet --detach 3158e320ac3481cf427d3019b259a2ffc7fcbfd2 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R11 --base f8dc6970c7ba9739dc5fc633800cb855b8b10fd1 --file app/sell/page.tsx --prove tests/unit/riparazione-r11-sell-profilo-non-letto.test.tsx --json → uscita 0 (K08)",
       "nota_fix": "Se la lettura del profilo cade /sell mostra l'ErrorState del sito («Non riesco a leggere il tuo profilo») con «Riprova» che rilegge, e non il modulo vuoto. Prova jsdom con QueryClient vero e supabase finto che risponde con errore."
     }
+  ],
+  "rosse_fuori_campagna": [
+    "stati-ui|dopo «rimetti visibile» la segnalazione resta «accolta», e il bottone parte senza conferma pur avvisando l'autore"
   ]
 }
