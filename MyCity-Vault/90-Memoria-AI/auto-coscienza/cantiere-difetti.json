@@ -34596,6 +34596,27 @@
         "nota": "Comando che la uccide oggi: rimettere P.ri.slice(0, 3) in Scheda.tsx e lanciare node cervello/test-pannello.mjs: resta verde. La prova va scritta con la riparazione."
       },
       "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1515",
+      "nato_come": "scoperta",
+      "nato_da": "prova della guardia per le sessioni con più progetti, 12/12/2026 (sessione dell'AD)",
+      "titolo": "La guardia prima della mossa, lanciata da un collegamento, esce senza fare niente e senza dirlo",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-12 01:15",
+      "origine": "prova a mano del 12/12/2026 01:07: chiamata Agent con il gancio che puntava a un collegamento di ad-mycity, nessuna riga nel cartellino",
+      "dove": "cervello/pre-scrittura.mjs, ultima riga (if (import.meta.url === `file://${process.argv[1]}`) main();)",
+      "descrizione": "Node risolve il percorso vero del file, mentre process.argv[1] resta quello del collegamento: il confronto fallisce, main() non parte e il processo esce con 0. Nessuna guardia gira e nessun avviso lo dice. timbra.mjs aveva lo stesso difetto e l'ha già curato con realpathSync.",
+      "impatto": "Oggi nessun danno: nelle sessioni cloud i progetti sono cartelle vere, e il gancio proposto per le sessioni con più progetti usa readlink -f. Se un giorno un progetto arriva da un collegamento, tutte le guardie di prima della mossa si spengono in silenzio.",
+      "causa_radice": "Il controllo «sono il programma principale?» confronta stringhe di percorso invece dei percorsi veri.",
+      "fix_proposto": "Lo stesso controllo di timbra.mjs: confrontare realpathSync(fileURLToPath(import.meta.url)) con realpathSync(process.argv[1]), e una prova che lancia la guardia da un collegamento e guarda che scriva la riga.",
+      "dimensione": "rischio-sicurezza-se",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Comando che la mostra oggi: ln -s /home/user/ad-mycity /tmp/x && echo '{\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Agent\",\"tool_input\":{\"subagent_type\":\"tech\",\"description\":\"prova\"}}' | MYCITY_MEMORIA_ROOT=$(mktemp -d) node /tmp/x/cervello/pre-scrittura.mjs --hook : esce 0 e non scrive nessuna riga. La prova va scritta con la riparazione."
+      },
+      "impatto_crescita": "nessuno diretto"
     }
   ],
   "meta": {
