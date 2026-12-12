@@ -1,9 +1,11 @@
 {
  "collaudatore": "K10",
  "riparatori": [
-  "R06"
+  "R06",
+  "R05",
+  "R09"
  ],
- "aggiornato": "2026-12-12 01:20",
+ "aggiornato": "2026-12-12 01:55",
  "finita": true,
  "voci": [
   {
@@ -125,12 +127,252 @@
     "comando": "git -C ../wt-R06 checkout --quiet --detach 5cf3a9240e954719fc12fdb939a326ed46afede6 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 5cf3a9240e954719fc12fdb939a326ed46afede6^ --file app/notifications/page.tsx --prove tests/unit/riparazione-r06-notifiche-senza-sessione-ritorno.test.tsx --json"
    },
    "nota": "Rimessa 0. La pagina manda a /sign-in?returnTo=/notifications; app/sign-in/page.tsx:133 lo legge con safeInternalPath (lib/safe-redirect.ts:45) e lo passa anche a sign-up. Prova rossa senza correzione (returnTo null)."
+  },
+  {
+   "id": "R05-003",
+   "chiave": "api-backend|nel cruscotto di oggi la mezzanotte dipende dall'orologio del telefono dell'amministratore",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R05 checkout --quiet --detach 1f7060f6035254a8bbc9c58cda3a4b51946ddd73 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R05 --base 40091a4f45a0afe2490c9603a58f259498d65319^ --file lib/queries/cruscotto-oggi.ts --prove tests/unit/riparazione-r05-cruscotto-mezzanotte.test.ts --json"
+   },
+   "nota": "inizioGiornoPiacenza calcola lo scarto alle 00:00 UTC, prima del cambio d'ora delle 01:00 UTC: giusto anche nei giorni da 23 e 25 ore. Il cruscotto usa solo un «da» (.gte, cruscotto-oggi.ts:148,154,165): nessun altro estremo da allineare. Rimessa su tutti e due i commit della voce (base 40091a4f^, alla testa 1f7060f6)."
+  },
+  {
+   "id": "R05-005",
+   "chiave": "api-backend|sopra la griglia c'è scritto 0 prodotti mentre sotto ci sono i prodotti simili",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R05 checkout --quiet --detach f0ec2db66c371b43dc34f21523396e5b409431c8 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R05 --base a071c3e5^ --file lib/queries/griglia-prodotti.ts --prove tests/unit/riparazione-r05-conto-con-i-simili.test.ts --json"
+   },
+   "nota": "Conto e lista coincidono su ogni ramo provato (pertinenza o altro ordine, con e senza voti, tetto 200/100, taglio prima del voto); al più una RPC e un conteggio in più, solo quando il conto per nome dà 0. Due divergenze latenti messe fra i difetti nuovi (sonda in errore griglia-prodotti.ts:521 contro :716; ProductGrid non passa l'ordinamento): oggi nessuna griglia con ricerca usa il conto vero. Rimessa da a071c3e5^."
+  },
+  {
+   "id": "R05-006",
+   "chiave": "api-backend|dopo aver riaccettato i termini, chi aveva un indirizzo lungo torna alla home invece che alla cassa o alla pagina del negozio",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R05 checkout --quiet --detach 0b90295ca5676a938e55ea26774d8875219b0933 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R05 --base b9abef13^ --file middleware.ts,app/accetta-condizioni/page.tsx --prove tests/unit/riparazione-r05-ritorno-lungo-dopo-i-termini.test.ts,tests/unit/riparazione-r05-ritorno-lungo-sessione-scaduta.test.tsx --json"
+   },
+   "nota": "Rimessa più larga di quella del riparatore: tutti e due i file (middleware.ts e la pagina) dalla base b9abef13^, con tutte e due le prove: rossa senza, verde con. Niente uscite di reindirizzamento nuove: dove passa da safeInternalPath (accetta-condizioni/page.tsx:39) anche nel ripiego (:23); i 512 caratteri si misurano dove il destinatario controlla, coerente con middleware.ts:103-106. Resta raro un percorso pieno di %xx che torna alla home."
+  },
+  {
+   "id": "R05-009",
+   "chiave": "stati-ui|se una delle letture del carrello fallisce, scorte, prezzi e dati del reso non si caricano e nessuno lo vede",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R05 checkout --quiet --detach 084b022b62310ce50b54b14941388527d91bb11b && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R05 --base 0fd55cc5^ --file app/cart/page.tsx --prove tests/unit/riparazione-r05-letture-del-carrello.test.tsx --json"
+   },
+   "nota": "Rimessa da 0fd55cc5^ (tutti e due i commit). Una lettura caduta si vede (avviso con «Riprova») e non cancella scorte e prezzi; il server ricalcola gli sconti in cassa (api/orders/cod, api/stripe/checkout). Pezzo minore scoperto, messo fra i difetti nuovi: un «Riprova» in cui ricade la lettura del reso o delle riserve sovrascrive con {} quello che si sapeva (app/cart/page.tsx:337,369), direzione prudente e avviso visibile."
+  },
+  {
+   "id": "R05-010",
+   "chiave": "stati-ui|tre pagine leggono la risposta del server senza controllare che sia json: con un errore 502 il negozio o il fattorino legge un messaggio da programmatore",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R05 checkout --quiet --detach 8b467b24e9c07324c92039d2c6302b478448b2a2 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R05 --base 8b467b24e9c07324c92039d2c6302b478448b2a2^ --file app/rider/onboarding/page.tsx --prove tests/unit/riparazione-r05-fattorino-errori-del-server.test.tsx --json"
+   },
+   "nota": "La voce nomina tre pagine: rider/onboarding sistemata qui (5xx → frase nostra su caricamento e verifica), ai-batch coperta da R05-011, seller/promote:120 già a posto alla base (il SyntaxError di un 502 in HTML passa da friendlyError, lib/errors.ts:299)."
+  },
+  {
+   "id": "R05-011",
+   "chiave": "stati-ui|nell'ai per il catalogo, una risposta del server che non è json mostra al negozio un errore di programmatore e non c'è tempo massimo",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R05 checkout --quiet --detach e6bfa1bafeadfcd7280a64483c4d67b220329814 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R05 --base 1402c236028dc594430cec94ee3d2dcd9dffa775^ --file app/seller/products/ai-batch/page.tsx --prove tests/unit/riparazione-r05-ai-catalogo-tempo-massimo.test.tsx --json"
+   },
+   "nota": "Le rotte app/api/ai/** hanno 120 s (vercel.json:14): 125 s non taglia richieste buone. Il timer si pulisce nel finally e copre anche la lettura del corpo; la risposta non json passa da friendlyError nei catch. Rimessa da 1402c236^ con la prova rafforzata di e6bfa1ba."
+  },
+  {
+   "id": "R05-008",
+   "chiave": "qa-flussi|la prova su chi paga lo sconto si accontenta di qualsiasi frase «lo paga / a carico» nei testi del negozio, senza guardare chi paga",
+   "verdetto": "parziale",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 2,
+    "comando": "nessun commit da rimettere: la voce è di sole prove su tests/unit/onda3-r13-001-chi-paga-lo-sconto.test.ts, file non di R05 (proposta in serve_file_altrui); prova-rimessa non ha una correzione da togliere"
+   },
+   "nota": "Voce di sole prove su un file non di R05: nessun commit, la proposta è nel campo serve_file_altrui. Il revisore l'ha applicata sulla base: 5 prove verdi. M1 («a carico di MyCity» coi codici accesi) fa cadere la nuova su «interruttori VERI» e «testi veri»; la vecchia cadeva solo per l'asserzione della riga 78, che falliva con qualunque frase. M2 (la frase giusta) lascia verde la nuova e rossa la vecchia, che era un falso positivo. La proposta non è più debole; resta da applicare."
+  },
+  {
+   "id": "R09-001",
+   "chiave": "deploy-sre|il cancello di main conta come passate le prove nel browser col database di prova anche quando non ne ha girata nessuna",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R09 checkout --quiet --detach 8d997f87e1b67f35c9ca2ea897f52e7eb0e0d55d && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09 --base a37e8cf7^ --file .github/workflows/ci.yml --prove tests/unit/riparazione-r09-ci-e2e-viste.test.ts --json"
+   },
+   "nota": "e2e-tests dichiara viste da un passo che gira sempre (id viste, if: always()); steps.e2e.outputs.enabled esiste (ci.yml:452,460,484); il reporter json scrive in PLAYWRIGHT_JSON_OUTPUT_NAME sul passo delle prove; il cancello «Main» legge viste mancante, vuota o non numerica come «nessuna» anche per e2e-tests, mai «-». Rimessa da a37e8cf7^ (tutti e due i commit)."
+  },
+  {
+   "id": "R09-002",
+   "chiave": "deploy-sre|le prove unitarie della ci superano il limite di 15 minuti e rendono rosso il controllo «main» su main",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R09 checkout --quiet --detach b6106ac9f62bce365dbefdc973f70c452ad01e05 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09 --base 9eae84e9^ --file .github/workflows/ci.yml --prove tests/unit/riparazione-r09-ci-tempo-prove-unitarie.test.ts --json"
+   },
+   "nota": "Solo timeout-minutes da 15 a 25 per «Unit tests», col perché nel commento; il riparatore dice le righe uguali a origin/main (cc9853a3), quindi niente conflitto all'unione. Non indebolisce il controllo di una prova appesa (25 minuti restano un tetto). Rimessa da 9eae84e9^."
+  },
+  {
+   "id": "R09-003",
+   "chiave": "microcopy|con la carta accesa la pagina guadagni dà il calendario di stripe anche ai contanti che si versano ancora a mano il lunedì",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R09 checkout --quiet --detach 4e739496024231f6ff2a6c1fa69b00bb376bad95 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09 --base 4e739496024231f6ff2a6c1fa69b00bb376bad95^ --file app/seller/earnings/commissione.ts --prove tests/unit/riparazione-r09-bonifico-contanti-con-la-carta-accesa.test.ts --json"
+   },
+   "nota": "Una frase in più nel paragrafo del bonifico con la carta accesa; coerente col resto della pagina (commissione.ts:145,155, earnings/page.tsx:113-122: il bonifico dei contanti del lunedì). Solo testo, nessun importo o data cambiati."
+  },
+  {
+   "id": "R09-004",
+   "chiave": "navigazione-gerarchia|inserendo i prodotti da «prodotti da inserire», il menu laterale accende «prodotti» invece della voce da cui si è arrivati",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R09 checkout --quiet --detach fc0559513fc5a4419bef6e0cb2eb31c8de93b2e6 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09 --base 560df0bd^ --file components/admin/AdminSidebar.tsx --prove tests/unit/riparazione-r09-menu-admin-prodotti-da-inserire.test.ts --json"
+   },
+   "nota": "isActive accende «Prodotti da inserire» su /admin/products/new solo con ?negozio= che ha la forma di un id, la stessa regola della pagina; la query si legge dopo il primo disegno, senza differenze fra server e browser. Limite letto nel codice: l'effetto dipende solo da pathname, quindi cambiare solo la query sulla stessa pagina non riaccende il menu (raro). Rimessa da 560df0bd^."
+  },
+  {
+   "id": "R09-005",
+   "chiave": "performance|preconnect a stripe su ogni pagina verso un indirizzo che il sito non carica mai",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R09 checkout --quiet --detach 13890573bc9307c56e97a7ecec479155b9ec1a6b && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09 --base a93913b8^ --file app/layout.tsx --prove tests/unit/riparazione-r09-niente-preconnect-a-stripe.test.ts --json"
+   },
+   "nota": "Tolti il preconnect a js.stripe.com e il dns-prefetch a api.stripe.com; nessun file di app/, components/, lib/ o package.json carica Stripe.js (git grep loadStripe, js.stripe.com, @stripe/stripe-js: niente), resta challenges.cloudflare.com per Turnstile. Rimessa da a93913b8^."
+  },
+  {
+   "id": "R09-006",
+   "chiave": "qa-flussi|sulla pagina dell'ordine di un ritiro in negozio il riquadro del negozio mostra l'indirizzo del cliente come se fosse di consegna",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R09 checkout --quiet --detach 83eeec4004a419a946542041429ce086ac02e4f3 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09 --base 83eeec4004a419a946542041429ce086ac02e4f3^ --file app/orders/[id]/page.tsx --prove tests/unit/riparazione-r09-riquadro-negozio-ritiro.test.tsx --json"
+   },
+   "nota": "Col ritiro il riquadro mostra «Ritiro in negozio» con store_address già letto; nome e indirizzo del cliente solo per la consegna. La prova disegna la pagina vera."
+  },
+  {
+   "id": "R09-009",
+   "chiave": "rls-database|le ricostruzioni del database della ci applicano le migrazioni senza la chiave del guardiano dei profili, la produzione ora con la chiave",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "nota": "Giudizio pieno sul già riparato: alla base git grep 'allow_profile_write|PGOPTIONS' 1ec81c9b -- scripts .github non dà niente, quindi né il rilascio né la CI mettono la chiave: la differenza descritta dalla voce alla base non c'è. Gli usi della chiave in tests/sql/harness sono dentro le singole prove (seed, 999-*.sh)."
+  },
+  {
+   "id": "R09-007",
+   "chiave": "qa-flussi|le prove sql danno un rosso falso a chi le lancia con un amministratore del database che non si chiama postgres",
+   "verdetto": "rompe_altro",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R09 checkout --quiet --detach 66d3b74ae25ad4ceaf1c3e56b0e890dd3425a849 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09 --base 82434741^ --file tests/sql/harness/apply.sh --prove tests/sql/rls/riparazione-r09-amministratore-non-postgres.test.sql --sql k10_r09_rimessa --json"
+   },
+   "nota": "La voce è chiusa: la prova morde (rossa con apply.sh della base, lanciata da un superutente root su Postgres locale) e il ramo «postgres c'è ma non è superutente» avvisa su stderr. Ma la correzione lascia un ruolo superutente in giro senza dirlo. Provato su un Postgres usa e getta (initdb -U kroot, trust): PGUSER=kroot bash tests/sql/harness/apply.sh k10_ruolo_test → uscita 0, sullo schermo solo «ricostruisco / impalcatura / migrazioni / applicate 302», e in pg_authid c'è postgres con rolsuper=t, rolcanlogin=t, password nulla. Il ruolo vale per tutto il server, non solo per il database di prova, e apply.sh non lo toglie mai. Rimedio provato nello stesso modo: CREATE ROLE postgres NOLOGIN SUPERUSER al posto di LOGIN → apply uscita 0, prova riparazione-r09-amministratore-non-postgres uscita 0 (5 righe ok), postgres senza accesso. Più una riga su stderr quando il ruolo viene creato. Poi file rimesso (git checkout) e Postgres spento e cancellato."
+  },
+  {
+   "id": "R09-008",
+   "chiave": "rls-database|le due regole nuove sui debiti e sulla vetrina non hanno una prova che gira su un database vero",
+   "verdetto": "parziale",
+   "giudizio": "nessuno",
+   "rimessa": {
+    "uscita": 2,
+    "comando": "git -C ../wt-R09 checkout --quiet --detach 65d472aedab9325250f789516ca49512ba6d0a4d && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09 --base 65d472aedab9325250f789516ca49512ba6d0a4d^ --file tests/sql/rls/riparazione-r09-debiti-e-vetrina.test.sql --prove tests/sql/rls/riparazione-r09-debiti-e-vetrina.test.sql --sql k10_r09_rimessa --json"
+   },
+   "nota": "Voce di sole prove: correzione e prova sono lo stesso file, prova-rimessa esce 2. Resta parziale finché la deroga rimessa_a_mano non è firmata; mutanti del riparatore nella nota del referto, non rifatti da me."
   }
  ],
  "campione": {
   "R06": {
    "accettato": true,
    "nota": "7 minori nel campione su 5 richiesti, tutti con giudizio pieno, hub compresi (app/notifications/page.tsx, lib/privacy/potature-ritenzione.ts)"
+  },
+  "R05": {
+   "accettato": true,
+   "nota": "tutti i minori riparati e la parziale con giudizio pieno"
+  },
+  "R09": {
+   "accettato": false,
+   "nota": "R09-007 rompe_altro: lascia un superutente postgres con accesso, senza dirlo. Le altre sei riparate e il già riparato reggono; R09-008 senza giudizio, voce di sole prove"
   }
  },
  "nuovi_difetti_visti": [
@@ -140,6 +382,27 @@
    "severita": "minore",
    "file": "app/product/[id]/page.tsx:1200",
    "descrizione": "Stessa classe di R06-004: FRASE_CONDIZIONI fissa in app/product/[id]/page.tsx:1200 e components/products/AttivaAbbonamento.tsx:17, testo uguale in lib/agenti/fasce.ts:60 e lib/agenti/scheda.ts:137; components/seller/AbbonamentoUnico.tsx:14 dice invece che col listino nuovo il primo mese è gratis. Andrebbero allineati a condizioniAbbonamento(). Letto nel codice."
+  },
+  {
+   "titolo": "Le prove del database creano un superutente «postgres» con accesso e senza password, senza dirlo",
+   "dimensione": "qa-flussi",
+   "severita": "minore",
+   "file": "tests/sql/harness/apply.sh:63",
+   "descrizione": "Nato con R09-007 (commit 82434741/66d3b74a): con un superutente che non si chiama postgres e nessun ruolo postgres, apply.sh fa CREATE ROLE postgres LOGIN SUPERUSER, valido per tutto il server, senza una riga sullo schermo e senza toglierlo. Provato su un Postgres usa e getta. NOLOGIN basta (provato: la prova della voce resta verde)."
+  },
+  {
+   "titolo": "Il conto sopra la griglia può dire un numero diverso dalla lista se la sonda cade o se manca l'ordinamento",
+   "dimensione": "api-backend",
+   "severita": "minore",
+   "file": "lib/queries/griglia-prodotti.ts:521",
+   "descrizione": "Se base('id').limit(1) va in errore la lista resta a 0 mentre il conto prende i simili (:521 contro :716); e ProductGrid non passa l'ordinamento né lo mette nella chiave (components/ProductGrid.tsx:322,326), così il conto usa il tetto 200 della pertinenza mentre la lista con un altro ordine ne prende 100. Latente: oggi nessuna griglia con ricerca accende il conto vero. Letto nel codice."
+  },
+  {
+   "titolo": "Nel carrello un «Riprova» che ricade cancella i dati del reso e delle riserve già letti",
+   "dimensione": "stati-ui",
+   "severita": "minore",
+   "file": "app/cart/page.tsx:369",
+   "descrizione": "Dopo R05-009, se al «Riprova» ricade la lettura del reso si scrive {} sopra quello che si sapeva (:369), e lo stesso per le riserve proprie (setTengoIo({}), :337): su un carrello di soli prodotti esclusi dal reso la frase torna quella generale, e l'ultimo pezzo può comparire «non più disponibile». Avviso visibile, direzione prudente. Letto nel codice."
   }
  ],
  "nota": "R06-002 (scelta_di_nicola) e R06-008 (serve_file_altrui): revert puliti. 8034c721 è l'inverso esatto di 2212003d (usa-dodici-voci.ts come prima, prova tolta, nessun altro commit li tocca); 57730f40 è l'inverso esatto di 811c0960 (il file di prova alla testa ha lo stesso contenuto di 1ec81c9b). La modifica proposta per R06-008, applicata a mano, fa passare la prova senza la riga «is is not a function» e diventa rossa togliendo 'is' dal finto. La domanda di R06-002 è ben posta: il controllo annullato era superfluo (lavoro-dell-ordine.ts:115-129) e il difetto resta (sito 'pronto' con pagine vuote → dodici voci dicono online)."
