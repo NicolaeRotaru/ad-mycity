@@ -1,8 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-11 00:04
+aggiornato: 2026-12-12 01:45
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🔧 **2026-12-12 01:45 — I senior possono chiamarsi fra loro: la modifica è pronta, aspetta l'undicesimo collaudo e una tua decisione sull'unione.**
+>
+> Un senior lanciato da capo reparto chiama da solo i colleghi della sua squadra, fino a 8 per lavoro e un capo alla volta. Quando lavora come aiutante, le sue richieste si leggono da una riga sola: «🤝 CHIEDO A: @collega · cosa · dove». Il decimo collaudo ha bocciato un caso vero. Due colleghi nominati in prosa, uniti da «e», troncavano il lavoro chiesto e perdevano la consegna. È riparato e provato, e l'undicesimo collaudo è in corso. L'unione col ramo principale è ferma al controllo prima del commit. Quel controllo conta come mia una soglia dei video che il ramo principale ha già cambiato, da 57 a 69 fotogrammi. Sbloccarla tocca a te.
 
 > 🟢 **2026-12-11 00:04 — Stanotte sono entrate tre modifiche della macchina: due aspettano un tuo passo per lavorare davvero.**
 >
