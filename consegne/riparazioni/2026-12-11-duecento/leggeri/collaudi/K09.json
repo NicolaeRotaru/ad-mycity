@@ -5,8 +5,8 @@
     "R08",
     "R03"
   ],
-  "aggiornato": "2026-12-12 01:45",
-  "finita": false,
+  "aggiornato": "2026-12-12 02:05",
+  "finita": true,
   "voci": [
     {
       "id": "R07-001",
@@ -410,20 +410,181 @@
         "comando": "git -C ../wt-c checkout --quiet --detach d1639ade && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-c --base d1639ade^ --file app/api/admin/products/route.ts --prove tests/unit/riparazione-r03-negozio-di-destinazione-guasto.test.ts --json"
       },
       "nota": "La rotta app/api/admin/products/route.ts distingue ora guasto (500 «riprova», con log) da negozio non valido (400) sia in POST (:257-259) sia in PATCH (:323-327); rimessa uscita 0. Ma la voce («caricare un prodotto per un negozio vero dal pannello dice «negozio di destinazione non valido»») resta vera in un altro passo dello stesso giro: in app/admin/products/new «Importa da URL» (components/products/ImportFromUrlBox.tsx:81) chiama app/api/products/rehost-images/route.ts:26-30 e 50-51, dove isValidSeller ignora l errore del database e risponde ancora «Negozio di destinazione non valido». Prova debole anche: il guasto in PATCH non ha nessuna prova."
+    },
+    {
+      "id": "R03-009",
+      "chiave": "api-backend|quando lo staff nasconde una recensione, l'autore riceve un avviso senza il motivo e senza come contestarlo",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-c checkout --quiet --detach 1b12b96a && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-c --base 1b12b96a^ --file app/api/admin/segnalazioni/accogli/route.ts --prove tests/unit/riparazione-r03-recensione-nascosta-avviso.test.ts --json"
+      },
+      "nota": "L avviso di «togli» dice il motivo (scritto dallo staff come motivazione, page.tsx:261, mandato come motivo, con ripiego se manca), il paragrafo per contestare e i riferimenti ai Termini; il motivo salvato in motivo_nascosta coincide (accogli/route.ts:51, :96). «Rimetti» dice che la decisione è stata rivista. Nessun altra strada nasconde una recensione o avvisa l autore (grep di motivo_nascosta e «recensione è stata» in app e lib). Mutanti (tolto COME_CONTESTARE; tolto «Motivo: …») rossi. 21 file di prova verdi (71)."
+    },
+    {
+      "id": "R03-010",
+      "chiave": "api-backend|le righe del registro «chi ha cambiato cosa» scritte dall'ai partono senza essere aspettate e su vercel possono perdersi",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 1,
+        "comando": "git -C ../wt-c checkout --quiet --detach e6308d1a && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-c --base e6308d1a^ --file app/api/ai/catalog-batch/apply/route.ts,app/api/ai/catalog-create-bulk/route.ts,app/api/ai/catalog-create/route.ts --prove tests/unit/riparazione-r03-registro-ai-aspettato.test.ts,tests/unit/riparazione-r03-registro-ai-creazione.test.ts --json"
+      },
+      "nota": "Prova rimessa sui tre file del commit: uscita 1 (non_morde): togliendo la correzione da app/api/ai/catalog-create/route.ts:159 nessuna prova diventa rossa; batch con patch e creazione in blocco invece mordono. Neppure la moderazione del batch (catalog-batch/apply/route.ts:233) è provata (mutante void → verde). E il difetto del titolo («le righe del registro scritte dall AI partono senza essere aspettate») resta in altre due rotte AI: if (voce) void writeAudit(voce) in app/api/ai/catalog-apply/route.ts:210 e app/api/ai/catalog-apply-bulk/route.ts:318. Nessuna rottura: writeAudit è tutto in try/catch (lib/audit.ts:74-107), la risposta non fallisce; rischio minore, nessun tetto di tempo sull attesa. Commenti rimasti vecchi («Best-effort: non blocca la risposta», catalog-create/route.ts:157, catalog-create-bulk/route.ts:237). 156 file di prova verdi (1162)."
+    },
+    {
+      "id": "R03-011",
+      "chiave": "api-backend|il giro che annulla gli ordini non accettati risponde «tutto a posto» anche quando il rimborso fallisce a ogni giro",
+      "verdetto": "non_regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-d checkout --quiet --detach 7681624a && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-d --base 7681624a^ --file app/api/cron/expire-stale-orders/route.ts --prove tests/unit/riparazione-r03-giro-ordini-scaduti-resoconto.test.ts --json"
+      },
+      "rimesse_aggiuntive": [
+        {
+          "prova": "R03-011-adattata-1",
+          "uscita": 0,
+          "comando": "git -C ../wt-d checkout --quiet --detach 7681624a && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-d --base 7681624a^ --file app/api/cron/expire-stale-orders/route.ts --prove tests/unit/api-cron-expire-stale-orders.test.ts --json"
+        },
+        {
+          "prova": "R03-011-adattata-2",
+          "uscita": 0,
+          "comando": "git -C ../wt-d checkout --quiet --detach 7681624a && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-d --base 7681624a^ --file app/api/cron/expire-stale-orders/route.ts --prove tests/unit/l-ordine-che-non-si-puo-rimborsare-non-torna-in-coda.test.ts --json"
+        },
+        {
+          "prova": "R03-011-adattata-3",
+          "uscita": 1,
+          "comando": "git -C ../wt-d checkout --quiet --detach 7681624a && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-d --base 7681624a^ --file app/api/cron/expire-stale-orders/route.ts --prove tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts --json"
+        }
+      ],
+      "nota": "Cade per la regola firmata delle prove comuni (si adatta una prova comune solo se non diventa più debole E torna rossa togliendo la correzione), non per il merito: la prova comune adattata ondata2-accettato-mai-pronto-passa-a-nicola.test.ts:27 riceve solo un finto rpc allargato (libera_riserve_orfane riesce), expect identici, e la prova rimessa sulla sola lei dà uscita 1 (non_morde: resta verde togliendo la correzione da route.ts). Le altre due adattate (api-cron-expire-stale-orders.test.ts:133; l-ordine-che-non-si-puo-rimborsare-non-torna-in-coda.test.ts:123 e :139, ok:true→ok:false) non sono più deboli e tornano rosse: uscita 0. Nel merito la voce regge: commit unico 7681624a (cdc846c4 e il revert 1a2de8e1 si annullano), prova nuova rimessa uscita 0; mutanti su ripristiniFalliti, riserveNonLiberate, allarme delle riserve, migrazione mancante (42883/PGRST202) tutti rossi; rimborsi, claim, ripristini e stati degli ordini invariati; nessuno legge ok di questa rotta; 35 file di prova verdi (252). Buco: il caso «da chiudere a mano» non sta nella prova nuova (lo prende solo l-ordine:123). Se Nicola firma le prove comuni che ricevono solo un dato finto in più (stessa domanda di K02 R05-004 e K03 R03-006), si rigiudica regge senza rifare il lavoro."
+    },
+    {
+      "id": "R03-012",
+      "chiave": "api-backend|il giro degli ordini scaduti risponde 500 con ok:true quando restano ordini da chiudere a mano o rimborsi falliti",
+      "verdetto": "non_regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-d checkout --quiet --detach 7681624a && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-d --base 7681624a^ --file app/api/cron/expire-stale-orders/route.ts --prove tests/unit/riparazione-r03-giro-ordini-scaduti-resoconto.test.ts --json"
+      },
+      "rimesse_aggiuntive": [
+        {
+          "prova": "R03-011-adattata-1",
+          "uscita": 0,
+          "comando": "git -C ../wt-d checkout --quiet --detach 7681624a && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-d --base 7681624a^ --file app/api/cron/expire-stale-orders/route.ts --prove tests/unit/api-cron-expire-stale-orders.test.ts --json"
+        },
+        {
+          "prova": "R03-011-adattata-2",
+          "uscita": 0,
+          "comando": "git -C ../wt-d checkout --quiet --detach 7681624a && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-d --base 7681624a^ --file app/api/cron/expire-stale-orders/route.ts --prove tests/unit/l-ordine-che-non-si-puo-rimborsare-non-torna-in-coda.test.ts --json"
+        },
+        {
+          "prova": "R03-011-adattata-3",
+          "uscita": 1,
+          "comando": "git -C ../wt-d checkout --quiet --detach 7681624a && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-d --base 7681624a^ --file app/api/cron/expire-stale-orders/route.ts --prove tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts --json"
+        }
+      ],
+      "nota": "Cade per la regola firmata delle prove comuni (si adatta una prova comune solo se non diventa più debole E torna rossa togliendo la correzione), non per il merito: stesso commit di R03-011 (7681624a) con la stessa prova comune ondata2-accettato-mai-pronto-passa-a-nicola.test.ts:27 adattata che non torna rossa (uscita 1). Nel merito regge: mutante ok: true fisso → rosse api-cron, l-ordine e la prova nuova; tolto il caso failed → tre prove rosse; nessun altro 500 con ok:true nella rotta (la riga 226 risponde già ok:false). Si rigiudica regge se Nicola firma l adattamento che allarga solo il finto."
+    },
+    {
+      "id": "R03-013",
+      "chiave": "api-backend|con molti ordini annullati o storni falliti l'allarme operativo rischia di rimandare tutto a ogni giro",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-d checkout --quiet --detach 16dba465 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-d --base 16dba465^ --file app/api/cron/operational-alerts/route.ts --prove tests/unit/riparazione-r03-sorvegliante-attesa-a-gruppi.test.ts --json"
+      },
+      "nota": "Le due letture vanno a gruppi di 25 chiavi (50 con la campanella); un gruppo che cade si dice e i gruppi letti contano. Mutante a gruppi enormi → rosso. Limiti: il mutante «un gruppo che cade svuota tutto» (riga ~1384) resta verde, quindi «gli altri si leggono lo stesso» non è provato; prendiIlTurno (route.ts:1455-1466) e liberaIlTurno (:1490) usano ancora un solo .in con tutte le chiavi (dichiarato), ma se cadono l allarme parte lo stesso. Prove su operational-alerts: 30 file, 257 verdi."
+    },
+    {
+      "id": "R03-014",
+      "chiave": "api-backend|il sorvegliante guarda sempre le stesse prime venti anomalie: oltre quelle, una nuova non suona mai",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-d checkout --quiet --detach 60e02a81 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-d --base 9f9b5865^ --file app/api/cron/operational-alerts/route.ts --prove tests/unit/riparazione-r03-sorvegliante-oltre-le-prime-venti.test.ts --json"
+      },
+      "nota": "Rimessa sulla voce intera (9f9b5865 e 60e02a81) e sul solo giro 60e02a81: uscita 0. Prova temporanea a created_at uguali: 5 pari a cavallo della pagina (2 «per domani», 3 veri) → i 3 suonano; pari in seconda pagina più uno vecchio → trovati; 25 veri → si ferma a 20. Mutanti sugli ordini fermi in NEW (lte→lt, ordine crescente, 1 pagina invece di 10, bonifici crescenti) tutti rossi. Limiti: le altre cinque letture riordinate (righe ~365, 386, 540, 627, 711) non sono provate (invertite tutte insieme, prove verdi); con oltre 20 anomalie nate insieme la più vecchia aspetta, specchio del difetto di prima; con 22 ordini allo stesso istante i veri dietro 20 «per domani» si perdono (vedi nuovi_difetti_visti)."
+    },
+    {
+      "id": "R03-015",
+      "chiave": "api-backend|l'allarme sulle cancellazioni account non eseguite arriva quattro volte al giorno invece di una",
+      "verdetto": "non_regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-d checkout --quiet --detach e3ed5663 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-d --base e3ed5663^ --file app/api/cron/operational-alerts/route.ts --prove tests/unit/riparazione-r03-sorvegliante-avvisi-una-volta-al-giorno.test.ts --json"
+      },
+      "rimesse_aggiuntive": [
+        {
+          "prova": "R03-015-adattata",
+          "uscita": 1,
+          "comando": "git -C ../wt-d checkout --quiet --detach e3ed5663 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-d --base e3ed5663^ --file app/api/cron/operational-alerts/route.ts --prove tests/unit/onda3-r06-011-la-cassa-ancora-in-tasca-si-vede.test.ts --json"
+        }
+      ],
+      "nota": "Cade per la regola firmata delle prove comuni (si adatta una prova comune solo se non diventa più debole E torna rossa togliendo la correzione), non per il merito: la prova comune adattata onda3-r06-011-la-cassa-ancora-in-tasca-si-vede.test.ts:258 passa da startsWith(\"CANCELLAZIONE_NON_ESEGUITA|\") a startsWith(\"CANCELLAZIONE_NON_ESEGUITA\") e la prova rimessa sulla sola lei dà uscita 1 (non_morde: accetta la chiave vecchia e la nuova, quindi non può diventare rossa). In teoria è anche più larga (prenderebbe un futuro CANCELLAZIONE_NON_ESEGUITA_X; oggi nessuna chiave così): un confronto con la chiave nuova esatta sarebbe stato più stretto e rosso. Nel merito la voce regge: prova nuova rimessa uscita 0; un mutante per ognuno dei tre allarmi (cancellazione non eseguita, mittente fuori dominio, sorvegliante incompleto) fa cadere esattamente il suo test; giri a cavallo della mezzanotte di Roma (22:50 UTC, poi +15 min … +23,9 h): suona al primo giro e a +24,02 h, mai in mezzo, per tutti e tre; con la base cadono 6 su 6; 260 prove sulla rotta verdi."
+    },
+    {
+      "id": "R03-016",
+      "chiave": "api-backend|il «nuovo ordine» rimesso in coda parte anche se l'ordine e' stato annullato nel frattempo",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-d checkout --quiet --detach 5174d120 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-d --base 5174d120^ --file app/api/cron/send-emails/route.ts --prove tests/unit/riparazione-r03-posta-rimandata-ordine-annullato.test.ts --json"
+      },
+      "nota": "Prova temporanea col modello vero dell email (newOrderSellerTemplate): ordine annullato → non parte; NEW, ACCEPTED, READY, DELIVERED o senza stato → parte; ordine non trovato → parte; lotto misto → parte solo il vivo; lettura degli ordini caduta → la riga si rimanda. Con la base cadono «annullato» e «lotto misto». 20 file di prova sulla rotta verdi (171). Chi mette in coda (app/api/orders/cod/route.ts:2137, lib/stripe/webhook/ordini.ts:457, lib/email/client.ts:336, posta-non-partita.ts:210) non modifica oggetto e corpo. Limite: la prova nuova usa un corpo email inventato (riparazione-r03-posta-rimandata-ordine-annullato.test.ts:~75), non quello vero (vedi nuovi_difetti_visti)."
     }
   ],
   "campione": {
     "R07": {
       "accettato": false,
-      "nota": "lotto sotto 40 voci: il campione non esiste, tutte le voci riparate, parziali e già riparate prima hanno il giudizio pieno"
+      "nota": "tutte le 9 voci hanno il giudizio pieno; il programma conta 7 reggono su 8 minori nel campione (R07-001 parziale, R07-006 parziale per la regola delle voci di sole prove)"
     },
     "R08": {
-      "accettato": false,
-      "nota": "lotto sotto 40 voci: il campione non esiste, tutte le voci riparate, parziali e già riparate prima hanno il giudizio pieno"
+      "accettato": true,
+      "nota": "tutte le 9 voci hanno il giudizio pieno, tutte reggono"
     },
     "R03": {
       "accettato": false,
-      "nota": "lotto sotto 40 voci: il campione non esiste, tutte le voci riparate, parziali e già riparate prima hanno il giudizio pieno"
+      "nota": "tutte le 16 voci hanno il giudizio pieno; 10 reggono, 3 parziali (R03-003, R03-008, R03-010), 3 non reggono per la regola delle prove comuni (R03-011, R03-012, R03-015)"
     }
   },
   "nuovi_difetti_visti": [
@@ -510,6 +671,27 @@
       "severita": "minore",
       "file": "app/api/admin/prodotti-da-inserire/route.ts:111",
       "descrizione": "Dentro il gruppo in cima l ordine usa localeCompare sulle stringhe (route.ts:111-112): con fusi scritti in modi diversi (+01:00 contro Z) l ordine sbaglia. Teorico: il database restituisce sempre lo stesso formato. Visto con una prova temporanea del revisore."
+    },
+    {
+      "titolo": "Il testo per l amministratore dice ancora che il «Nuovo ordine» parte anche se l ordine è annullato",
+      "dimensione": "microcopy",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/posta-non-partita.ts:80",
+      "descrizione": "Scrive «Se intanto l ordine viene annullato, parte lo stesso»: dopo R03-016 è falso per il «Nuovo ordine» rimesso in coda. Già segnalato dal riparatore R03."
+    },
+    {
+      "titolo": "La guardia dell email rimandata per un ordine annullato usa un corpo inventato, non il modello vero",
+      "dimensione": "qa-flussi",
+      "severita": "minore",
+      "file": "tests/unit/riparazione-r03-posta-rimandata-ordine-annullato.test.ts:75",
+      "descrizione": "La riga in coda della prova è scritta a mano: se newOrderSellerTemplate cambiasse link o oggetto, la guardia resterebbe verde mentre il giro send-emails smette di riconoscere l ordine. Costruirla con newOrderSellerTemplate funziona oggi (prova temporanea del revisore)."
+    },
+    {
+      "titolo": "Il sorvegliante perde gli ordini veri se più di venti ordini fermi hanno lo stesso istante di creazione",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "app/api/cron/operational-alerts/route.ts:163",
+      "descrizione": "Con 22 ordini fermi in NEW allo stesso created_at (20 «per domani» e 2 veri) la pagina 2 rilegge le stesse 20 righe, nuovi === 0 e la lettura si ferma: i 2 veri non suonano (route.ts:163-186). Improbabile ma possibile: ordini della stessa transazione condividono now(). Provato con una prova temporanea del revisore; le altre cinque letture riordinate da R03-014 non hanno prova."
     }
   ]
 }
