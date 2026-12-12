@@ -6415,7 +6415,9 @@
         "presente": true
       },
       "nato_come": "scoperta",
-      "ricontrollo_2026_12_04": "Il ricontrollo del 4/12 (sessione M01b) l'ha letto risolto nel codice, senza una prova che possa fallire: cervello/MANUALE-AD.md:217; cervello/giro.md:34-35 → la riga «fai un giro» rimanda solo a giro.md; MANUALE-AD.md non nomina più MCP (0 occorrenze); giro.md dice REST per primo, MCP secondo. La contraddizione non c'è più: nessuna riga del manuale manda a leggere i dati dall'MCP, e giro.md ha la stessa priorità del CLAUDE.md. La prova a pattern era solo scritta per un testo vecchio. Si chiude quando gira un comando che diventerebbe rosso col difetto."
+      "ricontrollo_2026_12_04": "Il ricontrollo del 4/12 (sessione M01b) l'ha letto risolto nel codice, senza una prova che possa fallire: cervello/MANUALE-AD.md:217; cervello/giro.md:34-35 → la riga «fai un giro» rimanda solo a giro.md; MANUALE-AD.md non nomina più MCP (0 occorrenze); giro.md dice REST per primo, MCP secondo. La contraddizione non c'è più: nessuna riga del manuale manda a leggere i dati dall'MCP, e giro.md ha la stessa priorità del CLAUDE.md. La prova a pattern era solo scritta per un testo vecchio. Si chiude quando gira un comando che diventerebbe rosso col difetto.",
+      "chiusura": "bloccata",
+      "chiusura_motivo": "Messo dall’AD il 12/12/2026 (AR-1515, secondo collaudo), in attesa di una scelta di Nicola. È l’ultima prova a pattern aperta del cantiere: se si chiude o si cambia in un comando, cervello/prove-oneste.mjs resta senza niente da misurare ed esce 2, e il cancello si blocca su ogni richiesta, anche su quelle di sola memoria. Prima serve la scelta su cosa debba dire il guardiano con zero prove: LAVORO-APERTO.md, sezione «La macchina», voce «Il cancello torna a misurare». Dopo la scelta si toglie questo blocco a mano. Il difetto resta vero finché la riga del comando in cervello/MANUALE-AD.md non nomina il REST."
     },
     {
       "id": "AR-353",
@@ -34596,6 +34598,30 @@
         "nota": "Comando che la uccide oggi: rimettere P.ri.slice(0, 3) in Scheda.tsx e lanciare node cervello/test-pannello.mjs: resta verde. La prova va scritta con la riparazione."
       },
       "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1515",
+      "nato_come": "scoperta",
+      "nato_da": "3c080f26f (#1365, 11/12 21:22): ha convertito 15 prove a pattern su 16 e ha lasciato sola AR-352, la cui prova #930 (5/11) aveva spostato da CLAUDE.md a cervello/MANUALE-AD.md",
+      "titolo": "Il cancello si blocca su ogni richiesta perché l'ultima prova da controllare punta a un file nato dopo la sua scheda",
+      "gravita": "grave",
+      "stato": "aperto",
+      "nato": "2026-12-11 23:20",
+      "origine": "richiesta di Nicola dell'11/12: il controllo «prove, guardiani e typecheck» esce 2 su ogni PR, anche su quelle di sola memoria (#1382, #1386)",
+      "dove": "cervello/prove-oneste.mjs (testoAllaNascita: il file della prova si cercava solo col nome di adesso; consiglio «git fetch --unshallow» stampato anche con la storia intera)",
+      "descrizione": "Dalle 21:22 dell'11/12 il cancello esce 2 su ogni richiesta: prove-oneste dice «1 controllate, ZERO misurate». L'unica prova a pattern aperta, AR-352, è nata il 29/7 puntando a CLAUDE.md; il 5/11 il testo è passato in cervello/MANUALE-AD.md e la prova è stata spostata lì. Il runner ha la storia intera (fetch-depth: 0, misurato nel log della corsa 48890882943), ma il manuale alla nascita non c'era: nessun fetch lo fa comparire. E il guardiano consigliava git fetch --unshallow, cioè di cercare la cura nel checkout.",
+      "impatto": "Ogni PR della macchina ha il cancello rosso per un motivo che non c'entra col lotto: chi lo legge impara a ignorarlo, e una violazione vera passerebbe nel rumore.",
+      "causa_radice": "1) Perché cieco? Il file della prova si cercava alla nascita solo col nome di adesso. 2) Perché il nome è cambiato? Il manuale in due parti (5/11) ha spostato il testo e la prova con lui. 3) Perché non si vedeva prima? Fino all'11/12 c'erano altre 15 prove misurabili, e una cieca su 16 stava sopra la soglia del 50%. 4) Perché il consiglio sbagliato? Il «git fetch --unshallow» finale era stampato a ogni cieco, anche con la storia intera.",
+      "fix_proposto": "Se la storia è intera e il file di adesso alla nascita non c'era, leggere dalla storia del cantiere su quale file puntava la prova quando la scheda è entrata, e misurare lì la prova di adesso. Una scansione sola per tutte le schede. Il consiglio del fetch solo con la storia troncata.",
+      "dimensione": "guardiani-e-guardrail",
+      "verifica": {
+        "comando": "node --test cervello/test/prova-spostata-dopo-la-nascita.test.mjs",
+        "nota": "Quattordici casi sul guardiano vero, da una copia del cervello, su depositi con le date della storia di AR-352, più il blocco della chiusura di AR-352 sul cantiere vero. Verdi sul codice nuovo; le 21 mutazioni AR-1515 in cervello/mutanti.json li fanno rossi (non-vacuita --difetti AR-1515, 12/12/2026). Sul repo vero: prima uscita 2, dopo «1 prove misurate su 1», uscita 0; con una scheda finta già soddisfatta alla nascita esce 1."
+      },
+      "impatto_crescita": "indiretto: difetto della macchina, non tocca un incasso né un negozio",
+      "malattia": "non-pattern-izzabile",
+      "malattia_perche": "La forma vive nella storia (un file rinominato dopo la nascita di una scheda), non in una riga di codice: un pattern per riga sarebbe una finzione. La difesa è il guardiano stesso, prove-oneste, con la prova cervello/test/prova-spostata-dopo-la-nascita.test.mjs.",
+      "collaudo_2026_12_12": "Primo collaudo (agente separato, due lenti): BOCCIATO per due punti. B1: il consiglio del cieco dichiarava una causa non misurata («file nato dopo» anche con zero prove). B2: la trappola dell'ultima prova stava solo in una frase della memoria. Curati: il consiglio si sceglie dalla causa (consiglioDelCieco), l'avviso sta nell'uscita del guardiano e nella scheda AR-352; tre casi di prova e sei mutazioni in più, comprese tre mutazioni vive del collaudo (M1, M5, M11). Secondo collaudo (lente A): BOCCIATO. B1 curato; B2 a metà: auto-fix verifica --applica, la porta che la skill cantiere usa dopo ogni unione, chiudeva AR-352 senza leggere l’avviso, e il cancello andava a 2 (riprodotto). Curato con chiusura bloccata su AR-352 (AR-444): riprodotto di nuovo, AR-352 resta aperta col lucchetto e il guardiano resta verde. Curati anche i minori: l’avviso vale col verde e col rosso e guarda se chiuderne una rende cieco il guardiano (verdettoCopertura), il consiglio della storia tagliata si dà una volta e mai con zero prove, singolari giusti, istanteNascita rifiuta le date impossibili. Otto mutazioni vive del collaudo (X1–X7, X9) ora rosse. Effetto su auto-fix: una data impossibile ora cade nel caso delle date illeggibili (chiusura ammessa ma non corroborata, prove-regole.mjs chiusuraAmmessa), come le due schede con l’apice davanti; prima git la leggeva «adesso». Nel cantiere del 12/12 le date impossibili sono zero. Terzo collaudo (lenti A e B, su aeb606ab4): REGGE. B1 e B2 riprodotti da capo e curati; CI 14 su 14 verde. Minori lasciati aperti, scritti nella richiesta: con una prova misurata e una cieca l’avviso dice «chiuderne una» anche se chiudere la cieca non fa danni; «2 prove puntano» va con verbi al singolare; nessun caso prova i secondi oltre 59; il caso del cantiere vero non guarda niente con zero o più prove a pattern; auto-fix scrive corroborata uguale alla storia intera, anche per le chiusure non corroborate (già su main)."
     },
     {
       "id": "AR-1496",
