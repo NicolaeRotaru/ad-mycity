@@ -114,7 +114,9 @@
    "riparatori": [
     "R07",
     "R08",
-    "R03"
+    "R03",
+    "R01",
+    "R04"
    ],
    "titolo": "K09",
    "aperta": "2026-12-12 00:40"
@@ -124,7 +126,9 @@
    "ramo": "claude/gallant-babbage-b7k53y-duecento-k10",
    "partenza": "8972e0d5e85cb45f482af4b9a483f7ab3c21c2c5",
    "riparatori": [
-    "R06"
+    "R06",
+    "R05",
+    "R09"
    ],
    "titolo": "K10",
    "aperta": "2026-12-12 00:49",
