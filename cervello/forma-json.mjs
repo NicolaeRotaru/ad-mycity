@@ -158,9 +158,22 @@ export function rimescolati(coppie = []) {
       if (JSON.stringify(ordineComune(o, v)) !== JSON.stringify(ordineComune(v, o))) chiaviRimescolate++;
     }
 
-    const restate = b.map(identita).filter((k) => vecchie.has(k));
+    // AR-1519, 12/12/2026: un numero può comparire DUE volte nell'elenco di prima (due richieste unite
+    // a due minuti con la stessa AR-1515). La cura del doppione ne tiene una e rinumera l'altra, e
+    // quale delle due dipende dall'ordine di unione, cioè dal caso. Con il numero doppio nella fila,
+    // il freno diceva «elenco riordinato» proprio sulla cura. Un numero doppio prima non ha una
+    // posizione sola da rispettare: si toglie dal confronto dell'ordine, e le altre voci restano
+    // controllate come sempre.
+    const unaVolta = (ids) => {
+      const viste = new Set();
+      return ids.filter((k) => (viste.has(k) ? false : (viste.add(k), true)));
+    };
+    const contate = new Map();
+    for (const k of a.map(identita)) contate.set(k, (contate.get(k) || 0) + 1);
+    const doppie = new Set([...contate].filter(([, n]) => n > 1).map(([k]) => k));
+    const restate = unaVolta(b.map(identita).filter((k) => vecchie.has(k) && !doppie.has(k)));
     const insieme = new Set(restate);
-    const attese = a.map(identita).filter((k) => insieme.has(k));
+    const attese = unaVolta(a.map(identita).filter((k) => insieme.has(k)));
     const elencoRimescolato = JSON.stringify(restate) !== JSON.stringify(attese);
 
     if (chiaviRimescolate || elencoRimescolato) fuori.push({ file, chiaviRimescolate, elencoRimescolato });

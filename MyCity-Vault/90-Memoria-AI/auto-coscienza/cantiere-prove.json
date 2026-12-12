@@ -1,24 +1,24 @@
 {
   "_cosa_e": "🔎 GUARDIANO DELLE PROVE — classifica la prova di ogni difetto non chiuso del cantiere e smaschera quelli che nessun guardiano potrà mai chiudere (prova umana, o puntatore che indica il file sbagliato). Nasce dal caso AR-144/AR-117 del 2026-07-25: fix mergiato e provato, ma il cantiere continuava a contarlo aperto. Scritto da cervello/cantiere-prove.mjs.",
   "_cosa_NON_prova": "Non prova che le prove siano BUONE: classifica la loro FORMA (comando eseguibile / pattern nel codice / verifica umana) e se il puntatore esiste. Una prova comportamentale che passa anche col fix rotto — una prova vacua — qui risulta sana: quello lo scopre solo chi rompe il fix apposta e guarda se diventa rossa.",
-  "aggiornato": "2026-12-12 01:36",
+  "aggiornato": "2026-12-12 09:05",
   "giorni_sospetto": 3,
-  "difetti_aperti": 675,
-  "difetti_da_fare": 675,
+  "difetti_aperti": 678,
+  "difetti_da_fare": 678,
   "conto": {
     "letto": true,
     "motivo": null,
-    "totale": 1507,
-    "chiusi": 832,
-    "aperti": 657,
+    "totale": 1511,
+    "chiusi": 833,
+    "aperti": 660,
     "in_corso": 1,
     "da_riverificare": 17,
     "altri": 0,
-    "da_fare": 675,
+    "da_fare": 678,
     "senza_data_nascita": 17,
     "per_stato": {
-      "chiuso": 832,
-      "aperto": 657,
+      "chiuso": 833,
+      "aperto": 660,
       "da-riverificare": 17,
       "in-corso": 1
     },
@@ -26,14 +26,14 @@
   },
   "bilancio": {
     "torna": true,
-    "attese": 675,
-    "viste": 675,
+    "attese": 678,
+    "viste": 678,
     "fuori": 0,
-    "motivo": "bilancio a posto: 832 chiuse + 675 classificate = 1507 schede, e ogni stato vivo è dentro (657 aperto · 1 in-corso · 17 da-riverificare)"
+    "motivo": "bilancio a posto: 833 chiuse + 678 classificate = 1511 schede, e ogni stato vivo è dentro (660 aperto · 1 in-corso · 17 da-riverificare)"
   },
   "per_classe": {
-    "umana": 605,
-    "auto-comando": 63,
+    "umana": 607,
+    "auto-comando": 64,
     "auto-sospetta": 1,
     "prova-debole-su-grave": 6
   },
@@ -402,7 +402,7 @@
       "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo"
     }
   ],
-  "non_auto_chiudibili": 612,
+  "non_auto_chiudibili": 614,
   "bloccanti_ciechi": [
     "AR-226",
     "AR-518",
@@ -799,6 +799,14 @@
       "causa": "comando-non-eseguibile",
       "comando": "node --test --test-name-pattern=\"esce dalla cartella\" cervello/test/pota-quaderno.test.mjs",
       "motivo": "il motore non sa eseguire \"node --test --test-name-pattern=\"esce dalla cartella\" cervello/test/pota-quaderno.test.mjs\" (solo: node cervello/<script>.mjs [--flag])"
+    },
+    {
+      "id": "AR-1519",
+      "stato": "chiuso",
+      "gravita": "medio",
+      "causa": "comando-non-eseguibile",
+      "comando": "node --test cervello/test/prossimo-ar.test.mjs cervello/test/il-guardiano-della-forma-guardava-solo-l-indentazione.test.mjs",
+      "motivo": "il motore non sa eseguire \"node --test cervello/test/prossimo-ar.test.mjs cervello/test/il-guardiano-della-forma-guardava-solo-l-indentazione.test.mjs\" (solo: node cervello/<script>.mjs [--flag])"
     }
   ],
   "prove_da_riverificare": [
@@ -10376,6 +10384,19 @@
       "auto_chiudibile": false
     },
     {
+      "id": "AR-1515",
+      "gravita": "grave",
+      "eta_giorni": 1,
+      "impatto_crescita": "indiretto: difetto della macchina, non tocca un incasso né un negozio",
+      "prova_esegue": true,
+      "prova_obbligatoria": true,
+      "non_giudicabile": false,
+      "titolo": "Il cancello si blocca su ogni richiesta perché l'ultima prova da controllare punta a un file nato dopo la sua ",
+      "classe": "auto-comando",
+      "perche": "prova eseguibile: node --test cervello/test/prova-spostata-dopo-la-nascita.test.mjs",
+      "auto_chiudibile": true
+    },
+    {
       "id": "AR-1496",
       "gravita": "minore",
       "eta_giorni": 1,
@@ -10623,7 +10644,7 @@
       "auto_chiudibile": false
     },
     {
-      "id": "AR-1515",
+      "id": "AR-1518",
       "gravita": "minore",
       "eta_giorni": 0,
       "impatto_crescita": "basso: nessun effetto sugli incassi; è un guasto della macchina che oggi non scatta, perché nelle sessioni cloud i progetti sono cartelle vere",
@@ -10657,6 +10678,32 @@
       "prova_obbligatoria": false,
       "non_giudicabile": false,
       "titolo": "La rotta dell'Ufficio non ha prove: si può rompere il «cartellino non letto» e restano tutte verdi",
+      "classe": "umana",
+      "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo",
+      "auto_chiudibile": false
+    },
+    {
+      "id": "AR-1523",
+      "gravita": "medio",
+      "eta_giorni": 0,
+      "impatto_crescita": "indiretto: un difetto tolto senza riparazione falsa il conto del cantiere; nessun effetto diretto sugli incassi",
+      "prova_esegue": false,
+      "prova_obbligatoria": false,
+      "non_giudicabile": false,
+      "titolo": "Una cura del doppione che cancella la seconda scheda invece di rinumerarla passa tutti i guardiani",
+      "classe": "umana",
+      "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo",
+      "auto_chiudibile": false
+    },
+    {
+      "id": "AR-1524",
+      "gravita": "medio",
+      "eta_giorni": 0,
+      "impatto_crescita": "indiretto: due schede con lo stesso numero costano un giro di rinumerazione o una storia persa nel cantiere; nessun effetto diretto sugli incassi",
+      "prova_esegue": false,
+      "prova_obbligatoria": false,
+      "non_giudicabile": false,
+      "titolo": "Il comando del numero libero legge i rami aperti dalla copia in casa, senza aggiornarli, e può dare un numero ",
       "classe": "umana",
       "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo",
       "auto_chiudibile": false

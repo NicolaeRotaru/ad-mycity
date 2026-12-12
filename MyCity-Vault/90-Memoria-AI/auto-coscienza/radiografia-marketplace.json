@@ -118609,20 +118609,20 @@
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-12-12 01:36",
+    "aggiornato": "2026-12-12 09:04",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
-    "findings_aperti": 784,
+    "findings_aperti": 787,
     "findings_chiusi": 3457,
-    "findings_tot": 4241,
+    "findings_tot": 4244,
     "aperti_per_severita": {
       "bloccante": 4,
       "grave": 100,
-      "minore": 680,
+      "minore": 683,
       "altre": 0
     },
-    "dichiarati_dal_referto": 4241,
+    "dichiarati_dal_referto": 4244,
     "divergenza_dal_dichiarato": 0,
     "data_scan": "2026-12-04",
     "nota": "Per trovare difetti NUOVI serve un nuovo audit marketplace; i fix sul codice non riaprono da soli la lista. Gli aperti qui sono quelli del referto in archivio, aggiornati dai lotti di riparazione."

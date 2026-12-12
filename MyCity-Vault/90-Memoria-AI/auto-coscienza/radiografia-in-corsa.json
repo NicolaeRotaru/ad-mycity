@@ -1,25 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-12 07:53",
+  "aggiornato": "2026-12-12 09:02",
   "scansioni": [
-    {
-      "quando": "2026-11-24 23:10",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/seller/profile/page.tsx": "b335ce40578f",
-        "components/seller/MenuAccount.tsx": "85118a51e35a",
-        "components/seller/PianoNelProfilo.tsx": "878e565e1ad8",
-        "components/seller/SellerShell.tsx": "56d8f79e8b3b",
-        "components/seller/servizi-nel-menu.ts": "da670db5e08b"
-      }
-    },
     {
       "quando": "2026-11-24 23:10",
       "casa": "marketplace",
@@ -7802,7 +7784,7 @@
       "chi": "AD",
       "trovati": 1,
       "schede": [
-        "AR-1515"
+        "AR-1518"
       ],
       "nota": "",
       "file": {
@@ -7881,6 +7863,23 @@
         "pannello/src/lib/ufficio/compito.ts": "0f22ba4c6e59",
         "pannello/src/lib/ufficio/ruoli.ts": "21d80aba4952",
         "pannello/src/lib/ufficio/turno.ts": "c19691a6f4f6"
+      }
+    },
+    {
+      "quando": "2026-12-12 09:02",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1524"
+      ],
+      "nota": "",
+      "file": {
+        "cervello/forma-json.mjs": "93f3c880dd05",
+        "cervello/prossimo-ar.mjs": "746efbcbe02b"
       }
     }
   ]

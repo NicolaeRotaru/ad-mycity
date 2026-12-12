@@ -146,15 +146,30 @@ export function duplicati(difetti = []) {
  * si accende sempre viene spento entro la settimana.
  */
 export function sovrascritte(locali = [], suMain = []) {
+  // ⚠️ 12/12/2026 · AR-1519 — main può avere DUE schede con lo stesso numero (due richieste unite a
+  // due minuti di distanza, #1389 e #1391, tutte e due con AR-1515). Con una mappa id → scheda ne
+  // restava solo l'ultima: la richiesta che ripara il doppione, tenendo la prima e rinumerando la
+  // seconda, risultava «sovrascritta», e il guardiano bloccava proprio la cura. Una scheda è persa
+  // solo se discorda da TUTTE le schede di main con quel numero; il doppione su main lo segnala già
+  // `duplicati()` nella copia di main.
   const laggiu = new Map();
-  for (const d of suMain) if (/^AR-\d+$/.test(String(d?.id || ""))) laggiu.set(d.id, d);
+  for (const d of suMain) {
+    if (!/^AR-\d+$/.test(String(d?.id || ""))) continue;
+    if (!laggiu.has(d.id)) laggiu.set(d.id, []);
+    laggiu.get(d.id).push(d);
+  }
+  const discorda = (mio, loro) => {
+    const natoDiverso = mio.nato && loro.nato && String(mio.nato) !== String(loro.nato);
+    const titoloDiverso = mio.titolo && loro.titolo && String(mio.titolo) !== String(loro.titolo);
+    return Boolean(natoDiverso && titoloDiverso);
+  };
   const perse = [];
   for (const mio of locali) {
     const loro = laggiu.get(mio?.id);
     if (!loro) continue;
-    const natoDiverso = mio.nato && loro.nato && String(mio.nato) !== String(loro.nato);
-    const titoloDiverso = mio.titolo && loro.titolo && String(mio.titolo) !== String(loro.titolo);
-    if (natoDiverso && titoloDiverso) perse.push({ id: mio.id, qui: String(mio.titolo), suMain: String(loro.titolo) });
+    if (loro.every((l) => discorda(mio, l))) {
+      perse.push({ id: mio.id, qui: String(mio.titolo), suMain: loro.map((l) => String(l.titolo)).join(" · ") });
+    }
   }
   return perse;
 }

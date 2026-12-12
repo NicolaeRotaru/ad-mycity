@@ -130,6 +130,22 @@ test("il caso del 4/8: stesso numero, due difetti diversi — una storia sta per
   assert.match(perse[0].suMain, /spazio di indentazione/);
 });
 
+// AR-1519 · il caso vero del 12/12/2026: #1389 e #1391 unite a due minuti di distanza, tutte e due
+// con AR-1515. La cura tiene la prima e rinumera la seconda: non deve risultare «sovrascritta».
+test("con due schede dello stesso numero su main, la cura del doppione non è una sovrascrittura", () => {
+  const cancello = { id: "AR-1515", nato: "2026-12-12 00:31", titolo: "Il cancello si blocca su ogni richiesta" };
+  const guardia = { id: "AR-1515", nato: "2026-12-12 01:20", titolo: "La guardia lanciata da un collegamento esce senza dirlo" };
+  const qui = [cancello, { ...guardia, id: "AR-1518" }];
+  assert.deepEqual(sovrascritte(qui, [cancello, guardia]), [], "la prima resta, la seconda ha un numero nuovo: nessuna storia persa");
+  assert.deepEqual(sovrascritte(qui, [guardia, cancello]), [], "e non dipende dall'ordine delle schede su main");
+  // Ma se qui AR-1515 racconta una terza storia, diversa da tutte e due, è persa davvero.
+  const terza = [{ id: "AR-1515", nato: "2026-12-12 09:00", titolo: "Una terza storia" }];
+  const perse = sovrascritte(terza, [cancello, guardia]);
+  assert.equal(perse.length, 1);
+  assert.match(perse[0].suMain, /cancello/);
+  assert.match(perse[0].suMain, /guardia/);
+});
+
 test("un titolo affinato NON è una sovrascrittura: servono due campi discordi, non uno", () => {
   const nato = "2026-08-04 00:55";
   const qui = [{ id: "AR-1", nato, titolo: "Il freno non frena" }];

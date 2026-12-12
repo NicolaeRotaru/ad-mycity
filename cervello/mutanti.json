@@ -1949,7 +1949,7 @@
    "lezione": "L-2026-0804-554",
    "nome": "il guardiano torna a guardare dentro una copia sola: la scheda sovrascritta ripassa muta",
    "file": "cervello/prossimo-ar.mjs",
-   "cerca": "    if (natoDiverso && titoloDiverso) perse.push({ id: mio.id, qui: String(mio.titolo), suMain: String(loro.titolo) });",
+   "cerca": "      perse.push({ id: mio.id, qui: String(mio.titolo), suMain: loro.map((l) => String(l.titolo)).join(\" · \") });",
    "sostituisci": "",
    "test": "cervello/test/prossimo-ar.test.mjs"
   },
@@ -16458,6 +16458,26 @@
   "sostituisci": "      \"chiusura_motivo\": \"Messo dall’AD il 12/12/2026 (AR-1515",
   "test": "cervello/test/prova-spostata-dopo-la-nascita.test.mjs",
   "perche_conta": "Verificato il 12/12/2026, dopo il secondo collaudo che aveva bocciato la cura: col difetto messo apposta almeno un caso della prova è rosso, col codice vero 14 su 14 verdi."
+ },
+ {
+  "lotto": "2026-12-12 la cura del numero doppio AR-1515",
+  "difetto": "AR-1519",
+  "nome": "il guardiano della forma torna a contare la posizione di un numero doppio: la cura che rinumera la prima scheda diventa «elenco riordinato»",
+  "file": "cervello/forma-json.mjs",
+  "cerca": "filter((k) => vecchie.has(k) && !doppie.has(k))",
+  "sostituisci": "filter((k) => vecchie.has(k))",
+  "test": "cervello/test/il-guardiano-della-forma-guardava-solo-l-indentazione.test.mjs",
+  "perche_conta": "Verificato il 12/12/2026 dopo il secondo collaudo: col difetto messo apposta la prova «la cura di un numero doppio non e’ un elenco riordinato» è rossa (10 su 11), col codice vero 11 su 11."
+ },
+ {
+  "lotto": "2026-12-12 la cura del numero doppio AR-1515",
+  "difetto": "AR-1519",
+  "nome": "il guardiano dei numeri accusa la scheda locale appena discorda da UNA delle schede di main con quel numero: la cura del doppione torna «sovrascritta»",
+  "file": "cervello/prossimo-ar.mjs",
+  "cerca": "if (loro.every((l) => discorda(mio, l))) {",
+  "sostituisci": "if (loro.some((l) => discorda(mio, l))) {",
+  "test": "cervello/test/prossimo-ar.test.mjs",
+  "perche_conta": "Verificato il 12/12/2026 dopo il secondo collaudo: col difetto messo apposta la prova «con due schede dello stesso numero su main, la cura del doppione non è una sovrascrittura» è rossa (16 su 17), col codice vero 17 su 17."
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",
