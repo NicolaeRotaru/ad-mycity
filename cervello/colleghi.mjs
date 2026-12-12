@@ -257,11 +257,11 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
   // Il nome dopo la @, anche storpiato: «@<finanza>» (il modello riempito senza togliere le parentesi), «@ finanza»,
   // «@[finanza]», «@`finanza`», «@_finanza_». Storpiato non si legge mai, ma si vede: è un avviso, non un silenzio
   // (ottavo collaudo: «@<finanza>» faceva crollare il lettore e con lui la richiesta giusta della riga sopra).
-  const DOPO_AT = String.raw`(?:[ \t]+|[<\[(\x60_*]+[ \t]*)?([a-z0-9][a-z0-9-]*[a-z0-9])(?![a-z0-9-])`;
+  const DOPO_AT = String.raw`(?:[ \t]+|[<\[(\x60_*«]+[ \t]*)?([a-z0-9][a-z0-9-]*[a-z0-9])(?![a-z0-9-])`;
   const NOME = new RegExp(String.raw`(?<![\w@.\/-])@${DOPO_AT}`, "gi");
   const IN_TESTA = new RegExp(String.raw`^@${DOPO_AT}`, "i");
   // La forma del modello in mezzo a una riga: «@collega ·» o «@collega —».
-  const FORMA = new RegExp(String.raw`(?<![\w@.\/-])@${DOPO_AT}[>\])\x60_*]*[.,;!?)\]]*\s*(?:·|[—–](?=\s))`, "gi");
+  const FORMA = new RegExp(String.raw`(?<![\w@.\/-])@${DOPO_AT}[>\])\x60_*»]*[.,;!?)\]]*\s*(?:·|[—–](?=\s))`, "gi");
   // Il grassetto e il corsivo intorno al nome («**@x**», «_@x_») non cambiano chi è.
   const senzaSegni = (r) => r.replace(/\*\*|__/g, "").replace(/(^|[\s(|])[_*](?=@)/g, "$1").replace(/(@[a-z0-9][a-z0-9-]*[a-z0-9])[_*](?![\w*])/gi, "$1");
   const margine = (r) => /^[ \t]*/.exec(r)[0].replace(/\t/g, "    ").length;
@@ -281,7 +281,10 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
   // «nessuno», «per ora nessuno», «non serve nessuno, ho già sentito:», «niente», «—»: senza @collega in testa.
   // «nessuno» conta prima del primo separatore: «inventato — nessuno sconto oltre il 10%» è una richiesta storta, non un
   // «nessuno» (trovato dal fuzz che sa cosa ha scritto, ottavo giro).
-  const corpoNessuno = (c) => !c.startsWith("@") && (/(?:^|[^\p{L}])(?:nessun[oa]?|niente)(?!\p{L})/iu.test(c.replace(/^[(\[\s]+/, "").split(/[·—–:,;()\[\]]|\s-\s/)[0]) || /^[—–-]+$/.test(c));
+  // Il trattino in testa non conta («— nessuno»), e valgono anche «no», «none», «n/a», «non serve» (nono collaudo).
+  const primoPezzo = (c) => c.replace(/^[(\[\s—–-]+/, "").split(/[·—–:,;()\[\]]|\s-\s/)[0];
+  const corpoNessuno = (c) => !c.startsWith("@") && (/(?:^|[^\p{L}])(?:nessun[oa]?|niente|non\s+serve)(?!\p{L})/iu.test(primoPezzo(c))
+    || /^(?:no|none|n\/a)[.!]?$/i.test(primoPezzo(c).trim()) || /^[—–-]+$/.test(c));
   // Il nome di un senior senza @ in testa a una riga, seguito da un separatore: una richiesta scritta male.
   const SENZA_AT = /^([a-z0-9][a-z0-9-]*[a-z0-9])[.,;!?)\]]*\s*(?:·|[—–-]|:|→|->|>|$)/i;
   const senzaChiocciola = (t) => { const n = SENZA_AT.exec(t)?.[1]?.toLowerCase(); return n && parco.has(n) && n !== da ? n : null; };
@@ -291,26 +294,46 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
   const elenco = (nomi) => nomi.map((n) => `@${n}`).join(", ");
   const COME = "«🤝 CHIEDO A: @collega · cosa serve · dove consegnarlo», una riga per collega";
 
-  // Dove comincia, sulla stessa riga, la richiesta di un altro collega: con la @ dopo un separatore («; @x», «, @x»),
-  // nella forma del modello anche dopo «e» o «poi» («… e @x · margine»), o col nome senza @ nella forma del modello
-  // dopo un punto e virgola o una virgola («; finanza · margine»). Lì finisce il lavoro del primo.
+  // Dove comincia, sulla stessa riga, la richiesta di un altro collega. Lì finisce il lavoro del primo.
+  // · una @senior dopo un separatore («; @x», «, @x», «· @x», «e @x», «poi @x»). Dentro il testo («fallo vedere a
+  //   @legale-privacy · consegne/v.md») resta nel lavoro, che arriva intero, e ha il suo avviso;
+  // · una @ che non è un senior, solo se è insieme dopo un separatore e nella forma del modello («; @lgale · rivedi»):
+  //   è un collega scritto male, e si avvisa. Altrove è testo: «passalo a @ad · consegne/x.md», «il profilo
+  //   @mycity054 · …» restano nel lavoro intero (nono collaudo: il taglio guardava ogni @, l'avviso solo i senior, e
+  //   l'incarico arrivava a metà in silenzio);
+  // · il nome di un senior senza @ nella forma del modello dopo un punto e virgola («; finanza · margine»). Dopo una
+  //   virgola non taglia («orari, prezzi, prenotazioni · …» è un elenco): resta un avviso.
   const SENZA_AT_FORMA = /^([a-z0-9][a-z0-9-]*[a-z0-9])[.,;!?)\]]*\s*(?:·|[—–](?=\s))/i;
+  const SEP_PRIMA = /(?:[;,·]|\s[—–]|(?:^|\s)(?:e|ed|poi|and|oppure|o|più|\+|&))\s*$/i;
+  const FORMA_QUI = new RegExp(FORMA.source, "iy");
+  const formaQui = (t, i) => { FORMA_QUI.lastIndex = i; return FORMA_QUI.test(t); };
   const unAltro = (tutto) => {
     let fine = tutto.length;
-    const conAt = /\s*(?:;|,|·|\s[—–])\s*(?=@)/.exec(tutto);
-    if (conAt) fine = conAt.index;
-    for (const m of tutto.matchAll(FORMA)) if (m.index > 0) { fine = Math.min(fine, m.index); break; }
-    const senzaAt = [];
+    const ignoti = [];
+    for (const m of tutto.matchAll(NOME)) {
+      if (m.index === 0) continue;
+      const n = m[1].toLowerCase();
+      const sep = SEP_PRIMA.test(tutto.slice(0, m.index));
+      const forma = formaQui(tutto, m.index);
+      if (parco.has(n) ? sep : sep && forma) { fine = m.index; if (!parco.has(n)) ignoti.push(n); break; }
+    }
+    const tagliati = [];
+    const citati = [];
     for (const m of tutto.matchAll(/[;,]\s*/g)) {
       const n = SENZA_AT_FORMA.exec(senzaSegni(tutto.slice(m.index + m[0].length)))?.[1]?.toLowerCase();
-      if (n && parco.has(n) && n !== da) { senzaAt.push(n); fine = Math.min(fine, m.index); }
+      if (!n || !parco.has(n) || n === da) continue;
+      if (m[0].startsWith(";")) { tagliati.push(n); fine = Math.min(fine, m.index); } else citati.push(n);
     }
-    return { pezzo: tutto.slice(0, fine).replace(/(?:\s+(?:e|ed|poi|and|oppure|o|più|\+|&))+\s*$/i, "").replace(/[\s;,]+$/, ""), senzaAt };
+    const pezzo = tutto.slice(0, fine).replace(/(?:\s+(?:e|ed|poi|and|oppure|o|più|\+|&))+\s*$/i, "").replace(/[\s;,·—–]+$/, "");
+    return { pezzo, tagliati, citati: citati.filter((n) => !tagliati.includes(n)), ignoti };
   };
 
   // La riga «CHIEDO A» con @collega per primo: si legge il primo collega, il resto della riga è il suo lavoro.
   const leggiRiga = (k, corpo) => {
-    const { pezzo, senzaAt } = unAltro(corpo.replace(/^[(\[]+/, ""));
+    const tra = /^[(\[]/.test(corpo); // «(@x · cosa · dove)»: la parentesi chiusa in fondo non è della consegna
+    const letto = unAltro(corpo.replace(/^[(\[]+/, ""));
+    const { tagliati, citati, ignoti } = letto;
+    const pezzo = tra ? letto.pezzo.replace(/[)\]]+$/, "") : letto.pezzo;
     const m = RICHIESTA.exec(pezzo);
     if (!m) {
       const chi = IN_TESTA.exec(pezzo)?.[1]?.toLowerCase();
@@ -335,13 +358,17 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
     ].join("\n");
     valide.push({ senior, cosa, consegna, prompt });
     lette.add(k);
-    // Gli altri senior nominati sulla stessa riga: un secondo collega chiesto lì, o una citazione.
-    const altri = [...new Set([...nomiIn(righe[k]), ...senzaAt])].filter((n) => n !== senior);
-    if (!altri.length) return;
-    const chiesti = [...new Set([...formeIn(righe[k]), ...senzaAt])].filter((n) => n !== senior);
-    scartate.push({ riga: righe[k].trim(), motivo: chiesti.length
-      ? `una riga per collega: ${elenco(chiesti)} sta sulla riga di @${senior} e non lo sveglio; se ti serve, dagli una riga sua ${COME}`
-      : `${elenco(altri)} è nominato sulla riga di @${senior} ma non è chiesto: se ti serve, dagli una riga sua ${COME}; se è solo citato, questo avviso si ignora` });
+    // Gli altri nomi sulla stessa riga: un secondo collega chiesto lì, uno scritto male, o una citazione.
+    const chiesti = [...new Set([...formeIn(righe[k]), ...tagliati])].filter((n) => n !== senior);
+    const virgola = citati.filter((n) => n !== senior && !chiesti.includes(n));
+    const altri = [...new Set(nomiIn(righe[k]))].filter((n) => n !== senior && !chiesti.includes(n) && !virgola.includes(n));
+    const motivi = [];
+    if (chiesti.length) motivi.push(`una riga per collega: ${elenco(chiesti)} sta sulla riga di @${senior} e non lo sveglio; se ti serve, dagli una riga sua ${COME}`);
+    if (virgola.length) motivi.push(`${elenco(virgola)} sta sulla riga di @${senior} dopo una virgola: non lo sveglio e lo lascio nel lavoro di @${senior}; se è un secondo collega, dagli una riga sua ${COME}`);
+    if (ignoti.length) motivi.push(`${elenco(ignoti)} sta sulla riga di @${senior} come una richiesta, ma non è un senior: non lo sveglio; se è un collega, scrivi il suo nome giusto su una riga sua`);
+    if (altri.length && !motivi.length) motivi.push(`${elenco(altri)} è nominato sulla riga di @${senior} ma non è chiesto: se ti serve, dagli una riga sua ${COME}; se è solo citato, questo avviso si ignora`);
+    if (!motivi.length) return;
+    scartate.push({ riga: righe[k].trim(), motivo: motivi.join(" · ") });
     avvisate.add(k);
   };
 
@@ -361,7 +388,14 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
   // chiede niente (ottavo collaudo: l'esempio svegliava il collega). Non si leggono; la riga «CHIEDO A» lì dentro è
   // un avviso, nel caso sia una richiesta vera finita nel blocco per sbaglio.
   const inCodice = [];
-  { let dentro = false; for (const r of righe) { const recinto = /^\s*(?:```|~~~)/.test(r); inCodice.push(dentro || recinto); if (recinto) dentro = !dentro; } }
+  // Come il markdown (CommonMark): il recinto si chiude solo con lo stesso segno, lungo almeno quanto l'apertura e
+  // senza altro sulla riga; «```node x.mjs```» su una riga sola non apre niente (nono collaudo, m1 e m2).
+  { let aperto = null; for (const r of righe) {
+    const f = /^\s*(`{3,}|~{3,})(.*)$/.exec(r);
+    const recinto = f && !(f[1][0] === "`" && f[2].includes("`")) ? f : null;
+    if (aperto) { inCodice.push(true); if (recinto && recinto[1][0] === aperto[0] && recinto[1].length >= aperto.length && !recinto[2].trim()) aperto = null; }
+    else { inCodice.push(!!recinto); if (recinto) aperto = recinto[1]; }
+  } }
 
   for (let k = 0; k < righe.length; k++) {
     if (!apre(righe[k])) continue;
@@ -409,7 +443,7 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
   // modello («finanza · margine»), o che contiene «@collega ·», «@collega —» o «@collega:» (ottavo collaudo: dopo i
   // «Dettagli tecnici» «serve anche @finanza: controlla il margine» era un silenzio). Una citazione in prosa («ne ho
   // parlato con @finanza») resta senza avviso: è il prezzo opposto, dichiarato.
-  const AL_COLLEGA = new RegExp(String.raw`(?<![\w@.\/-])@${DOPO_AT}[>\])\x60_*]*\s*:(?!\/)`, "gi");
+  const AL_COLLEGA = new RegExp(String.raw`(?<![\w@.\/-])@${DOPO_AT}[>\])\x60_*»]*\s*:(?!\/)`, "gi");
   for (let k = 0; k < righe.length; k++) {
     if (lette.has(k) || avvisate.has(k)) continue;
     const t = senzaSimbolo(testa(righe[k]));
@@ -631,10 +665,12 @@ async function corriCapoAlPosto({ senior, lavoro, tetto, minuti, cmd, argv, timb
     const p = spawn(cmd, argv, { cwd: RADICE, env: { ...process.env, MYCITY_CAPO: senior, MYCITY_TETTO_COLLEGHI: String(tetto), MYCITY_CORSA: `${nomeFile}-${process.pid}` }, stdio: ["ignore", "pipe", "pipe"] });
     let buf = "";
     const tutte = [];
-    segnaIlCapoSulPosto(posto, p.pid);
     // Se il lanciatore viene fermato (Ctrl-C, il Bash che scade), ferma anche il capo invece di lasciarlo orfano.
+    // I gestori si montano PRIMA di scrivere il capo sul posto: chi vede il capo sul posto e manda un «fermati» deve
+    // trovarli già pronti (nono collaudo: in mezzo il segnale uccideva il lanciatore e il capo restava acceso da solo).
     const fermaAnche = (segnale) => { try { p.kill("SIGTERM"); } catch { /* già finito */ } liberaIlPostoDelCapo(posto); process.exit(segnale === "SIGINT" ? 130 : 143); };
     for (const s of ["SIGINT", "SIGTERM", "SIGHUP"]) process.once(s, fermaAnche);
+    segnaIlCapoSulPosto(posto, p.pid);
     const orologio = setTimeout(() => p.kill("SIGTERM"), minuti * 60_000);
     p.stdout.on("data", (d) => {
       buf += d;
@@ -678,13 +714,14 @@ export function partiEseguite(comando) {
   // screen -dmS nome, tmux new -d), dopo -c (su, flock) o dopo il file di flock. Le parole non scavalcano ; & | (
   // (ottavo collaudo: «screen -ls; grep "claude -p"» e «watch -n 5 pgrep -af "claude -p"» erano fermati a torto).
   const P = String.raw`[^\s;&|()]`;
+  const S = String.raw`[ \t]`; // lo spazio fra le parole di un comando: non scavalca l'a-capo (la riga continuata con «\» è già diventata uno spazio, qui sotto)
   const A_UN_PROGRAMMA = new RegExp(String.raw`(?:^|[;&|(\n])\s*(?:(?:sudo|doas|nohup|setsid|exec)\s+)?(?:` +
     String.raw`watch(?:\s+(?:-n\s*${P}+|--interval[= ]${P}+|-${P}+))*` +
     String.raw`|su(?:\s+${P}+)*?\s+(?:-[a-z]*c|--command=?)` +
     String.raw`|tmux\s+(?:new(?:-session|-window)?|split-window|respawn-pane|send-keys)(?:\s+(?:-[a-zA-Z]*[stncFeEtTx]\s+[^\s;&|()\-]${P}*|-${P}+))*` +
-    String.raw`|screen(?:\s+(?:-[a-zA-Z]*[SLcpTe]\s+[^\s;&|()\-]${P}*|-${P}+))*` +
-    String.raw`|flock(?:\s+${P}+)*?\s+(?:-c|--command=?)` +
-    String.raw`|flock(?:\s+(?:-[wE]\s*${P}+|-${P}+))*\s+[^\s;&|()\-]${P}*` +
+    String.raw`|screen(?:\s+(?:-[a-zA-Z]*[SLcpTe]\s+[^\s;&|()\-]${P}*|-${P}+))*(?:\s+stuff)?` +
+    String.raw`|flock(?:${S}+(?:-[wE]${S}*${P}+|--(?:timeout|wait|conflict-exit-code)[= ]${P}+|-${P}+))*?(?:${S}+[^\s;&|()\-]${P}*)?${S}+(?:-c|--command=?)` +
+    String.raw`|flock(?:${S}+(?:-[wE]${S}*${P}+|--(?:timeout|wait|conflict-exit-code)[= ]${P}+|-${P}+))*${S}+[^\s;&|()\-]${P}*` +
     String.raw`)\s*$`);
   const UNA_SHELL = /(?:^|[\s;&|(])(?:(?:ba|z|da|k)?sh|eval)(?:\s+-[a-z]+)*\s*$/;
   const senzaHeredoc = String(comando ?? "").replace(/<<-?\s*(['"]?)([A-Za-z_][\w.-]*)\1([^\n]*)\n([\s\S]*?)(?:\n[ \t]*\2[ \t]*(?=\n|$)|$)/g, (tutto, _q, _fine, resto, corpo, pos, intero) => {
@@ -734,7 +771,7 @@ export function partiEseguite(comando) {
  * una variabile («$CMD»), e i programmi della macchina che aprono Claude da sé (`cervello/motore-ai.sh`,
  * `cervello/prova-trigger.mjs`): il freno vede il comando, non cosa fa il programma che lancia.
  */
-const POSIZIONE = String.raw`(?:^|[;&|(\n\x60]|\$\(|\s-(?:exec|execdir|ok|okdir)\s)\s*(?:(?:[A-Za-z_]\w*=\S*|if|elif|while|until|do|then|else|!|\{|case\s[^;&|\n]*\)|[^\s;&|()]+\)|(?:\S*\/)?env(?:\s+(?:-[uSC]\s*\S+|-\S+|[A-Za-z_]\w*=\S*))*|exec(?:\s+(?:-a\s*\S+|-\S+))*|nohup|setsid|(?:sudo|doas)(?:\s+(?:-[ugpCDhrt]\s*\S+|-\S+))*|watch(?:\s+(?:-n\s*\S+|--interval[= ]\S+|-\S+))*|command|time|nice(?:\s+-n\s*\S+|\s+-\d+)?|ionice(?:\s+(?:-[cnpP]\s*\S+|-\S+))*|flock(?:\s+(?:-[wE]\s*\S+|--(?:timeout|wait|conflict-exit-code)[= ]\S+|-\S+))*\s+\S+|taskset(?:\s+-\S+)*\s+\S+|runuser(?:\s+(?:-[ugl]\s*\S+|-\S+))*|screen(?:\s+(?:-[SLc]\s*\S+|-\S+))*|tmux\s+(?:new(?:-session|-window)?|split-window)(?:\s+(?:-[stncF]\s*\S+|-\S+))*|chrt(?:\s+-\S+)*(?:\s+\d+)?|stdbuf(?:\s+-\S+)*|xargs(?:\s+-\S+)*|parallel(?:\s+-\S+)*|timeout(?:\s+(?:-[ks]\s*\S+|-\S+))*\s+\S+|(?:npx|bunx|pnpx|(?:pnpm|yarn)\s+dlx|npm\s+(?:exec|x))(?:\s+-\S+)*)\s+)*`;
+const POSIZIONE = String.raw`(?:^|[;&|(\n\x60]|\$\(|\s-(?:exec|execdir|ok|okdir)\s)\s*(?:(?:[A-Za-z_]\w*=\S*|if|elif|while|until|do|then|else|!|\{|case\s[^;&|\n]*\)|[^\s;&|()]+\)|(?:\S*\/)?env(?:\s+(?:-[uSC]\s*\S+|-\S+|[A-Za-z_]\w*=\S*))*|exec(?:\s+(?:-a\s*\S+|-\S+))*|nohup|setsid|(?:sudo|doas)(?:\s+(?:-[ugpCDhrt]\s*\S+|-\S+))*|watch(?:\s+(?:-n\s*\S+|--interval[= ]\S+|-\S+))*|command|time|nice(?:\s+-n\s*\S+|\s+-\d+)?|ionice(?:\s+(?:-[cnpP]\s*\S+|-\S+))*|flock(?:\s+(?:-[wE]\s*\S+|--(?:timeout|wait|conflict-exit-code)[= ]\S+|-\S+))*\s+\S+|taskset(?:\s+-\S+)*\s+\S+|runuser(?:\s+(?:-[ugl]\s*\S+|-\S+))*|screen(?:\s+(?:-[a-zA-Z]*[SLcpTe]\s*\S+|-\S+))*|tmux\s+(?:new(?:-session|-window)?|split-window)(?:\s+(?:-[a-zA-Z]*[stncF]\s*\S+|-\S+))*|chrt(?:\s+-\S+)*(?:\s+\d+)?|stdbuf(?:\s+-\S+)*|xargs(?:\s+-\S+)*|parallel(?:\s+-\S+)*|timeout(?:\s+(?:-[ks]\s*\S+|-\S+))*\s+\S+|(?:npx|bunx|pnpx|(?:pnpm|yarn)\s+dlx|npm\s+(?:exec|x))(?:\s+-\S+)*)\s+)*`;
 export const LANCIA_UN_CAPO = new RegExp(
   `${POSIZIONE}(?:(?:node|bun|deno)\\s+(?:run\\s+)?(?:--?\\S+\\s+)*)?(?:\\S*\\/)?colleghi\\.mjs\\s+capo\\b` +
   // Il nome del comando può essere anche «$(which claude)» o «`command -v claude`»: la shell lo sostituisce col percorso.
