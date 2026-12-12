@@ -35091,7 +35091,7 @@
       "malattia_perche": "La forma è una supposizione dentro una funzione (un numero indica una scheda sola), non una riga riconoscibile: un pattern per riga sarebbe una finzione. La difesa è la prova con il caso vero del doppione."
     },
     {
-      "id": "AR-1520",
+      "id": "AR-1523",
       "nato_come": "scoperta",
       "nato_da": "collaudo indipendente della cura del numero doppio AR-1515, 12/12/2026 08:20",
       "titolo": "Una cura del doppione che cancella la seconda scheda invece di rinumerarla passa tutti i guardiani",
