@@ -1,0 +1,1 @@
+K12 ricollauda solo la correzione R04-001-bis (non è nel perimetro): fuori da collaudi/ perché applica pretende da ogni collaudo tutte le voci del riparatore. R04 intero lo collauda K09. Spostato dalla regia quindicesimo, 2026-12-12 10:30.
