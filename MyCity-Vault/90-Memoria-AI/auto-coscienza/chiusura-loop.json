@@ -1,7 +1,7 @@
 {
   "_cosa_e": "🔁 CHIUSURA-LOOP (AR-009): stato di copertura e freschezza dei quaderni memoria-squadra (roster da .claude/agents/). La sonda flagga mancanti/fermi/vuoti così il loop di apprendimento non resta decorativo. Scritto da cervello/chiusura-loop.mjs.",
   "_cosa_NON_prova": "Non prova che un ESITO sia VERO. Conta righe e date: se un reparto scrive «atteso 10 → reale 12» senza aver misurato niente, qui risulta vivo e puntuale. La verità del numero la giudica la calibrazione (che pretende una fonte esterna al quaderno), non questo conteggio.",
-  "aggiornato": "2026-12-12 09:03",
+  "aggiornato": "2026-12-12 11:35",
   "soglia_giorni": 7,
   "totale": 203,
   "mancanti": 0,
@@ -419,7 +419,7 @@
       "esiti_giorni": {
         "2026-12-03": 1
       },
-      "giorni_fa": 8,
+      "giorni_fa": 9,
       "vuoto": false,
       "fermo": true
     },
@@ -449,7 +449,7 @@
       "esiti_giorni": {
         "2026-12-08": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 4,
       "vuoto": false,
       "fermo": false
     },
@@ -691,7 +691,7 @@
         "2026-12-10": 10,
         "2026-12-11": 5
       },
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -706,7 +706,7 @@
       "esiti_giorni": {
         "2026-12-03": 1
       },
-      "giorni_fa": 8,
+      "giorni_fa": 9,
       "vuoto": false,
       "fermo": true
     },
@@ -1029,7 +1029,7 @@
       "esiti_giorni": {
         "2026-11-27": 2
       },
-      "giorni_fa": 14,
+      "giorni_fa": 15,
       "vuoto": false,
       "fermo": true
     },
@@ -1364,7 +1364,7 @@
       "esiti_giorni": {
         "2026-12-03": 1
       },
-      "giorni_fa": 8,
+      "giorni_fa": 9,
       "vuoto": false,
       "fermo": true
     },
@@ -1618,7 +1618,7 @@
         "2026-12-03": 1,
         "2026-12-05": 1
       },
-      "giorni_fa": 6,
+      "giorni_fa": 7,
       "vuoto": false,
       "fermo": false
     },
@@ -1994,7 +1994,7 @@
         "2026-12-04": 2,
         "2026-12-05": 1
       },
-      "giorni_fa": 6,
+      "giorni_fa": 7,
       "vuoto": false,
       "fermo": false
     },
@@ -2054,7 +2054,7 @@
       "esiti_giorni": {
         "2026-12-03": 1
       },
-      "giorni_fa": 8,
+      "giorni_fa": 9,
       "vuoto": false,
       "fermo": true
     },
@@ -2167,7 +2167,7 @@
       "esiti_giorni": {
         "2026-12-03": 1
       },
-      "giorni_fa": 8,
+      "giorni_fa": 9,
       "vuoto": false,
       "fermo": true
     },
@@ -2426,7 +2426,7 @@
       "esiti_giorni": {
         "2026-12-03": 1
       },
-      "giorni_fa": 8,
+      "giorni_fa": 9,
       "vuoto": false,
       "fermo": true
     },
@@ -2442,7 +2442,7 @@
         "2026-12-03": 1,
         "2026-12-05": 1
       },
-      "giorni_fa": 6,
+      "giorni_fa": 7,
       "vuoto": false,
       "fermo": false
     },
@@ -2571,7 +2571,7 @@
       "esiti_giorni": {
         "2026-12-08": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 4,
       "vuoto": false,
       "fermo": false
     },
@@ -2587,7 +2587,7 @@
         "2026-12-04": 1,
         "2026-12-05": 1
       },
-      "giorni_fa": 6,
+      "giorni_fa": 7,
       "vuoto": false,
       "fermo": false
     },
@@ -3023,9 +3023,9 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 326,
+      "righe_esito": 327,
       "righe_archivio": 248,
-      "ultimo_esito": "2026-12-12 08:22",
+      "ultimo_esito": "2026-12-12 11:35",
       "esiti_giorni": {
         "2026-11-12": 2,
         "2026-11-13": 3,
@@ -3047,7 +3047,7 @@
         "2026-12-09": 5,
         "2026-12-10": 6,
         "2026-12-11": 8,
-        "2026-12-12": 5
+        "2026-12-12": 6
       },
       "giorni_fa": 0,
       "vuoto": false,
@@ -3279,7 +3279,7 @@
       "righe_archivio": 0,
       "ultimo_esito": "2026-07-19 23:23",
       "esiti_giorni": {},
-      "giorni_fa": 145,
+      "giorni_fa": 146,
       "vuoto": false,
       "fermo": true
     }
