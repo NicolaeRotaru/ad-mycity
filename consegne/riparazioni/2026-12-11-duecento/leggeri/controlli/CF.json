@@ -1,0 +1,102 @@
+{
+  "controllore": "CF",
+  "onda": "finale",
+  "finita": true,
+  "aggiornato": "2026-12-12 11:53",
+  "testa": "40f118765f44bef9a9036b85529bfef625cf6798",
+  "base": "4234c206f52c35f69dc2019a417e34c5bde74b3a",
+  "verify": {
+    "comando": "npm run verify && tests/sql/harness/apply.sh && tests/sql/harness/run.sh",
+    "esito": "verde",
+    "nota": "typecheck 0 errori, lint 0 errori (58 avvisi); vitest 3142 file passati e 1 saltato (3143), 19648 prove passate e 3 saltate; apply.sh 302 migrazioni applicate, 0 fallite; run.sh 172 file, tutti verdi. Girato su PostgreSQL 16 usa e getta in questa sessione, mai la produzione."
+  },
+  "palestra": "spenta: niente giro dei flussi che incassano (come da mandato della regia)",
+  "ultracode": "get_session non riporta is_ultracode_active: la sessione è nata senza ultracode, come tutte quelle dell'onda 3 (create_session non accetta più un prompt che apre con «/»).",
+  "voci_rosse": [
+    {
+      "chiave": "stati-ui|dopo «rimetti visibile» la segnalazione resta «accolta», e il bottone parte senza conferma pur avvisando l'autore",
+      "cartella": "normali",
+      "id": "R11-016",
+      "perche": "app/admin/segnalazioni/page.tsx:84 chiede conferma con «La decisione «Accolta» torna «In esame»», ma R11-001 è stata annullata (1ec81c9b) e app/api/admin/segnalazioni/accogli/route.ts:128-129 per una recensione chiama solo nascondiORimetti: la segnalazione resta «Accolta», la conferma dice il falso e il ramo segnalazioniRiaperte===false (page.tsx:115) non scatta mai perché la rotta non manda quel campo. Nato dall'incontro tra R11-016 (chiusa) e l'annullo di R11-001."
+    },
+    {
+      "chiave": "api-backend|sopra la griglia c'è scritto 0 prodotti mentre sotto ci sono i prodotti simili",
+      "cartella": "leggeri",
+      "id": "R05-005",
+      "perche": "components/ProductGrid.tsx:326-330 chiama contaProdottiDellaGriglia senza `sort` (la lista lo passa a riga 296), quindi lib/queries/griglia-prodotti.ts:706 vede sempre perPertinenza=true: con un ordine diverso (per prezzo) il conto prende fino a 200 simili mentre la lista ne mostra al massimo un blocco da 100, e il ramo «altro ordinamento» non gira mai. ProductGrid.tsx non è nel perimetro della voce: il pezzo resta."
+    },
+    {
+      "chiave": "api-backend|quando la coda della posta rifiuta l'email, gli amministratori ricevono due avvisi per la stessa email persa, e uno in più a ogni ripetizione di stripe",
+      "cartella": "leggeri",
+      "id": "R04-014",
+      "perche": "Il commit 12a25f8f (dopo C03) mette il giorno UTC nella chiave di lib/email/client.ts:302-313 quando manca idempotencyKey: una ripetizione di Stripe dopo la mezzanotte UTC fa suonare un avviso nuovo a ogni amministratore, e il giorno è letto due volte (avvisaCheLaCodaNonLHaPreso, riga 441, e seLaCodaLHaRifiutata, riga 293): a cavallo della mezzanotte le due chiavi differiscono e gli avvisi tornano due. La voce era già resta_aperta; il commit chiude il grave di C03 (avviso perso per sempre) ma riapre un pezzo di questa."
+    }
+  ],
+  "voci_gia_aperte_confermate": [
+    {
+      "id": "leggeri/R04-011",
+      "perche": "app/api/agente/schede/route.ts:5,14 usa ancora elencoSchede, che butta via l'errore; leggiElencoSchede (lib/agenti/n8n.ts:119) non ha chiamanti. Con n8n giù l'agente vede ancora un elenco vuoto. Già parziale/resta_aperta."
+    },
+    {
+      "id": "leggeri/R03-010",
+      "perche": "Restano `void writeAudit(voce)` in app/api/ai/catalog-apply/route.ts:233 e catalog-apply-bulk/route.ts:318 (lo diceva già C03). Già parziale/resta_aperta."
+    },
+    {
+      "id": "normali/R09-005",
+      "perche": "lib/agenzia/riquadro-abbonamento.ts:31 e :111 hanno il parametro suMyCity ma nessuno lo passa (components/seller/RiquadroAbbonamento.tsx:69, app/seller/dashboard/page.tsx:304): i testi «solo servizi» sono codice morto. Già parziale/resta_aperta."
+    }
+  ],
+  "nuovi_difetti_visti": [
+    {
+      "titolo": "«Riattiva» rimette in servizio uno scooterista sospeso senza patente caricata",
+      "dimensione": "api-backend",
+      "severita": "grave",
+      "file": "lib/admin/regole-approvazione.ts:270-285",
+      "descrizione": "Il ramo di reactivate per chi era già approvato (riparato da normali/R04-003 per la polizza) controlla solo rider_insurance_url e poi ritorna null. Un fattorino sospeso con approved_by, mezzo SCOOTER e rider_license_url vuoto: documentiObbligatoriDelFattorino chiede la patente, ma la riattivazione passa e torna a consegnare senza patente. Non nato dalla campagna (prima il ramo ritornava null per tutto), lasciato accanto alla riparazione; R04-003 è già parziale/resta_aperta. Letto nel codice, non provato."
+    },
+    {
+      "titolo": "Un corpo troppo grande risponde ancora «dati non validi» in altre cinque rotte",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "app/api/segnalazioni/route.ts:407",
+      "descrizione": "Come già detto da C03 per altre rotte: lo stesso file ha il 413 a riga 190 e non a 407; restano anche chat/conversations:43, admin/products:251 e :317, admin/prodotti-da-inserire:123, admin/segnalazioni/accogli:114."
+    },
+    {
+      "titolo": "Le rotte che creano prodotti con l'AI non leggono l'obbligo degli allergeni della categoria",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "app/api/ai/catalog-create/route.ts:129",
+      "descrizione": "R02-006/R02-008 hanno sistemato le rotte che modificano; catalog-create, catalog-create-bulk:112 e vision/extract-products:228 leggono ancora le categorie senza richiede_dichiarazioni_alimentari (lib/products/draftFromVision.ts:147), e in catalog-create l'errore di lettura non è guardato. Una bozza in Gastronomia nasce senza i campi degli allergeni. Sono bozze."
+    },
+    {
+      "titolo": "Nella pagina del negozio le altre recensioni mostrano all'amministratore quelle nascoste",
+      "dimensione": "sicurezza-dati",
+      "severita": "minore",
+      "file": "components/store-sections/ReviewsSection.tsx:45",
+      "descrizione": "SellerCard ora filtra nascosta_il (R11-007, perché is_admin() legge anche le nascoste); leggiAltreRecensioni no. Un amministratore che apre il negozio vede in elenco le recensioni nascoste, mentre la media le esclude."
+    },
+    {
+      "titolo": "Il link «Apri la scheda Google» dell'agente non controlla che sia https",
+      "dimensione": "sicurezza-auth",
+      "severita": "minore",
+      "file": "components/agenti/Scheda.tsx:152",
+      "descrizione": "R10-008 ha messo eHttps sui link delle fonti (righe 43 e 267), ma s.linkMaps va dritto in href. Non ho letto da dove arriva il campo: confidenza media."
+    },
+    {
+      "titolo": "Nella pagina di un servizio il negozio approvato vede per un attimo «scrivici» verso i contatti",
+      "dimensione": "frontend-ux",
+      "severita": "minore",
+      "file": "app/seller/servizi/[servizio]/page.tsx:181",
+      "descrizione": "Finché useProfile carica, il ruolo è undefined e il link punta a /contact; poi passa all'Aiuto. PianoNelProfilo.tsx ha già la correzione (R11-008)."
+    }
+  ],
+  "file_toccati": 467,
+  "file_guardati": 467,
+  "nota_file": "Dei 467 file toccati, 281 sono prove e referti .riparazione (le prove girano tutte nella batteria; i referti .riparazione sono stati tolti col commit 40f11876). I 186 file di codice sono andati a sette subagenti (soldi 41 con lib/rimborsi e app/api/orders, AI e catalogo 26, API e librerie 27+29, venditore 26, altre pagine 22+24: i conti dei subagenti includono qualche file di contorno), tutti dichiarati guardati; i 7 file di infrastruttura (ci.yml, deriva-migrazioni, script delle migrazioni a mano, check-migration-drift, vitest.config, README, package-lock) li ho guardati io, senza difetti. Ho guardato il diff dalla base della campagna, non solo l'ultimo pezzo: i buchi dichiarati da C01 (100 file), C02 (13) e C03 (16) sono coperti.",
+  "conto": {
+    "subagenti": 7,
+    "token_stimati": 670000,
+    "modello_subagenti": "sonnet",
+    "cost_usd": "non letto: get_session non riporta usage.cost_usd in questa sessione"
+  }
+}
