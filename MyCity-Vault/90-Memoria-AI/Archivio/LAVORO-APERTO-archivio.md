@@ -1,7 +1,7 @@
 ---
 tipo: archivio-lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-11 20:49
+aggiornato: 2026-12-12 01:34
 ---
 
 # 🗄️ Archivio — le voci chiuse del lavoro aperto
@@ -186,3 +186,13 @@ Queste tre voci restano nel lavoro aperto in forma corta. Lì è rimasto, parola
 ## Spostata il 2026-12-11 alle 16:53
 
 **L'elenco delle chat dell'Ufficio è un menu dal tasto con tre righe: FATTO. l'hai unito tu alle 09:56 dell'11/12 (ad-mycity#1325), ed è online sul Pannello dalle 09:58, senza errori.** Dalla tua foto delle 23:33 del 10/12. Nel menu ci sono la ricerca, i gruppi, le archiviate in fondo e su ogni riga il tasto per archiviare. Il senior qa l'ha collaudato due volte: 10 difetti, tutti corretti. La pagina Ufficio rifatta dall'altra sessione è entrata il 2026-12-11 alle 12:14 (ad-mycity#1333), con il menu dentro: prima l'ho provato nel browser, 24 controlli su 24. La prova su un telefono vero sta nella voce della #1333. La memoria di questa voce è entrata con la ad-mycity#1329.
+
+## Accorciate il 2026-12-12 01:34
+
+La pagina viva era salita a 201.316 caratteri con le voci dei fili dell'Ufficio, oltre il limite di 200.000 che il controllo legge interi. Qui il testo intero di tre voci. Due restano vive nella pagina in una riga corta, con il pezzo ancora aperto. La terza, quella dei fili arancioni tolti, è chiusa: la prova sul telefono vero sta nella voce dell'Ufficio nuovo, il difetto minore è AR-1495 nel cantiere.
+
+- **Il link del preventivo dice al titolare che la sua email ha già un account: unito con la NicolaeRotaru/mycity#359 col sì di Nicola (2026-11-28 01:08).** Nicola ha provato Luna Rossa il 27/11 alle 23:34: codice dell'email giusto, ma la pagina diceva solo «non sono riuscito a collegare questa email». Il motivo: agenzia.social.n8n@gmail.com era già un account cliente, creato il 27/11 alle 00:24, senza ordini. Supabase risponde con un errore generico e il sito non lo riconosceva. La correzione dice al titolare cosa fare e manda un avviso a Nicola. Collaudo: bocciato al primo giro, promosso al secondo. `npm run verify` verde. Il preventivo di Luna Rossa è tornato aperto, col Business: per finire la prova serve un'email mai usata su MyCity. Domanda aperta per Nicola: quando il titolare dimostra col codice che l'email è sua e l'account da cliente non ha ordini, il sito deve spostare l'email da solo sulla pagina dell'attività?
+
+- **Il link del preventivo apre i tre abbonamenti, e il titolare entra col codice dell'email: unito con la NicolaeRotaru/mycity#349 col sì di Nicola (27/11 17:56).** Nicola l'ha chiesto alle 15:06, con la foto del link di Grida Caffè. Al posto del pannello di prova, chi apre il link vede le tre fasce, quella detta al venditore già segnata, e il titolare può toccarne un'altra. Preme «Confermo», gli arriva un codice di 6 cifre per email, lo scrive nella stessa pagina ed entra nella pagina del suo abbonamento con la fascia sbloccata. Il codice l'ha scelto Nicola dopo il primo collaudo della sicurezza. Il collaudo ha bocciato due volte e la terza ha retto. Il controllo completo del sito è verde: 2.341 file di prove. Tre minori sono nel registro del sito. **Tocca a Nicola:** unire la mycity#349. **Da guardare al primo giro vero:** che il codice arrivi, che l'ingresso funzioni sul Supabase vero e che Upstash conti i tentativi in produzione. (aggiornato 2026-11-27 17:40).
+
+- **I fili arancioni dell'Ufficio sono tolti: unito il 2026-12-11 alle 21:10 con la richiesta d'insieme.** La richiesta è NicolaeRotaru/ad-mycity#1379, aperta il 2026-12-11 alle 18:09 ed entrata con la richiesta d'insieme della sera. Quando scegli un senior, la pianta non disegna più i fili verso i colleghi. La scheda dice per intero a chi passa il lavoro, e perché. Un collaudatore separato l'ha provata col Pannello vero: regge. Su un telefono vero non l'ha provata nessuno. Resta un difetto minore: nessuna prova guarda la scheda (AR-1495).

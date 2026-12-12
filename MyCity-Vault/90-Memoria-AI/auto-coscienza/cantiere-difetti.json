@@ -34995,7 +34995,7 @@
         "tipo": "umano",
         "nota": "Comando che la mostra oggi: ln -s /home/user/ad-mycity /tmp/x && echo '{\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Agent\",\"tool_input\":{\"subagent_type\":\"tech\",\"description\":\"prova\"}}' | MYCITY_MEMORIA_ROOT=$(mktemp -d) node /tmp/x/cervello/pre-scrittura.mjs --hook : esce 0 e non scrive nessuna riga. La prova va scritta con la riparazione."
       },
-      "impatto_crescita": "nessuno diretto"
+      "impatto_crescita": "basso: nessun effetto sugli incassi; è un guasto della macchina che oggi non scatta, perché nelle sessioni cloud i progetti sono cartelle vere"
     },
     {
       "id": "AR-1516",
@@ -35016,7 +35016,7 @@
         "tipo": "umano",
         "nota": "Comando che lo mostra oggi: avviare pannello/ con OBSIDIAN_REPO_OWNER, OBSIDIAN_REPO e un OBSIDIAN_TOKEN finti, aprire /ufficio, scegliere l'AD: la scheda dice «Mai usato». Schermata del collaudo: /tmp/claude-0/s/896218518540/scratchpad/shots/gh-auth-AD.png (cartella temporanea della sessione). La prova automatica va scritta con la riparazione."
       },
-      "impatto_crescita": "nessuno diretto"
+      "impatto_crescita": "indiretto: se GitHub non risponde, Nicola vede tutta la squadra «mai usata» e può decidere su un dato che nessuno ha misurato"
     },
     {
       "id": "AR-1517",
@@ -35037,7 +35037,7 @@
         "tipo": "umano",
         "nota": "Comando che lo mostra oggi: in route.ts mettere const cartellinoLetto = true; e lanciare node cervello/test-pannello.mjs: resta verde. La prova va scritta con la riparazione."
       },
-      "impatto_crescita": "nessuno diretto"
+      "impatto_crescita": "basso: nessun effetto sugli incassi; manca una prova, mentre la rotta oggi si comporta giusto"
     }
   ],
   "meta": {
